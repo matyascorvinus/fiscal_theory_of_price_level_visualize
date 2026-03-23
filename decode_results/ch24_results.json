@@ -1,0 +1,7 @@
+{
+  "12592": "$$i_t = \\theta \\pi_t + \\phi(\\pi_t - \\pi^*) + u_{i,t}$$",
+  "12594": "$$\\tilde{s}_{t+1} = \\alpha s_t^0 + \\gamma(y_t - y_t^*) + u_{s,t+1}$$",
+  "12600": "$$\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t$$",
+  "12622": "$$\\tau_t = \\gamma b_{t-1} + \\varepsilon_{\\tau,t}$$",
+  "12686": "$$g_t = \\eta g_{t-1} + \\varepsilon_{g,t}$$"
+}

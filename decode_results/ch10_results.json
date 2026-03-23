@@ -1,0 +1,15 @@
+{
+  "7585": "$$\\frac{B_{t-1}}{P_t} = b_t$$",
+  "7613": "$$\\tilde{q}_t = E_t \\sum_{j=1}^{\\infty} \\beta^j \\tilde{s}_{t+j}$$",
+  "7661": "$$i_t = \\max\\left[\\pi^* + \\phi(\\pi_t - \\pi^*), 0\\right].$$",
+  "7659": "$$\\pi_t = E_t \\pi_{t+1} + \\kappa x_t$$",
+  "7725": "$$\\frac{1+y}{y} \\frac{1}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j \\frac{P_{t+j}}{P_{t+j}} = \\frac{1}{1-\\beta} = \\frac{1+r}{r},$$",
+  "7733": "$$E_t \\sum_{j=0}^{\\infty} \\beta^j \\left( \\frac{P_{t+j} s_{t+j}}{N} \\right) \\frac{1}{P_{t+j}} = \\frac{1}{N} E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}$$",
+  "7715": "$$E_t \\pi_{t+1} = \\frac{1}{1+\\sigma\\kappa} \\pi_t - \\frac{\\sigma\\kappa}{1+\\sigma\\kappa} u_{xt}$$",
+  "7777": "$$\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}$$",
+  "7567": "$$\\frac{B_{t-1}}{P_t} = \\tilde{b}_{t-1} \\tilde{s}_t + \\beta E_t \\left( \\frac{B_t}{P_{t+1}} \\right) - \\tilde{q}_t \\left( \\tilde{b}_t - \\tilde{b}_{t-1} \\right).$$",
+  "7591": "$$\\frac{B_{t-1}}{P_t} = \\tilde{b}_{t-1} E_t \\sum_{j=0}^{\\infty} \\beta^j \\tilde{s}_{t+j} = \\tilde{b}_{t-1} \\left( \\tilde{s}_t + \\tilde{q}_t \\right).$$",
+  "7595": "$$\\frac{N}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}$$",
+  "7601": "$$x_t = -\\sigma(i_t - E_t \\pi_{t+1} - u_{xt})$$",
+  "7709": "$$\\max\\left[\\pi^* + \\phi\\left(\\pi_t - \\pi^*\\right), 0\\right] = -\\frac{\\sigma}{1+\\sigma\\kappa} \\pi_t + \\left(\\frac{1+\\sigma\\kappa}{\\sigma\\kappa}\\right) E_t \\pi_{t+1} + u_{xt},$$"
+}

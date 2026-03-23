@@ -1,0 +1,19 @@
+{
+  "11632": "$$x_t = -\\sigma(i_t - E_t \\pi_{t+1} - u_{xt})$$",
+  "11634": "$$\\pi_t = E_t \\pi_{t+1} + \\kappa x_t$$",
+  "11638": "$$i_t = \\max\\left[\\pi^* + \\phi(\\pi_t - \\pi^*), 0\\right].$$",
+  "11644": "$$\\max\\left[\\pi^* + \\phi\\left(\\pi_t - \\pi^*\\right), 0\\right] = -\\frac{\\sigma}{1+\\sigma\\kappa} \\pi_t + \\left(\\frac{1+\\sigma\\kappa}{\\sigma\\kappa}\\right) E_t \\pi_{t+1} + u_{xt},$$",
+  "11648": "$$E_t \\pi_{t+1} = \\frac{1}{1+\\sigma\\kappa} \\pi_t - \\frac{\\sigma\\kappa}{1+\\sigma\\kappa} u_{xt}$$",
+  "11652": "$$E_t \\pi_{t+1} - \\pi^* = \\frac{1+\\phi\\sigma\\kappa}{1+\\sigma\\kappa} \\left(\\pi_t - \\pi^*\\right) - \\frac{\\sigma\\kappa}{1+\\sigma\\kappa} u_{xt}$$",
+  "11654": "$$\\frac{dx_t}{dt} = \\sigma(i_t - \\pi_t - u_{xt})$$",
+  "11688": "$$\\frac{d\\pi_t}{dt} = \\rho\\pi_t - \\kappa(x_t + g_t).$$",
+  "11690": "$$i_t = i_t^* + \\phi(\\pi_t - \\pi_t^*)$$",
+  "11696": "$$\\pi_t = Ce^{-\\lambda^f t} + \\frac{1}{\\lambda^f + \\lambda^s} \\left[ \\int_t^\\infty e^{-\\lambda^f(u-t)} z_u du + \\int_t^\\infty e^{-\\lambda^s(v-t)} z_v dv \\right],$$",
+  "11706": "$$z_t \\equiv \\kappa\\sigma(i_t - r_t) + \\kappa \\frac{dg_t}{dt}$$",
+  "11710": "$$\\lambda^f = \\frac{1}{2}\\left(\\sqrt{\\rho^2 + 4\\kappa\\sigma + \\rho}\\right); \\quad \\lambda^s = \\frac{1}{2}\\left(\\sqrt{\\rho^2 + 4\\kappa\\sigma - \\rho}\\right),$$",
+  "11712": "$$\\kappa x_t = -\\kappa g_t + \\lambda^f C e^{-\\lambda^f t} + \\frac{1}{\\lambda^f + \\lambda^s} \\left[ \\lambda^f \\int_t^\\infty e^{-\\lambda^f(u-t)} z_u du - \\lambda^s \\int_t^\\infty e^{-\\lambda^s(v-t)} z_v dv \\right].$$",
+  "11716": "$$\\frac{d\\pi_t}{dt} = \\rho\\pi_t - \\kappa(x_t + g_t),$$",
+  "11816": "$$x_t = -\\int_{s=0}^\\infty \\frac{dx_{t+s}}{ds} ds = -\\int_0^\\infty \\sigma(i_{t+s} - u_{x,t+s} - \\pi_{t+s}) ds.$$",
+  "11822": "$$x_t = ME_t x_{t+1} - \\sigma(i_t - E_t \\pi_{t+1})$$",
+  "11864": "$$\\pi_t = M^f \\beta E_t \\pi_{t+1} + \\kappa x_t$$"
+}

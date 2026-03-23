@@ -11,7 +11,10 @@ import sys
 from pathlib import Path
 from collections import defaultdict, OrderedDict
 
-TASK_DIR = Path("/tmp/claude-1000/-home-dominus-Macroeconomy-EU-MasteryRecursiveEconomic/404e539e-b128-4a44-a812-5fc4f9bc0476/tasks")
+TASK_DIRS = [
+    Path("/tmp/claude-1000/-home-dominus-Macroeconomy-EU-MasteryRecursiveEconomic/404e539e-b128-4a44-a812-5fc4f9bc0476/tasks"),
+    Path("/tmp/claude-1000/-home-dominus-Macroeconomy-EU-MasteryRecursiveEconomic/b6dd1f83-fcdc-41d9-b563-dfb93739dc36/tasks"),
+]
 RESULTS_DIR = Path(__file__).parent / "decode_results"
 SCRIPT_DIR = Path(__file__).parent
 MD_FILE = SCRIPT_DIR / "The Fiscal Theory of the Price Level -- John Howland Cochrane -- Princeton University Press, Princeton, 2023 -- Princeton University Press.md"
@@ -338,7 +341,10 @@ def main():
 
     # 1. Process agent JSONL outputs
     print("\n--- Agent JSONL outputs ---")
-    agent_files = sorted(TASK_DIR.glob("*.output"))
+    agent_files = []
+    for td in TASK_DIRS:
+        if td.exists():
+            agent_files.extend(sorted(td.glob("*.output")))
 
     # Group agents by chapter, keeping page ranges for ordering
     agents_by_ch = defaultdict(list)
