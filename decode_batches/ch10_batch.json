@@ -1,0 +1,109 @@
+{
+  "chapter": 10,
+  "title": "Balance Sheets and Pots of Assets",
+  "total_formulas": 13,
+  "pages_needed": [
+    312,
+    313,
+    314,
+    316,
+    318,
+    319,
+    321
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "312": [
+      {
+        "md_line": 6332,
+        "book_page": 286,
+        "pdf_page": 312,
+        "context": "Suppose the central bank issues nominal debt Bt"
+      },
+      {
+        "md_line": 6346,
+        "book_page": 286,
+        "pdf_page": 312,
+        "context": "our old friend"
+      }
+    ],
+    "313": [
+      {
+        "md_line": 6352,
+        "book_page": 287,
+        "pdf_page": 313,
+        "context": "Thequantity of real assets need not be constant."
+      },
+      {
+        "md_line": 6356,
+        "book_page": 287,
+        "pdf_page": 313,
+        "context": "denote the real price per share and let"
+      },
+      {
+        "md_line": 6362,
+        "book_page": 287,
+        "pdf_page": 313,
+        "context": "In equilibrium, the value of nominal debt is"
+      }
+    ],
+    "314": [
+      {
+        "md_line": 6370,
+        "book_page": 288,
+        "pdf_page": 314,
+        "context": "To get to (10.3), substitute (10.1) in (10.2)"
+      }
+    ],
+    "316": [
+      {
+        "md_line": 6408,
+        "book_page": 290,
+        "pdf_page": 316,
+        "context": "consumption equals endowment each period. Period by period"
+      },
+      {
+        "md_line": 6410,
+        "book_page": 290,
+        "pdf_page": 316,
+        "context": "If Pt is too low and Bt -1"
+      }
+    ],
+    "318": [
+      {
+        "md_line": 6450,
+        "book_page": 292,
+        "pdf_page": 318,
+        "context": "The real value of a share, in terms"
+      },
+      {
+        "md_line": 6456,
+        "book_page": 292,
+        "pdf_page": 318,
+        "context": "The real value of a share in the"
+      }
+    ],
+    "319": [
+      {
+        "md_line": 6466,
+        "book_page": 293,
+        "pdf_page": 319,
+        "context": "Period t dawns with M indexed perpetuities outstanding."
+      },
+      {
+        "md_line": 6470,
+        "book_page": 293,
+        "pdf_page": 319,
+        "context": "The nominal value of a perpetuity is ("
+      }
+    ],
+    "321": [
+      {
+        "md_line": 6510,
+        "book_page": 295,
+        "pdf_page": 321,
+        "context": "In our picture of the government debt valuation"
+      }
+    ]
+  }
+}

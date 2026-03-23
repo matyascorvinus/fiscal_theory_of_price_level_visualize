@@ -1,0 +1,394 @@
+{
+  "chapter": 16,
+  "title": "The New-Keynesian Model",
+  "total_formulas": 53,
+  "pages_needed": [
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    390,
+    391,
+    392,
+    393,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    404,
+    412,
+    414,
+    415
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "383": [
+      {
+        "md_line": 7483,
+        "book_page": 357,
+        "pdf_page": 383,
+        "context": "The model specifies \u03c6 &gt; 1, adds a"
+      },
+      {
+        "md_line": 7489,
+        "book_page": 357,
+        "pdf_page": 383,
+        "context": "Figure 16.1 plots these responses."
+      },
+      {
+        "md_line": 7493,
+        "book_page": 357,
+        "pdf_page": 383,
+        "context": "The simplest form of the standard new-Keynesian model,"
+      },
+      {
+        "md_line": 7495,
+        "book_page": 357,
+        "pdf_page": 383,
+        "context": ""
+      },
+      {
+        "md_line": 7497,
+        "book_page": 357,
+        "pdf_page": 383,
+        "context": "I use notation \u03c6 rather than \u03b8 as"
+      }
+    ],
+    "384": [
+      {
+        "md_line": 7505,
+        "book_page": 358,
+        "pdf_page": 384,
+        "context": "We then eliminate i t from (16.1)-(16.2). Having"
+      },
+      {
+        "md_line": 7509,
+        "book_page": 358,
+        "pdf_page": 384,
+        "context": "Wecan then write the equilibria of this model"
+      },
+      {
+        "md_line": 7517,
+        "book_page": 358,
+        "pdf_page": 384,
+        "context": "If \u2016 \u03c6 \u2016 &gt; 1, all of"
+      }
+    ],
+    "385": [
+      {
+        "md_line": 7527,
+        "book_page": 359,
+        "pdf_page": 385,
+        "context": "(16.6) gives"
+      },
+      {
+        "md_line": 7529,
+        "book_page": 359,
+        "pdf_page": 385,
+        "context": "Equivalently, by this criterion we select the variables"
+      },
+      {
+        "md_line": 7533,
+        "book_page": 359,
+        "pdf_page": 385,
+        "context": "Equivalently, by this criterion we select the variables"
+      },
+      {
+        "md_line": 7537,
+        "book_page": 359,
+        "pdf_page": 385,
+        "context": "Equilibrium inflation follows the same AR(1) process as"
+      },
+      {
+        "md_line": 7539,
+        "book_page": 359,
+        "pdf_page": 385,
+        "context": "The interest rate follows"
+      }
+    ],
+    "386": [
+      {
+        "md_line": 7549,
+        "book_page": 360,
+        "pdf_page": 386,
+        "context": "If one wishes to determine the price level"
+      },
+      {
+        "md_line": 7553,
+        "book_page": 360,
+        "pdf_page": 386,
+        "context": "Now, substituting into the Fisher equation (16.1),"
+      },
+      {
+        "md_line": 7555,
+        "book_page": 360,
+        "pdf_page": 386,
+        "context": "Again, we have multiple equilibria. But if \u03c6"
+      },
+      {
+        "md_line": 7559,
+        "book_page": 360,
+        "pdf_page": 386,
+        "context": "Again, we have multiple equilibria. But if \u03c6"
+      }
+    ],
+    "387": [
+      {
+        "md_line": 7571,
+        "book_page": 361,
+        "pdf_page": 387,
+        "context": "The operation of the model is clearer if"
+      },
+      {
+        "md_line": 7577,
+        "book_page": 361,
+        "pdf_page": 387,
+        "context": "This form of the policy rule is equivalent"
+      },
+      {
+        "md_line": 7581,
+        "book_page": 361,
+        "pdf_page": 387,
+        "context": "and, going in the other direction,"
+      },
+      {
+        "md_line": 7585,
+        "book_page": 361,
+        "pdf_page": 387,
+        "context": "The i \u2217 t , \u03c0 \u2217 t"
+      }
+    ],
+    "388": [
+      {
+        "md_line": 7599,
+        "book_page": 362,
+        "pdf_page": 388,
+        "context": "Interest rate policy i \u2217 t need not"
+      }
+    ],
+    "390": [
+      {
+        "md_line": 7649,
+        "book_page": 364,
+        "pdf_page": 390,
+        "context": "Whatabout running a regression i t = \u03c6\u03c0"
+      }
+    ],
+    "391": [
+      {
+        "md_line": 7655,
+        "book_page": 365,
+        "pdf_page": 391,
+        "context": "From (16.9), all we observe of the model"
+      },
+      {
+        "md_line": 7657,
+        "book_page": 365,
+        "pdf_page": 391,
+        "context": ""
+      },
+      {
+        "md_line": 7659,
+        "book_page": 365,
+        "pdf_page": 391,
+        "context": "where I write \u03b5\u03c0 , t + 1"
+      },
+      {
+        "md_line": 7671,
+        "book_page": 365,
+        "pdf_page": 391,
+        "context": "The * notation (16.12),"
+      }
+    ],
+    "392": [
+      {
+        "md_line": 7687,
+        "book_page": 366,
+        "pdf_page": 392,
+        "context": "Thenew-KeynesianinflationresponsetoamonetarypolicyshockofFigure16.1isexactly the same as the fiscal theory inflation"
+      },
+      {
+        "md_line": 7691,
+        "book_page": 366,
+        "pdf_page": 392,
+        "context": "where the new-Keynesian model (16.9) gives"
+      }
+    ],
+    "393": [
+      {
+        "md_line": 7707,
+        "book_page": 367,
+        "pdf_page": 393,
+        "context": "t"
+      }
+    ],
+    "395": [
+      {
+        "md_line": 7743,
+        "book_page": 369,
+        "pdf_page": 395,
+        "context": "1"
+      },
+      {
+        "md_line": 7755,
+        "book_page": 369,
+        "pdf_page": 395,
+        "context": "+"
+      }
+    ],
+    "396": [
+      {
+        "md_line": 7765,
+        "book_page": 370,
+        "pdf_page": 396,
+        "context": "\u02dc"
+      }
+    ],
+    "397": [
+      {
+        "md_line": 7791,
+        "book_page": 371,
+        "pdf_page": 397,
+        "context": "1"
+      }
+    ],
+    "398": [
+      {
+        "md_line": 7809,
+        "book_page": 372,
+        "pdf_page": 398,
+        "context": "To visualize this point, the thin gray lines"
+      }
+    ],
+    "399": [
+      {
+        "md_line": 7831,
+        "book_page": 373,
+        "pdf_page": 399,
+        "context": "Wecan describe an open-mouth operation with a conventional"
+      }
+    ],
+    "400": [
+      {
+        "md_line": 7863,
+        "book_page": 374,
+        "pdf_page": 400,
+        "context": "Thesetup is the same as the complete frictionless"
+      },
+      {
+        "md_line": 7867,
+        "book_page": 374,
+        "pdf_page": 400,
+        "context": "Equilibrium also requires our friend,"
+      }
+    ],
+    "401": [
+      {
+        "md_line": 7875,
+        "book_page": 375,
+        "pdf_page": 401,
+        "context": "To keep the equations as simple as possible,"
+      },
+      {
+        "md_line": 7879,
+        "book_page": 375,
+        "pdf_page": 401,
+        "context": "/Phi1( \u00b7 ) is a function allowing nonlinear"
+      },
+      {
+        "md_line": 7883,
+        "book_page": 375,
+        "pdf_page": 401,
+        "context": "Weare looking for solutions to the pair (16.27)"
+      }
+    ],
+    "402": [
+      {
+        "md_line": 7899,
+        "book_page": 376,
+        "pdf_page": 402,
+        "context": "All of the paths graphed in Figure 16.2"
+      },
+      {
+        "md_line": 7905,
+        "book_page": 376,
+        "pdf_page": 402,
+        "context": "To see why this is true, start with"
+      },
+      {
+        "md_line": 7909,
+        "book_page": 376,
+        "pdf_page": 402,
+        "context": "With 1 + i t = ( 1"
+      },
+      {
+        "md_line": 7913,
+        "book_page": 376,
+        "pdf_page": 402,
+        "context": "Substituting the rule (16.30) we obtain"
+      }
+    ],
+    "404": [
+      {
+        "md_line": 7953,
+        "book_page": 378,
+        "pdf_page": 404,
+        "context": "If we write the policy rule"
+      }
+    ],
+    "412": [
+      {
+        "md_line": 8121,
+        "book_page": 386,
+        "pdf_page": 412,
+        "context": "The idea is easiest to express with money"
+      },
+      {
+        "md_line": 8125,
+        "book_page": 386,
+        "pdf_page": 412,
+        "context": "where rt denotes the real interest rate. This"
+      },
+      {
+        "md_line": 8129,
+        "book_page": 386,
+        "pdf_page": 412,
+        "context": "Substituting i t from this policy rule into"
+      }
+    ],
+    "414": [
+      {
+        "md_line": 8177,
+        "book_page": 388,
+        "pdf_page": 414,
+        "context": "Debt accumulates by"
+      },
+      {
+        "md_line": 8181,
+        "book_page": 388,
+        "pdf_page": 414,
+        "context": "(I leave out a constant or time-varying surplus,"
+      }
+    ],
+    "415": [
+      {
+        "md_line": 8191,
+        "book_page": 389,
+        "pdf_page": 415,
+        "context": "Is this the answer? Back to new-Keynesian models"
+      },
+      {
+        "md_line": 8195,
+        "book_page": 389,
+        "pdf_page": 415,
+        "context": "Let there be real or indexed debt bt"
+      }
+    ]
+  }
+}

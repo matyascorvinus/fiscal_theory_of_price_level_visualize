@@ -1,0 +1,355 @@
+{
+  "chapter": 4,
+  "title": "Debt, Deficits, Discount Rates, and Inflation",
+  "total_formulas": 46,
+  "pages_needed": [
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    134,
+    135,
+    136,
+    137,
+    138
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "110": [
+      {
+        "md_line": 2274,
+        "book_page": 84,
+        "pdf_page": 110,
+        "context": "In this section, I focus on the surplus"
+      }
+    ],
+    "111": [
+      {
+        "md_line": 2282,
+        "book_page": 85,
+        "pdf_page": 111,
+        "context": "Consider this surplus process in the simplest model,"
+      },
+      {
+        "md_line": 2288,
+        "book_page": 85,
+        "pdf_page": 111,
+        "context": "The exact present value model gives similarly"
+      },
+      {
+        "md_line": 2294,
+        "book_page": 85,
+        "pdf_page": 111,
+        "context": "Keep in mind a few simple examples. First,"
+      },
+      {
+        "md_line": 2298,
+        "book_page": 85,
+        "pdf_page": 111,
+        "context": "is common, simple, and as we shall see,"
+      }
+    ],
+    "112": [
+      {
+        "md_line": 2310,
+        "book_page": 86,
+        "pdf_page": 112,
+        "context": "An MA(1) is the simplest example that captures"
+      },
+      {
+        "md_line": 2314,
+        "book_page": 86,
+        "pdf_page": 112,
+        "context": "If this government has a deficit shock /Delta1"
+      }
+    ],
+    "113": [
+      {
+        "md_line": 2324,
+        "book_page": 87,
+        "pdf_page": 113,
+        "context": "Equation (4.2)"
+      }
+    ],
+    "114": [
+      {
+        "md_line": 2342,
+        "book_page": 88,
+        "pdf_page": 114,
+        "context": "With an AR(1) surplus (4.3) and constant expected"
+      },
+      {
+        "md_line": 2348,
+        "book_page": 88,
+        "pdf_page": 114,
+        "context": "Break formula (4.5) down to"
+      },
+      {
+        "md_line": 2354,
+        "book_page": 88,
+        "pdf_page": 114,
+        "context": "To state the point more precisely, take innovations"
+      }
+    ],
+    "115": [
+      {
+        "md_line": 2360,
+        "book_page": 89,
+        "pdf_page": 115,
+        "context": "The debt accumulation equation"
+      }
+    ],
+    "116": [
+      {
+        "md_line": 2380,
+        "book_page": 90,
+        "pdf_page": 116,
+        "context": "Thisanalysis may be clearer in the exact model"
+      },
+      {
+        "md_line": 2382,
+        "book_page": 90,
+        "pdf_page": 116,
+        "context": ""
+      },
+      {
+        "md_line": 2384,
+        "book_page": 90,
+        "pdf_page": 116,
+        "context": ""
+      },
+      {
+        "md_line": 2386,
+        "book_page": 90,
+        "pdf_page": 116,
+        "context": "The second term on the right-hand side of"
+      },
+      {
+        "md_line": 2396,
+        "book_page": 90,
+        "pdf_page": 116,
+        "context": "In terms of the linearized identity, (4.8)-(4.10) are"
+      }
+    ],
+    "117": [
+      {
+        "md_line": 2404,
+        "book_page": 91,
+        "pdf_page": 117,
+        "context": "The ex post real return on government debt"
+      }
+    ],
+    "118": [
+      {
+        "md_line": 2420,
+        "book_page": 92,
+        "pdf_page": 118,
+        "context": "This point is easiest to see algebraically with"
+      },
+      {
+        "md_line": 2428,
+        "book_page": 92,
+        "pdf_page": 118,
+        "context": "Again, perhaps it is clearer to see the"
+      }
+    ],
+    "122": [
+      {
+        "md_line": 2500,
+        "book_page": 96,
+        "pdf_page": 122,
+        "context": "In our context, the linearizations of Section 3.5"
+      },
+      {
+        "md_line": 2504,
+        "book_page": 96,
+        "pdf_page": 122,
+        "context": "and so forth. The unexpected inflation identity (3.20)"
+      },
+      {
+        "md_line": 2508,
+        "book_page": 96,
+        "pdf_page": 122,
+        "context": "which generalizes the expression"
+      },
+      {
+        "md_line": 2512,
+        "book_page": 96,
+        "pdf_page": 122,
+        "context": "The equivalent of a (\u03c1) = 0 to"
+      }
+    ],
+    "123": [
+      {
+        "md_line": 2518,
+        "book_page": 97,
+        "pdf_page": 123,
+        "context": "The weighted inflation identity (3.22) gives"
+      },
+      {
+        "md_line": 2522,
+        "book_page": 97,
+        "pdf_page": 123,
+        "context": "A similar generalization of Hansen, Roberds, and Sargent"
+      },
+      {
+        "md_line": 2526,
+        "book_page": 97,
+        "pdf_page": 123,
+        "context": "we have the Campbell and Ammer (1993) decomposition,"
+      },
+      {
+        "md_line": 2530,
+        "book_page": 97,
+        "pdf_page": 123,
+        "context": "or"
+      }
+    ],
+    "124": [
+      {
+        "md_line": 2534,
+        "book_page": 98,
+        "pdf_page": 124,
+        "context": "It follows that"
+      }
+    ],
+    "125": [
+      {
+        "md_line": 2563,
+        "book_page": 99,
+        "pdf_page": 125,
+        "context": "consumption/GDPratio. I divide by consumption to focus on"
+      }
+    ],
+    "126": [
+      {
+        "md_line": 2589,
+        "book_page": 100,
+        "pdf_page": 126,
+        "context": "The AR(1) estimate is not just different, it"
+      }
+    ],
+    "127": [
+      {
+        "md_line": 2593,
+        "book_page": 101,
+        "pdf_page": 127,
+        "context": "where /Omega1 t is the set of all"
+      }
+    ],
+    "128": [
+      {
+        "md_line": 2625,
+        "book_page": 102,
+        "pdf_page": 128,
+        "context": "Now, I use the full VAR from the"
+      }
+    ],
+    "129": [
+      {
+        "md_line": 2631,
+        "book_page": 103,
+        "pdf_page": 129,
+        "context": "I also tabulate the mark-to-market constituents of this"
+      },
+      {
+        "md_line": 2633,
+        "book_page": 103,
+        "pdf_page": 129,
+        "context": "Changes in the present value of surpluses coming"
+      },
+      {
+        "md_line": 2645,
+        "book_page": 103,
+        "pdf_page": 129,
+        "context": "Toallowall other shocks to move by their customary"
+      },
+      {
+        "md_line": 2647,
+        "book_page": 103,
+        "pdf_page": 129,
+        "context": "For each variable zt \u2208 xt , then,"
+      }
+    ],
+    "130": [
+      {
+        "md_line": 2651,
+        "book_page": 104,
+        "pdf_page": 130,
+        "context": "For each variable zt \u2208 xt , then,"
+      }
+    ],
+    "134": [
+      {
+        "md_line": 2740,
+        "book_page": 108,
+        "pdf_page": 134,
+        "context": "Again, we want shocks to other variables to"
+      }
+    ],
+    "135": [
+      {
+        "md_line": 2744,
+        "book_page": 109,
+        "pdf_page": 135,
+        "context": "for each variable z . I fill in"
+      }
+    ],
+    "136": [
+      {
+        "md_line": 2778,
+        "book_page": 110,
+        "pdf_page": 136,
+        "context": "I calculate here how the variables in the"
+      }
+    ],
+    "137": [
+      {
+        "md_line": 2786,
+        "book_page": 111,
+        "pdf_page": 137,
+        "context": "Then I calculate responses to an unexpected fall"
+      },
+      {
+        "md_line": 2792,
+        "book_page": 111,
+        "pdf_page": 137,
+        "context": "Rather than move inflation on the left-hand side"
+      },
+      {
+        "md_line": 2796,
+        "book_page": 111,
+        "pdf_page": 137,
+        "context": "in the notation of (4.17), where and as"
+      },
+      {
+        "md_line": 2800,
+        "book_page": 111,
+        "pdf_page": 137,
+        "context": "Then, I start the surplus-shock response function at"
+      }
+    ],
+    "138": [
+      {
+        "md_line": 2804,
+        "book_page": 112,
+        "pdf_page": 138,
+        "context": "Similarly, to calculate responses to a discount rate"
+      }
+    ]
+  }
+}

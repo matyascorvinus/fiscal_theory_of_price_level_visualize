@@ -1,0 +1,25 @@
+{
+  "chapter": 11,
+  "title": "Monetary Policies",
+  "total_formulas": 2,
+  "pages_needed": [
+    337
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "337": [
+      {
+        "md_line": 6768,
+        "book_page": 311,
+        "pdf_page": 337,
+        "context": "A few equations help to make this and"
+      },
+      {
+        "md_line": 6772,
+        "book_page": 311,
+        "pdf_page": 337,
+        "context": "Add a money demand function,"
+      }
+    ]
+  }
+}

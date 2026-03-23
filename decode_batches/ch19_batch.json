@@ -1,0 +1,574 @@
+{
+  "chapter": 19,
+  "title": "Monetarism",
+  "total_formulas": 82,
+  "pages_needed": [
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    477,
+    478,
+    479
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "453": [
+      {
+        "md_line": 8929,
+        "book_page": 427,
+        "pdf_page": 453,
+        "context": "Areminder: In Section 3.4, we added money demand,"
+      },
+      {
+        "md_line": 8933,
+        "book_page": 427,
+        "pdf_page": 453,
+        "context": "to the fiscal theory. With money that does"
+      },
+      {
+        "md_line": 8935,
+        "book_page": 427,
+        "pdf_page": 453,
+        "context": "or"
+      }
+    ],
+    "454": [
+      {
+        "md_line": 8959,
+        "book_page": 428,
+        "pdf_page": 454,
+        "context": "Moneydemand MtV = Ptyt and money supply control"
+      },
+      {
+        "md_line": 8965,
+        "book_page": 428,
+        "pdf_page": 454,
+        "context": "To exhibit the problem, consider first a simple"
+      },
+      {
+        "md_line": 8967,
+        "book_page": 428,
+        "pdf_page": 454,
+        "context": "(Here, V and v are parameters; numbers, not"
+      }
+    ],
+    "455": [
+      {
+        "md_line": 8971,
+        "book_page": 429,
+        "pdf_page": 455,
+        "context": "(Here, V and v are parameters; numbers, not"
+      },
+      {
+        "md_line": 8975,
+        "book_page": 429,
+        "pdf_page": 455,
+        "context": "The price level paths { pt } are"
+      },
+      {
+        "md_line": 8977,
+        "book_page": 429,
+        "pdf_page": 455,
+        "context": "MV ( i ) = Py is now"
+      },
+      {
+        "md_line": 8983,
+        "book_page": 429,
+        "pdf_page": 455,
+        "context": "Suppose that money is constant mt = m"
+      },
+      {
+        "md_line": 8989,
+        "book_page": 429,
+        "pdf_page": 455,
+        "context": "There are other equilibria. From (19.5), the full"
+      }
+    ],
+    "456": [
+      {
+        "md_line": 8991,
+        "book_page": 430,
+        "pdf_page": 456,
+        "context": "where"
+      },
+      {
+        "md_line": 8997,
+        "book_page": 430,
+        "pdf_page": 456,
+        "context": "There is a family of solutions. Writing (19.7)"
+      },
+      {
+        "md_line": 9003,
+        "book_page": 430,
+        "pdf_page": 456,
+        "context": "the model restricts Et \u03b4 t + 1"
+      },
+      {
+        "md_line": 9011,
+        "book_page": 430,
+        "pdf_page": 456,
+        "context": "For a general money supply process { mt"
+      }
+    ],
+    "457": [
+      {
+        "md_line": 9013,
+        "book_page": 431,
+        "pdf_page": 457,
+        "context": "It is tempting to set the last term"
+      },
+      {
+        "md_line": 9021,
+        "book_page": 431,
+        "pdf_page": 457,
+        "context": "The fiscal theory solves this multiple equilibrium problem."
+      },
+      {
+        "md_line": 9027,
+        "book_page": 431,
+        "pdf_page": 457,
+        "context": "In the stochastic case, similarly,"
+      },
+      {
+        "md_line": 9031,
+        "book_page": 431,
+        "pdf_page": 457,
+        "context": "picks unexpected inflation at each date, and"
+      }
+    ],
+    "458": [
+      {
+        "md_line": 9055,
+        "book_page": 432,
+        "pdf_page": 458,
+        "context": "The representative household maximizes"
+      }
+    ],
+    "459": [
+      {
+        "md_line": 9061,
+        "book_page": 433,
+        "pdf_page": 459,
+        "context": "The day follows our usual timing. The household"
+      },
+      {
+        "md_line": 9067,
+        "book_page": 433,
+        "pdf_page": 459,
+        "context": "Money and debt holdings must also satisfy a"
+      },
+      {
+        "md_line": 9071,
+        "book_page": 433,
+        "pdf_page": 459,
+        "context": "or"
+      },
+      {
+        "md_line": 9075,
+        "book_page": 433,
+        "pdf_page": 459,
+        "context": "Thegovernment sets a sequence { M s t"
+      }
+    ],
+    "460": [
+      {
+        "md_line": 9087,
+        "book_page": 434,
+        "pdf_page": 460,
+        "context": "The first-order conditions in equilibrium ct = yt"
+      },
+      {
+        "md_line": 9089,
+        "book_page": 434,
+        "pdf_page": 460,
+        "context": "The first-order conditions for maximizing (19.9) subject to"
+      },
+      {
+        "md_line": 9093,
+        "book_page": 434,
+        "pdf_page": 460,
+        "context": "The first-order conditions for maximizing (19.9) subject to"
+      },
+      {
+        "md_line": 9095,
+        "book_page": 434,
+        "pdf_page": 460,
+        "context": "Here, I save a later step, substituting yt"
+      },
+      {
+        "md_line": 9101,
+        "book_page": 434,
+        "pdf_page": 460,
+        "context": "Wecanrewritetheseequationsinseveral useful and intuitive ways. From the consumption"
+      }
+    ],
+    "461": [
+      {
+        "md_line": 9105,
+        "book_page": 435,
+        "pdf_page": 461,
+        "context": "where I use the notation ( t )"
+      },
+      {
+        "md_line": 9109,
+        "book_page": 435,
+        "pdf_page": 461,
+        "context": "1. To derive these first-order conditions easily, consider"
+      },
+      {
+        "md_line": 9111,
+        "book_page": 435,
+        "pdf_page": 461,
+        "context": "I use x for state and pr for"
+      },
+      {
+        "md_line": 9115,
+        "book_page": 435,
+        "pdf_page": 461,
+        "context": "I use x for state and pr for"
+      },
+      {
+        "md_line": 9117,
+        "book_page": 435,
+        "pdf_page": 461,
+        "context": "Dividing the two first-order conditions,"
+      },
+      {
+        "md_line": 9121,
+        "book_page": 435,
+        "pdf_page": 461,
+        "context": "Dividing the two first-order conditions,"
+      }
+    ],
+    "462": [
+      {
+        "md_line": 9125,
+        "book_page": 436,
+        "pdf_page": 462,
+        "context": "Wecanrewritethisequationasamoneydemandor'liquiditypreference'function, which is typically interest elastic"
+      },
+      {
+        "md_line": 9129,
+        "book_page": 436,
+        "pdf_page": 462,
+        "context": "Wecan also write from the first-order conditions"
+      },
+      {
+        "md_line": 9133,
+        "book_page": 436,
+        "pdf_page": 462,
+        "context": "The real rate of return on money is"
+      },
+      {
+        "md_line": 9143,
+        "book_page": 436,
+        "pdf_page": 462,
+        "context": "Now, suppose the central bank sets a money"
+      }
+    ],
+    "463": [
+      {
+        "md_line": 9153,
+        "book_page": 437,
+        "pdf_page": 463,
+        "context": "price is simply"
+      },
+      {
+        "md_line": 9157,
+        "book_page": 437,
+        "pdf_page": 463,
+        "context": "With separable utility, um ( t ) ="
+      },
+      {
+        "md_line": 9163,
+        "book_page": 437,
+        "pdf_page": 463,
+        "context": "Let money growth be a constant Mt +"
+      }
+    ],
+    "464": [
+      {
+        "md_line": 9171,
+        "book_page": 438,
+        "pdf_page": 464,
+        "context": "substitutes, and therefore they must pay the same"
+      },
+      {
+        "md_line": 9173,
+        "book_page": 438,
+        "pdf_page": 464,
+        "context": "or with \u03b2 = 1 /( 1 +"
+      },
+      {
+        "md_line": 9181,
+        "book_page": 438,
+        "pdf_page": 464,
+        "context": "Canthe marginal utility of money um = 0?"
+      },
+      {
+        "md_line": 9185,
+        "book_page": 438,
+        "pdf_page": 464,
+        "context": "In this case, zero interest rates are a"
+      },
+      {
+        "md_line": 9191,
+        "book_page": 438,
+        "pdf_page": 464,
+        "context": "To calculate an example, I use a simple"
+      }
+    ],
+    "465": [
+      {
+        "md_line": 9195,
+        "book_page": 439,
+        "pdf_page": 465,
+        "context": "From (19.16), money demand is"
+      },
+      {
+        "md_line": 9199,
+        "book_page": 439,
+        "pdf_page": 465,
+        "context": "The difference equation (19.18) becomes"
+      },
+      {
+        "md_line": 9203,
+        "book_page": 439,
+        "pdf_page": 465,
+        "context": "The inflationary steady-state (19.19) is"
+      },
+      {
+        "md_line": 9211,
+        "book_page": 439,
+        "pdf_page": 465,
+        "context": "Wecanrewrite the difference equation (19.21) in terms of"
+      }
+    ],
+    "466": [
+      {
+        "md_line": 9219,
+        "book_page": 440,
+        "pdf_page": 466,
+        "context": "The figure shows the second steady-state at Pty"
+      },
+      {
+        "md_line": 9223,
+        "book_page": 440,
+        "pdf_page": 466,
+        "context": "So, in the limit Pt / Mt \u2192"
+      }
+    ],
+    "469": [
+      {
+        "md_line": 9283,
+        "book_page": 443,
+        "pdf_page": 469,
+        "context": "The government chooses a state contingent sequence for"
+      },
+      {
+        "md_line": 9289,
+        "book_page": 443,
+        "pdf_page": 469,
+        "context": "Eachhousehold receives a nonstorable endowment yt in the"
+      },
+      {
+        "md_line": 9295,
+        "book_page": 443,
+        "pdf_page": 469,
+        "context": "In the monetary model, the shopper and worker"
+      },
+      {
+        "md_line": 9301,
+        "book_page": 443,
+        "pdf_page": 469,
+        "context": "The household can trade arbitrary contingent claims in"
+      }
+    ],
+    "470": [
+      {
+        "md_line": 9305,
+        "book_page": 444,
+        "pdf_page": 470,
+        "context": "The household's period budget constraint states that the"
+      },
+      {
+        "md_line": 9309,
+        "book_page": 444,
+        "pdf_page": 470,
+        "context": "The household's money and debt demands must also"
+      },
+      {
+        "md_line": 9313,
+        "book_page": 444,
+        "pdf_page": 470,
+        "context": "These conditions imply the present value budget constraint."
+      },
+      {
+        "md_line": 9317,
+        "book_page": 444,
+        "pdf_page": 470,
+        "context": "or"
+      }
+    ],
+    "471": [
+      {
+        "md_line": 9329,
+        "book_page": 445,
+        "pdf_page": 471,
+        "context": "1. The marginal rate of substitution is equal"
+      },
+      {
+        "md_line": 9333,
+        "book_page": 445,
+        "pdf_page": 471,
+        "context": "Hence, nominal bond prices are given by"
+      },
+      {
+        "md_line": 9337,
+        "book_page": 445,
+        "pdf_page": 471,
+        "context": "If the endowment is constant over time yt"
+      },
+      {
+        "md_line": 9341,
+        "book_page": 445,
+        "pdf_page": 471,
+        "context": "2. Any equilibrium with positive nominal interest rates"
+      },
+      {
+        "md_line": 9345,
+        "book_page": 445,
+        "pdf_page": 471,
+        "context": "3. The government debt valuation equation holds,"
+      }
+    ],
+    "472": [
+      {
+        "md_line": 9349,
+        "book_page": 446,
+        "pdf_page": 472,
+        "context": "or, equivalently,"
+      }
+    ],
+    "473": [
+      {
+        "md_line": 9377,
+        "book_page": 447,
+        "pdf_page": 473,
+        "context": "1. The marginal rate of substitution (19.31) is"
+      },
+      {
+        "md_line": 9383,
+        "book_page": 447,
+        "pdf_page": 473,
+        "context": "2. Any equilibrium with positive nominal interest rates"
+      },
+      {
+        "md_line": 9389,
+        "book_page": 447,
+        "pdf_page": 473,
+        "context": "3. The government debt valuation equation holds, now"
+      }
+    ],
+    "474": [
+      {
+        "md_line": 9395,
+        "book_page": 448,
+        "pdf_page": 474,
+        "context": "Therearespecifications of the utility function, endowment processes, and"
+      },
+      {
+        "md_line": 9399,
+        "book_page": 448,
+        "pdf_page": 474,
+        "context": "From (19.38), the price level must be constant"
+      }
+    ],
+    "475": [
+      {
+        "md_line": 9429,
+        "book_page": 449,
+        "pdf_page": 475,
+        "context": "But there are also equilibria with Pt +"
+      }
+    ],
+    "477": [
+      {
+        "md_line": 9463,
+        "book_page": 451,
+        "pdf_page": 477,
+        "context": "Sargent and Wallace consider a model with money,"
+      },
+      {
+        "md_line": 9465,
+        "book_page": 451,
+        "pdf_page": 477,
+        "context": "Sargent and Wallace specify real or indexed debt,"
+      }
+    ],
+    "478": [
+      {
+        "md_line": 9491,
+        "book_page": 452,
+        "pdf_page": 478,
+        "context": "To see this behavior in equations, start with"
+      },
+      {
+        "md_line": 9495,
+        "book_page": 452,
+        "pdf_page": 478,
+        "context": "Examine steady-states with varying inflation. The real revenue"
+      },
+      {
+        "md_line": 9499,
+        "book_page": 452,
+        "pdf_page": 478,
+        "context": "(The surplus is s , so a deficit,"
+      },
+      {
+        "md_line": 9501,
+        "book_page": 452,
+        "pdf_page": 478,
+        "context": ""
+      },
+      {
+        "md_line": 9503,
+        "book_page": 452,
+        "pdf_page": 478,
+        "context": "so seigniorage revenue as a percentage of GDP"
+      }
+    ],
+    "479": [
+      {
+        "md_line": 9507,
+        "book_page": 453,
+        "pdf_page": 479,
+        "context": "so seigniorage revenue as a percentage of GDP"
+      },
+      {
+        "md_line": 9511,
+        "book_page": 453,
+        "pdf_page": 479,
+        "context": "As the government raises money growth and hence"
+      }
+    ]
+  }
+}

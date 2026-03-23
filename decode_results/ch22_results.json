@@ -1,0 +1,16 @@
+{
+  "12100": "$$i_t = i_t^* + \\phi\\,(\\pi_t - \\pi_t^*) + u_{it}$$",
+  "12106": "$$\\tilde{s}_{t+1} = a v_t^* + \\gamma\\,(y_t - y_t^*) + u_{s,t+1}$$",
+  "12110": "$$i_t = i_t^* + \\phi\\,(\\pi_t - \\pi_t^*) + u_{it}$$",
+  "12122": "$$M_t V_t = P_t y_t$$",
+  "12124": "$$\\frac{B_{t-1} + M_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}$$",
+  "12204": "$$\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} s_{t+j}$$",
+  "12224": "$$i_t = E_t \\pi_{t+1}$$",
+  "12226": "$$i_t = \\phi \\pi_t + u_{it}$$",
+  "12228": "$$s_{t+1} = \\gamma\\, y_t + u_{s,t+1}$$",
+  "12230": "$$\\rho v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde{s}_{t+1}$$",
+  "12246": "$$i_t = E_t \\pi_{t+1}$$",
+  "12248": "$$i_t = \\theta\\, \\pi_t^* + \\phi\\,(\\pi_t - \\pi_t^*) + u_{it}$$",
+  "12250": "$$\\tilde{s}_{t+1} = a v_t^e + \\gamma\\,(y_t - y_t^*) + u_{s,t+1}$$",
+  "12252": "$$\\rho v_{t+1}^e = v_t^e - \\Delta E_{t+1} \\pi_{t+1}^e - \\tilde{s}_{t+1}$$"
+}

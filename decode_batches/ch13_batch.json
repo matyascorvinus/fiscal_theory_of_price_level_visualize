@@ -1,0 +1,19 @@
+{
+  "chapter": 13,
+  "title": "Monetary Institutions",
+  "total_formulas": 1,
+  "pages_needed": [
+    351
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "351": [
+      {
+        "md_line": 6988,
+        "book_page": 325,
+        "pdf_page": 351,
+        "context": "Recognizing this fact, we should write money demand"
+      }
+    ]
+  }
+}

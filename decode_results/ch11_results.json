@@ -1,0 +1,4 @@
+{
+  "8103": "$$\\frac{B_{t-1}+M_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j \\left( s_{t+j} + \\frac{i_{t+j} - i_{t+j}^m}{(1+i_{t+j})} \\frac{M_{t+j}}{P_{t+j}} \\right)$$",
+  "8107": "$$M_t V(i_t - i_t^m, \\cdot) = P_t y_t.$$"
+}

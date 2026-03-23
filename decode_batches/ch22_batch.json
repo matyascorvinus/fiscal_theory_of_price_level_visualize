@@ -1,0 +1,115 @@
+{
+  "chapter": 22,
+  "title": "Observational Equivalence",
+  "total_formulas": 15,
+  "pages_needed": [
+    513,
+    514,
+    518,
+    519,
+    520
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "513": [
+      {
+        "md_line": 10065,
+        "book_page": 487,
+        "pdf_page": 513,
+        "context": "I state observational equivalence and the nonidentification theorems"
+      },
+      {
+        "md_line": 10071,
+        "book_page": 487,
+        "pdf_page": 513,
+        "context": "The clearest simple example of observational equivalence for"
+      },
+      {
+        "md_line": 10075,
+        "book_page": 487,
+        "pdf_page": 513,
+        "context": "in the context of a frictionless model with"
+      }
+    ],
+    "514": [
+      {
+        "md_line": 10083,
+        "book_page": 488,
+        "pdf_page": 514,
+        "context": "one to seigniorage, we have"
+      },
+      {
+        "md_line": 10085,
+        "book_page": 488,
+        "pdf_page": 514,
+        "context": "In an active-money passive-fiscal regime, the quantity of"
+      }
+    ],
+    "518": [
+      {
+        "md_line": 10153,
+        "book_page": 492,
+        "pdf_page": 518,
+        "context": "- Absent arbitrage, there is a discount factor"
+      },
+      {
+        "md_line": 10169,
+        "book_page": 492,
+        "pdf_page": 518,
+        "context": "Leeper (1991) kicked off fiscal theory with models"
+      }
+    ],
+    "519": [
+      {
+        "md_line": 10171,
+        "book_page": 493,
+        "pdf_page": 519,
+        "context": ""
+      },
+      {
+        "md_line": 10173,
+        "book_page": 493,
+        "pdf_page": 519,
+        "context": ""
+      },
+      {
+        "md_line": 10175,
+        "book_page": 493,
+        "pdf_page": 519,
+        "context": "Active monetary and passive fiscal policy is \u03c6"
+      },
+      {
+        "md_line": 10187,
+        "book_page": 493,
+        "pdf_page": 519,
+        "context": "Repeating (22.1)-(22.2) for convenience and rewriting slightly,"
+      }
+    ],
+    "520": [
+      {
+        "md_line": 10189,
+        "book_page": 494,
+        "pdf_page": 520,
+        "context": ""
+      },
+      {
+        "md_line": 10191,
+        "book_page": 494,
+        "pdf_page": 520,
+        "context": ""
+      },
+      {
+        "md_line": 10193,
+        "book_page": 494,
+        "pdf_page": 520,
+        "context": ""
+      },
+      {
+        "md_line": 10195,
+        "book_page": 494,
+        "pdf_page": 520,
+        "context": "Remember that in equilibrium, starred variables equal their"
+      }
+    ]
+  }
+}

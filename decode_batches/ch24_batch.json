@@ -1,0 +1,46 @@
+{
+  "chapter": 24,
+  "title": "Tests, Models, and Applications",
+  "total_formulas": 5,
+  "pages_needed": [
+    538,
+    539
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "538": [
+      {
+        "md_line": 10461,
+        "book_page": 512,
+        "pdf_page": 538,
+        "context": "The models in this literature take a different"
+      },
+      {
+        "md_line": 10463,
+        "book_page": 512,
+        "pdf_page": 538,
+        "context": "and I thereby allow any form of the"
+      },
+      {
+        "md_line": 10469,
+        "book_page": 512,
+        "pdf_page": 538,
+        "context": "The current fiscal theory models in this literature"
+      },
+      {
+        "md_line": 10487,
+        "book_page": 512,
+        "pdf_page": 538,
+        "context": "Howdid we not notice? Curiously, the DSGE literature"
+      }
+    ],
+    "539": [
+      {
+        "md_line": 10535,
+        "book_page": 513,
+        "pdf_page": 539,
+        "context": "Beck-Friis and Willems (2017) construct a clean new-Keynesian"
+      }
+    ]
+  }
+}

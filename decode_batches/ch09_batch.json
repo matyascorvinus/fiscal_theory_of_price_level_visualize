@@ -1,0 +1,472 @@
+{
+  "chapter": 9,
+  "title": "Better Rules",
+  "total_formulas": 67,
+  "pages_needed": [
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "285": [
+      {
+        "md_line": 5764,
+        "book_page": 259,
+        "pdf_page": 285,
+        "context": "To construct a simple dynamic model of the"
+      },
+      {
+        "md_line": 5766,
+        "book_page": 259,
+        "pdf_page": 285,
+        "context": "One-period debt follows the flow condition"
+      },
+      {
+        "md_line": 5770,
+        "book_page": 259,
+        "pdf_page": 285,
+        "context": "One-period debt follows the flow condition"
+      },
+      {
+        "md_line": 5778,
+        "book_page": 259,
+        "pdf_page": 285,
+        "context": "Using (9.4),"
+      }
+    ],
+    "286": [
+      {
+        "md_line": 5784,
+        "book_page": 260,
+        "pdf_page": 286,
+        "context": "Fiscal policy follows a rule that responds to"
+      },
+      {
+        "md_line": 5790,
+        "book_page": 260,
+        "pdf_page": 286,
+        "context": "Monetary policy sets an interest rate consistent with"
+      },
+      {
+        "md_line": 5796,
+        "book_page": 260,
+        "pdf_page": 286,
+        "context": "In this setup Pt = P \u2217 t"
+      },
+      {
+        "md_line": 5798,
+        "book_page": 260,
+        "pdf_page": 286,
+        "context": "For bounded { s 0, t } ,"
+      }
+    ],
+    "287": [
+      {
+        "md_line": 5802,
+        "book_page": 261,
+        "pdf_page": 287,
+        "context": "For bounded { s 0, t } ,"
+      },
+      {
+        "md_line": 5806,
+        "book_page": 261,
+        "pdf_page": 287,
+        "context": "Thus, we can iterate (9.6) forward, and the"
+      }
+    ],
+    "288": [
+      {
+        "md_line": 5824,
+        "book_page": 262,
+        "pdf_page": 288,
+        "context": "In a one-period model, suppose indexed debt bT"
+      },
+      {
+        "md_line": 5828,
+        "book_page": 262,
+        "pdf_page": 288,
+        "context": "This condition can determine the price level PT"
+      }
+    ],
+    "289": [
+      {
+        "md_line": 5846,
+        "book_page": 263,
+        "pdf_page": 289,
+        "context": "In a dynamic model with surplus rule s"
+      },
+      {
+        "md_line": 5854,
+        "book_page": 263,
+        "pdf_page": 289,
+        "context": "Continuing our flexible price, constant real rate model,"
+      },
+      {
+        "md_line": 5858,
+        "book_page": 263,
+        "pdf_page": 289,
+        "context": "Iterating forward and imposing the transversality condition,"
+      },
+      {
+        "md_line": 5864,
+        "book_page": 263,
+        "pdf_page": 289,
+        "context": "Nowconsider the surplus rule"
+      }
+    ],
+    "290": [
+      {
+        "md_line": 5868,
+        "book_page": 264,
+        "pdf_page": 290,
+        "context": "in this dynamic context. The valuation equation is"
+      },
+      {
+        "md_line": 5876,
+        "book_page": 264,
+        "pdf_page": 290,
+        "context": "Write the flow budget constraint"
+      },
+      {
+        "md_line": 5882,
+        "book_page": 264,
+        "pdf_page": 290,
+        "context": "We can determine the price level at each"
+      }
+    ],
+    "291": [
+      {
+        "md_line": 5894,
+        "book_page": 265,
+        "pdf_page": 291,
+        "context": "an interest rate target to set the price"
+      },
+      {
+        "md_line": 5898,
+        "book_page": 265,
+        "pdf_page": 291,
+        "context": "Thus, if the interest rate target is set"
+      }
+    ],
+    "292": [
+      {
+        "md_line": 5914,
+        "book_page": 266,
+        "pdf_page": 292,
+        "context": "This brilliant idea (or, more accurately, this brilliant"
+      },
+      {
+        "md_line": 5918,
+        "book_page": 266,
+        "pdf_page": 292,
+        "context": "and the corresponding portion of the debt br"
+      },
+      {
+        "md_line": 5922,
+        "book_page": 266,
+        "pdf_page": 292,
+        "context": "with corresponding portion of the debt bp ,"
+      },
+      {
+        "md_line": 5926,
+        "book_page": 266,
+        "pdf_page": 292,
+        "context": "Each debt accumulates separately,"
+      },
+      {
+        "md_line": 5932,
+        "book_page": 266,
+        "pdf_page": 292,
+        "context": "With \u03b1 r &gt; 0, the regular surplus"
+      }
+    ],
+    "293": [
+      {
+        "md_line": 5938,
+        "book_page": 267,
+        "pdf_page": 293,
+        "context": "The price level stabilization budget separately obeys"
+      },
+      {
+        "md_line": 5950,
+        "book_page": 267,
+        "pdf_page": 293,
+        "context": "I introduce a model with an interest rate"
+      }
+    ],
+    "294": [
+      {
+        "md_line": 5958,
+        "book_page": 268,
+        "pdf_page": 294,
+        "context": "Monetary policy follows an interest rate target,"
+      },
+      {
+        "md_line": 5962,
+        "book_page": 268,
+        "pdf_page": 294,
+        "context": "with \u03b8 i \u03c0 &lt; 1. The economy"
+      },
+      {
+        "md_line": 5964,
+        "book_page": 268,
+        "pdf_page": 294,
+        "context": "Fiscal policy follows a rule that responds to"
+      },
+      {
+        "md_line": 5968,
+        "book_page": 268,
+        "pdf_page": 294,
+        "context": "Fiscal policy follows a rule that responds to"
+      },
+      {
+        "md_line": 5972,
+        "book_page": 268,
+        "pdf_page": 294,
+        "context": "Only indexed debt is outstanding. The government debt"
+      },
+      {
+        "md_line": 5976,
+        "book_page": 268,
+        "pdf_page": 294,
+        "context": "Using (9.15) to eliminate expected future inflation, we"
+      }
+    ],
+    "295": [
+      {
+        "md_line": 5986,
+        "book_page": 269,
+        "pdf_page": 295,
+        "context": "\u03b8 i \u03c0 = 0 we have i"
+      },
+      {
+        "md_line": 5996,
+        "book_page": 269,
+        "pdf_page": 295,
+        "context": "Now, consider mixed real and nominal debt with"
+      }
+    ],
+    "298": [
+      {
+        "md_line": 6054,
+        "book_page": 272,
+        "pdf_page": 298,
+        "context": "Let us put a spread target in the"
+      },
+      {
+        "md_line": 6056,
+        "book_page": 272,
+        "pdf_page": 298,
+        "context": "HereIdelete the Etxt + 1 term in the"
+      },
+      {
+        "md_line": 6062,
+        "book_page": 272,
+        "pdf_page": 298,
+        "context": "Denote the real interest rate"
+      },
+      {
+        "md_line": 6066,
+        "book_page": 272,
+        "pdf_page": 298,
+        "context": "Wecanview the spread target as a nominal interest"
+      }
+    ],
+    "299": [
+      {
+        "md_line": 6070,
+        "book_page": 273,
+        "pdf_page": 299,
+        "context": "Eliminating all variables but inflation from (9.17)-(9.20), we"
+      },
+      {
+        "md_line": 6074,
+        "book_page": 273,
+        "pdf_page": 299,
+        "context": "Whenthecoefficient on the right-hand side is less than"
+      },
+      {
+        "md_line": 6080,
+        "book_page": 273,
+        "pdf_page": 299,
+        "context": "We can substitute (9.19) and (9.20) into (9.21),"
+      },
+      {
+        "md_line": 6084,
+        "book_page": 273,
+        "pdf_page": 299,
+        "context": "1. Algebra: Uniting (9.19) and (9.20),"
+      }
+    ],
+    "300": [
+      {
+        "md_line": 6090,
+        "book_page": 274,
+        "pdf_page": 300,
+        "context": "Starting at the familiar \u03b8 = 0, an"
+      },
+      {
+        "md_line": 6092,
+        "book_page": 274,
+        "pdf_page": 300,
+        "context": "Thereareonlyfiscal shocks, which cause unexpected inflation. That inflation"
+      },
+      {
+        "md_line": 6100,
+        "book_page": 274,
+        "pdf_page": 300,
+        "context": "At \u03b8 = 1, the spread target i"
+      },
+      {
+        "md_line": 6102,
+        "book_page": 274,
+        "pdf_page": 300,
+        "context": ""
+      },
+      {
+        "md_line": 6104,
+        "book_page": 274,
+        "pdf_page": 300,
+        "context": "Inflation is not equal to the target period"
+      }
+    ],
+    "301": [
+      {
+        "md_line": 6112,
+        "book_page": 275,
+        "pdf_page": 301,
+        "context": "Wecan then write (9.22)"
+      },
+      {
+        "md_line": 6120,
+        "book_page": 275,
+        "pdf_page": 301,
+        "context": "In sum, the model obeys"
+      },
+      {
+        "md_line": 6122,
+        "book_page": 275,
+        "pdf_page": 301,
+        "context": ""
+      },
+      {
+        "md_line": 6124,
+        "book_page": 275,
+        "pdf_page": 301,
+        "context": "and nominal rates then follow"
+      },
+      {
+        "md_line": 6128,
+        "book_page": 275,
+        "pdf_page": 301,
+        "context": "and nominal rates then follow"
+      }
+    ],
+    "302": [
+      {
+        "md_line": 6138,
+        "book_page": 276,
+        "pdf_page": 302,
+        "context": "The same behavior occurs in the full new-Keynesian"
+      },
+      {
+        "md_line": 6140,
+        "book_page": 276,
+        "pdf_page": 302,
+        "context": "Write the spread target as i t -rt"
+      },
+      {
+        "md_line": 6146,
+        "book_page": 276,
+        "pdf_page": 302,
+        "context": "Given inflation, output and the real rate follow"
+      }
+    ],
+    "303": [
+      {
+        "md_line": 6168,
+        "book_page": 277,
+        "pdf_page": 303,
+        "context": "Start with the government debt valuation relation with"
+      },
+      {
+        "md_line": 6172,
+        "book_page": 277,
+        "pdf_page": 303,
+        "context": "An indexed bond pays $ Pt + 1"
+      },
+      {
+        "md_line": 6178,
+        "book_page": 277,
+        "pdf_page": 303,
+        "context": "Nowletusseethat selling more real and fewer nominal bonds"
+      }
+    ],
+    "304": [
+      {
+        "md_line": 6182,
+        "book_page": 278,
+        "pdf_page": 304,
+        "context": "Plug into (9.27),"
+      },
+      {
+        "md_line": 6184,
+        "book_page": 278,
+        "pdf_page": 304,
+        "context": ""
+      },
+      {
+        "md_line": 6186,
+        "book_page": 278,
+        "pdf_page": 304,
+        "context": "It's easiest to see the effect of exchanging"
+      },
+      {
+        "md_line": 6190,
+        "book_page": 278,
+        "pdf_page": 304,
+        "context": "It's easiest to see the effect of exchanging"
+      }
+    ],
+    "305": [
+      {
+        "md_line": 6218,
+        "book_page": 279,
+        "pdf_page": 305,
+        "context": "Specifically, suppose that the government only issues real"
+      },
+      {
+        "md_line": 6222,
+        "book_page": 279,
+        "pdf_page": 305,
+        "context": "In our frictionless model with a constant endowment,"
+      }
+    ],
+    "306": [
+      {
+        "md_line": 6242,
+        "book_page": 280,
+        "pdf_page": 306,
+        "context": "As we add realism to the model, this"
+      }
+    ]
+  }
+}

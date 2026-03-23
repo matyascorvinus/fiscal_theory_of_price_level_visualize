@@ -1,0 +1,118 @@
+{
+  "chapter": 8,
+  "title": "Assets and Choices",
+  "total_formulas": 14,
+  "pages_needed": [
+    263,
+    264,
+    265,
+    267,
+    270,
+    273,
+    274,
+    278
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "263": [
+      {
+        "md_line": 5394,
+        "book_page": 237,
+        "pdf_page": 263,
+        "context": "Indexed debt pays $ Pt rather than $1"
+      },
+      {
+        "md_line": 5398,
+        "book_page": 237,
+        "pdf_page": 263,
+        "context": "The term in square brackets in the first"
+      }
+    ],
+    "264": [
+      {
+        "md_line": 5410,
+        "book_page": 238,
+        "pdf_page": 264,
+        "context": "Cash still exists in this indexed debt story,"
+      },
+      {
+        "md_line": 5416,
+        "book_page": 238,
+        "pdf_page": 264,
+        "context": "Which kind of debt comes due is the"
+      }
+    ],
+    "265": [
+      {
+        "md_line": 5422,
+        "book_page": 239,
+        "pdf_page": 265,
+        "context": "Foreign currency debt works in a similar way."
+      }
+    ],
+    "267": [
+      {
+        "md_line": 5456,
+        "book_page": 241,
+        "pdf_page": 267,
+        "context": "With reserves, we can write the government debt"
+      }
+    ],
+    "270": [
+      {
+        "md_line": 5518,
+        "book_page": 244,
+        "pdf_page": 270,
+        "context": "Governments may issue a combination of real and"
+      }
+    ],
+    "273": [
+      {
+        "md_line": 5568,
+        "book_page": 247,
+        "pdf_page": 273,
+        "context": "Sections 3.5.2, 7.2.1, and 7.6 showed ways in"
+      }
+    ],
+    "274": [
+      {
+        "md_line": 5580,
+        "book_page": 248,
+        "pdf_page": 274,
+        "context": "In this case, the linearization is a bit"
+      },
+      {
+        "md_line": 5584,
+        "book_page": 248,
+        "pdf_page": 274,
+        "context": "Using the expectations hypothesis for bond prices,"
+      },
+      {
+        "md_line": 5588,
+        "book_page": 248,
+        "pdf_page": 274,
+        "context": "we have"
+      }
+    ],
+    "278": [
+      {
+        "md_line": 5646,
+        "book_page": 252,
+        "pdf_page": 278,
+        "context": "Suppose that the government at date t writes"
+      },
+      {
+        "md_line": 5652,
+        "book_page": 252,
+        "pdf_page": 278,
+        "context": "With short-term debt and no change in surpluses,"
+      },
+      {
+        "md_line": 5656,
+        "book_page": 252,
+        "pdf_page": 278,
+        "context": "The bond price becomes"
+      }
+    ]
+  }
+}

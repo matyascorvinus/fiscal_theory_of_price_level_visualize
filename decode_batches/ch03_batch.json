@@ -1,0 +1,970 @@
+{
+  "chapter": 3,
+  "title": "A Bit of Generality",
+  "total_formulas": 146,
+  "pages_needed": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "78": [
+      {
+        "md_line": 1394,
+        "book_page": 52,
+        "pdf_page": 78,
+        "context": "With long-term debt, the basic flow and present"
+      },
+      {
+        "md_line": 1396,
+        "book_page": 52,
+        "pdf_page": 78,
+        "context": "Afiscal shock may be met by lower bond"
+      },
+      {
+        "md_line": 1404,
+        "book_page": 52,
+        "pdf_page": 78,
+        "context": "Denote by B ( t + j )"
+      },
+      {
+        "md_line": 1408,
+        "book_page": 52,
+        "pdf_page": 78,
+        "context": "The flow condition now includes sales or repurchases"
+      },
+      {
+        "md_line": 1414,
+        "book_page": 52,
+        "pdf_page": 78,
+        "context": "The present value condition now reads"
+      }
+    ],
+    "79": [
+      {
+        "md_line": 1430,
+        "book_page": 53,
+        "pdf_page": 79,
+        "context": "In terms of ratios to GDP, the basic"
+      },
+      {
+        "md_line": 1434,
+        "book_page": 53,
+        "pdf_page": 79,
+        "context": "Wecan focus on inflation, rather than the value"
+      },
+      {
+        "md_line": 1436,
+        "book_page": 53,
+        "pdf_page": 79,
+        "context": "Debt, spending, and taxes scale with GDP over"
+      },
+      {
+        "md_line": 1440,
+        "book_page": 53,
+        "pdf_page": 79,
+        "context": "Debt, spending, and taxes scale with GDP over"
+      },
+      {
+        "md_line": 1446,
+        "book_page": 53,
+        "pdf_page": 79,
+        "context": "Thisexpression, like the basic valuation equation, expresses the"
+      }
+    ],
+    "80": [
+      {
+        "md_line": 1452,
+        "book_page": 54,
+        "pdf_page": 80,
+        "context": "Merging the two ideas, we can write an"
+      },
+      {
+        "md_line": 1460,
+        "book_page": 54,
+        "pdf_page": 80,
+        "context": "With a general stochastic discount factor /Lambda1 t"
+      },
+      {
+        "md_line": 1464,
+        "book_page": 54,
+        "pdf_page": 80,
+        "context": "Wecan also discount using the ex post real"
+      },
+      {
+        "md_line": 1466,
+        "book_page": 54,
+        "pdf_page": 80,
+        "context": "To introduce risk, let the endowment yt vary,"
+      },
+      {
+        "md_line": 1470,
+        "book_page": 54,
+        "pdf_page": 80,
+        "context": "To introduce risk, let the endowment yt vary,"
+      },
+      {
+        "md_line": 1474,
+        "book_page": 54,
+        "pdf_page": 80,
+        "context": "denote the stochastic discount factor. Then the bond"
+      }
+    ],
+    "81": [
+      {
+        "md_line": 1478,
+        "book_page": 55,
+        "pdf_page": 81,
+        "context": "and the flow condition (2.5) becomes"
+      },
+      {
+        "md_line": 1482,
+        "book_page": 55,
+        "pdf_page": 81,
+        "context": "Iterating forward, and applying the transversality condition, which"
+      },
+      {
+        "md_line": 1486,
+        "book_page": 55,
+        "pdf_page": 81,
+        "context": "we obtain the standard stochastically-discounted valuation formula:"
+      },
+      {
+        "md_line": 1494,
+        "book_page": 55,
+        "pdf_page": 81,
+        "context": "To express the fiscal theory with the inverse"
+      },
+      {
+        "md_line": 1496,
+        "book_page": 55,
+        "pdf_page": 81,
+        "context": "Now, is the ex post real return on"
+      },
+      {
+        "md_line": 1500,
+        "book_page": 55,
+        "pdf_page": 81,
+        "context": "Now, is the ex post real return on"
+      },
+      {
+        "md_line": 1504,
+        "book_page": 55,
+        "pdf_page": 81,
+        "context": "and iterate forward,"
+      }
+    ],
+    "82": [
+      {
+        "md_line": 1508,
+        "book_page": 56,
+        "pdf_page": 82,
+        "context": "This equation holds ex post, so it also"
+      },
+      {
+        "md_line": 1516,
+        "book_page": 56,
+        "pdf_page": 82,
+        "context": "The same principles hold with long-term debt. We"
+      },
+      {
+        "md_line": 1522,
+        "book_page": 56,
+        "pdf_page": 82,
+        "context": "or"
+      },
+      {
+        "md_line": 1526,
+        "book_page": 56,
+        "pdf_page": 82,
+        "context": "Weiterate again to"
+      },
+      {
+        "md_line": 1534,
+        "book_page": 56,
+        "pdf_page": 82,
+        "context": "Whenpeople hold non-interest-bearing money, the government debt valuation"
+      }
+    ],
+    "83": [
+      {
+        "md_line": 1536,
+        "book_page": 57,
+        "pdf_page": 83,
+        "context": "These equivalent expressions account for seigniorage revenue in"
+      },
+      {
+        "md_line": 1550,
+        "book_page": 57,
+        "pdf_page": 83,
+        "context": "Suppose that people hold cash overnight. The flow"
+      },
+      {
+        "md_line": 1556,
+        "book_page": 57,
+        "pdf_page": 83,
+        "context": "I iterate forward in two ways, yielding 1"
+      },
+      {
+        "md_line": 1560,
+        "book_page": 57,
+        "pdf_page": 83,
+        "context": "and"
+      }
+    ],
+    "84": [
+      {
+        "md_line": 1566,
+        "book_page": 58,
+        "pdf_page": 84,
+        "context": "It is interesting to track the case that"
+      },
+      {
+        "md_line": 1570,
+        "book_page": 58,
+        "pdf_page": 84,
+        "context": "Here I quote the interest on money M"
+      },
+      {
+        "md_line": 1576,
+        "book_page": 58,
+        "pdf_page": 84,
+        "context": "1. To derive (3.10), write the flow equation"
+      },
+      {
+        "md_line": 1578,
+        "book_page": 58,
+        "pdf_page": 84,
+        "context": ""
+      },
+      {
+        "md_line": 1580,
+        "book_page": 58,
+        "pdf_page": 84,
+        "context": "and iterate. To derive (3.11), write (3.9) as"
+      },
+      {
+        "md_line": 1584,
+        "book_page": 58,
+        "pdf_page": 84,
+        "context": "and iterate. To derive (3.11), write (3.9) as"
+      },
+      {
+        "md_line": 1590,
+        "book_page": 58,
+        "pdf_page": 84,
+        "context": "relation becomes 2"
+      }
+    ],
+    "85": [
+      {
+        "md_line": 1594,
+        "book_page": 59,
+        "pdf_page": 85,
+        "context": "or 3"
+      },
+      {
+        "md_line": 1600,
+        "book_page": 59,
+        "pdf_page": 85,
+        "context": "We can discount at the ex post rate"
+      },
+      {
+        "md_line": 1602,
+        "book_page": 59,
+        "pdf_page": 85,
+        "context": "Then,"
+      },
+      {
+        "md_line": 1608,
+        "book_page": 59,
+        "pdf_page": 85,
+        "context": "Iterating forward, we obtain the obvious formula, with"
+      },
+      {
+        "md_line": 1612,
+        "book_page": 59,
+        "pdf_page": 85,
+        "context": "2. The intermediate steps:"
+      },
+      {
+        "md_line": 1614,
+        "book_page": 59,
+        "pdf_page": 85,
+        "context": "3. The intermediate steps:"
+      },
+      {
+        "md_line": 1618,
+        "book_page": 59,
+        "pdf_page": 85,
+        "context": "3. The intermediate steps:"
+      },
+      {
+        "md_line": 1620,
+        "book_page": 59,
+        "pdf_page": 85,
+        "context": ""
+      }
+    ],
+    "86": [
+      {
+        "md_line": 1626,
+        "book_page": 60,
+        "pdf_page": 86,
+        "context": "If Qt = 1 /( 1 + i"
+      }
+    ],
+    "87": [
+      {
+        "md_line": 1668,
+        "book_page": 61,
+        "pdf_page": 87,
+        "context": "I develop convenient linearized flow and present value"
+      },
+      {
+        "md_line": 1670,
+        "book_page": 61,
+        "pdf_page": 87,
+        "context": "Taking an innovation, we have an unexpected inflation"
+      },
+      {
+        "md_line": 1674,
+        "book_page": 61,
+        "pdf_page": 87,
+        "context": "Taking an innovation, we have an unexpected inflation"
+      },
+      {
+        "md_line": 1676,
+        "book_page": 61,
+        "pdf_page": 87,
+        "context": ""
+      },
+      {
+        "md_line": 1678,
+        "book_page": 61,
+        "pdf_page": 87,
+        "context": "Linearizing the maturity structure around a geometric steady-state,"
+      }
+    ],
+    "88": [
+      {
+        "md_line": 1682,
+        "book_page": 62,
+        "pdf_page": 88,
+        "context": "Linearizing the maturity structure around a geometric steady-state,"
+      },
+      {
+        "md_line": 1686,
+        "book_page": 62,
+        "pdf_page": 88,
+        "context": "Using this equation in the unexpected inflation identity,"
+      },
+      {
+        "md_line": 1694,
+        "book_page": 62,
+        "pdf_page": 88,
+        "context": "I follow a procedure adapted from the ideas"
+      },
+      {
+        "md_line": 1698,
+        "book_page": 62,
+        "pdf_page": 88,
+        "context": "Thelogdebt-to-GDPratioattheendofperiod t + 1, vt + 1, is"
+      },
+      {
+        "md_line": 1704,
+        "book_page": 62,
+        "pdf_page": 88,
+        "context": "The symbol \u02dc s t + 1 here"
+      }
+    ],
+    "89": [
+      {
+        "md_line": 1710,
+        "book_page": 63,
+        "pdf_page": 89,
+        "context": "Iterating (3.17) forward, we have a present value"
+      },
+      {
+        "md_line": 1714,
+        "book_page": 63,
+        "pdf_page": 89,
+        "context": "Equation (3.18) holds ex post, so it holds"
+      },
+      {
+        "md_line": 1730,
+        "book_page": 63,
+        "pdf_page": 89,
+        "context": "Taking time t + 1 innovations of (3.19)"
+      },
+      {
+        "md_line": 1736,
+        "book_page": 63,
+        "pdf_page": 89,
+        "context": "Whatdeterminesthelong-termbondreturn r n t + 1 , and"
+      }
+    ],
+    "90": [
+      {
+        "md_line": 1740,
+        "book_page": 64,
+        "pdf_page": 90,
+        "context": "Online Appendix Section A1.3 develops a second approximate"
+      },
+      {
+        "md_line": 1746,
+        "book_page": 64,
+        "pdf_page": 90,
+        "context": "Wecantheneliminate the bond return in (3.20)-(3.21) to focus"
+      },
+      {
+        "md_line": 1748,
+        "book_page": 64,
+        "pdf_page": 90,
+        "context": "A sum of current and expected future inflation,"
+      },
+      {
+        "md_line": 1766,
+        "book_page": 64,
+        "pdf_page": 90,
+        "context": "Tostart on familiar territory, consider constant expected real"
+      }
+    ],
+    "91": [
+      {
+        "md_line": 1770,
+        "book_page": 65,
+        "pdf_page": 91,
+        "context": "A negative shock to the present value of"
+      },
+      {
+        "md_line": 1780,
+        "book_page": 65,
+        "pdf_page": 91,
+        "context": "Adding time-varying expected returns on government bonds, we"
+      },
+      {
+        "md_line": 1786,
+        "book_page": 65,
+        "pdf_page": 91,
+        "context": "Now, add long-term debt \u03c9&gt; 0. Start with"
+      }
+    ],
+    "92": [
+      {
+        "md_line": 1802,
+        "book_page": 66,
+        "pdf_page": 92,
+        "context": "In this context of constant expected returns and"
+      },
+      {
+        "md_line": 1806,
+        "book_page": 66,
+        "pdf_page": 92,
+        "context": "and the bond return identity (3.21) simplifies to"
+      },
+      {
+        "md_line": 1810,
+        "book_page": 66,
+        "pdf_page": 92,
+        "context": "If the government (central bank) chooses a drawn-out"
+      },
+      {
+        "md_line": 1822,
+        "book_page": 66,
+        "pdf_page": 92,
+        "context": "In Section 2.5, I considered a fiscal theory"
+      }
+    ],
+    "93": [
+      {
+        "md_line": 1826,
+        "book_page": 67,
+        "pdf_page": 93,
+        "context": "I defined 'monetary policy' as a rise in"
+      },
+      {
+        "md_line": 1830,
+        "book_page": 67,
+        "pdf_page": 93,
+        "context": "which we can solve for"
+      }
+    ],
+    "94": [
+      {
+        "md_line": 1868,
+        "book_page": 68,
+        "pdf_page": 94,
+        "context": "Continuoustimeformulas are straightforward and often prettier analogues to"
+      },
+      {
+        "md_line": 1870,
+        "book_page": 68,
+        "pdf_page": 94,
+        "context": ""
+      },
+      {
+        "md_line": 1872,
+        "book_page": 68,
+        "pdf_page": 94,
+        "context": ""
+      },
+      {
+        "md_line": 1874,
+        "book_page": 68,
+        "pdf_page": 94,
+        "context": "with long-term debt with money, either"
+      },
+      {
+        "md_line": 1882,
+        "book_page": 68,
+        "pdf_page": 94,
+        "context": "Wecan also discount using the cumulative return on"
+      }
+    ],
+    "95": [
+      {
+        "md_line": 1886,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": "Theflowconditions express the idea that money printed up"
+      },
+      {
+        "md_line": 1888,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": ""
+      },
+      {
+        "md_line": 1890,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": "The linearized flow and present value identities are"
+      },
+      {
+        "md_line": 1894,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": "The linearized flow and present value identities are"
+      },
+      {
+        "md_line": 1896,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": ""
+      },
+      {
+        "md_line": 1898,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": "Taking innovations, we have the unexpected inflation identity,"
+      },
+      {
+        "md_line": 1902,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": "Taking innovations, we have the unexpected inflation identity,"
+      },
+      {
+        "md_line": 1906,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": "The linearized bond return identity with a geometric"
+      },
+      {
+        "md_line": 1910,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": "Equating the latter two, we have the weighted"
+      },
+      {
+        "md_line": 1912,
+        "book_page": 69,
+        "pdf_page": 95,
+        "context": "Continuous time formulas are prettier, but they take"
+      }
+    ],
+    "96": [
+      {
+        "md_line": 1930,
+        "book_page": 70,
+        "pdf_page": 96,
+        "context": "The nominal flow condition is and in real"
+      },
+      {
+        "md_line": 1932,
+        "book_page": 70,
+        "pdf_page": 96,
+        "context": "Interest on the debt must be financed by"
+      },
+      {
+        "md_line": 1938,
+        "book_page": 70,
+        "pdf_page": 96,
+        "context": "It's useful to describe the evolution of the"
+      }
+    ],
+    "97": [
+      {
+        "md_line": 1942,
+        "book_page": 71,
+        "pdf_page": 97,
+        "context": "where"
+      },
+      {
+        "md_line": 1946,
+        "book_page": 71,
+        "pdf_page": 97,
+        "context": "is the real ex post return on government"
+      },
+      {
+        "md_line": 1952,
+        "book_page": 71,
+        "pdf_page": 97,
+        "context": "Let /Lambda1 t denote a generic continuous time"
+      },
+      {
+        "md_line": 1956,
+        "book_page": 71,
+        "pdf_page": 97,
+        "context": "The valuation equation with this discount factor and"
+      },
+      {
+        "md_line": 1962,
+        "book_page": 71,
+        "pdf_page": 97,
+        "context": "The risk-neutral case and constant real interest rate"
+      },
+      {
+        "md_line": 1966,
+        "book_page": 71,
+        "pdf_page": 97,
+        "context": "Wecan also discount at the ex post real"
+      },
+      {
+        "md_line": 1970,
+        "book_page": 71,
+        "pdf_page": 97,
+        "context": "where Wt is the ex post real cumulative"
+      }
+    ],
+    "98": [
+      {
+        "md_line": 1974,
+        "book_page": 72,
+        "pdf_page": 98,
+        "context": "Integrating, we can define the cumulative return explicitly"
+      },
+      {
+        "md_line": 1982,
+        "book_page": 72,
+        "pdf_page": 98,
+        "context": ""
+      },
+      {
+        "md_line": 1984,
+        "book_page": 72,
+        "pdf_page": 98,
+        "context": ""
+      },
+      {
+        "md_line": 1986,
+        "book_page": 72,
+        "pdf_page": 98,
+        "context": "The flow relation is or in real terms,"
+      },
+      {
+        "md_line": 1994,
+        "book_page": 72,
+        "pdf_page": 98,
+        "context": "The nominal market value of government debt is"
+      },
+      {
+        "md_line": 1998,
+        "book_page": 72,
+        "pdf_page": 98,
+        "context": "so the present value relations are"
+      }
+    ],
+    "99": [
+      {
+        "md_line": 2000,
+        "book_page": 73,
+        "pdf_page": 99,
+        "context": "and where Wt denotes the cumulated real return"
+      },
+      {
+        "md_line": 2004,
+        "book_page": 73,
+        "pdf_page": 99,
+        "context": "and where Wt denotes the cumulated real return"
+      },
+      {
+        "md_line": 2008,
+        "book_page": 73,
+        "pdf_page": 99,
+        "context": "and the real return is"
+      },
+      {
+        "md_line": 2012,
+        "book_page": 73,
+        "pdf_page": 99,
+        "context": "so the cumulated real return Wt obeys"
+      },
+      {
+        "md_line": 2016,
+        "book_page": 73,
+        "pdf_page": 99,
+        "context": "To express the evolution of the market value"
+      },
+      {
+        "md_line": 2020,
+        "book_page": 73,
+        "pdf_page": 99,
+        "context": "Using the flow relation (3.34),"
+      },
+      {
+        "md_line": 2024,
+        "book_page": 73,
+        "pdf_page": 99,
+        "context": "and the definition of portfolio return (3.37),"
+      }
+    ],
+    "100": [
+      {
+        "md_line": 2032,
+        "book_page": 74,
+        "pdf_page": 100,
+        "context": "Wecanderivethecontinuous time versions of the linearized identities following"
+      },
+      {
+        "md_line": 2036,
+        "book_page": 74,
+        "pdf_page": 100,
+        "context": "If we wish variables that are deviations from"
+      },
+      {
+        "md_line": 2042,
+        "book_page": 74,
+        "pdf_page": 100,
+        "context": "Integrating (3.40) forward, we have a linearized value"
+      },
+      {
+        "md_line": 2046,
+        "book_page": 74,
+        "pdf_page": 100,
+        "context": "The nominal and real returns are related by"
+      },
+      {
+        "md_line": 2050,
+        "book_page": 74,
+        "pdf_page": 100,
+        "context": "I apply these formulas in the model of"
+      },
+      {
+        "md_line": 2052,
+        "book_page": 74,
+        "pdf_page": 100,
+        "context": "Note vt here denotes the proportional deviation from"
+      }
+    ],
+    "101": [
+      {
+        "md_line": 2058,
+        "book_page": 75,
+        "pdf_page": 101,
+        "context": "With this notation, we can write the linearized"
+      },
+      {
+        "md_line": 2060,
+        "book_page": 75,
+        "pdf_page": 101,
+        "context": "and I define and"
+      },
+      {
+        "md_line": 2068,
+        "book_page": 75,
+        "pdf_page": 101,
+        "context": "As in discrete time, I take innovations. I"
+      },
+      {
+        "md_line": 2072,
+        "book_page": 75,
+        "pdf_page": 101,
+        "context": "Similarly, conditional expectations follow a stochastic process, ytdt"
+      },
+      {
+        "md_line": 2076,
+        "book_page": 75,
+        "pdf_page": 101,
+        "context": "then the innovation is"
+      },
+      {
+        "md_line": 2080,
+        "book_page": 75,
+        "pdf_page": 101,
+        "context": "For example, if s t follows an AR(1),"
+      },
+      {
+        "md_line": 2082,
+        "book_page": 75,
+        "pdf_page": 101,
+        "context": "Then"
+      }
+    ],
+    "102": [
+      {
+        "md_line": 2088,
+        "book_page": 76,
+        "pdf_page": 102,
+        "context": "The innovation in the present value is then"
+      },
+      {
+        "md_line": 2092,
+        "book_page": 76,
+        "pdf_page": 102,
+        "context": "From the linearized flow identity (3.42), with no"
+      },
+      {
+        "md_line": 2096,
+        "book_page": 76,
+        "pdf_page": 102,
+        "context": "Then, the innovation to the value identity (3.43)"
+      },
+      {
+        "md_line": 2106,
+        "book_page": 76,
+        "pdf_page": 102,
+        "context": "bond is Qt . The bond yield yt"
+      },
+      {
+        "md_line": 2110,
+        "book_page": 76,
+        "pdf_page": 102,
+        "context": "There are Bt such bonds. Between time t"
+      }
+    ],
+    "103": [
+      {
+        "md_line": 2116,
+        "book_page": 77,
+        "pdf_page": 103,
+        "context": "Linearize the first definition of return in (3.47)"
+      },
+      {
+        "md_line": 2120,
+        "book_page": 77,
+        "pdf_page": 103,
+        "context": "where"
+      },
+      {
+        "md_line": 2124,
+        "book_page": 77,
+        "pdf_page": 103,
+        "context": "is the proportional deviation of the bond price"
+      },
+      {
+        "md_line": 2128,
+        "book_page": 77,
+        "pdf_page": 103,
+        "context": "Integrate forward to express the bond price in"
+      },
+      {
+        "md_line": 2132,
+        "book_page": 77,
+        "pdf_page": 103,
+        "context": "We have from (3.48) that the unexpected proportional"
+      },
+      {
+        "md_line": 2136,
+        "book_page": 77,
+        "pdf_page": 103,
+        "context": "So, taking innovations of (3.49), the unexpected bond"
+      },
+      {
+        "md_line": 2142,
+        "book_page": 77,
+        "pdf_page": 103,
+        "context": "Nowsubstituting (3.50) into (3.46), we have the weighted"
+      }
+    ],
+    "104": [
+      {
+        "md_line": 2150,
+        "book_page": 78,
+        "pdf_page": 104,
+        "context": "The nominal flow condition in continuous time, corresponding"
+      },
+      {
+        "md_line": 2154,
+        "book_page": 78,
+        "pdf_page": 104,
+        "context": "The government prints money to pay interest on"
+      },
+      {
+        "md_line": 2160,
+        "book_page": 78,
+        "pdf_page": 104,
+        "context": "To express seigniorage as money creation, specialize to"
+      },
+      {
+        "md_line": 2166,
+        "book_page": 78,
+        "pdf_page": 104,
+        "context": "To express seigniorage in terms of interest cost,"
+      },
+      {
+        "md_line": 2172,
+        "book_page": 78,
+        "pdf_page": 104,
+        "context": "some more pleasant algebra in Online Appendix Section"
+      }
+    ],
+    "105": [
+      {
+        "md_line": 2174,
+        "book_page": 79,
+        "pdf_page": 105,
+        "context": "Perhaps a more revealing way to express this"
+      },
+      {
+        "md_line": 2180,
+        "book_page": 79,
+        "pdf_page": 105,
+        "context": "To pursue this idea, define W nm and"
+      },
+      {
+        "md_line": 2184,
+        "book_page": 79,
+        "pdf_page": 105,
+        "context": "More algebra leads to the natural result"
+      }
+    ]
+  }
+}

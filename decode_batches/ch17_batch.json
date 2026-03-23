@@ -1,0 +1,466 @@
+{
+  "chapter": 17,
+  "title": "Keynesian Models with Sticky Prices",
+  "total_formulas": 65,
+  "pages_needed": [
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "417": [
+      {
+        "md_line": 8213,
+        "book_page": 391,
+        "pdf_page": 417,
+        "context": "I analyze a simple model that includes sticky"
+      },
+      {
+        "md_line": 8215,
+        "book_page": 391,
+        "pdf_page": 417,
+        "context": "With adaptive expectations \u03c0 e t = \u03c0"
+      },
+      {
+        "md_line": 8219,
+        "book_page": 391,
+        "pdf_page": 417,
+        "context": "With adaptive expectations \u03c0 e t = \u03c0"
+      },
+      {
+        "md_line": 8223,
+        "book_page": 391,
+        "pdf_page": 417,
+        "context": "An interest rate peg produces unstable, determinate inflation."
+      },
+      {
+        "md_line": 8229,
+        "book_page": 391,
+        "pdf_page": 417,
+        "context": "Write the standard new-Keynesian economic model from Section"
+      },
+      {
+        "md_line": 8231,
+        "book_page": 391,
+        "pdf_page": 417,
+        "context": "The symbol \u03c0 e stands for expected inflation."
+      }
+    ],
+    "418": [
+      {
+        "md_line": 8237,
+        "book_page": 392,
+        "pdf_page": 418,
+        "context": "To keep the algebra simple, I delete the"
+      },
+      {
+        "md_line": 8239,
+        "book_page": 392,
+        "pdf_page": 418,
+        "context": "Equation (17.3) is now a static Keynesian IS"
+      },
+      {
+        "md_line": 8245,
+        "book_page": 392,
+        "pdf_page": 418,
+        "context": "Wecan eliminate xt from (17.3)-(17.4) to describe equilibria"
+      },
+      {
+        "md_line": 8251,
+        "book_page": 392,
+        "pdf_page": 418,
+        "context": "The adaptive expectations model gives"
+      }
+    ],
+    "419": [
+      {
+        "md_line": 8257,
+        "book_page": 393,
+        "pdf_page": 419,
+        "context": "- inflation,"
+      },
+      {
+        "md_line": 8263,
+        "book_page": 393,
+        "pdf_page": 419,
+        "context": "The rational expectations model gives"
+      },
+      {
+        "md_line": 8267,
+        "book_page": 393,
+        "pdf_page": 419,
+        "context": "Inflation is stable but indeterminate. The coefficient 1"
+      }
+    ],
+    "420": [
+      {
+        "md_line": 8287,
+        "book_page": 394,
+        "pdf_page": 420,
+        "context": "Turning to rational expectations, \u03c0 e t ="
+      },
+      {
+        "md_line": 8299,
+        "book_page": 394,
+        "pdf_page": 420,
+        "context": "The equilibrium dynamics so far don't pin down"
+      }
+    ],
+    "421": [
+      {
+        "md_line": 8309,
+        "book_page": 395,
+        "pdf_page": 421,
+        "context": "With a policy rule, the model's equilibrium condition"
+      },
+      {
+        "md_line": 8311,
+        "book_page": 395,
+        "pdf_page": 421,
+        "context": "With adaptive expectations,"
+      },
+      {
+        "md_line": 8317,
+        "book_page": 395,
+        "pdf_page": 421,
+        "context": "Passive policy \u03c6 &lt; 1 produces unstable, determinate"
+      },
+      {
+        "md_line": 8323,
+        "book_page": 395,
+        "pdf_page": 421,
+        "context": "Now, add an interest rate policy rule"
+      }
+    ],
+    "422": [
+      {
+        "md_line": 8325,
+        "book_page": 396,
+        "pdf_page": 422,
+        "context": "to the model (17.1)-(17.2). Eliminating i t ,"
+      },
+      {
+        "md_line": 8329,
+        "book_page": 396,
+        "pdf_page": 422,
+        "context": "to the model (17.1)-(17.2). Eliminating i t ,"
+      },
+      {
+        "md_line": 8333,
+        "book_page": 396,
+        "pdf_page": 422,
+        "context": "With adaptive expectations \u03c0 e t = \u03c0"
+      },
+      {
+        "md_line": 8343,
+        "book_page": 396,
+        "pdf_page": 422,
+        "context": "Under rational expectations \u03c0 e t = Et"
+      }
+    ],
+    "423": [
+      {
+        "md_line": 8369,
+        "book_page": 397,
+        "pdf_page": 423,
+        "context": "To calculate the new-Keynesian, rational expectations response to"
+      }
+    ],
+    "424": [
+      {
+        "md_line": 8373,
+        "book_page": 398,
+        "pdf_page": 424,
+        "context": "In the AR(1) case, inflation then follows"
+      },
+      {
+        "md_line": 8377,
+        "book_page": 398,
+        "pdf_page": 424,
+        "context": "The interest rate follows"
+      },
+      {
+        "md_line": 8383,
+        "book_page": 398,
+        "pdf_page": 424,
+        "context": "As in the frictionless case, a persistent shock"
+      },
+      {
+        "md_line": 8385,
+        "book_page": 398,
+        "pdf_page": 424,
+        "context": ""
+      },
+      {
+        "md_line": 8387,
+        "book_page": 398,
+        "pdf_page": 424,
+        "context": "or,"
+      }
+    ],
+    "425": [
+      {
+        "md_line": 8401,
+        "book_page": 399,
+        "pdf_page": 425,
+        "context": "The bottom-left panel produces an open mouth policy."
+      },
+      {
+        "md_line": 8405,
+        "book_page": 399,
+        "pdf_page": 425,
+        "context": "equations (17.12) and (17.13) produce"
+      },
+      {
+        "md_line": 8415,
+        "book_page": 399,
+        "pdf_page": 425,
+        "context": "Even this result is not correct as stated,"
+      }
+    ],
+    "426": [
+      {
+        "md_line": 8421,
+        "book_page": 400,
+        "pdf_page": 426,
+        "context": "The inflation target \u03c0 \u2217 t and the"
+      },
+      {
+        "md_line": 8423,
+        "book_page": 400,
+        "pdf_page": 426,
+        "context": "or"
+      }
+    ],
+    "427": [
+      {
+        "md_line": 8445,
+        "book_page": 401,
+        "pdf_page": 427,
+        "context": "Figure 17.4 plots the response to a permanent"
+      },
+      {
+        "md_line": 8459,
+        "book_page": 401,
+        "pdf_page": 427,
+        "context": "The economic model, which we first met in"
+      },
+      {
+        "md_line": 8461,
+        "book_page": 401,
+        "pdf_page": 427,
+        "context": ""
+      }
+    ],
+    "428": [
+      {
+        "md_line": 8463,
+        "book_page": 402,
+        "pdf_page": 428,
+        "context": "We can write ux , t =-\u03c3 ur"
+      },
+      {
+        "md_line": 8473,
+        "book_page": 402,
+        "pdf_page": 428,
+        "context": "As with previous models, start by characterizing the"
+      }
+    ],
+    "429": [
+      {
+        "md_line": 8509,
+        "book_page": 403,
+        "pdf_page": 429,
+        "context": "Next, we add active policy to select one"
+      }
+    ],
+    "430": [
+      {
+        "md_line": 8527,
+        "book_page": 404,
+        "pdf_page": 430,
+        "context": "Simplifying to one-period debt, write the unexpected inflation"
+      }
+    ],
+    "431": [
+      {
+        "md_line": 8543,
+        "book_page": 405,
+        "pdf_page": 431,
+        "context": "The model is the standard new-Keynesian model"
+      }
+    ],
+    "433": [
+      {
+        "md_line": 8595,
+        "book_page": 407,
+        "pdf_page": 433,
+        "context": "I present calculations of the inflation and output"
+      },
+      {
+        "md_line": 8597,
+        "book_page": 407,
+        "pdf_page": 433,
+        "context": "This traditional approach ties monetary policy to equilibrium"
+      }
+    ],
+    "434": [
+      {
+        "md_line": 8605,
+        "book_page": 408,
+        "pdf_page": 434,
+        "context": "In the top-left panel, the persistent disturbance \u03b7"
+      },
+      {
+        "md_line": 8611,
+        "book_page": 408,
+        "pdf_page": 434,
+        "context": ""
+      },
+      {
+        "md_line": 8613,
+        "book_page": 408,
+        "pdf_page": 434,
+        "context": "The inflation rate moves immediately and matches the"
+      },
+      {
+        "md_line": 8619,
+        "book_page": 408,
+        "pdf_page": 434,
+        "context": "The bottom-left panel shows an 'open mouth' value"
+      }
+    ],
+    "435": [
+      {
+        "md_line": 8633,
+        "book_page": 409,
+        "pdf_page": 435,
+        "context": "As before, we gain a lot of intuition"
+      },
+      {
+        "md_line": 8643,
+        "book_page": 409,
+        "pdf_page": 435,
+        "context": "Two examples are interesting and instructive. Write (17.15)-(17.17)"
+      },
+      {
+        "md_line": 8645,
+        "book_page": 409,
+        "pdf_page": 435,
+        "context": "Now, to achieve no inflation, to set \u03c0"
+      }
+    ],
+    "436": [
+      {
+        "md_line": 8649,
+        "book_page": 410,
+        "pdf_page": 436,
+        "context": "Now, to achieve no inflation, to set \u03c0"
+      },
+      {
+        "md_line": 8653,
+        "book_page": 410,
+        "pdf_page": 436,
+        "context": "and hence"
+      },
+      {
+        "md_line": 8657,
+        "book_page": 410,
+        "pdf_page": 436,
+        "context": "To achieve no output gap, to set x"
+      },
+      {
+        "md_line": 8659,
+        "book_page": 410,
+        "pdf_page": 436,
+        "context": "and hence"
+      },
+      {
+        "md_line": 8667,
+        "book_page": 410,
+        "pdf_page": 436,
+        "context": "Oneoftenasksoptimalpolicyquestionsofnew-Keynesianmodels(Woodford(2003), Chapter 6, for example). In Woodford's setup,"
+      }
+    ],
+    "437": [
+      {
+        "md_line": 8673,
+        "book_page": 411,
+        "pdf_page": 437,
+        "context": "We can compute the interest rate policy i"
+      },
+      {
+        "md_line": 8679,
+        "book_page": 411,
+        "pdf_page": 437,
+        "context": "Wecan write the policy rules following from equations"
+      },
+      {
+        "md_line": 8689,
+        "book_page": 411,
+        "pdf_page": 437,
+        "context": "In the \u03c0 \u2217 t = 0 case"
+      }
+    ],
+    "438": [
+      {
+        "md_line": 8699,
+        "book_page": 412,
+        "pdf_page": 438,
+        "context": "Current discussions of central bank policy might be"
+      },
+      {
+        "md_line": 8715,
+        "book_page": 412,
+        "pdf_page": 438,
+        "context": "Tostudydeterminacyandstabilityinthefullmodel, define deviations fromagivenequilibrium, following King (2000). Use"
+      }
+    ],
+    "439": [
+      {
+        "md_line": 8717,
+        "book_page": 413,
+        "pdf_page": 439,
+        "context": ""
+      },
+      {
+        "md_line": 8719,
+        "book_page": 413,
+        "pdf_page": 439,
+        "context": ""
+      },
+      {
+        "md_line": 8721,
+        "book_page": 413,
+        "pdf_page": 439,
+        "context": "In matrix notation,"
+      },
+      {
+        "md_line": 8725,
+        "book_page": 413,
+        "pdf_page": 439,
+        "context": "In matrix notation,"
+      }
+    ]
+  }
+}

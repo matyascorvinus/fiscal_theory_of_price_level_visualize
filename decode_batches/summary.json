@@ -1,0 +1,102 @@
+{
+  "1": {
+    "title": "A Two-Period Model",
+    "formulas": 23,
+    "pages": 10
+  },
+  "2": {
+    "title": "An Intertemporal Model",
+    "formulas": 48,
+    "pages": 21
+  },
+  "3": {
+    "title": "A Bit of Generality",
+    "formulas": 146,
+    "pages": 28
+  },
+  "4": {
+    "title": "Debt, Deficits, Discount Rates, and Inflation",
+    "formulas": 46,
+    "pages": 23
+  },
+  "5": {
+    "title": "Fiscal Theory in Sticky Price Models",
+    "formulas": 213,
+    "pages": 53
+  },
+  "6": {
+    "title": "Fiscal Constraints",
+    "formulas": 53,
+    "pages": 19
+  },
+  "7": {
+    "title": "Long-Term Debt Dynamics",
+    "formulas": 35,
+    "pages": 18
+  },
+  "8": {
+    "title": "Assets and Choices",
+    "formulas": 14,
+    "pages": 8
+  },
+  "9": {
+    "title": "Better Rules",
+    "formulas": 67,
+    "pages": 20
+  },
+  "10": {
+    "title": "Balance Sheets and Pots of Assets",
+    "formulas": 13,
+    "pages": 7
+  },
+  "11": {
+    "title": "Monetary Policies",
+    "formulas": 2,
+    "pages": 1
+  },
+  "13": {
+    "title": "Monetary Institutions",
+    "formulas": 1,
+    "pages": 1
+  },
+  "16": {
+    "title": "The New-Keynesian Model",
+    "formulas": 53,
+    "pages": 22
+  },
+  "17": {
+    "title": "Keynesian Models with Sticky Prices",
+    "formulas": 65,
+    "pages": 22
+  },
+  "18": {
+    "title": "History and Implications",
+    "formulas": 4,
+    "pages": 3
+  },
+  "19": {
+    "title": "Monetarism",
+    "formulas": 82,
+    "pages": 24
+  },
+  "20": {
+    "title": "The Zero Bound",
+    "formulas": 18,
+    "pages": 6
+  },
+  "22": {
+    "title": "Observational Equivalence",
+    "formulas": 15,
+    "pages": 5
+  },
+  "23": {
+    "title": "Past and Present",
+    "formulas": 5,
+    "pages": 1
+  },
+  "24": {
+    "title": "Tests, Models, and Applications",
+    "formulas": 5,
+    "pages": 2
+  }
+}

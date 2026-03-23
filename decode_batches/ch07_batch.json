@@ -1,0 +1,274 @@
+{
+  "chapter": 7,
+  "title": "Long-Term Debt Dynamics",
+  "total_formulas": 35,
+  "pages_needed": [
+    238,
+    239,
+    240,
+    241,
+    242,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "238": [
+      {
+        "md_line": 4934,
+        "book_page": 212,
+        "pdf_page": 238,
+        "context": "To see these points, suppose that at time"
+      },
+      {
+        "md_line": 4938,
+        "book_page": 212,
+        "pdf_page": 238,
+        "context": "only the second term in the numerator on"
+      }
+    ],
+    "239": [
+      {
+        "md_line": 4960,
+        "book_page": 213,
+        "pdf_page": 239,
+        "context": "Theanswers to these questions turn out to be"
+      },
+      {
+        "md_line": 4964,
+        "book_page": 213,
+        "pdf_page": 239,
+        "context": "or present value conditions"
+      }
+    ],
+    "240": [
+      {
+        "md_line": 4980,
+        "book_page": 214,
+        "pdf_page": 240,
+        "context": "Withoutsubsequentsales or repurchases, the bond B ( t"
+      }
+    ],
+    "241": [
+      {
+        "md_line": 4992,
+        "book_page": 215,
+        "pdf_page": 241,
+        "context": "The linkage between the price level and future"
+      }
+    ],
+    "242": [
+      {
+        "md_line": 5016,
+        "book_page": 216,
+        "pdf_page": 242,
+        "context": "The present value relation comes from the flow"
+      },
+      {
+        "md_line": 5022,
+        "book_page": 216,
+        "pdf_page": 242,
+        "context": "Suppose people become worried that there will be"
+      }
+    ],
+    "244": [
+      {
+        "md_line": 5070,
+        "book_page": 218,
+        "pdf_page": 244,
+        "context": "The t = 0 flow condition is now"
+      }
+    ],
+    "245": [
+      {
+        "md_line": 5074,
+        "book_page": 219,
+        "pdf_page": 245,
+        "context": "Weneedto find bond prices Q ( j )"
+      },
+      {
+        "md_line": 5078,
+        "book_page": 219,
+        "pdf_page": 245,
+        "context": "and hence bond prices and the revenue from"
+      },
+      {
+        "md_line": 5080,
+        "book_page": 219,
+        "pdf_page": 245,
+        "context": "Equation (7.11) tells us that if surpluses are"
+      },
+      {
+        "md_line": 5086,
+        "book_page": 219,
+        "pdf_page": 245,
+        "context": "Substituting bond prices from (7.10) and (7.9) into"
+      }
+    ],
+    "246": [
+      {
+        "md_line": 5096,
+        "book_page": 220,
+        "pdf_page": 246,
+        "context": "Start with the case that no long-term debt"
+      }
+    ],
+    "247": [
+      {
+        "md_line": 5128,
+        "book_page": 221,
+        "pdf_page": 247,
+        "context": "In the presence of outstanding long-term debt, the"
+      }
+    ],
+    "248": [
+      {
+        "md_line": 5150,
+        "book_page": 222,
+        "pdf_page": 248,
+        "context": "Again, our task is to solve the sequence"
+      },
+      {
+        "md_line": 5154,
+        "book_page": 222,
+        "pdf_page": 248,
+        "context": "or present value relations"
+      }
+    ],
+    "249": [
+      {
+        "md_line": 5160,
+        "book_page": 223,
+        "pdf_page": 249,
+        "context": "The problem is not mathematically difficult. These are"
+      },
+      {
+        "md_line": 5164,
+        "book_page": 223,
+        "pdf_page": 249,
+        "context": "Wecould write this equation as and hence write"
+      },
+      {
+        "md_line": 5166,
+        "book_page": 223,
+        "pdf_page": 249,
+        "context": "The problem is just that the inverse B"
+      },
+      {
+        "md_line": 5172,
+        "book_page": 223,
+        "pdf_page": 249,
+        "context": "My best attempt at a pretty formula, from"
+      }
+    ],
+    "250": [
+      {
+        "md_line": 5178,
+        "book_page": 224,
+        "pdf_page": 250,
+        "context": "Then, the weights are"
+      },
+      {
+        "md_line": 5180,
+        "book_page": 224,
+        "pdf_page": 250,
+        "context": "These formulas likely hide additional interesting insights and"
+      },
+      {
+        "md_line": 5192,
+        "book_page": 224,
+        "pdf_page": 250,
+        "context": "The present value condition at time 0"
+      }
+    ],
+    "251": [
+      {
+        "md_line": 5200,
+        "book_page": 225,
+        "pdf_page": 251,
+        "context": "Fixing surpluses, the end-of-period real value of the"
+      },
+      {
+        "md_line": 5206,
+        "book_page": 225,
+        "pdf_page": 251,
+        "context": "What price level paths can debt policy-changes in"
+      },
+      {
+        "md_line": 5218,
+        "book_page": 225,
+        "pdf_page": 251,
+        "context": "We already have two examples of a debt"
+      }
+    ],
+    "252": [
+      {
+        "md_line": 5224,
+        "book_page": 226,
+        "pdf_page": 252,
+        "context": "quantity to set P 1, P 2, etc."
+      }
+    ],
+    "253": [
+      {
+        "md_line": 5246,
+        "book_page": 227,
+        "pdf_page": 253,
+        "context": "The end-of-period valuation formula"
+      }
+    ],
+    "254": [
+      {
+        "md_line": 5272,
+        "book_page": 228,
+        "pdf_page": 254,
+        "context": "Start at a steady-state with \u02dc Bt ="
+      },
+      {
+        "md_line": 5276,
+        "book_page": 228,
+        "pdf_page": 254,
+        "context": "Suppose that the Treasury keeps this nominal debt"
+      }
+    ],
+    "255": [
+      {
+        "md_line": 5282,
+        "book_page": 229,
+        "pdf_page": 255,
+        "context": "At each date t &gt; 0 the present"
+      },
+      {
+        "md_line": 5286,
+        "book_page": 229,
+        "pdf_page": 255,
+        "context": "Using (7.22), we can write this present value"
+      }
+    ],
+    "256": [
+      {
+        "md_line": 5308,
+        "book_page": 230,
+        "pdf_page": 256,
+        "context": "Wecan write (7.23)"
+      },
+      {
+        "md_line": 5320,
+        "book_page": 230,
+        "pdf_page": 256,
+        "context": "In these examples, there are lots of ways"
+      }
+    ]
+  }
+}

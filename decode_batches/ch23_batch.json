@@ -1,0 +1,43 @@
+{
+  "chapter": 23,
+  "title": "Past and Present",
+  "total_formulas": 5,
+  "pages_needed": [
+    531
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "531": [
+      {
+        "md_line": 10339,
+        "book_page": 505,
+        "pdf_page": 531,
+        "context": "Leeper (1991) 'Equilibria under 'Active' and 'Passive' Monetary"
+      },
+      {
+        "md_line": 10341,
+        "book_page": 505,
+        "pdf_page": 531,
+        "context": ""
+      },
+      {
+        "md_line": 10343,
+        "book_page": 505,
+        "pdf_page": 531,
+        "context": ""
+      },
+      {
+        "md_line": 10345,
+        "book_page": 505,
+        "pdf_page": 531,
+        "context": "As we have seen many times, this model"
+      },
+      {
+        "md_line": 10351,
+        "book_page": 505,
+        "pdf_page": 531,
+        "context": "(As a reminder, we can substitute for \u02dc"
+      }
+    ]
+  }
+}

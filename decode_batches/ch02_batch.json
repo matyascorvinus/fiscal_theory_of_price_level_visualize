@@ -1,0 +1,361 @@
+{
+  "chapter": 2,
+  "title": "An Intertemporal Model",
+  "total_formulas": 48,
+  "pages_needed": [
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    54,
+    55,
+    56,
+    57,
+    59,
+    61,
+    62,
+    63,
+    65,
+    66,
+    67,
+    68,
+    69,
+    74,
+    75
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "47": [
+      {
+        "md_line": 794,
+        "book_page": 21,
+        "pdf_page": 47,
+        "context": "I derive the simplest intertemporal version of the"
+      },
+      {
+        "md_line": 804,
+        "book_page": 21,
+        "pdf_page": 47,
+        "context": "Following the money, the government budget constraint is"
+      }
+    ],
+    "48": [
+      {
+        "md_line": 810,
+        "book_page": 22,
+        "pdf_page": 48,
+        "context": "Arepresentative household maximizes"
+      },
+      {
+        "md_line": 816,
+        "book_page": 22,
+        "pdf_page": 48,
+        "context": "The household's period budget constraint is almost the"
+      },
+      {
+        "md_line": 822,
+        "book_page": 22,
+        "pdf_page": 48,
+        "context": "Theconsumer's first-order conditions and equilibrium ct = y"
+      },
+      {
+        "md_line": 828,
+        "book_page": 22,
+        "pdf_page": 48,
+        "context": "cannot be less than zero in this model."
+      }
+    ],
+    "49": [
+      {
+        "md_line": 832,
+        "book_page": 23,
+        "pdf_page": 49,
+        "context": "Substituting the bond price (2.3) into (2.4), dividing"
+      },
+      {
+        "md_line": 836,
+        "book_page": 23,
+        "pdf_page": 49,
+        "context": "Household maximization, budget constraint, and equilibrium ct ="
+      },
+      {
+        "md_line": 844,
+        "book_page": 23,
+        "pdf_page": 49,
+        "context": "As a result, we can then iterate (2.5)"
+      }
+    ],
+    "50": [
+      {
+        "md_line": 852,
+        "book_page": 24,
+        "pdf_page": 50,
+        "context": "Another useful approach is to add the transversality"
+      },
+      {
+        "md_line": 862,
+        "book_page": 24,
+        "pdf_page": 50,
+        "context": "Rather than a real lump sum, we can"
+      }
+    ],
+    "51": [
+      {
+        "md_line": 884,
+        "book_page": 25,
+        "pdf_page": 51,
+        "context": "Backing government debt by the present value of"
+      }
+    ],
+    "52": [
+      {
+        "md_line": 894,
+        "book_page": 26,
+        "pdf_page": 52,
+        "context": "As a result, inflation in the fiscal theory"
+      }
+    ],
+    "54": [
+      {
+        "md_line": 930,
+        "book_page": 28,
+        "pdf_page": 54,
+        "context": "One good story is that if the price"
+      },
+      {
+        "md_line": 934,
+        "book_page": 28,
+        "pdf_page": 54,
+        "context": "Wereasoned from a constant endowment, intertemporal optimization, and"
+      },
+      {
+        "md_line": 944,
+        "book_page": 28,
+        "pdf_page": 54,
+        "context": "In the second case, consumers buy too many"
+      }
+    ],
+    "55": [
+      {
+        "md_line": 968,
+        "book_page": 29,
+        "pdf_page": 55,
+        "context": "I break the basic present value relation into"
+      }
+    ],
+    "56": [
+      {
+        "md_line": 976,
+        "book_page": 30,
+        "pdf_page": 56,
+        "context": "We will learn a lot by breaking the"
+      },
+      {
+        "md_line": 984,
+        "book_page": 30,
+        "pdf_page": 56,
+        "context": "Multiply and divide (2.12) by Pt , and"
+      },
+      {
+        "md_line": 988,
+        "book_page": 30,
+        "pdf_page": 56,
+        "context": "of both sides, giving we can then write"
+      }
+    ],
+    "57": [
+      {
+        "md_line": 1002,
+        "book_page": 31,
+        "pdf_page": 57,
+        "context": "Next, multiply and divide (2.12) by Pt ,"
+      },
+      {
+        "md_line": 1006,
+        "book_page": 31,
+        "pdf_page": 57,
+        "context": "Multiplying by \u03b2 , and recognizing the one-period"
+      },
+      {
+        "md_line": 1008,
+        "book_page": 31,
+        "pdf_page": 57,
+        "context": "The first term in (2.15) is the real"
+      }
+    ],
+    "59": [
+      {
+        "md_line": 1034,
+        "book_page": 33,
+        "pdf_page": 59,
+        "context": "Contrary intuition comes from different implicit assumptions. The"
+      }
+    ],
+    "61": [
+      {
+        "md_line": 1070,
+        "book_page": 35,
+        "pdf_page": 61,
+        "context": "Welinearize the model with an interest rate target,"
+      },
+      {
+        "md_line": 1084,
+        "book_page": 35,
+        "pdf_page": 61,
+        "context": "The connection to standard models is clearer by"
+      },
+      {
+        "md_line": 1088,
+        "book_page": 35,
+        "pdf_page": 61,
+        "context": "Whenwethinkof variables as deviations from steady-state, we drop"
+      }
+    ],
+    "62": [
+      {
+        "md_line": 1092,
+        "book_page": 36,
+        "pdf_page": 62,
+        "context": "and denoting the surplus scaled by steady-state debt"
+      },
+      {
+        "md_line": 1096,
+        "book_page": 36,
+        "pdf_page": 62,
+        "context": "we can write (2.13) at time t +"
+      },
+      {
+        "md_line": 1102,
+        "book_page": 36,
+        "pdf_page": 62,
+        "context": "Debt Bt now follows from the interest rate"
+      },
+      {
+        "md_line": 1108,
+        "book_page": 36,
+        "pdf_page": 62,
+        "context": "The combination (2.16) and (2.17),"
+      }
+    ],
+    "63": [
+      {
+        "md_line": 1114,
+        "book_page": 37,
+        "pdf_page": 63,
+        "context": "Using"
+      },
+      {
+        "md_line": 1118,
+        "book_page": 37,
+        "pdf_page": 63,
+        "context": "then, the full solution of the model-the path"
+      }
+    ],
+    "65": [
+      {
+        "md_line": 1154,
+        "book_page": 39,
+        "pdf_page": 65,
+        "context": "The same idea works in our linearized intertemporal"
+      }
+    ],
+    "66": [
+      {
+        "md_line": 1174,
+        "book_page": 40,
+        "pdf_page": 66,
+        "context": "I add a Taylor-type rule"
+      },
+      {
+        "md_line": 1178,
+        "book_page": 40,
+        "pdf_page": 66,
+        "context": "to find the equilibrium inflation process"
+      },
+      {
+        "md_line": 1184,
+        "book_page": 40,
+        "pdf_page": 66,
+        "context": "The standard analysis of monetary policy specifies a"
+      },
+      {
+        "md_line": 1186,
+        "book_page": 40,
+        "pdf_page": 66,
+        "context": ""
+      },
+      {
+        "md_line": 1188,
+        "book_page": 40,
+        "pdf_page": 66,
+        "context": ""
+      }
+    ],
+    "67": [
+      {
+        "md_line": 1190,
+        "book_page": 41,
+        "pdf_page": 67,
+        "context": "The variable ut is a serially correlated monetary"
+      },
+      {
+        "md_line": 1194,
+        "book_page": 41,
+        "pdf_page": 67,
+        "context": "The variable ut is a serially correlated monetary"
+      },
+      {
+        "md_line": 1202,
+        "book_page": 41,
+        "pdf_page": 67,
+        "context": "Eliminating the interest rate i t , the"
+      }
+    ],
+    "68": [
+      {
+        "md_line": 1210,
+        "book_page": 42,
+        "pdf_page": 68,
+        "context": "and thus"
+      }
+    ],
+    "69": [
+      {
+        "md_line": 1236,
+        "book_page": 43,
+        "pdf_page": 69,
+        "context": "Togainapicture of fiscal policy operations in this intertemporal"
+      },
+      {
+        "md_line": 1240,
+        "book_page": 43,
+        "pdf_page": 69,
+        "context": "and take innovations,"
+      }
+    ],
+    "74": [
+      {
+        "md_line": 1334,
+        "book_page": 48,
+        "pdf_page": 74,
+        "context": "The central bank sets the interest rate, by"
+      }
+    ],
+    "75": [
+      {
+        "md_line": 1358,
+        "book_page": 49,
+        "pdf_page": 75,
+        "context": "There are two ways to think of fiscal"
+      },
+      {
+        "md_line": 1362,
+        "book_page": 49,
+        "pdf_page": 75,
+        "context": "describes how lower surpluses can create immediate unexpected"
+      }
+    ]
+  }
+}

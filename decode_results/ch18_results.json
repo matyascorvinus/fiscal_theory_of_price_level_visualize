@@ -1,0 +1,4 @@
+{
+  "10554": "$$c_t \\approx k_t + \\frac{r\\beta}{1 - \\beta(1)} y_t \\approx k_t + \\frac{r}{1 + r - \\rho} y_t$$",
+  "10608": "$$i_t = i_t^* + \\phi(\\pi_t - \\pi_t^*)$$"
+}

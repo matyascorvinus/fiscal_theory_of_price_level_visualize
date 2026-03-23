@@ -1,0 +1,136 @@
+{
+  "chapter": 20,
+  "title": "The Zero Bound",
+  "total_formulas": 18,
+  "pages_needed": [
+    487,
+    488,
+    489,
+    490,
+    494,
+    495
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "487": [
+      {
+        "md_line": 9689,
+        "book_page": 461,
+        "pdf_page": 487,
+        "context": "One could use the future selection scheme to"
+      },
+      {
+        "md_line": 9691,
+        "book_page": 461,
+        "pdf_page": 487,
+        "context": "I call ur , t a 'natural rate'"
+      }
+    ],
+    "488": [
+      {
+        "md_line": 9695,
+        "book_page": 462,
+        "pdf_page": 488,
+        "context": "I call ur , t a 'natural rate'"
+      },
+      {
+        "md_line": 9701,
+        "book_page": 462,
+        "pdf_page": 488,
+        "context": "Eliminating xt , we reduce the model to"
+      },
+      {
+        "md_line": 9705,
+        "book_page": 462,
+        "pdf_page": 488,
+        "context": "or, more clearly, and"
+      },
+      {
+        "md_line": 9709,
+        "book_page": 462,
+        "pdf_page": 488,
+        "context": "With ur , t = 0, there is"
+      },
+      {
+        "md_line": 9711,
+        "book_page": 462,
+        "pdf_page": 488,
+        "context": "figure 20.3. Selection by Future Policy Rules. The"
+      }
+    ],
+    "489": [
+      {
+        "md_line": 9737,
+        "book_page": 463,
+        "pdf_page": 489,
+        "context": "To display this behavior and other features of"
+      },
+      {
+        "md_line": 9739,
+        "book_page": 463,
+        "pdf_page": 489,
+        "context": "Here, ur , t is the natural rate,"
+      }
+    ],
+    "490": [
+      {
+        "md_line": 9745,
+        "book_page": 464,
+        "pdf_page": 490,
+        "context": "Suppose again that starting at t = 0,"
+      },
+      {
+        "md_line": 9751,
+        "book_page": 464,
+        "pdf_page": 490,
+        "context": "We solve the model as in Online Appendix"
+      },
+      {
+        "md_line": 9755,
+        "book_page": 464,
+        "pdf_page": 490,
+        "context": "where and"
+      },
+      {
+        "md_line": 9757,
+        "book_page": 464,
+        "pdf_page": 490,
+        "context": "From (17.2), then, the output gap follows"
+      },
+      {
+        "md_line": 9761,
+        "book_page": 464,
+        "pdf_page": 490,
+        "context": "From (17.2), then, the output gap follows"
+      }
+    ],
+    "494": [
+      {
+        "md_line": 9841,
+        "book_page": 468,
+        "pdf_page": 494,
+        "context": "Toseehowthesepredictionsemerge, Iaddadisturbance gt in the Phillips curve (20.6),"
+      },
+      {
+        "md_line": 9847,
+        "book_page": 468,
+        "pdf_page": 494,
+        "context": "Solving the IS equation (20.5) forward, we have"
+      }
+    ],
+    "495": [
+      {
+        "md_line": 9881,
+        "book_page": 469,
+        "pdf_page": 495,
+        "context": "Gabaix (2020) is an excellent and concrete example."
+      },
+      {
+        "md_line": 9883,
+        "book_page": 469,
+        "pdf_page": 495,
+        "context": "where M and M f are less than"
+      }
+    ]
+  }
+}

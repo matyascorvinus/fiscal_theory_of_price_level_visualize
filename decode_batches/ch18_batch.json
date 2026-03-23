@@ -1,0 +1,43 @@
+{
+  "chapter": 18,
+  "title": "History and Implications",
+  "total_formulas": 4,
+  "pages_needed": [
+    444,
+    445,
+    446
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "444": [
+      {
+        "md_line": 8795,
+        "book_page": 418,
+        "pdf_page": 444,
+        "context": "Why did it take so long to figure"
+      }
+    ],
+    "445": [
+      {
+        "md_line": 8823,
+        "book_page": 419,
+        "pdf_page": 445,
+        "context": "Active policy itself was part of this discovery"
+      }
+    ],
+    "446": [
+      {
+        "md_line": 8827,
+        "book_page": 420,
+        "pdf_page": 446,
+        "context": "Empirical rules, designed to be even more realistic,"
+      },
+      {
+        "md_line": 8837,
+        "book_page": 420,
+        "pdf_page": 446,
+        "context": "Astheseissuesaremuchclearerinthefrictionlessmodel, otherwisehidingintheeigenvalues of big matrices, they are equally"
+      }
+    ]
+  }
+}

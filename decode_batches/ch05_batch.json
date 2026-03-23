@@ -1,0 +1,1447 @@
+{
+  "chapter": 5,
+  "title": "Fiscal Theory in Sticky Price Models",
+  "total_formulas": 213,
+  "pages_needed": [
+    142,
+    143,
+    144,
+    145,
+    146,
+    147,
+    148,
+    151,
+    152,
+    153,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    180,
+    181,
+    182,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    204,
+    207
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "142": [
+      {
+        "md_line": 2864,
+        "book_page": 116,
+        "pdf_page": 142,
+        "context": "Wemeet the standard new-Keynesian sticky price model"
+      },
+      {
+        "md_line": 2868,
+        "book_page": 116,
+        "pdf_page": 142,
+        "context": "The standard new-Keynesian sticky price model is"
+      },
+      {
+        "md_line": 2870,
+        "book_page": 116,
+        "pdf_page": 142,
+        "context": "These two equations generalize the simple model i"
+      },
+      {
+        "md_line": 2876,
+        "book_page": 116,
+        "pdf_page": 142,
+        "context": "To derive (5.1), start from consumer first-order conditions,"
+      },
+      {
+        "md_line": 2880,
+        "book_page": 116,
+        "pdf_page": 142,
+        "context": "Linearize and approximate to"
+      }
+    ],
+    "143": [
+      {
+        "md_line": 2890,
+        "book_page": 117,
+        "pdf_page": 143,
+        "context": "Wecan integrate the equations separately to express some"
+      },
+      {
+        "md_line": 2892,
+        "book_page": 117,
+        "pdf_page": 143,
+        "context": "Output is low when current and expected future"
+      }
+    ],
+    "144": [
+      {
+        "md_line": 2906,
+        "book_page": 118,
+        "pdf_page": 144,
+        "context": "We can eliminate output xt , from (5.1)-(5.2),"
+      },
+      {
+        "md_line": 2910,
+        "book_page": 118,
+        "pdf_page": 144,
+        "context": "(Algebra in Section A1.5 of the Online Appendix.)"
+      },
+      {
+        "md_line": 2916,
+        "book_page": 118,
+        "pdf_page": 144,
+        "context": "Taking innovations of (5.5), we now have"
+      },
+      {
+        "md_line": 2920,
+        "book_page": 118,
+        "pdf_page": 144,
+        "context": "Wehave"
+      }
+    ],
+    "145": [
+      {
+        "md_line": 2926,
+        "book_page": 119,
+        "pdf_page": 145,
+        "context": "Recognize in (5.5) a generalization of the simple"
+      },
+      {
+        "md_line": 2930,
+        "book_page": 119,
+        "pdf_page": 145,
+        "context": "deriving from its flexible-price 'IS' equation,"
+      },
+      {
+        "md_line": 2938,
+        "book_page": 119,
+        "pdf_page": 145,
+        "context": "We have multiple equilibria and an expectational shock"
+      },
+      {
+        "md_line": 2940,
+        "book_page": 119,
+        "pdf_page": 145,
+        "context": ""
+      },
+      {
+        "md_line": 2942,
+        "book_page": 119,
+        "pdf_page": 145,
+        "context": "I plotted responses to monetary and fiscal shocks."
+      }
+    ],
+    "146": [
+      {
+        "md_line": 2950,
+        "book_page": 120,
+        "pdf_page": 146,
+        "context": "To compute the simplest example, start with short-term"
+      },
+      {
+        "md_line": 2958,
+        "book_page": 120,
+        "pdf_page": 146,
+        "context": "Output now varies as well. We can find"
+      },
+      {
+        "md_line": 2968,
+        "book_page": 120,
+        "pdf_page": 146,
+        "context": "To specify and compute solutions to this model,"
+      }
+    ],
+    "147": [
+      {
+        "md_line": 2970,
+        "book_page": 121,
+        "pdf_page": 147,
+        "context": ""
+      },
+      {
+        "md_line": 2972,
+        "book_page": 121,
+        "pdf_page": 147,
+        "context": "We write this set of equations in matrix"
+      }
+    ],
+    "148": [
+      {
+        "md_line": 3004,
+        "book_page": 122,
+        "pdf_page": 148,
+        "context": "Output does not return exactly to zero, as"
+      },
+      {
+        "md_line": 3012,
+        "book_page": 122,
+        "pdf_page": 148,
+        "context": "Now there is no long-run output-inflation tradeoff, and"
+      }
+    ],
+    "151": [
+      {
+        "md_line": 3066,
+        "book_page": 125,
+        "pdf_page": 151,
+        "context": "I introduce long-term debt into the discrete time,"
+      },
+      {
+        "md_line": 3074,
+        "book_page": 125,
+        "pdf_page": 151,
+        "context": "Themodelconsists of the usual IS and Phillips curves,"
+      },
+      {
+        "md_line": 3076,
+        "book_page": 125,
+        "pdf_page": 151,
+        "context": ""
+      }
+    ],
+    "152": [
+      {
+        "md_line": 3078,
+        "book_page": 126,
+        "pdf_page": 152,
+        "context": ""
+      },
+      {
+        "md_line": 3080,
+        "book_page": 126,
+        "pdf_page": 152,
+        "context": ""
+      },
+      {
+        "md_line": 3082,
+        "book_page": 126,
+        "pdf_page": 152,
+        "context": "Just adding (5.19) with r n t +"
+      },
+      {
+        "md_line": 3094,
+        "book_page": 126,
+        "pdf_page": 152,
+        "context": "Again, we solve all the flow relations together"
+      }
+    ],
+    "153": [
+      {
+        "md_line": 3108,
+        "book_page": 127,
+        "pdf_page": 153,
+        "context": "The lower line marked ' \u03c0 , \u03ba"
+      }
+    ],
+    "157": [
+      {
+        "md_line": 3202,
+        "book_page": 131,
+        "pdf_page": 157,
+        "context": "I introduce a simple parametric surplus process that"
+      }
+    ],
+    "158": [
+      {
+        "md_line": 3210,
+        "book_page": 132,
+        "pdf_page": 158,
+        "context": "The natural way to induce an s-shaped moving"
+      },
+      {
+        "md_line": 3212,
+        "book_page": 132,
+        "pdf_page": 158,
+        "context": ""
+      },
+      {
+        "md_line": 3214,
+        "book_page": 132,
+        "pdf_page": 158,
+        "context": "A positive shock \u03b5 s , t +"
+      },
+      {
+        "md_line": 3220,
+        "book_page": 132,
+        "pdf_page": 158,
+        "context": "To see this behavior explicitly, we can find"
+      },
+      {
+        "md_line": 3222,
+        "book_page": 132,
+        "pdf_page": 158,
+        "context": ""
+      },
+      {
+        "md_line": 3224,
+        "book_page": 132,
+        "pdf_page": 158,
+        "context": "(I specify \u03b1 &gt;( 1 -\u03c1) .) Substituting"
+      },
+      {
+        "md_line": 3228,
+        "book_page": 132,
+        "pdf_page": 158,
+        "context": "(I specify \u03b1 &gt;( 1 -\u03c1) .) Substituting"
+      }
+    ],
+    "159": [
+      {
+        "md_line": 3232,
+        "book_page": 133,
+        "pdf_page": 159,
+        "context": "This representation is convenient for some intuition below."
+      },
+      {
+        "md_line": 3236,
+        "book_page": 133,
+        "pdf_page": 159,
+        "context": "where, reflecting (5.24), or, with i t ="
+      },
+      {
+        "md_line": 3242,
+        "book_page": 133,
+        "pdf_page": 159,
+        "context": "This initially intimidating surplus process is actually pretty"
+      },
+      {
+        "md_line": 3246,
+        "book_page": 133,
+        "pdf_page": 159,
+        "context": "In (5.25) and (5.26) we have quickly"
+      },
+      {
+        "md_line": 3252,
+        "book_page": 133,
+        "pdf_page": 159,
+        "context": "The first term in (5.25) shows more clearly"
+      }
+    ],
+    "160": [
+      {
+        "md_line": 3260,
+        "book_page": 134,
+        "pdf_page": 160,
+        "context": "Now, what happens to debt? Debt follows the"
+      },
+      {
+        "md_line": 3262,
+        "book_page": 134,
+        "pdf_page": 160,
+        "context": "figure 5.5. Response of the Simple Example Surplus"
+      },
+      {
+        "md_line": 3270,
+        "book_page": 134,
+        "pdf_page": 160,
+        "context": "Comparing this identity with the latent variable definition"
+      }
+    ],
+    "161": [
+      {
+        "md_line": 3274,
+        "book_page": 135,
+        "pdf_page": 161,
+        "context": "andtheoutcomeforunexpectedinflation(5.27)-(5.28) /Delta1 Et + 1 \u03c0 t +"
+      },
+      {
+        "md_line": 3286,
+        "book_page": 135,
+        "pdf_page": 161,
+        "context": "The solid lines plot the case \u03b2 s"
+      },
+      {
+        "md_line": 3294,
+        "book_page": 135,
+        "pdf_page": 161,
+        "context": "The v \u2217 latent variable allows a deeper"
+      }
+    ],
+    "162": [
+      {
+        "md_line": 3296,
+        "book_page": 136,
+        "pdf_page": 162,
+        "context": ""
+      },
+      {
+        "md_line": 3298,
+        "book_page": 136,
+        "pdf_page": 162,
+        "context": ""
+      },
+      {
+        "md_line": 3300,
+        "book_page": 136,
+        "pdf_page": 162,
+        "context": ""
+      },
+      {
+        "md_line": 3302,
+        "book_page": 136,
+        "pdf_page": 162,
+        "context": ""
+      },
+      {
+        "md_line": 3304,
+        "book_page": 136,
+        "pdf_page": 162,
+        "context": "Equation (5.29) repeats the flexible price model with"
+      },
+      {
+        "md_line": 3310,
+        "book_page": 136,
+        "pdf_page": 162,
+        "context": "As a first step toward solving the model,"
+      },
+      {
+        "md_line": 3316,
+        "book_page": 136,
+        "pdf_page": 162,
+        "context": "(The variable v \u2217 t does not explode"
+      }
+    ],
+    "163": [
+      {
+        "md_line": 3322,
+        "book_page": 137,
+        "pdf_page": 163,
+        "context": "Now, you may ask, why do I go"
+      },
+      {
+        "md_line": 3324,
+        "book_page": 137,
+        "pdf_page": 163,
+        "context": ""
+      },
+      {
+        "md_line": 3326,
+        "book_page": 137,
+        "pdf_page": 163,
+        "context": "A deficit, negative \u02dc s t + 1,"
+      },
+      {
+        "md_line": 3332,
+        "book_page": 137,
+        "pdf_page": 163,
+        "context": "Thetrouble with this idea is that fiscal policy"
+      }
+    ],
+    "164": [
+      {
+        "md_line": 3346,
+        "book_page": 138,
+        "pdf_page": 164,
+        "context": "vt = v \u2217 t in equilibrium, we"
+      },
+      {
+        "md_line": 3356,
+        "book_page": 138,
+        "pdf_page": 164,
+        "context": "The star variables disappear in equilibrium, and the"
+      },
+      {
+        "md_line": 3358,
+        "book_page": 138,
+        "pdf_page": 164,
+        "context": "We can then find the surplus and value"
+      }
+    ],
+    "165": [
+      {
+        "md_line": 3362,
+        "book_page": 139,
+        "pdf_page": 165,
+        "context": "We can then find the surplus and value"
+      },
+      {
+        "md_line": 3366,
+        "book_page": 139,
+        "pdf_page": 165,
+        "context": "Equations (5.39)-(5.41) are the system we see, estimate,"
+      },
+      {
+        "md_line": 3380,
+        "book_page": 139,
+        "pdf_page": 165,
+        "context": "The active versus passive policy, \u03b1 versus \u03b3"
+      }
+    ],
+    "166": [
+      {
+        "md_line": 3384,
+        "book_page": 140,
+        "pdf_page": 166,
+        "context": "Integrating forwards, and assuming perfect foresight for simplicity,"
+      },
+      {
+        "md_line": 3388,
+        "book_page": 140,
+        "pdf_page": 166,
+        "context": "The present value formula results when the transversality"
+      },
+      {
+        "md_line": 3392,
+        "book_page": 140,
+        "pdf_page": 166,
+        "context": "holds. Equivalently, turning (5.44) around,"
+      },
+      {
+        "md_line": 3400,
+        "book_page": 140,
+        "pdf_page": 166,
+        "context": "One,butnottheonlywaytogeneratesuchapolicyisfortheprimarysurplustorespond to the value of debt,"
+      }
+    ],
+    "167": [
+      {
+        "md_line": 3408,
+        "book_page": 141,
+        "pdf_page": 167,
+        "context": "To see these results, substitute (5.45) into the"
+      },
+      {
+        "md_line": 3410,
+        "book_page": 141,
+        "pdf_page": 167,
+        "context": "Then, so long as \u03b3 &gt; 0 and"
+      },
+      {
+        "md_line": 3418,
+        "book_page": 141,
+        "pdf_page": 167,
+        "context": "With nominal debt, the flow condition is"
+      },
+      {
+        "md_line": 3420,
+        "book_page": 141,
+        "pdf_page": 167,
+        "context": "The present value formula results with the transversality"
+      },
+      {
+        "md_line": 3424,
+        "book_page": 141,
+        "pdf_page": 167,
+        "context": "The present value formula results with the transversality"
+      }
+    ],
+    "168": [
+      {
+        "md_line": 3432,
+        "book_page": 142,
+        "pdf_page": 168,
+        "context": "Equivalently, writing (5.46) as"
+      },
+      {
+        "md_line": 3436,
+        "book_page": 142,
+        "pdf_page": 168,
+        "context": "we see that for a given surplus process"
+      },
+      {
+        "md_line": 3442,
+        "book_page": 142,
+        "pdf_page": 168,
+        "context": "Passive policy results if the stream of surpluses"
+      },
+      {
+        "md_line": 3444,
+        "book_page": 142,
+        "pdf_page": 168,
+        "context": "then we have"
+      }
+    ],
+    "169": [
+      {
+        "md_line": 3450,
+        "book_page": 143,
+        "pdf_page": 169,
+        "context": "Again integrating forward,"
+      },
+      {
+        "md_line": 3458,
+        "book_page": 143,
+        "pdf_page": 169,
+        "context": "But active fiscal policy can respond to debt."
+      },
+      {
+        "md_line": 3460,
+        "book_page": 143,
+        "pdf_page": 169,
+        "context": ""
+      },
+      {
+        "md_line": 3462,
+        "book_page": 143,
+        "pdf_page": 169,
+        "context": "while the flow equation remains"
+      },
+      {
+        "md_line": 3466,
+        "book_page": 143,
+        "pdf_page": 169,
+        "context": "while the flow equation remains"
+      }
+    ],
+    "170": [
+      {
+        "md_line": 3470,
+        "book_page": 144,
+        "pdf_page": 170,
+        "context": "If \u03b1 &gt; 0 the latent variable V"
+      },
+      {
+        "md_line": 3472,
+        "book_page": 144,
+        "pdf_page": 170,
+        "context": ""
+      },
+      {
+        "md_line": 3474,
+        "book_page": 144,
+        "pdf_page": 170,
+        "context": "Integrating (5.49) forward, then V \u2217 t is"
+      },
+      {
+        "md_line": 3478,
+        "book_page": 144,
+        "pdf_page": 170,
+        "context": "Integrating (5.49) forward, then V \u2217 t is"
+      },
+      {
+        "md_line": 3482,
+        "book_page": 144,
+        "pdf_page": 170,
+        "context": "Differencing (5.49) and (5.50),"
+      },
+      {
+        "md_line": 3486,
+        "book_page": 144,
+        "pdf_page": 170,
+        "context": "then the real value of debt Bt /"
+      }
+    ],
+    "173": [
+      {
+        "md_line": 3538,
+        "book_page": 147,
+        "pdf_page": 173,
+        "context": "I add monetary and fiscal policy rules to"
+      },
+      {
+        "md_line": 3548,
+        "book_page": 147,
+        "pdf_page": 173,
+        "context": "Themodel,fromCochrane(2021b),addsfiscalandmonetarypolicyrulestothesticky price model with long-term debt and fiscal"
+      },
+      {
+        "md_line": 3550,
+        "book_page": 147,
+        "pdf_page": 173,
+        "context": ""
+      },
+      {
+        "md_line": 3552,
+        "book_page": 147,
+        "pdf_page": 173,
+        "context": ""
+      },
+      {
+        "md_line": 3554,
+        "book_page": 147,
+        "pdf_page": 173,
+        "context": ""
+      },
+      {
+        "md_line": 3556,
+        "book_page": 147,
+        "pdf_page": 173,
+        "context": ""
+      }
+    ],
+    "174": [
+      {
+        "md_line": 3558,
+        "book_page": 148,
+        "pdf_page": 174,
+        "context": ""
+      },
+      {
+        "md_line": 3560,
+        "book_page": 148,
+        "pdf_page": 174,
+        "context": ""
+      },
+      {
+        "md_line": 3562,
+        "book_page": 148,
+        "pdf_page": 174,
+        "context": ""
+      },
+      {
+        "md_line": 3564,
+        "book_page": 148,
+        "pdf_page": 174,
+        "context": ""
+      },
+      {
+        "md_line": 3566,
+        "book_page": 148,
+        "pdf_page": 174,
+        "context": ""
+      },
+      {
+        "md_line": 3568,
+        "book_page": 148,
+        "pdf_page": 174,
+        "context": ""
+      },
+      {
+        "md_line": 3570,
+        "book_page": 148,
+        "pdf_page": 174,
+        "context": "The monetary policy rule (5.53) is conventional and"
+      }
+    ],
+    "175": [
+      {
+        "md_line": 3584,
+        "book_page": 149,
+        "pdf_page": 175,
+        "context": "Differencing (5.55) and (5.56), we obtain again"
+      },
+      {
+        "md_line": 3592,
+        "book_page": 149,
+        "pdf_page": 175,
+        "context": "While we can feed the computer the entire"
+      },
+      {
+        "md_line": 3594,
+        "book_page": 149,
+        "pdf_page": 175,
+        "context": ""
+      },
+      {
+        "md_line": 3596,
+        "book_page": 149,
+        "pdf_page": 175,
+        "context": ""
+      },
+      {
+        "md_line": 3598,
+        "book_page": 149,
+        "pdf_page": 175,
+        "context": ""
+      },
+      {
+        "md_line": 3600,
+        "book_page": 149,
+        "pdf_page": 175,
+        "context": ""
+      }
+    ],
+    "176": [
+      {
+        "md_line": 3602,
+        "book_page": 150,
+        "pdf_page": 176,
+        "context": ""
+      },
+      {
+        "md_line": 3604,
+        "book_page": 150,
+        "pdf_page": 176,
+        "context": ""
+      },
+      {
+        "md_line": 3606,
+        "book_page": 150,
+        "pdf_page": 176,
+        "context": ""
+      },
+      {
+        "md_line": 3608,
+        "book_page": 150,
+        "pdf_page": 176,
+        "context": ""
+      },
+      {
+        "md_line": 3610,
+        "book_page": 150,
+        "pdf_page": 176,
+        "context": "The group (5.64)-(5.68) can be solved for inflation,"
+      }
+    ],
+    "177": [
+      {
+        "md_line": 3624,
+        "book_page": 151,
+        "pdf_page": 177,
+        "context": "In Section 5.4, we saw how we want"
+      },
+      {
+        "md_line": 3630,
+        "book_page": 151,
+        "pdf_page": 177,
+        "context": "and also simplify to \u03b8 sx = 0,"
+      },
+      {
+        "md_line": 3634,
+        "book_page": 151,
+        "pdf_page": 177,
+        "context": "Equation (5.74) then implies"
+      },
+      {
+        "md_line": 3636,
+        "book_page": 151,
+        "pdf_page": 177,
+        "context": "and thus"
+      }
+    ],
+    "178": [
+      {
+        "md_line": 3654,
+        "book_page": 152,
+        "pdf_page": 178,
+        "context": "Figure 5.6 presents the responses of the variables"
+      }
+    ],
+    "180": [
+      {
+        "md_line": 3701,
+        "book_page": 154,
+        "pdf_page": 180,
+        "context": "Next, add fiscal and monetary policy reaction functions."
+      },
+      {
+        "md_line": 3707,
+        "book_page": 154,
+        "pdf_page": 180,
+        "context": ""
+      },
+      {
+        "md_line": 3709,
+        "book_page": 154,
+        "pdf_page": 180,
+        "context": ""
+      }
+    ],
+    "181": [
+      {
+        "md_line": 3711,
+        "book_page": 155,
+        "pdf_page": 181,
+        "context": ""
+      },
+      {
+        "md_line": 3713,
+        "book_page": 155,
+        "pdf_page": 181,
+        "context": "Figure 5.7 plots responses that include these policy"
+      }
+    ],
+    "182": [
+      {
+        "md_line": 3749,
+        "book_page": 156,
+        "pdf_page": 182,
+        "context": "So, we want to pick \u03b2 i in"
+      }
+    ],
+    "185": [
+      {
+        "md_line": 3815,
+        "book_page": 159,
+        "pdf_page": 185,
+        "context": "For a simple example, revert to one-period debt"
+      },
+      {
+        "md_line": 3817,
+        "book_page": 159,
+        "pdf_page": 185,
+        "context": ""
+      }
+    ],
+    "186": [
+      {
+        "md_line": 3819,
+        "book_page": 160,
+        "pdf_page": 186,
+        "context": ""
+      },
+      {
+        "md_line": 3821,
+        "book_page": 160,
+        "pdf_page": 186,
+        "context": ""
+      },
+      {
+        "md_line": 3823,
+        "book_page": 160,
+        "pdf_page": 186,
+        "context": ""
+      },
+      {
+        "md_line": 3825,
+        "book_page": 160,
+        "pdf_page": 186,
+        "context": ""
+      },
+      {
+        "md_line": 3827,
+        "book_page": 160,
+        "pdf_page": 186,
+        "context": "Starting in (5.82) I write a two-component model"
+      },
+      {
+        "md_line": 3835,
+        "book_page": 160,
+        "pdf_page": 186,
+        "context": "The moving average representation for this surplus process"
+      }
+    ],
+    "187": [
+      {
+        "md_line": 3841,
+        "book_page": 161,
+        "pdf_page": 187,
+        "context": "The state variable v \u2217 follows"
+      },
+      {
+        "md_line": 3843,
+        "book_page": 161,
+        "pdf_page": 187,
+        "context": "while the value of debt follows"
+      },
+      {
+        "md_line": 3847,
+        "book_page": 161,
+        "pdf_page": 187,
+        "context": "while the value of debt follows"
+      },
+      {
+        "md_line": 3849,
+        "book_page": 161,
+        "pdf_page": 187,
+        "context": "The state variable is not equal to the"
+      },
+      {
+        "md_line": 3859,
+        "book_page": 161,
+        "pdf_page": 187,
+        "context": "Other aspects of the surplus process may be"
+      }
+    ],
+    "188": [
+      {
+        "md_line": 3871,
+        "book_page": 162,
+        "pdf_page": 188,
+        "context": "I introduce the simple sticky price model in"
+      },
+      {
+        "md_line": 3881,
+        "book_page": 162,
+        "pdf_page": 188,
+        "context": "I start with a continuous time equivalent of"
+      },
+      {
+        "md_line": 3883,
+        "book_page": 162,
+        "pdf_page": 188,
+        "context": ""
+      }
+    ],
+    "189": [
+      {
+        "md_line": 3885,
+        "book_page": 163,
+        "pdf_page": 189,
+        "context": ""
+      },
+      {
+        "md_line": 3887,
+        "book_page": 163,
+        "pdf_page": 189,
+        "context": ""
+      },
+      {
+        "md_line": 3889,
+        "book_page": 163,
+        "pdf_page": 189,
+        "context": ""
+      },
+      {
+        "md_line": 3891,
+        "book_page": 163,
+        "pdf_page": 189,
+        "context": "These equations are linearized and all variables are"
+      },
+      {
+        "md_line": 3897,
+        "book_page": 163,
+        "pdf_page": 189,
+        "context": "Equations (5.85) and (5.86) are the continuous time"
+      },
+      {
+        "md_line": 3901,
+        "book_page": 163,
+        "pdf_page": 189,
+        "context": "This is the obvious analogue of the integrated"
+      }
+    ],
+    "190": [
+      {
+        "md_line": 3925,
+        "book_page": 164,
+        "pdf_page": 190,
+        "context": "( d \u03b4 0, d \u03b5 0) at"
+      },
+      {
+        "md_line": 3927,
+        "book_page": 164,
+        "pdf_page": 190,
+        "context": ""
+      }
+    ],
+    "191": [
+      {
+        "md_line": 3929,
+        "book_page": 165,
+        "pdf_page": 191,
+        "context": "The solutions to the pair (5.91)-(5.92) are"
+      },
+      {
+        "md_line": 3933,
+        "book_page": 165,
+        "pdf_page": 191,
+        "context": "The solutions to the pair (5.91)-(5.92) are"
+      },
+      {
+        "md_line": 3937,
+        "book_page": 165,
+        "pdf_page": 191,
+        "context": "where"
+      },
+      {
+        "md_line": 3943,
+        "book_page": 165,
+        "pdf_page": 191,
+        "context": "The solution to the debt evolution equation (5.93)"
+      },
+      {
+        "md_line": 3947,
+        "book_page": 165,
+        "pdf_page": 191,
+        "context": "This is our usual linearized present value formula."
+      }
+    ],
+    "192": [
+      {
+        "md_line": 3963,
+        "book_page": 166,
+        "pdf_page": 192,
+        "context": "To work out a simple example, start at"
+      },
+      {
+        "md_line": 3967,
+        "book_page": 166,
+        "pdf_page": 192,
+        "context": "The government debt valuation equation (5.95) then becomes"
+      },
+      {
+        "md_line": 3971,
+        "book_page": 166,
+        "pdf_page": 192,
+        "context": "With no price level jumps, v 0 is"
+      }
+    ],
+    "193": [
+      {
+        "md_line": 3975,
+        "book_page": 167,
+        "pdf_page": 193,
+        "context": "A fiscal shock, a decrease in surplus with"
+      },
+      {
+        "md_line": 3987,
+        "book_page": 167,
+        "pdf_page": 193,
+        "context": "One should worry about a model that has"
+      }
+    ],
+    "194": [
+      {
+        "md_line": 3997,
+        "book_page": 168,
+        "pdf_page": 194,
+        "context": "I add the s-shaped surplus process in continuous"
+      },
+      {
+        "md_line": 4003,
+        "book_page": 168,
+        "pdf_page": 194,
+        "context": "surplus then responds to a state variable v"
+      },
+      {
+        "md_line": 4005,
+        "book_page": 168,
+        "pdf_page": 194,
+        "context": ""
+      },
+      {
+        "md_line": 4007,
+        "book_page": 168,
+        "pdf_page": 194,
+        "context": "The state variable v \u2217 t is, in"
+      },
+      {
+        "md_line": 4011,
+        "book_page": 168,
+        "pdf_page": 194,
+        "context": "The state variable v \u2217 t is, in"
+      }
+    ],
+    "195": [
+      {
+        "md_line": 4015,
+        "book_page": 169,
+        "pdf_page": 195,
+        "context": "Solving (below), the implied surplus process is the"
+      },
+      {
+        "md_line": 4019,
+        "book_page": 169,
+        "pdf_page": 195,
+        "context": "or explicitly,"
+      },
+      {
+        "md_line": 4027,
+        "book_page": 169,
+        "pdf_page": 195,
+        "context": "Hansen-Sargent prediction formulas capture present values in continuous"
+      },
+      {
+        "md_line": 4029,
+        "book_page": 169,
+        "pdf_page": 195,
+        "context": "then"
+      },
+      {
+        "md_line": 4035,
+        "book_page": 169,
+        "pdf_page": 195,
+        "context": "The shock, loosely speaking Et + /Delta1 -Et"
+      }
+    ],
+    "196": [
+      {
+        "md_line": 4039,
+        "book_page": 170,
+        "pdf_page": 196,
+        "context": "which in this case is just L ("
+      },
+      {
+        "md_line": 4043,
+        "book_page": 170,
+        "pdf_page": 196,
+        "context": "L ( r ) is the continuous time"
+      },
+      {
+        "md_line": 4047,
+        "book_page": 170,
+        "pdf_page": 196,
+        "context": "To derive (5.101), as in discrete time, first"
+      },
+      {
+        "md_line": 4049,
+        "book_page": 170,
+        "pdf_page": 196,
+        "context": "where, loosely, Dxt \u2261 ( 1 / dt"
+      },
+      {
+        "md_line": 4055,
+        "book_page": 170,
+        "pdf_page": 196,
+        "context": "First eliminate \u02dc s t in (5.104),"
+      },
+      {
+        "md_line": 4057,
+        "book_page": 170,
+        "pdf_page": 196,
+        "context": "Then, substituting back in (5.102),"
+      }
+    ],
+    "197": [
+      {
+        "md_line": 4061,
+        "book_page": 171,
+        "pdf_page": 197,
+        "context": "Then, substituting back in (5.102),"
+      },
+      {
+        "md_line": 4063,
+        "book_page": 171,
+        "pdf_page": 197,
+        "context": "Decomposing the last expression by partial fractions,"
+      },
+      {
+        "md_line": 4067,
+        "book_page": 171,
+        "pdf_page": 197,
+        "context": "Decomposing the last expression by partial fractions,"
+      },
+      {
+        "md_line": 4079,
+        "book_page": 171,
+        "pdf_page": 197,
+        "context": "Next, I add long-term bonds and monetary and"
+      }
+    ],
+    "198": [
+      {
+        "md_line": 4081,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4083,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4085,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4087,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4089,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4091,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4093,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4095,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4097,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4099,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": ""
+      },
+      {
+        "md_line": 4101,
+        "book_page": 172,
+        "pdf_page": 198,
+        "context": "Again, the equations are linearized and all variables"
+      }
+    ],
+    "199": [
+      {
+        "md_line": 4109,
+        "book_page": 173,
+        "pdf_page": 199,
+        "context": "I use a geometric maturity structure as described"
+      },
+      {
+        "md_line": 4113,
+        "book_page": 173,
+        "pdf_page": 199,
+        "context": "I impose the expectations hypothesis so that Et"
+      },
+      {
+        "md_line": 4119,
+        "book_page": 173,
+        "pdf_page": 199,
+        "context": "Equation (5.106) derives from the linearized debt accumulation"
+      }
+    ],
+    "200": [
+      {
+        "md_line": 4125,
+        "book_page": 174,
+        "pdf_page": 200,
+        "context": "Equations (5.107) and (5.112) comprise a monetary policy"
+      },
+      {
+        "md_line": 4129,
+        "book_page": 174,
+        "pdf_page": 200,
+        "context": "This is equivalent to a rule with a"
+      },
+      {
+        "md_line": 4133,
+        "book_page": 174,
+        "pdf_page": 200,
+        "context": "I add a direct impact of the shock"
+      },
+      {
+        "md_line": 4137,
+        "book_page": 174,
+        "pdf_page": 200,
+        "context": "Apartial-adjustment dynamic formulation is important in continuous time."
+      },
+      {
+        "md_line": 4139,
+        "book_page": 174,
+        "pdf_page": 200,
+        "context": ""
+      },
+      {
+        "md_line": 4141,
+        "book_page": 174,
+        "pdf_page": 200,
+        "context": "together with i t = \u03c0 t ,"
+      }
+    ],
+    "201": [
+      {
+        "md_line": 4159,
+        "book_page": 175,
+        "pdf_page": 201,
+        "context": "As in discrete time, we can quickly difference"
+      },
+      {
+        "md_line": 4163,
+        "book_page": 175,
+        "pdf_page": 201,
+        "context": "Thetransversality condition ruling out debt explosions then implies"
+      }
+    ],
+    "202": [
+      {
+        "md_line": 4173,
+        "book_page": 176,
+        "pdf_page": 202,
+        "context": "I compute responses using the full model (5.85)-(5.90),"
+      },
+      {
+        "md_line": 4187,
+        "book_page": 176,
+        "pdf_page": 202,
+        "context": "Higher interest rates lower inflation, but by a"
+      }
+    ],
+    "204": [
+      {
+        "md_line": 4230,
+        "book_page": 178,
+        "pdf_page": 204,
+        "context": "To better understand the mechanisms, Table 5.2 presents"
+      }
+    ],
+    "207": [
+      {
+        "md_line": 4278,
+        "book_page": 181,
+        "pdf_page": 207,
+        "context": "Sims (2011) is a model of this form"
+      },
+      {
+        "md_line": 4280,
+        "book_page": 181,
+        "pdf_page": 207,
+        "context": ""
+      },
+      {
+        "md_line": 4282,
+        "book_page": 181,
+        "pdf_page": 207,
+        "context": ""
+      },
+      {
+        "md_line": 4284,
+        "book_page": 181,
+        "pdf_page": 207,
+        "context": ""
+      },
+      {
+        "md_line": 4286,
+        "book_page": 181,
+        "pdf_page": 207,
+        "context": ""
+      },
+      {
+        "md_line": 4288,
+        "book_page": 181,
+        "pdf_page": 207,
+        "context": ""
+      },
+      {
+        "md_line": 4290,
+        "book_page": 181,
+        "pdf_page": 207,
+        "context": ""
+      },
+      {
+        "md_line": 4292,
+        "book_page": 181,
+        "pdf_page": 207,
+        "context": "Equation (5.118) is a monetary policy rule. Sims"
+      }
+    ]
+  }
+}

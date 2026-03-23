@@ -1,0 +1,385 @@
+{
+  "chapter": 6,
+  "title": "Fiscal Constraints",
+  "total_formulas": 53,
+  "pages_needed": [
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    235
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "214": [
+      {
+        "md_line": 4420,
+        "book_page": 188,
+        "pdf_page": 214,
+        "context": "For a simple calculation, consider a flat income"
+      },
+      {
+        "md_line": 4426,
+        "book_page": 188,
+        "pdf_page": 214,
+        "context": "But write the present value of tax revenue"
+      },
+      {
+        "md_line": 4430,
+        "book_page": 188,
+        "pdf_page": 214,
+        "context": "Here g denotes the output growth rate. Now"
+      }
+    ],
+    "215": [
+      {
+        "md_line": 4450,
+        "book_page": 189,
+        "pdf_page": 215,
+        "context": "A natural force connects real interest rates to"
+      }
+    ],
+    "216": [
+      {
+        "md_line": 4456,
+        "book_page": 190,
+        "pdf_page": 216,
+        "context": "The simplest fiscal theory in steady-state with a"
+      }
+    ],
+    "217": [
+      {
+        "md_line": 4498,
+        "book_page": 191,
+        "pdf_page": 217,
+        "context": "Use the two-period model with a fiscal rule"
+      }
+    ],
+    "218": [
+      {
+        "md_line": 4500,
+        "book_page": 192,
+        "pdf_page": 218,
+        "context": ""
+      },
+      {
+        "md_line": 4502,
+        "book_page": 192,
+        "pdf_page": 218,
+        "context": ""
+      },
+      {
+        "md_line": 4504,
+        "book_page": 192,
+        "pdf_page": 218,
+        "context": "The central bank sets an interest rate target"
+      },
+      {
+        "md_line": 4512,
+        "book_page": 192,
+        "pdf_page": 218,
+        "context": "The two regimes of Section 2.5.1 now emerge"
+      },
+      {
+        "md_line": 4514,
+        "book_page": 192,
+        "pdf_page": 218,
+        "context": "Any s 0 flows immediately into inflation P"
+      },
+      {
+        "md_line": 4520,
+        "book_page": 192,
+        "pdf_page": 218,
+        "context": "The condition s 1 &lt; s max 1"
+      }
+    ],
+    "219": [
+      {
+        "md_line": 4534,
+        "book_page": 193,
+        "pdf_page": 219,
+        "context": "We have an apparent run or multiple equilibrium"
+      },
+      {
+        "md_line": 4540,
+        "book_page": 193,
+        "pdf_page": 219,
+        "context": "What if r &lt; g ? With a"
+      }
+    ],
+    "220": [
+      {
+        "md_line": 4554,
+        "book_page": 194,
+        "pdf_page": 220,
+        "context": "The debt-to-GDP ratio evolves as"
+      },
+      {
+        "md_line": 4562,
+        "book_page": 194,
+        "pdf_page": 220,
+        "context": "Indeterminacy, not infinity, is the potential problem for"
+      }
+    ],
+    "221": [
+      {
+        "md_line": 4568,
+        "book_page": 195,
+        "pdf_page": 221,
+        "context": "For these arguments to work, the r &lt;"
+      }
+    ],
+    "223": [
+      {
+        "md_line": 4624,
+        "book_page": 197,
+        "pdf_page": 223,
+        "context": "Thebasic representative agent, perfect foresight growth model does"
+      },
+      {
+        "md_line": 4630,
+        "book_page": 197,
+        "pdf_page": 223,
+        "context": "Onecandeliver r &lt; g with small \u03b4 ,"
+      }
+    ],
+    "224": [
+      {
+        "md_line": 4636,
+        "book_page": 198,
+        "pdf_page": 224,
+        "context": "Population growth n allows r &lt; g moreeasily."
+      }
+    ],
+    "225": [
+      {
+        "md_line": 4660,
+        "book_page": 199,
+        "pdf_page": 225,
+        "context": "To see how these statements work, suppose the"
+      },
+      {
+        "md_line": 4664,
+        "book_page": 199,
+        "pdf_page": 225,
+        "context": "Differentiating, steady-state (constant i ) money growth equals"
+      },
+      {
+        "md_line": 4668,
+        "book_page": 199,
+        "pdf_page": 225,
+        "context": "Deficits financed by printing money are"
+      },
+      {
+        "md_line": 4672,
+        "book_page": 199,
+        "pdf_page": 225,
+        "context": "There is a steady-state with constant money-to-GDP ratio,"
+      },
+      {
+        "md_line": 4678,
+        "book_page": 199,
+        "pdf_page": 225,
+        "context": "Now,howdowethinkofthismoney-financedgovernmentanditspricelevelintermsof present values? Recall (3.54), the present value"
+      }
+    ],
+    "226": [
+      {
+        "md_line": 4684,
+        "book_page": 200,
+        "pdf_page": 226,
+        "context": "In (6.9) we see also that in the"
+      },
+      {
+        "md_line": 4694,
+        "book_page": 200,
+        "pdf_page": 226,
+        "context": "Now, what happens if we try to discount"
+      },
+      {
+        "md_line": 4696,
+        "book_page": 200,
+        "pdf_page": 226,
+        "context": "From (6.11), and with r f &gt; g"
+      },
+      {
+        "md_line": 4700,
+        "book_page": 200,
+        "pdf_page": 226,
+        "context": "From (6.11), and with r f &gt; g"
+      }
+    ],
+    "227": [
+      {
+        "md_line": 4706,
+        "book_page": 201,
+        "pdf_page": 227,
+        "context": "Nowcompare (6.12) with (6.9), including a terminal condition"
+      },
+      {
+        "md_line": 4714,
+        "book_page": 201,
+        "pdf_page": 227,
+        "context": "1. To get to (6.10), differentiate"
+      },
+      {
+        "md_line": 4716,
+        "book_page": 201,
+        "pdf_page": 227,
+        "context": "or equivalently"
+      }
+    ],
+    "228": [
+      {
+        "md_line": 4726,
+        "book_page": 202,
+        "pdf_page": 228,
+        "context": "The central difference between the two expressions is"
+      },
+      {
+        "md_line": 4730,
+        "book_page": 202,
+        "pdf_page": 228,
+        "context": "The terminal condition in (6.9) converges because the"
+      },
+      {
+        "md_line": 4744,
+        "book_page": 202,
+        "pdf_page": 228,
+        "context": "This example illustrates a more general theoretical subtlety."
+      }
+    ],
+    "229": [
+      {
+        "md_line": 4750,
+        "book_page": 203,
+        "pdf_page": 229,
+        "context": "discount factor, is finite and well behaved, that"
+      },
+      {
+        "md_line": 4754,
+        "book_page": 203,
+        "pdf_page": 229,
+        "context": "converge, yet if we attempt to discount using"
+      }
+    ],
+    "230": [
+      {
+        "md_line": 4772,
+        "book_page": 204,
+        "pdf_page": 230,
+        "context": "Wecanseethe issue in a simple model. Write the"
+      },
+      {
+        "md_line": 4776,
+        "book_page": 204,
+        "pdf_page": 230,
+        "context": "It is tempting but incorrect to move the"
+      },
+      {
+        "md_line": 4782,
+        "book_page": 204,
+        "pdf_page": 230,
+        "context": "But this is incorrect. It leaves out the"
+      },
+      {
+        "md_line": 4786,
+        "book_page": 204,
+        "pdf_page": 230,
+        "context": "while the terms of the incorrect r -g"
+      },
+      {
+        "md_line": 4790,
+        "book_page": 204,
+        "pdf_page": 230,
+        "context": "With \u03b3 &gt; 1 we have ( 1"
+      }
+    ],
+    "231": [
+      {
+        "md_line": 4798,
+        "book_page": 205,
+        "pdf_page": 231,
+        "context": "Bohn (1995) offers an example that connects well"
+      },
+      {
+        "md_line": 4804,
+        "book_page": 205,
+        "pdf_page": 231,
+        "context": "Suppose the government keeps a constant debt/GDP ratio."
+      },
+      {
+        "md_line": 4810,
+        "book_page": 205,
+        "pdf_page": 231,
+        "context": "If we construct a present value, discounting with"
+      },
+      {
+        "md_line": 4814,
+        "book_page": 205,
+        "pdf_page": 231,
+        "context": "The intermediate consumptions all cancel, leaving"
+      }
+    ],
+    "232": [
+      {
+        "md_line": 4822,
+        "book_page": 206,
+        "pdf_page": 232,
+        "context": "Taking expected value,"
+      },
+      {
+        "md_line": 4824,
+        "book_page": 206,
+        "pdf_page": 232,
+        "context": "With r &lt; g the present value of"
+      }
+    ],
+    "235": [
+      {
+        "md_line": 4890,
+        "book_page": 209,
+        "pdf_page": 235,
+        "context": "The tools are simple. With long-term debt, flexible"
+      },
+      {
+        "md_line": 4894,
+        "book_page": 209,
+        "pdf_page": 235,
+        "context": "and the present value relation becomes (3.3)"
+      },
+      {
+        "md_line": 4898,
+        "book_page": 209,
+        "pdf_page": 235,
+        "context": "Wecan also eliminate bond prices"
+      },
+      {
+        "md_line": 4902,
+        "book_page": 209,
+        "pdf_page": 235,
+        "context": "to express the flow and present value relations"
+      },
+      {
+        "md_line": 4904,
+        "book_page": 209,
+        "pdf_page": 235,
+        "context": "This is a useful step to understanding the"
+      }
+    ]
+  }
+}

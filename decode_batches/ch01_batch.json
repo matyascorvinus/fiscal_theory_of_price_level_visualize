@@ -1,0 +1,178 @@
+{
+  "chapter": 1,
+  "title": "A Two-Period Model",
+  "total_formulas": 23,
+  "pages_needed": [
+    31,
+    34,
+    35,
+    36,
+    37,
+    38,
+    40,
+    42,
+    43,
+    45
+  ],
+  "img_dir": "/tmp/ftpl_imgs",
+  "formulas_by_page": {
+    "31": [
+      {
+        "md_line": 484,
+        "book_page": 5,
+        "pdf_page": 31,
+        "context": "Welook at a simple one-period frictionless fiscal theory"
+      },
+      {
+        "md_line": 494,
+        "book_page": 5,
+        "pdf_page": 31,
+        "context": "In equilibrium, then, cash printed up in the"
+      },
+      {
+        "md_line": 496,
+        "book_page": 5,
+        "pdf_page": 31,
+        "context": "figure 1.1. Timing of the Two-Period Model"
+      }
+    ],
+    "34": [
+      {
+        "md_line": 542,
+        "book_page": 8,
+        "pdf_page": 34,
+        "context": "Weadd an initial period time 0, and bond"
+      },
+      {
+        "md_line": 544,
+        "book_page": 8,
+        "pdf_page": 34,
+        "context": "The price level P 0 adjusts so that"
+      },
+      {
+        "md_line": 552,
+        "book_page": 8,
+        "pdf_page": 34,
+        "context": "The time 0 flow equilibrium condition is"
+      },
+      {
+        "md_line": 556,
+        "book_page": 8,
+        "pdf_page": 34,
+        "context": "Money printed up in the morning of day"
+      }
+    ],
+    "35": [
+      {
+        "md_line": 562,
+        "book_page": 9,
+        "pdf_page": 35,
+        "context": "Substituting (1.3) in (1.2), we have"
+      },
+      {
+        "md_line": 564,
+        "book_page": 9,
+        "pdf_page": 35,
+        "context": ""
+      },
+      {
+        "md_line": 566,
+        "book_page": 9,
+        "pdf_page": 35,
+        "context": "- The price level P 0 adjusts so"
+      }
+    ],
+    "36": [
+      {
+        "md_line": 584,
+        "book_page": 10,
+        "pdf_page": 36,
+        "context": "The price levels at the two dates are"
+      },
+      {
+        "md_line": 586,
+        "book_page": 10,
+        "pdf_page": 36,
+        "context": "Suppose the government sells more debt B 0"
+      },
+      {
+        "md_line": 592,
+        "book_page": 10,
+        "pdf_page": 36,
+        "context": "To understand the result, write"
+      }
+    ],
+    "37": [
+      {
+        "md_line": 602,
+        "book_page": 11,
+        "pdf_page": 37,
+        "context": "Buying and selling government bonds in return for"
+      },
+      {
+        "md_line": 612,
+        "book_page": 11,
+        "pdf_page": 37,
+        "context": "Monetary policy sets expected inflation, so fiscal policy"
+      }
+    ],
+    "38": [
+      {
+        "md_line": 624,
+        "book_page": 12,
+        "pdf_page": 38,
+        "context": "Now, let us think about debt sales B"
+      },
+      {
+        "md_line": 626,
+        "book_page": 12,
+        "pdf_page": 38,
+        "context": "table 1.1. Strategies for Financing a Deficit at"
+      }
+    ],
+    "40": [
+      {
+        "md_line": 668,
+        "book_page": 14,
+        "pdf_page": 40,
+        "context": "Think then of surplus at time 1 that"
+      },
+      {
+        "md_line": 676,
+        "book_page": 14,
+        "pdf_page": 40,
+        "context": "Consider again the government's options to finance a"
+      }
+    ],
+    "42": [
+      {
+        "md_line": 716,
+        "book_page": 16,
+        "pdf_page": 42,
+        "context": "No. Equation (1.1),"
+      },
+      {
+        "md_line": 720,
+        "book_page": 16,
+        "pdf_page": 42,
+        "context": "is not a budget constraint. The condition that"
+      }
+    ],
+    "43": [
+      {
+        "md_line": 734,
+        "book_page": 17,
+        "pdf_page": 43,
+        "context": "Suppose that the government chooses to adjust surpluses"
+      }
+    ],
+    "45": [
+      {
+        "md_line": 778,
+        "book_page": 19,
+        "pdf_page": 45,
+        "context": "Thischapterintroducesasimpleintertemporalmodel. Thebasic fiscal theory equation quickly generalizes to"
+      }
+    ]
+  }
+}
