@@ -1,4 +1,6 @@
 {
   "10554": "$$c_t \\approx k_t + \\frac{r\\beta}{1 - \\beta(1)} y_t \\approx k_t + \\frac{r}{1 + r - \\rho} y_t$$",
-  "10608": "$$i_t = i_t^* + \\phi(\\pi_t - \\pi_t^*)$$"
+  "10608": "$$i_t = \\phi_\\pi \\pi_t + \\phi_x x_t + u_{z,t}$$",
+  "10594": "$$M_t V_t = P_t y_t$$",
+  "10590": "$$i_t = \\phi_{i,1} i_{t-1} + \\phi_\\pi \\pi_t + \\phi_x x_t + \\phi_{x,1} E_t \\pi_{t+1} + \\phi_{x,1} E_t x_{t+1} + u_{it}$$"
 }

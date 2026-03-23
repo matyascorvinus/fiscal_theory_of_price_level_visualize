@@ -420,7 +420,7 @@ def main():
     # 3. Write per-chapter results
     print("\n--- Writing results ---")
     total_decoded = 0
-    for ch_num in sorted(set(list(all_results.keys()) | set(formula_by_ch.keys()))):
+    for ch_num in sorted(set(all_results.keys()) | set(formula_by_ch.keys())):
         results = all_results.get(ch_num, {})
         ch_fls = formula_by_ch.get(ch_num, [])
 

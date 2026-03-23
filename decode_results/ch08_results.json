@@ -1,13 +1,16 @@
 {
-  "6457": "$$P_t b_{t-1} = P_t s_t + P_t \\beta b_t.$$",
-  "6463": "$$\\frac{B_{t-1}}{P_t} = s_t + \\beta B_t = s_t + \\beta \\sum_{j=0}^{\\infty} \\beta^j s_{t+1+j}$$",
-  "6469": "$$\\frac{B_{t-1}}{P_t^*} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}^*$$",
-  "6511": "$$\\frac{B_{t-1}}{P_t} = G_t + E_t \\sum_{j=0}^{N_t} \\beta^j s_{t+j}.$$",
-  "6589": "$$b_{t-1} + \\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}.$$",
-  "6667": "$$\\int_0^{\\infty} Q_t^{(\\tau)} B_t^{(\\tau)} d\\tau = E_t \\int_0^{\\infty} e^{-\\int_0^{\\tau} r_{t+u} du} s_{t+\\tau} \\, d\\tau.$$",
-  "6671": "$$Q_t^{(t+\\tau)} = E_t \\left( e^{-\\int_0^{\\tau} i_{t+u} du} \\frac{P_t}{P_{t+\\tau}} \\right),$$",
-  "6675": "$$\\int_0^{\\infty} E_t e^{-\\int_0^{\\tau} i_{t+u} du} \\frac{B_t^{(\\tau)}}{P_{t+\\tau}} d\\tau = E_t \\int_0^{\\infty} e^{-\\int_0^{\\tau} r_{t+u} du} s_{t+\\tau} \\, d\\tau.$$",
-  "6749": "$$\\frac{B_{t-1} D_t}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}.$$",
-  "6755": "$$\\frac{B_{t-1}}{P_t} = s_t + \\frac{Q_t B_t}{P_t} = s_t + E_t \\sum_{j=1}^{\\infty} \\beta^j s_{t+j}.$$",
-  "6759": "$$Q_t = \\frac{1}{1+i_t} = E_t \\left( \\beta \\frac{P_t}{P_{t+1}} D_{t+1} \\right).$$"
+  "6457": "$$b_{t-1} = \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}.$$",
+  "6463": "$$b_{t-1} P_t = P_t s_t + E_t \\left[ \\frac{P_t}{P_{t+1}} \\times P_{t+1} \\right] b_t$$",
+  "6469": "$$b_{t+1} = s_t + \\beta B_t.$$",
+  "6511": "$$\\int_0^{\\infty} E_t e^{-\\int_0^{\\tau} i_{t+u} du} \\frac{B_t^{(\\tau)}}{P_{t+\\tau}} d\\tau = E_t \\int_0^{\\infty} e^{-\\int_0^{\\tau} r_{t+u} du} s_{t+\\tau} \\, d\\tau.$$",
+  "6589": "$$V_t^* = \\frac{B_t}{P_t^*},$$",
+  "6667": "$$\\sum_{j=0}^{\\infty} \\omega^j \\Delta E_{t+1} \\pi_{t+1+j} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j} + \\sum_{j=1}^{\\infty} (\\rho^j - \\omega^j) \\Delta E_{t+1} r_{t+j}.$$",
+  "6671": "$$\\frac{B_{t-1}}{P_t} = s_t + Q_t \\frac{P_{t+1}}{P_t} \\cdot \\frac{B_t}{P_{t+1}}$$",
+  "6675": "$$\\frac{B_t}{P_{t+1}} = \\frac{1}{Q_t} \\frac{P_t}{P_{t+1}} \\left( \\frac{B_{t-1}}{P_t} - s_t \\right).$$",
+  "6749": "$$s_t = s_{0,t} + \\alpha V_t^*.$$",
+  "6755": "$$Q_t = \\frac{1}{1+i_t} = \\beta E_t \\left( \\frac{P_t^*}{P_{t+1}^*} \\right).$$",
+  "6759": "$$\\beta E_t \\left( V_{t+1}^* \\right) = V_t^* - s_t.$$",
+  "6437": "$$P_t b_{t-1} = P_t s_t + P_t \\beta b_t.$$",
+  "6441": "$$\\frac{B_{t-1}}{P_t} = s_t + \\beta B_t = s_t + \\beta \\sum_{j=0}^{\\infty} \\beta^j s_{t+1+j}$$",
+  "6651": "$$V_{t+1}^* = \\frac{1}{Q_t} \\frac{P_t^*}{P_{t+1}^*} \\left( V_t^* - s_t \\right).$$"
 }
