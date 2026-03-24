@@ -1,0 +1,305 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import { useAnimation } from '../composables/useAnimation'
+import { getPartColor } from '../theme/anthropic'
+
+const color = getPartColor(11)
+
+// --- Section 1: OMO Neutrality ---
+const omoSize = ref(0.20)          // size of open market operation (bonds → money)
+const animProgress = ref(0)        // 0 = before, 1 = after
+const { playing, toggle, pause } = useAnimation((dt) => {
+  animProgress.value = Math.min(1, animProgress.value + dt * 0.8)
+  if (animProgress.value >= 1) pause()
+})
+
+function resetAnim() {
+  pause()
+  animProgress.value = 0
+}
+
+// Balance sheets (fraction of GDP)
+const initPrivate = { bonds: 0.60, money: 0.20, other: 0.20 }
+const initCB = { bonds: 0.30, money: 0.20 }
+
+// After OMO: CB buys 'omoSize' bonds from private sector, issues money
+const after = computed(() => {
+  const o = omoSize.value
+  return {
+    private: { bonds: initPrivate.bonds - o, money: initPrivate.money + o, other: initPrivate.other },
+    cb: { bonds: initCB.bonds + o, money: initCB.money + o },
+  }
+})
+
+const before = { private: initPrivate, cb: initCB }
+
+const omoSvgRef = ref<SVGSVGElement>()
+const OW = 600, OH = 320
+const om = { top: 40, right: 20, bottom: 30, left: 20 }
+
+function lerp(a: number, b: number, t: number) { return a + (b - a) * t }
+
+function drawOMO() {
+  if (!omoSvgRef.value) return
+  const svg = d3.select(omoSvgRef.value)
+  svg.selectAll('*').remove()
+  const t = animProgress.value
+  const g = svg.append('g').attr('transform', `translate(${om.left},${om.top})`)
+
+  const colW = (OW - om.left - om.right) / 2 - 20
+  const maxH = OH - om.top - om.bottom
+
+  // Interpolated values
+  const pvt = {
+    bonds: lerp(before.private.bonds, after.value.private.bonds, t),
+    money: lerp(before.private.money, after.value.private.money, t),
+    other: before.private.other,
+  }
+  const cb = {
+    bonds: lerp(before.cb.bonds, after.value.cb.bonds, t),
+    money: lerp(before.cb.money, after.value.cb.money, t),
+  }
+
+  function drawStack(x: number, items: { label: string; value: number; color: string }[], title: string) {
+    const total = items.reduce((s, i) => s + i.value, 0)
+    g.append('text').attr('x', x + colW / 2).attr('y', -10)
+      .attr('fill', 'var(--text-secondary)').attr('font-size', 12).attr('font-weight', '700')
+      .attr('text-anchor', 'middle').text(title)
+    let yOff = 0
+    items.forEach(item => {
+      const h = (item.value / 1.2) * maxH
+      g.append('rect').attr('x', x).attr('y', maxH - yOff - h).attr('width', colW).attr('height', h)
+        .attr('fill', item.color).attr('opacity', 0.75).attr('rx', 4)
+      if (h > 18) {
+        g.append('text').attr('x', x + colW / 2).attr('y', maxH - yOff - h / 2 + 4)
+          .attr('fill', '#fff').attr('font-size', 11).attr('font-weight', '600')
+          .attr('text-anchor', 'middle').text(`${item.label}: ${item.value.toFixed(2)}`)
+      }
+      yOff += h + 2
+    })
+  }
+
+  drawStack(0, [
+    { label: 'Bonds', value: pvt.bonds, color: '#26c6da' },
+    { label: 'Money', value: pvt.money, color: '#C15F3C' },
+    { label: 'Other', value: pvt.other, color: '#6b6774' },
+  ], 'Private Sector')
+
+  drawStack(colW + 40, [
+    { label: 'Bonds', value: cb.bonds, color: '#26c6da' },
+    { label: 'Money issued', value: cb.money, color: '#C15F3C' },
+  ], 'Central Bank')
+
+  // Total wealth arrow
+  const pvtTotal = pvt.bonds + pvt.money + pvt.other
+  g.append('text').attr('x', colW / 2).attr('y', maxH + 20)
+    .attr('fill', '#4caf50').attr('font-size', 11).attr('text-anchor', 'middle')
+    .text(`Net wealth: ${pvtTotal.toFixed(2)} (unchanged)`)
+
+  // Stage label
+  g.append('text').attr('x', (OW - om.left - om.right) / 2).attr('y', -26)
+    .attr('fill', 'var(--accent)').attr('font-size', 13).attr('font-weight', '700')
+    .attr('text-anchor', 'middle')
+    .text(t < 0.05 ? 'Before OMO' : t > 0.95 ? 'After OMO' : 'Transitioning…')
+}
+
+watch([animProgress, omoSize], drawOMO)
+onMounted(drawOMO)
+
+// --- Section 2: Real Bills vs Quantity Theory ---
+type Framework = 'realBills' | 'quantityTheory'
+const framework = ref<Framework>('realBills')
+
+const frameworkInfo = {
+  realBills: {
+    label: 'Real Bills Doctrine',
+    color: '#26c6da',
+    tagline: 'Money is endogenous: banks issue money against productive real assets.',
+    mechanism: [
+      'Banks lend against short-term, self-liquidating commercial bills.',
+      'Money supply automatically matches the needs of trade.',
+      'No inflationary pressure if money is "backed" by real output.',
+      'Price level determined by the productivity of backed assets.',
+    ],
+    critique: 'Critique: The "real" quality of backing is ambiguous. A speculative boom also generates bills. Does not pin the price level — any price level satisfies the doctrine.',
+    equation: 'M_t = k \\cdot P_t Y_t \\quad (\\text{endogenous } M)',
+  },
+  quantityTheory: {
+    label: 'Quantity Theory',
+    color: '#C15F3C',
+    tagline: 'Money supply exogenous; price level proportional to M.',
+    mechanism: [
+      'Central bank controls money supply M independently of output.',
+      'Velocity V is stable in the long run.',
+      'Price level P = MV/Y proportional to money supply.',
+      'Inflation is always and everywhere a monetary phenomenon.',
+    ],
+    critique: 'Critique: Velocity is not stable. The distinction between money and near-money is fuzzy. Fiscal theory shows that M can change without changing P if backed by fiscal surplus change.',
+    equation: 'MV = PY \\implies P = \\frac{MV}{Y}',
+  },
+}
+</script>
+
+<template>
+  <div>
+    <div class="chapter-header">
+      <div class="chapter-number" :style="{ color }">Chapter 11</div>
+      <h1 class="chapter-title">Monetary Policies</h1>
+      <p class="chapter-subtitle">
+        Do open market operations matter? The fiscal theory says swapping bonds for money
+        leaves government net worth unchanged — OMOs are neutral. The real bills doctrine
+        and quantity theory offer contrasting views on what backs money's value.
+      </p>
+    </div>
+
+    <!-- Section 1: OMO Neutrality -->
+    <div class="viz-section">
+      <h2>Open Market Operations: Balance Sheet Neutrality</h2>
+      <div class="prose">
+        <p>
+          When the central bank buys government bonds and issues money, private-sector portfolios
+          shift from bonds to money — but total net wealth is unchanged. In the fiscal theory,
+          what matters for the price level is the <em>total</em> nominal government liability
+          (money + bonds) relative to fiscal backing, not its composition.
+        </p>
+      </div>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="omoSize" :min="0.01" :max="0.50" :step="0.01" label="OMO size (bonds → money)" unit="" />
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;">
+          <button
+            @click="resetAnim"
+            style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:7px 14px;cursor:pointer;color:var(--text-primary);"
+          >⟲ Reset</button>
+          <button
+            @click="toggle"
+            :style="{
+              background: playing ? 'var(--accent)' : 'var(--surface)',
+              border: '1px solid var(--border)', borderRadius: '6px',
+              padding: '7px 14px', cursor: 'pointer',
+              color: playing ? '#fff' : 'var(--text-primary)',
+            }"
+          >{{ playing ? '⏸ Pause' : '▶ Animate OMO' }}</button>
+          <span style="font-size:0.82rem;color:var(--text-secondary);">
+            Progress: {{ (animProgress * 100).toFixed(0) }}%
+          </span>
+        </div>
+
+        <div class="viz-chart">
+          <svg ref="omoSvgRef" :width="OW" :height="OH"></svg>
+        </div>
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.85rem;color:var(--text-secondary);">
+          Key insight: After the OMO, private sector holds more money and fewer bonds —
+          but <strong style="color:var(--text-primary);">total net wealth is identical</strong>.
+          This is why QE alone (without fiscal backing) cannot create sustained inflation.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Real Bills vs QT -->
+    <div class="viz-section">
+      <h2>Real Bills Doctrine vs. Quantity Theory</h2>
+      <div class="prose">
+        <p>
+          Two competing frameworks for understanding money creation. Toggle between them to see
+          how each interprets the link between money, credit, and the price level.
+          The fiscal theory provides a synthesis: money's value ultimately derives from fiscal
+          backing, not from the "real" quality of the assets banks lend against.
+        </p>
+      </div>
+      <div class="viz-container">
+        <div style="display:flex;gap:10px;margin-bottom:20px;">
+          <button
+            v-for="(info, fw) in frameworkInfo"
+            :key="fw"
+            @click="framework = fw as Framework"
+            :style="{
+              background: framework === fw ? info.color : 'var(--surface)',
+              color: framework === fw ? '#fff' : 'var(--text-secondary)',
+              border: `2px solid ${info.color}`, borderRadius: '8px',
+              padding: '8px 20px', cursor: 'pointer', fontWeight: '600', fontSize: '0.9rem',
+            }"
+          >{{ info.label }}</button>
+        </div>
+
+        <div :style="{ borderLeft: `4px solid ${frameworkInfo[framework].color}`, paddingLeft: '16px', marginBottom: '20px' }">
+          <p style="font-size:0.95rem;font-weight:600;margin-bottom:8px;" :style="{ color: frameworkInfo[framework].color }">
+            {{ frameworkInfo[framework].tagline }}
+          </p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+          <div>
+            <h4 style="font-size:0.85rem;font-weight:700;color:var(--text-secondary);margin-bottom:10px;">MECHANISM</h4>
+            <ul style="list-style:none;padding:0;">
+              <li
+                v-for="(step, i) in frameworkInfo[framework].mechanism"
+                :key="i"
+                style="display:flex;gap:10px;margin-bottom:8px;font-size:0.85rem;color:var(--text-secondary);line-height:1.5;"
+              >
+                <span :style="{ color: frameworkInfo[framework].color, fontWeight: '700', flexShrink: 0 }">{{ i+1 }}.</span>
+                {{ step }}
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 style="font-size:0.85rem;font-weight:700;color:var(--text-secondary);margin-bottom:10px;">CRITIQUE</h4>
+            <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
+              {{ frameworkInfo[framework].critique }}
+            </p>
+          </div>
+        </div>
+
+        <EquationCard
+          :latex="frameworkInfo[framework].equation"
+          :tag="framework === 'realBills' ? 'RB' : 'QT'"
+          :description="`Core equation of the ${frameworkInfo[framework].label}`"
+          :highlighted="true"
+        />
+
+        <div style="background:var(--surface-highlight);border:1px solid var(--accent);border-radius:8px;padding:14px 18px;margin-top:16px;">
+          <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;line-height:1.6;">
+            <strong style="color:var(--accent);">Fiscal Theory View:</strong>
+            Both frameworks miss the fiscal constraint. Money's value is backed by the
+            present value of government surpluses — not by gold, real bills, or a velocity constant.
+            OMOs that don't change fiscal backing don't change the price level.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Equations -->
+    <div class="key-equations">
+      <h3>Key Equations — Chapter 11</h3>
+      <EquationCard
+        latex="\\frac{M_t + B_t}{P_t} = E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}"
+        tag="FV"
+        description="Total nominal government liabilities (money + bonds) equal PV of surpluses. OMO swaps M for B, leaving LHS unchanged → no price effect."
+      />
+      <EquationCard
+        latex="\\Delta M_t = -\\Delta B_t^{CB} \\quad \\Rightarrow \\quad \\Delta P_t = 0"
+        tag="OMO"
+        description="Open market operation: money rises, CB bond holdings rise equally. No change in government net worth → price level unchanged."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="MV = PY \\quad \\text{vs.} \\quad \\frac{B_t}{P_t} = PV(s)"
+        tag="QT"
+        description="Quantity theory pins P via M and V. Fiscal theory pins P via B and fiscal backing. Under FTPL, M can grow without inflation if accompanied by surplus growth."
+      />
+    </div>
+
+    <EquationDrawer :chapter="11" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-top: 8px; max-width: 720px; line-height: 1.6; }
+</style>

@@ -1,0 +1,133 @@
+<script setup lang="ts">
+import { ref, computed } from 'vue'
+import EquationCard from './EquationCard.vue'
+
+const props = defineProps<{ chapter: number }>()
+
+interface Equation {
+  chapter: number
+  section: string
+  tag: string
+  latex: string
+  description: string
+  quality: string
+  page: number
+}
+
+const isOpen = ref(false)
+const equations = ref<Equation[]>([])
+const loaded = ref(false)
+const taggedOnly = ref(false)
+const page = ref(0)
+const PAGE_SIZE = 30
+
+async function loadEquations() {
+  if (loaded.value) return
+  const data = await import('../data/equations.json')
+  const chEqs = data.chapters[String(props.chapter)] || []
+  equations.value = chEqs
+  loaded.value = true
+}
+
+function toggle() {
+  isOpen.value = !isOpen.value
+  if (isOpen.value && !loaded.value) loadEquations()
+}
+
+const filtered = computed(() =>
+  taggedOnly.value ? equations.value.filter(e => e.tag) : equations.value
+)
+
+const pageCount = computed(() => Math.ceil(filtered.value.length / PAGE_SIZE))
+const displayed = computed(() =>
+  filtered.value.slice(page.value * PAGE_SIZE, (page.value + 1) * PAGE_SIZE)
+)
+
+// Group displayed equations by section
+const grouped = computed(() => {
+  const groups: { section: string; equations: Equation[] }[] = []
+  let currentSection = ''
+  for (const eq of displayed.value) {
+    if (eq.section !== currentSection) {
+      currentSection = eq.section
+      groups.push({ section: currentSection, equations: [] })
+    }
+    groups[groups.length - 1].equations.push(eq)
+  }
+  return groups
+})
+</script>
+
+<template>
+  <div class="equation-drawer">
+    <button class="drawer-toggle" @click="toggle">
+      <span class="drawer-icon">{{ isOpen ? '▾' : '▸' }}</span>
+      All equations from the textbook
+      <span v-if="loaded" class="drawer-count">({{ filtered.length }})</span>
+    </button>
+    <div v-if="isOpen" class="drawer-content">
+      <div class="drawer-controls">
+        <label class="toggle-label">
+          <input type="checkbox" v-model="taggedOnly" @change="page = 0" />
+          Tagged only
+        </label>
+        <div v-if="pageCount > 1" class="pagination">
+          <button :disabled="page === 0" @click="page--">←</button>
+          <span>{{ page + 1 }} / {{ pageCount }}</span>
+          <button :disabled="page >= pageCount - 1" @click="page++">→</button>
+        </div>
+      </div>
+      <div v-for="group in grouped" :key="group.section" class="eq-group">
+        <h4 class="eq-section-title">§ {{ group.section }}</h4>
+        <EquationCard
+          v-for="(eq, i) in group.equations"
+          :key="i"
+          :latex="eq.latex"
+          :tag="eq.tag || undefined"
+          :description="eq.description"
+        />
+      </div>
+      <div v-if="filtered.length === 0" class="no-equations">
+        No equations found for this chapter.
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.equation-drawer { margin: 32px 0; border: 1px solid var(--border); border-radius: 8px; }
+.drawer-toggle {
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.drawer-toggle:hover { background: var(--surface-hover); }
+.drawer-icon { font-size: 0.8rem; }
+.drawer-count { color: var(--text-secondary); font-weight: 400; }
+.drawer-content { padding: 16px 20px; border-top: 1px solid var(--border); }
+.drawer-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.toggle-label { font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.pagination { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
+.pagination button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 4px 10px;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+.eq-group { margin: 16px 0; }
+.eq-section-title { font-size: 0.9rem; color: var(--accent); margin: 12px 0 8px; font-weight: 600; }
+.no-equations { color: var(--text-tertiary); font-style: italic; padding: 20px; text-align: center; }
+</style>

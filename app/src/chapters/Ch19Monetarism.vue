@@ -1,0 +1,363 @@
+<script setup lang="ts">
+import { ref, onMounted, watch, computed } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const ACCENT = getPartColor(19)
+
+// ── Viz 1: MIU Money Demand & Seigniorage Laffer Curve ─────────────────────
+const demandSvgRef  = ref<SVGSVGElement>()
+const laffSvgRef    = ref<SVGSVGElement>()
+const elasticity    = ref(0.5)   // money demand elasticity
+const realRateM     = ref(0.02)  // real interest rate
+const demandForm    = ref<'log' | 'crra' | 'cagan'>('log')
+
+function moneyDemand(i: number, eps: number, form: string): number {
+  // m(i) = money demand as function of nominal rate i
+  if (i <= 0) return 10
+  switch (form) {
+    case 'log':   return Math.exp(-eps * Math.log(Math.max(i, 0.001)))  // m = i^{-eps}
+    case 'crra':  return Math.pow(Math.max(i, 0.001), -eps)
+    case 'cagan': return Math.exp(-eps * Math.max(i, 0.001))
+    default:      return 1 / Math.max(i, 0.001)
+  }
+}
+
+function drawDemand() {
+  const el = demandSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 320
+  const H = 300
+  const m = { top: 20, right: 16, bottom: 48, left: 56 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const iRange = d3.range(0.005, 0.5, 0.005)
+  const mVals  = iRange.map(i => ({ i, m: moneyDemand(i, elasticity.value, demandForm.value) }))
+  const mClip  = mVals.map(d => ({ ...d, m: Math.min(d.m, 15) }))
+
+  const xSc = d3.scaleLinear().domain([0, 0.5]).range([0, iW])
+  const ySc = d3.scaleLinear().domain([0, Math.min(15, d3.max(mClip, d => d.m)! * 1.1)]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(d3.format('.2f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d3.format('.1f')))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 38)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Nominal rate i')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Money demand m(i)')
+
+  g.append('path')
+    .datum(mClip)
+    .attr('d', d3.line<{ i: number; m: number }>().x(d => xSc(d.i)).y(d => ySc(d.m)))
+    .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.4)
+
+  svg.append('text').attr('x', W / 2).attr('y', 14)
+    .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', '600')
+    .attr('fill', 'var(--text-primary)').text(`Money Demand — ${demandForm.value.toUpperCase()} (ε=${elasticity.value.toFixed(2)})`)
+}
+
+function drawLaffer() {
+  const el = laffSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 320
+  const H = 300
+  const m = { top: 20, right: 16, bottom: 48, left: 56 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  // Seigniorage = mu / (1+mu) * m(mu + r)
+  const muRange = d3.range(0.001, 1.0, 0.01)
+  const r = realRateM.value
+  const seignData = muRange.map(mu => {
+    const nom  = mu + r
+    const md   = moneyDemand(nom, elasticity.value, demandForm.value)
+    const seig = (mu / (1 + mu)) * md
+    return { mu, seig: Math.min(seig, 5) }
+  })
+
+  const peakIdx = seignData.reduce((best, d, i) => d.seig > seignData[best].seig ? i : best, 0)
+  const peak    = seignData[peakIdx]
+
+  const xSc = d3.scaleLinear().domain([0, 1]).range([0, iW])
+  const ySc = d3.scaleLinear().domain([0, Math.max(0.1, d3.max(seignData, d => d.seig)! * 1.15)]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(d3.format('.1f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d3.format('.2f')))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 38)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Money growth μ')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Seigniorage')
+
+  // Fill area under curve
+  g.append('path')
+    .datum(seignData)
+    .attr('d', d3.area<{ mu: number; seig: number }>()
+      .x(d => xSc(d.mu)).y0(iH).y1(d => ySc(d.seig)))
+    .attr('fill', ACCENT).attr('opacity', 0.12)
+
+  g.append('path')
+    .datum(seignData)
+    .attr('d', d3.line<{ mu: number; seig: number }>().x(d => xSc(d.mu)).y(d => ySc(d.seig)))
+    .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.4)
+
+  // Peak marker
+  g.append('circle').attr('cx', xSc(peak.mu)).attr('cy', ySc(peak.seig)).attr('r', 5)
+    .attr('fill', '#fff').attr('stroke', ACCENT).attr('stroke-width', 2)
+  g.append('text').attr('x', xSc(peak.mu) + 7).attr('y', ySc(peak.seig) - 4)
+    .attr('font-size', 9.5).attr('fill', ACCENT)
+    .text(`peak μ*=${peak.mu.toFixed(2)}`)
+
+  svg.append('text').attr('x', W / 2).attr('y', 14)
+    .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', '600')
+    .attr('fill', 'var(--text-primary)').text('Seigniorage Laffer Curve')
+}
+
+// ── Viz 2: Unpleasant Monetarist Arithmetic ─────────────────────────────────
+const swSvgRef      = ref<SVGSVGElement>()
+const initDeficit   = ref(0.03)
+const moneyGrowth   = ref(0.05)
+const seignElast    = ref(0.3)
+const scenario      = ref<'A' | 'B'>('A')
+
+function simulateSargentWallace(deficit: number, mu: number, eps: number, scen: 'A' | 'B') {
+  const T = 40
+  const r = 0.03
+
+  const pi:   number[] = new Array(T).fill(0)
+  const debt: number[] = new Array(T).fill(0)
+  const muPath: number[] = new Array(T).fill(mu)
+
+  debt[0] = 0.5  // initial debt/GDP
+
+  if (scen === 'A') {
+    // Scenario A: accommodate — monetize deficit directly
+    for (let t = 0; t < T; t++) {
+      const seig = muPath[t] / (1 + muPath[t]) * Math.exp(-eps * (muPath[t] + r))
+      pi[t] = muPath[t] // inflation ≈ money growth in steady state
+      if (t > 0) {
+        debt[t] = debt[t - 1] * (1 + r - pi[t - 1]) + deficit - seig
+        debt[t] = Math.max(0, debt[t])
+        muPath[t] = mu  // constant money growth
+      }
+    }
+  } else {
+    // Scenario B: tight money today — debt builds up, eventually forces more money growth
+    const switchT = Math.floor(T * 0.5)
+    for (let t = 0; t < T; t++) {
+      if (t < switchT) {
+        muPath[t] = mu * 0.4  // tight money
+        pi[t] = muPath[t]
+      } else {
+        // Eventually must monetize accumulated debt
+        const excessDebt = Math.max(0, debt[Math.min(t, T - 1)] - 0.5)
+        muPath[t] = mu * 0.4 + excessDebt * 0.8
+        pi[t] = muPath[t]
+      }
+      if (t > 0) {
+        const seig = muPath[t] / (1 + muPath[t]) * Math.exp(-eps * (muPath[t] + r))
+        debt[t] = debt[t - 1] * (1 + r - pi[t - 1]) + deficit - seig
+        debt[t] = Math.max(0, Math.min(debt[t], 5))
+      }
+    }
+  }
+  return { pi, debt, muPath }
+}
+
+function drawSargentWallace() {
+  const el = swSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 680
+  const H = 340
+  const m = { top: 24, right: 70, bottom: 44, left: 56 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const { pi, debt, muPath } = simulateSargentWallace(
+    initDeficit.value, moneyGrowth.value, seignElast.value, scenario.value
+  )
+  const T = pi.length
+
+  const xSc  = d3.scaleLinear().domain([0, T - 1]).range([0, iW])
+  const piMax = Math.max(0.1, d3.max(pi)!)
+  const ySc1  = d3.scaleLinear().domain([0, piMax * 1.2]).range([iH, 0])
+  const ySc2  = d3.scaleLinear().domain([0, Math.max(1, d3.max(debt)! * 1.2)]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+
+  if (scenario.value === 'B') {
+    const switchT = Math.floor(T * 0.5)
+    g.append('rect').attr('x', xSc(switchT)).attr('y', 0)
+      .attr('width', iW - xSc(switchT)).attr('height', iH)
+      .attr('fill', ACCENT).attr('opacity', 0.08)
+    g.append('text').attr('x', xSc(switchT + (T - switchT) / 2)).attr('y', 12)
+      .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', ACCENT)
+      .text('Forced monetization')
+  }
+
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(8))
+  g.append('g').call(d3.axisLeft(ySc1).ticks(5).tickFormat(d3.format('.2f')))
+  g.append('g').attr('transform', `translate(${iW},0)`)
+    .call(d3.axisRight(ySc2).ticks(5).tickFormat(d3.format('.2f')))
+
+  g.append('text').attr('x', iW / 2).attr('y', iH + 36)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Period t')
+
+  const lineF = (arr: number[], sc: d3.ScaleLinear<number, number>) =>
+    d3.line<number>().x((_, i) => xSc(i)).y(d => sc(d))(arr)!
+
+  g.append('path').attr('d', lineF(pi, ySc1))
+    .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.2)
+  g.append('path').attr('d', lineF(debt, ySc2))
+    .attr('fill', 'none').attr('stroke', '#26c6da').attr('stroke-width', 2.2).attr('stroke-dasharray', '5,3')
+
+  // Labels
+  const leg = svg.append('g').attr('transform', `translate(${m.left + 8},${m.top + 4})`)
+  leg.append('line').attr('x1', 0).attr('x2', 18).attr('y1', 4).attr('y2', 4).attr('stroke', ACCENT).attr('stroke-width', 2.2)
+  leg.append('text').attr('x', 22).attr('y', 8).attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text('Inflation π (left)')
+  leg.append('line').attr('x1', 0).attr('x2', 18).attr('y1', 18).attr('y2', 18)
+    .attr('stroke', '#26c6da').attr('stroke-width', 2.2).attr('stroke-dasharray', '5,3')
+  leg.append('text').attr('x', 22).attr('y', 22).attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text('Debt/GDP (right)')
+
+  const title = scenario.value === 'A' ? 'Scenario A: Accommodate' : 'Scenario B: Fight Inflation → Higher Inflation Later'
+  svg.append('text').attr('x', W / 2).attr('y', 16)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('font-weight', '700').attr('fill', 'var(--text-primary)')
+    .text(title)
+}
+
+onMounted(() => { drawDemand(); drawLaffer(); drawSargentWallace() })
+watch([elasticity, realRateM, demandForm], () => { drawDemand(); drawLaffer() })
+watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
+</script>
+
+<template>
+  <div class="chapter-page">
+    <header class="chapter-header">
+      <span class="chapter-number" :style="{ color: ACCENT }">Chapter 19</span>
+      <h1 class="chapter-title">Monetarism</h1>
+      <p class="chapter-subtitle">
+        Money-in-utility demand, the seigniorage Laffer curve, and Sargent-Wallace's
+        unpleasant monetarist arithmetic — tight money today can mean more inflation tomorrow.
+      </p>
+    </header>
+
+    <section class="viz-section">
+      <h2 class="viz-title">MIU Money Demand & Seigniorage Laffer Curve</h2>
+      <p class="prose">
+        Left: money demand m(i) falls with the nominal interest rate. Right: seigniorage revenue
+        = μ/(1+μ) · m(μ+r) has a peak — the Laffer curve of inflation finance.
+        Beyond the peak, higher money growth reduces real seigniorage.
+      </p>
+      <div class="viz-container-3col">
+        <div class="viz-controls">
+          <SliderControl v-model="elasticity" :min="0.1" :max="2.0" :step="0.05" label="Money demand elasticity ε" />
+          <SliderControl v-model="realRateM"  :min="0.0" :max="0.1" :step="0.005" label="Real interest rate r" />
+          <div class="form-select">
+            <label class="form-label">Functional form</label>
+            <select v-model="demandForm" class="select-input">
+              <option value="log">Log (m = i^{-ε})</option>
+              <option value="crra">CRRA</option>
+              <option value="cagan">Cagan (m = e^{-εi})</option>
+            </select>
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="demandSvgRef" style="width:100%;height:300px;"></svg>
+        </div>
+        <div class="viz-chart">
+          <svg ref="laffSvgRef" style="width:100%;height:300px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Unpleasant Monetarist Arithmetic (Sargent-Wallace)</h2>
+      <p class="prose">
+        The paradox: tighter money today forces higher inflation tomorrow if the fiscal deficit
+        is not reduced. Scenario A accommodates; Scenario B fights inflation but debt accumulates
+        until forced monetization produces even higher inflation.
+      </p>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="initDeficit" :min="0.005" :max="0.10" :step="0.005" label="Primary deficit d" />
+          <SliderControl v-model="moneyGrowth" :min="0.01"  :max="0.2"  :step="0.01"  label="Money growth μ" />
+          <SliderControl v-model="seignElast"  :min="0.0"   :max="1.0"  :step="0.05"  label="Seigniorage elasticity" />
+          <div class="toggle-row">
+            <button :class="['scenario-btn', scenario === 'A' ? 'active' : '']" @click="scenario = 'A'">Scenario A</button>
+            <button :class="['scenario-btn', scenario === 'B' ? 'active' : '']" @click="scenario = 'B'">Scenario B</button>
+          </div>
+          <div class="info-box">
+            <strong>A:</strong> Accommodate — monetize deficit immediately, stable but inflationary.<br>
+            <strong>B:</strong> Fight — tight money, debt grows, eventual forced monetization → worse inflation.
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="swSvgRef" style="width:100%;height:340px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="key-equations">
+      <h2>Key Equations</h2>
+      <EquationCard
+        latex="m(i) = i^{-\varepsilon} \quad \text{(log form)}"
+        tag="19.1"
+        description="Money demand decreasing in the nominal interest rate (opportunity cost of holding money)."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="T^{seig} = \frac{\mu}{1+\mu} \cdot m(\mu + r)"
+        tag="19.2"
+        description="Seigniorage revenue as money growth times real money balances. Has a Laffer curve peak."
+      />
+      <EquationCard
+        latex="B_{t+1} = (1+r)B_t - d_t - T^{seig}_t"
+        tag="19.3"
+        description="Government budget constraint: debt grows unless covered by primary surpluses or seigniorage."
+      />
+      <EquationCard
+        latex="\mu^*_t \uparrow \Longleftrightarrow B_t \text{ unsustainable under low } \mu"
+        description="Sargent-Wallace: fiscal pressure eventually forces money growth higher, even if CB resists today."
+      />
+    </section>
+
+    <EquationDrawer :chapter="19" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
+.viz-section { margin: 40px 0; }
+.viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
+.viz-container-3col { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 16px; align-items: start; margin-top: 16px; }
+.viz-controls { display: flex; flex-direction: column; gap: 4px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.form-select { margin-top: 10px; }
+.form-label { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); display: block; margin-bottom: 4px; }
+.select-input { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); color: var(--text-primary); font-size: 0.82rem; cursor: pointer; }
+.toggle-row { display: flex; gap: 8px; margin-top: 14px; }
+.scenario-btn { flex: 1; padding: 7px 0; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text-secondary); font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+.scenario-btn.active { background: v-bind(ACCENT); color: #fff; border-color: v-bind(ACCENT); }
+.info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 8px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+.key-equations { margin: 40px 0 24px; }
+.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+.prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
+@media (max-width: 800px) { .viz-container-3col { grid-template-columns: 1fr; } .viz-container { grid-template-columns: 1fr; } }
+</style>

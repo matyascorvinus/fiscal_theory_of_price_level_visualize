@@ -1,0 +1,328 @@
+<script setup lang="ts">
+import { ref, computed, onMounted, watch } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import PhasePortrait from '../components/PhasePortrait.vue'
+
+// ── Viz 1: Price Level Determination ────────────────────────────────────────
+const eq1SvgRef = ref<SVGSVGElement>()
+const debtB0   = ref(2.0)   // nominal debt B₀
+const surplusS1 = ref(1.0)  // surplus s₁
+
+const impliedP1 = computed(() => debtB0.value / surplusS1.value)
+
+function drawEq1() {
+  const el = eq1SvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 600
+  const H = 360
+  const margin = { top: 30, right: 40, bottom: 55, left: 65 }
+  const iW = W - margin.left - margin.right
+  const iH = H - margin.top - margin.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
+
+  // Price domain: 0.1 to 2× max plausible P
+  const Pmax = Math.max(debtB0.value / 0.1, 10)
+  const x = d3.scaleLinear().domain([0.1, Pmax]).range([0, iW])
+
+  // Real value axis (B/P)
+  const yMax = Math.max(debtB0.value / 0.1 * 0.4, surplusS1.value * 2.5)
+  const y = d3.scaleLinear().domain([0, yMax]).range([iH, 0])
+
+  // Axes
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(x).ticks(6))
+  g.append('g').call(d3.axisLeft(y).ticks(5))
+
+  // Axis labels
+  g.append('text').attr('x', iW / 2).attr('y', iH + 42)
+    .attr('text-anchor', 'middle').attr('font-size', 13).attr('fill', 'var(--text-secondary)')
+    .text('Price Level P')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -50)
+    .attr('text-anchor', 'middle').attr('font-size', 13).attr('fill', 'var(--text-secondary)')
+    .text('Real Value / Surplus')
+
+  // Debt real-value curve: B₀/P (hyperbola)
+  const Prange = d3.range(0.15, Pmax, Pmax / 300)
+  const debtLine = d3.line<number>()
+    .x(P => x(P))
+    .y(P => y(Math.min(debtB0.value / P, yMax)))
+    .defined(P => debtB0.value / P <= yMax)
+
+  g.append('path').datum(Prange)
+    .attr('d', debtLine)
+    .attr('fill', 'none').attr('stroke', '#C15F3C').attr('stroke-width', 2.5)
+
+  g.append('text').attr('x', x(Pmax * 0.3)).attr('y', y(debtB0.value / (Pmax * 0.3)) - 8)
+    .attr('font-size', 11).attr('fill', '#C15F3C').text('B₀/P  (debt demand)')
+
+  // Surplus supply line: horizontal at s₁
+  if (surplusS1.value <= yMax) {
+    g.append('line')
+      .attr('x1', 0).attr('x2', iW)
+      .attr('y1', y(surplusS1.value)).attr('y2', y(surplusS1.value))
+      .attr('stroke', '#26c6da').attr('stroke-width', 2.5).attr('stroke-dasharray', '8,4')
+
+    g.append('text').attr('x', iW - 4).attr('y', y(surplusS1.value) - 7)
+      .attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#26c6da').text('s₁  (surplus supply)')
+  }
+
+  // Equilibrium point
+  const Peq = impliedP1.value
+  if (Peq < Pmax && surplusS1.value <= yMax) {
+    // Vertical dashed line
+    g.append('line')
+      .attr('x1', x(Peq)).attr('x2', x(Peq))
+      .attr('y1', y(0)).attr('y2', y(surplusS1.value))
+      .attr('stroke', '#f3df31').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,3')
+
+    // Intersection marker
+    g.append('circle')
+      .attr('cx', x(Peq)).attr('cy', y(surplusS1.value))
+      .attr('r', 7).attr('fill', '#f3df31').attr('stroke', '#fff').attr('stroke-width', 2)
+
+    // Label
+    g.append('text').attr('x', x(Peq) + 10).attr('y', y(surplusS1.value) - 10)
+      .attr('font-size', 12).attr('font-weight', '700').attr('fill', '#f3df31')
+      .text(`P* = ${Peq.toFixed(2)}`)
+  }
+
+  // Grid
+  g.append('g').attr('class', 'grid')
+    .call(d3.axisLeft(y).ticks(5).tickSize(-iW).tickFormat(() => ''))
+    .call(s => s.select('.domain').remove())
+    .call(s => s.selectAll('line').attr('stroke', 'var(--border)').attr('opacity', 0.5))
+}
+
+// ── Viz 2: Active vs Passive Policy Phase Diagram ───────────────────────────
+const fiscalActive  = ref(0.3)   // fiscal activeness: surplus response to debt
+const monetaryActive = ref(0.7)  // monetary activeness: interest rate response to inflation
+
+// Build phase portrait data for the 2×2 policy-regime plane
+const policyPoint = computed<{ x: number; y: number }[]>(() => [
+  { x: fiscalActive.value, y: monetaryActive.value }
+])
+
+// The nullclines in the policy space: threshold lines at (0.5, 0.5)
+const policyNullclines = computed(() => [
+  // Vertical threshold: fiscal threshold
+  [{ x: 0.5, y: 0.0 }, { x: 0.5, y: 1.0 }],
+  // Horizontal threshold: monetary threshold
+  [{ x: 0.0, y: 0.5 }, { x: 1.0, y: 0.5 }],
+])
+
+const policyRegime = computed(() => {
+  const fa = fiscalActive.value > 0.5
+  const ma = monetaryActive.value > 0.5
+  if (fa && ma) return { label: 'Active Fiscal / Active Monetary', color: '#e57373', desc: 'Indeterminate: both policies compete — no unique equilibrium.' }
+  if (fa && !ma) return { label: 'Active Fiscal / Passive Monetary', color: '#C15F3C', desc: 'FTPL region: price level determined by fiscal surplus. Monetary policy accommodates.' }
+  if (!fa && ma) return { label: 'Passive Fiscal / Active Monetary', color: '#26c6da', desc: 'Standard New Keynesian: Taylor rule determines inflation. Ricardian equivalence holds.' }
+  return { label: 'Passive Fiscal / Passive Monetary', color: '#aaa', desc: 'Indeterminate: neither policy pins the price level uniquely.' }
+})
+
+onMounted(() => {
+  drawEq1()
+})
+
+watch([debtB0, surplusS1], drawEq1)
+</script>
+
+<template>
+  <div class="chapter-page">
+    <!-- Header -->
+    <header class="chapter-header">
+      <span class="chapter-number">Chapter 1</span>
+      <h1 class="chapter-title">A Two-Period Model</h1>
+      <p class="chapter-subtitle">
+        The simplest version of the fiscal theory: in a two-period economy, the price level is
+        determined by the ratio of nominal debt to the primary surplus.
+      </p>
+    </header>
+
+    <!-- Visualization 1: P = B/s -->
+    <section class="viz-section">
+      <h2 class="viz-title">Price Level Determination: P = B₀ / s₁</h2>
+      <p class="prose">
+        The government budget constraint in the final period requires that the real value of
+        outstanding debt equals the primary surplus. Shift the sliders to move the hyperbolic
+        debt curve and the horizontal surplus line; their intersection pins the equilibrium price.
+      </p>
+
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="debtB0"    :min="0.5" :max="5"  :step="0.1"  label="Nominal Debt B₀" />
+          <SliderControl v-model="surplusS1" :min="0.1" :max="3"  :step="0.05" label="Primary Surplus s₁" />
+
+          <div class="result-card">
+            <div class="result-row">
+              <span class="result-label">B₀</span>
+              <span class="result-val">{{ debtB0.toFixed(2) }}</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">s₁</span>
+              <span class="result-val">{{ surplusS1.toFixed(2) }}</span>
+            </div>
+            <div class="result-row highlight">
+              <span class="result-label">P* = B₀ / s₁</span>
+              <span class="result-val accent">{{ impliedP1.toFixed(3) }}</span>
+            </div>
+            <div class="result-row">
+              <span class="result-label">B₀ / P* (real debt)</span>
+              <span class="result-val">{{ surplusS1.toFixed(3) }}</span>
+            </div>
+          </div>
+
+          <div class="intuition-box">
+            <strong>Intuition:</strong>
+            Higher debt → higher prices (B↑ → P↑).
+            Higher surplus → lower prices (s↑ → P↓).
+            Price level is the "exchange rate" between paper claims and real goods.
+          </div>
+        </div>
+
+        <div class="viz-chart">
+          <svg ref="eq1SvgRef" style="width:100%;height:360px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualization 2: Policy Phase Diagram -->
+    <section class="viz-section">
+      <h2 class="viz-title">Active vs. Passive Policy Phase Diagram</h2>
+      <p class="prose">
+        The four-quadrant policy space. Drag the sliders to move the policy point across regimes.
+        The vertical line divides active/passive fiscal policy; the horizontal line divides
+        active/passive monetary policy.
+      </p>
+
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="fiscalActive"   :min="0" :max="1" :step="0.01"
+            label="Fiscal Activeness (surplus response to debt)" />
+          <SliderControl v-model="monetaryActive" :min="0" :max="1" :step="0.01"
+            label="Monetary Activeness (Taylor coefficient)" />
+
+          <div class="regime-card" :style="{ borderColor: policyRegime.color }">
+            <div class="regime-badge" :style="{ background: policyRegime.color }">
+              {{ policyRegime.label }}
+            </div>
+            <p class="regime-desc">{{ policyRegime.desc }}</p>
+          </div>
+
+          <div class="quadrant-legend">
+            <div class="quad-item" style="border-color:#C15F3C;">
+              <span class="quad-dot" style="background:#C15F3C;"></span>
+              <span>AF/PM — FTPL</span>
+            </div>
+            <div class="quad-item" style="border-color:#26c6da;">
+              <span class="quad-dot" style="background:#26c6da;"></span>
+              <span>PF/AM — New Keynesian</span>
+            </div>
+            <div class="quad-item" style="border-color:#e57373;">
+              <span class="quad-dot" style="background:#e57373;"></span>
+              <span>AF/AM — Indeterminate</span>
+            </div>
+            <div class="quad-item" style="border-color:#aaa;">
+              <span class="quad-dot" style="background:#aaa;"></span>
+              <span>PF/PM — Indeterminate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="viz-chart phase-chart">
+          <!-- Quadrant background labels -->
+          <div class="phase-overlay">
+            <div class="quadrant-labels">
+              <div class="ql top-left" style="color:#aaa;">Indeterminate</div>
+              <div class="ql top-right" style="color:#C15F3C;">FTPL<br><small>AF / PM</small></div>
+              <div class="ql bot-left" style="color:#26c6da;">NK Standard<br><small>PF / AM</small></div>
+              <div class="ql bot-right" style="color:#e57373;">Indeterminate</div>
+            </div>
+          </div>
+          <PhasePortrait
+            :width="460" :height="380"
+            xLabel="Fiscal Activeness"
+            yLabel="Monetary Activeness"
+            :nullclines="policyNullclines"
+            :trajectories="[policyPoint]"
+            :steady-states="[{ x: fiscalActive, y: monetaryActive, stable: policyRegime.color === '#C15F3C' }]"
+            :xDomain="[0, 1]"
+            :yDomain="[0, 1]"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Equations -->
+    <section class="key-equations">
+      <h2>Key Equations</h2>
+      <EquationCard
+        latex="\frac{B_0}{P_1} = s_1"
+        tag="1.1"
+        description="The two-period government budget constraint: real value of debt equals the surplus."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="\frac{B_{-1}}{P_0} = s_0 + \beta\, \mathbb{E}_0(s_1)"
+        tag="1.5"
+        description="The time-0 valuation equation: debt is backed by current and discounted future surpluses."
+      />
+      <EquationCard
+        latex="\frac{1}{1+i_0} = \beta\, \mathbb{E}_0\!\left(\frac{P_0}{P_1}\right)"
+        tag="1.9"
+        description="Fisher equation / bond pricing: nominal return equals real return times expected inflation."
+      />
+    </section>
+
+    <EquationDrawer :chapter="1" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.viz-section { margin: 40px 0; }
+.viz-title { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; color: var(--text-primary); }
+.viz-container { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
+.viz-controls { display: flex; flex-direction: column; gap: 8px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+
+.result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-top: 8px; }
+.result-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.result-row:last-child { border-bottom: none; }
+.result-row.highlight { background: rgba(193,95,60,0.07); border-radius: 4px; padding: 5px 4px; }
+.result-label { font-size: 0.8rem; color: var(--text-secondary); }
+.result-val { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--text-primary); }
+.result-val.accent { color: #C15F3C; font-size: 1.1rem; }
+
+.intuition-box { background: var(--surface); border-left: 3px solid #C15F3C; border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
+
+.regime-card { border: 2px solid; border-radius: 8px; padding: 12px; margin-top: 8px; transition: border-color 0.3s; }
+.regime-badge { color: #fff; border-radius: 4px; padding: 4px 8px; font-size: 0.8rem; font-weight: 700; margin-bottom: 8px; display: inline-block; }
+.regime-desc { font-size: 0.82rem; color: var(--text-secondary); margin: 0; line-height: 1.4; }
+
+.quadrant-legend { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.quad-item { display: flex; align-items: center; gap: 8px; border: 1px solid; border-radius: 6px; padding: 5px 8px; font-size: 0.78rem; color: var(--text-secondary); }
+.quad-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+.phase-chart { position: relative; }
+.phase-overlay { position: absolute; inset: 0; pointer-events: none; }
+.quadrant-labels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; padding: 40px 40px 60px 70px; }
+.ql { font-size: 0.72rem; font-weight: 600; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; opacity: 0.7; }
+.top-left { grid-column: 1; grid-row: 1; }
+.top-right { grid-column: 2; grid-row: 1; }
+.bot-left { grid-column: 1; grid-row: 2; }
+.bot-right { grid-column: 2; grid-row: 2; }
+
+.key-equations { margin: 40px 0 24px; }
+.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
+
+@media (max-width: 700px) {
+  .viz-container { grid-template-columns: 1fr; }
+  .phase-overlay { display: none; }
+}
+</style>

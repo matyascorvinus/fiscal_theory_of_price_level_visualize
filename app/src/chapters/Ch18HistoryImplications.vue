@@ -1,0 +1,283 @@
+<script setup lang="ts">
+import { ref, onMounted, watch } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import StepAnimator from '../components/StepAnimator.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const ACCENT = getPartColor(18)
+
+// ── Viz 1: Adaptive vs. Rational Expectations ───────────────────────────────
+const adaptSvgRef   = ref<SVGSVGElement>()
+const reSvgRef      = ref<SVGSVGElement>()
+const learningGain  = ref(0.05)
+const animStep      = ref(0)
+const MAX_STEPS     = 60
+
+function runAdaptiveLearning(gain: number, steps: number) {
+  // Adaptive expectations: π^e_t = π^e_{t-1} + gain * (π_{t-1} - π^e_{t-1})
+  // True process: π_t = 0.3 * π^e_t + ε_t  (with RE equilibrium π* = 0)
+  const piTrue: number[]  = new Array(steps).fill(0)
+  const piExp: number[]   = new Array(steps).fill(0)
+  const piRE: number[]    = new Array(steps).fill(0)
+
+  // Seed: initial mismatch
+  piExp[0]  = 0.05
+  piTrue[0] = 0.3 * piExp[0] + 0.01
+
+  const seed = 42
+  let rng = seed
+  function rand() { rng = (rng * 1664525 + 1013904223) & 0xffffffff; return (rng >>> 0) / 0xffffffff - 0.5 }
+
+  for (let t = 1; t < steps; t++) {
+    const eps = rand() * 0.008
+    piTrue[t] = 0.3 * piExp[t - 1] + eps
+    piExp[t]  = piExp[t - 1] + gain * (piTrue[t - 1] - piExp[t - 1])
+    // RE: immediate convergence to model-consistent expectation
+    piRE[t] = eps * 0.5
+  }
+
+  return { piTrue, piExp, piRE }
+}
+
+function drawPanel(
+  svgEl: SVGSVGElement,
+  truePath: number[],
+  expPath: number[],
+  title: string,
+  steps: number,
+  color: string,
+  expLabel: string,
+) {
+  const W = svgEl.clientWidth || 340
+  const H = 260
+  const m = { top: 30, right: 14, bottom: 40, left: 48 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(svgEl)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const display = steps > 0 ? truePath.slice(0, steps) : truePath
+  const expDisp = steps > 0 ? expPath.slice(0, steps) : expPath
+  const T       = display.length
+
+  const all  = [...display, ...expDisp]
+  const yExt = d3.extent(all) as [number, number]
+  const pad  = Math.max(Math.abs(yExt[1] - yExt[0]) * 0.2, 0.005)
+
+  const xSc = d3.scaleLinear().domain([0, truePath.length - 1]).range([0, iW])
+  const ySc = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickSize(3))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d3.format('.3f')))
+  g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
+    .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
+
+  const line = d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(d))
+  g.append('path').datum(display).attr('d', line)
+    .attr('fill', 'none').attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 1.5)
+  g.append('path').datum(expDisp).attr('d', line)
+    .attr('fill', 'none').attr('stroke', color).attr('stroke-width', 2.2)
+
+  // Legend
+  g.append('line').attr('x1', 4).attr('x2', 20).attr('y1', 8).attr('y2', 8)
+    .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 1.5)
+  g.append('text').attr('x', 24).attr('y', 12).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text('Actual π')
+  g.append('line').attr('x1', 4).attr('x2', 20).attr('y1', 22).attr('y2', 22)
+    .attr('stroke', color).attr('stroke-width', 2.2)
+  g.append('text').attr('x', 24).attr('y', 26).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text(expLabel)
+
+  svg.append('text').attr('x', W / 2).attr('y', 18)
+    .attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', '700')
+    .attr('fill', 'var(--text-primary)').text(title)
+}
+
+function drawAdaptive() {
+  const el = adaptSvgRef.value
+  if (!el) return
+  const { piTrue, piExp } = runAdaptiveLearning(learningGain.value, MAX_STEPS)
+  drawPanel(el, piTrue, piExp, 'Adaptive Expectations', animStep.value, ACCENT, 'Adaptive π^e')
+}
+
+function drawRE() {
+  const el = reSvgRef.value
+  if (!el) return
+  const { piTrue, piRE } = runAdaptiveLearning(learningGain.value, MAX_STEPS)
+  drawPanel(el, piTrue, piRE, 'Rational Expectations', animStep.value, '#26c6da', 'Rational π^e')
+}
+
+// ── Viz 2: NK/Old-K Confusion Diagram ───────────────────────────────────────
+const confSvgRef   = ref<SVGSVGElement>()
+const highlighted  = ref<'nk' | 'oldk' | null>(null)
+
+function drawConfusion() {
+  const el = confSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 700
+  const H = 340
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const boxes = [
+    { id: 'data', x: W / 2 - 70, y: H / 2 - 30, w: 140, h: 60, label: 'Observed Data\n(same IRFs)', color: '#888', hover: null as null },
+    { id: 'nk',   x: W * 0.12,   y: H * 0.1,    w: 160, h: 70, label: 'New-Keynesian\n(forward-looking)', color: ACCENT, hover: 'nk' as 'nk' },
+    { id: 'oldk', x: W - 0.12 * W - 160, y: H * 0.1, w: 160, h: 70, label: 'Old-Keynesian\n(backward-looking)', color: '#C15F3C', hover: 'oldk' as 'oldk' },
+  ]
+
+  // Arrows from data to each model
+  const arrowData = [
+    { x1: W / 2 - 20, y1: H / 2 - 30, x2: boxes[1].x + 80, y2: boxes[1].y + 70 },
+    { x1: W / 2 + 20, y1: H / 2 - 30, x2: boxes[2].x + 80, y2: boxes[2].y + 70 },
+  ]
+
+  const defs = svg.append('defs')
+  defs.append('marker').attr('id', 'arr18').attr('viewBox', '0 -4 8 8')
+    .attr('refX', 8).attr('refY', 0).attr('markerWidth', 6).attr('markerHeight', 6).attr('orient', 'auto')
+    .append('path').attr('d', 'M0,-4L8,0L0,4').attr('fill', '#888')
+
+  arrowData.forEach(a => {
+    svg.append('line').attr('x1', a.x1).attr('y1', a.y1).attr('x2', a.x2).attr('y2', a.y2)
+      .attr('stroke', '#888').attr('stroke-width', 1.5).attr('marker-end', 'url(#arr18)')
+  })
+
+  boxes.forEach(b => {
+    const isHl = highlighted.value === b.hover || b.hover === null
+    const g = svg.append('g')
+      .attr('cursor', b.hover ? 'pointer' : 'default')
+      .on('click', () => {
+        if (!b.hover) return
+        highlighted.value = highlighted.value === b.hover ? null : b.hover
+        drawConfusion()
+      })
+    g.append('rect').attr('x', b.x).attr('y', b.y).attr('width', b.w).attr('height', b.h)
+      .attr('rx', 8).attr('fill', b.color).attr('fill-opacity', isHl ? 0.18 : 0.06)
+      .attr('stroke', b.color).attr('stroke-width', isHl ? 2.2 : 1)
+
+    b.label.split('\n').forEach((line, i) => {
+      g.append('text').attr('x', b.x + b.w / 2).attr('y', b.y + b.h / 2 - 8 + i * 16)
+        .attr('text-anchor', 'middle').attr('font-size', 11).attr('font-weight', '600')
+        .attr('fill', isHl ? b.color : 'var(--text-tertiary)').text(line)
+    })
+  })
+
+  // Difference callouts
+  const nkDiffs  = ['Expectations: forward', 'Policy: real effects transitory', 'Equilibrium: unique (with FTPL)']
+  const oldDiffs = ['Expectations: backward', 'Policy: persistent real effects', 'Equilibrium: multiple possible']
+  const hlNK  = highlighted.value === 'nk' || highlighted.value === null
+  const hlOld = highlighted.value === 'oldk' || highlighted.value === null
+
+  nkDiffs.forEach((txt, i) => {
+    svg.append('text').attr('x', boxes[1].x + 80).attr('y', boxes[1].y + boxes[1].h + 20 + i * 16)
+      .attr('text-anchor', 'middle').attr('font-size', 9.5)
+      .attr('fill', hlNK ? ACCENT : 'var(--text-tertiary)').text(txt)
+  })
+  oldDiffs.forEach((txt, i) => {
+    svg.append('text').attr('x', boxes[2].x + 80).attr('y', boxes[2].y + boxes[2].h + 20 + i * 16)
+      .attr('text-anchor', 'middle').attr('font-size', 9.5)
+      .attr('fill', hlOld ? '#C15F3C' : 'var(--text-tertiary)').text(txt)
+  })
+
+  svg.append('text').attr('x', W / 2).attr('y', H - 12)
+    .attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--text-tertiary)')
+    .text('Click a model box to highlight its structural differences.')
+}
+
+onMounted(() => { drawAdaptive(); drawRE(); drawConfusion() })
+watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
+</script>
+
+<template>
+  <div class="chapter-page">
+    <header class="chapter-header">
+      <span class="chapter-number" :style="{ color: ACCENT }">Chapter 18</span>
+      <h1 class="chapter-title">History and Implications</h1>
+      <p class="chapter-subtitle">
+        How adaptive vs. rational expectations differ in convergence, and why
+        New-Keynesian and Old-Keynesian models can produce observationally similar data
+        from structurally different mechanisms.
+      </p>
+    </header>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Adaptive vs. Rational Expectations Convergence</h2>
+      <p class="prose">
+        Under adaptive learning agents update their inflation forecast by a fraction of their
+        recent forecast error. Rational expectations agents immediately know the model-consistent
+        forecast. Use the step animator to watch the time evolution side by side.
+      </p>
+      <div class="viz-controls-row">
+        <SliderControl v-model="learningGain" :min="0.01" :max="0.5" :step="0.01" label="Learning gain g" />
+      </div>
+      <StepAnimator
+        v-model="animStep"
+        :max-steps="MAX_STEPS"
+        label="Time period"
+      />
+      <div class="dual-chart">
+        <div class="viz-chart">
+          <svg ref="adaptSvgRef" style="width:100%;height:260px;"></svg>
+        </div>
+        <div class="viz-chart">
+          <svg ref="reSvgRef" style="width:100%;height:260px;"></svg>
+        </div>
+      </div>
+      <p class="chart-caption">
+        Grey: actual inflation. Colored: expected inflation. Adaptive learning (left) may diverge
+        with high gain. Rational expectations (right) track the model solution immediately.
+      </p>
+    </section>
+
+    <section class="viz-section">
+      <h2 class="viz-title">NK / Old-K Observational Equivalence</h2>
+      <p class="prose">
+        Both models can produce similar-looking impulse responses, making them hard to distinguish
+        in data alone. Click a model box to highlight its structural interpretation.
+      </p>
+      <div class="viz-chart wide-chart">
+        <svg ref="confSvgRef" style="width:100%;height:340px;"></svg>
+      </div>
+    </section>
+
+    <section class="key-equations">
+      <h2>Key Equations</h2>
+      <EquationCard
+        latex="\pi^e_t = \pi^e_{t-1} + g\bigl(\pi_{t-1} - \pi^e_{t-1}\bigr)"
+        tag="18.1"
+        description="Adaptive expectations update: agents revise forecast by fraction g of recent forecast error."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="\pi^e_t = \mathbb{E}_t[\pi_t] \text{ (model-consistent)}"
+        tag="18.2"
+        description="Rational expectations: expectations equal the mathematical expectation conditional on the model."
+      />
+      <EquationCard
+        latex="g \to 0 \Rightarrow \text{slow convergence};\quad g \to 1 \Rightarrow \text{naive updating}"
+        description="Learning gain governs the speed of belief updating. Small g = long memory, large g = myopic."
+      />
+    </section>
+
+    <EquationDrawer :chapter="18" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
+.viz-section { margin: 40px 0; }
+.viz-controls-row { max-width: 340px; margin: 12px 0; }
+.dual-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.wide-chart { margin-top: 16px; }
+.chart-caption { font-size: 0.8rem; color: var(--text-tertiary); margin-top: 8px; text-align: center; }
+.key-equations { margin: 40px 0 24px; }
+.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+.prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
+@media (max-width: 700px) { .dual-chart { grid-template-columns: 1fr; } }
+</style>

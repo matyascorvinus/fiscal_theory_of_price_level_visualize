@@ -1,0 +1,295 @@
+<script setup lang="ts">
+import { ref, onMounted, watch } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const ACCENT = getPartColor(16)
+
+// ── Viz 1: Equilibrium Selection ────────────────────────────────────────────
+const eqSvgRef   = ref<SVGSVGElement>()
+const phiPi      = ref(1.5)
+const rhoS       = ref(0.8)
+const shockSz    = ref(0.02)
+
+function simulateEquilibrium(phi: number, rho: number, shock: number) {
+  const T = 40
+  const beta = 0.99
+
+  // Fiscal theory equilibrium: surplus anchors a unique inflation path
+  const surp  = Array.from({ length: T }, (_, t) => shock * Math.pow(rho, t))
+  const pvTotal = surp.reduce((a, s, t) => a + Math.pow(beta, t) * s, 0)
+
+  const ftpl: number[] = new Array(T).fill(0)
+  ftpl[0] = pvTotal * 0.25
+  const damp = phi > 1 ? 0.70 : 1.04
+  for (let t = 1; t < T; t++) {
+    ftpl[t] = ftpl[t - 1] * damp + surp[t] * 0.08
+  }
+
+  // Sunspot paths — indeterminate without fiscal anchor
+  const sunspots: number[][] = []
+  const phases = [0, Math.PI / 3, 2 * Math.PI / 3, Math.PI, 4 * Math.PI / 3]
+  for (const phase of phases) {
+    const path: number[] = new Array(T).fill(0)
+    path[0] = shock * Math.cos(phase) * 1.5
+    for (let t = 1; t < T; t++) {
+      path[t] = path[t - 1] * (phi > 1 ? 1.02 : 0.97) + 0.002 * Math.sin(t * 0.5 + phase)
+    }
+    sunspots.push(path)
+  }
+  return { ftpl, sunspots }
+}
+
+function drawEquilibrium() {
+  const el = eqSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 680
+  const H = 320
+  const m = { top: 24, right: 120, bottom: 44, left: 56 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const { ftpl, sunspots } = simulateEquilibrium(phiPi.value, rhoS.value, shockSz.value)
+  const T = ftpl.length
+  const x  = d3.scaleLinear().domain([0, T - 1]).range([0, iW])
+  const allVals = [...ftpl, ...sunspots.flat()]
+  const yExt = d3.extent(allVals) as [number, number]
+  const pad  = Math.max(Math.abs(yExt[1] - yExt[0]) * 0.12, 0.005)
+  const y    = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(x).ticks(8))
+  g.append('g').call(d3.axisLeft(y).ticks(6).tickFormat(d3.format('.3f')))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 36)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Period t')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Inflation πt')
+
+  const line = d3.line<number>().x((_, i) => x(i)).y(d => y(d))
+
+  sunspots.forEach(path => {
+    g.append('path').datum(path).attr('d', line)
+      .attr('fill', 'none').attr('stroke', '#888').attr('stroke-width', 1.2)
+      .attr('stroke-dasharray', '4,4').attr('opacity', 0.55)
+  })
+  g.append('path').datum(ftpl).attr('d', line)
+    .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.5)
+
+  const regime = phiPi.value > 1 ? 'Active MP — FTPL selects unique path' : 'Passive MP — FTPL anchors directly'
+  g.append('text').attr('x', iW / 2).attr('y', 14)
+    .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', ACCENT).attr('font-weight', '600')
+    .text(regime)
+
+  const leg = svg.append('g').attr('transform', `translate(${W - m.right + 8},${m.top + 12})`)
+  leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 0).attr('y2', 0)
+    .attr('stroke', ACCENT).attr('stroke-width', 2.5)
+  leg.append('text').attr('x', 24).attr('y', 4).attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text('FTPL equilib.')
+  leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 16).attr('y2', 16)
+    .attr('stroke', '#888').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,4')
+  leg.append('text').attr('x', 24).attr('y', 20).attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text('Sunspots')
+}
+
+// ── Viz 2: Lower Bound Dynamics ─────────────────────────────────────────────
+const zlbSvgRef   = ref<SVGSVGElement>()
+const naturalRate = ref(0.00)
+const phiPiZLB    = ref(1.5)
+const zlbDuration = ref(8)
+
+function simulateZLB(rStar: number, phi: number, zlbT: number) {
+  const T = 40
+  const beta = 0.99, kappa = 0.1
+
+  const pi: number[]   = new Array(T).fill(0)
+  const xg: number[]   = new Array(T).fill(0)
+  const iNom: number[] = new Array(T).fill(0)
+
+  // Post-ZLB: decay to steady state
+  for (let t = zlbT; t < T; t++) {
+    const decay = Math.exp(-(t - zlbT) * 0.35)
+    pi[t]   =  0.004 * decay
+    xg[t]   =  0.003 * decay
+    iNom[t] =  Math.max(0, rStar + phi * pi[t])
+  }
+
+  // At ZLB: backward induction
+  const deflatFactor = rStar < 0 ? Math.abs(rStar) * 18 : 0.002
+  for (let t = zlbT - 1; t >= 0; t--) {
+    const w = (zlbT - t) / zlbT
+    xg[t]   = -deflatFactor * w * (phi > 1 ? 0.75 : 1.2)
+    pi[t]   = kappa * xg[t] + beta * pi[t + 1]
+    iNom[t] = 0
+  }
+
+  return { pi, xg, iNom }
+}
+
+function drawZLB() {
+  const el = zlbSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 680
+  const H = 340
+  const m = { top: 20, right: 30, bottom: 44, left: 56 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const { pi, xg, iNom } = simulateZLB(naturalRate.value, phiPiZLB.value, zlbDuration.value)
+  const T = pi.length
+  const xSc = d3.scaleLinear().domain([0, T - 1]).range([0, iW])
+  const all  = [...pi, ...xg, ...iNom]
+  const yExt = d3.extent(all) as [number, number]
+  const pad  = Math.max(Math.abs(yExt[1] - yExt[0]) * 0.15, 0.005)
+  const ySc  = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+
+  g.append('rect').attr('x', 0).attr('y', 0)
+    .attr('width', xSc(zlbDuration.value)).attr('height', iH)
+    .attr('fill', '#f3df31').attr('opacity', 0.12)
+  g.append('text').attr('x', xSc(zlbDuration.value / 2)).attr('y', 11)
+    .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', '#9a7c00').text('ZLB active')
+
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(8))
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d3.format('.3f')))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 36)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Period t')
+  g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
+    .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.8).attr('stroke-dasharray', '2,2')
+
+  const lineF = (arr: number[]) =>
+    d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(d))(arr)!
+
+  const series = [
+    { data: pi,   color: ACCENT,    label: 'Inflation π',   dash: '' },
+    { data: xg,   color: '#26c6da', label: 'Output gap x',  dash: '' },
+    { data: iNom, color: '#ab47bc', label: 'Nominal rate i', dash: '5,3' },
+  ]
+  series.forEach(s => {
+    g.append('path').attr('d', lineF(s.data))
+      .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-dasharray', s.dash)
+  })
+
+  const leg = svg.append('g').attr('transform', `translate(${m.left + 8},${m.top + 4})`)
+  series.forEach((s, i) => {
+    leg.append('line').attr('x1', 0).attr('x2', 18).attr('y1', i * 15 + 4).attr('y2', i * 15 + 4)
+      .attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-dasharray', s.dash)
+    leg.append('text').attr('x', 22).attr('y', i * 15 + 8)
+      .attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text(s.label)
+  })
+}
+
+onMounted(() => { drawEquilibrium(); drawZLB() })
+watch([phiPi, rhoS, shockSz], drawEquilibrium)
+watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
+</script>
+
+<template>
+  <div class="chapter-page">
+    <header class="chapter-header">
+      <span class="chapter-number" :style="{ color: ACCENT }">Chapter 16</span>
+      <h1 class="chapter-title">The New-Keynesian Model</h1>
+      <p class="chapter-subtitle">
+        Equilibrium selection under active vs. passive fiscal policy, and dynamics
+        at the zero lower bound — resolved through the fiscal theory lens.
+      </p>
+    </header>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Equilibrium Selection</h2>
+      <p class="prose">
+        The New-Keynesian model admits many equilibria. The Fiscal Theory pins down a
+        <strong>unique</strong> equilibrium (solid line) via the government budget constraint.
+        Dashed paths are sunspot equilibria excluded by fiscal discipline.
+        Adjust φ<sub>π</sub> to switch regimes.
+      </p>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="phiPi"   :min="0.5"  :max="3.0"  :step="0.05"  label="φ_π (Taylor rule)" />
+          <SliderControl v-model="rhoS"    :min="0.0"  :max="0.99" :step="0.01"  label="Surplus persistence ρ" />
+          <SliderControl v-model="shockSz" :min="0.001" :max="0.1" :step="0.001" label="Shock size" />
+          <div class="info-box">
+            <strong>φ_π &gt; 1:</strong> Active MP / Passive Fiscal — Taylor principle, FTPL selects unique equilibrium.<br><br>
+            <strong>φ_π &lt; 1:</strong> Passive MP / Active Fiscal — FTPL directly anchors price level.
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="eqSvgRef" style="width:100%;height:320px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Lower Bound Dynamics</h2>
+      <p class="prose">
+        At the zero lower bound, the nominal rate cannot fall further. Standard NK predicts a
+        deflationary spiral when r* is negative (yellow region). A credible fiscal expansion
+        anchors expectations and escapes the trap without raising the nominal rate.
+      </p>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="naturalRate" :min="-0.05" :max="0.05" :step="0.005" label="Natural rate r*" />
+          <SliderControl v-model="phiPiZLB"    :min="0.5"  :max="3.0"  :step="0.05"  label="φ_π (post-ZLB)" />
+          <SliderControl v-model="zlbDuration" :min="1"    :max="20"   :step="1"     label="ZLB duration (periods)" />
+          <div class="info-box">
+            Yellow region: ZLB binding (i_t = 0). Negative r* deepens the deflationary trap.
+            Fiscal backing can reverse the spiral by raising future surplus expectations.
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="zlbSvgRef" style="width:100%;height:340px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="key-equations">
+      <h2>Key Equations</h2>
+      <EquationCard
+        latex="\pi_t = \beta \,\mathbb{E}_t[\pi_{t+1}] + \kappa\, x_t"
+        tag="16.1"
+        description="New Keynesian Phillips Curve: inflation driven by expected future inflation and the output gap."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="x_t = \mathbb{E}_t[x_{t+1}] - \tfrac{1}{\sigma}\!\left(i_t - \mathbb{E}_t[\pi_{t+1}] - r^*_t\right)"
+        tag="16.2"
+        description="Dynamic IS curve: output gap responds to real interest rate relative to natural rate."
+      />
+      <EquationCard
+        latex="i_t = \max\!\bigl(0,\; r^* + \phi_\pi \pi_t + \phi_x x_t\bigr)"
+        tag="16.3"
+        description="Taylor rule with zero lower bound constraint."
+      />
+      <EquationCard
+        latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+        tag="16.4"
+        description="Fiscal valuation: selects the unique equilibrium from the NK multiplicity."
+      />
+    </section>
+
+    <EquationDrawer :chapter="16" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
+.viz-section { margin: 40px 0; }
+.viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
+.viz-controls { display: flex; flex-direction: column; gap: 4px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+.key-equations { margin: 40px 0 24px; }
+.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+.prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
+@media (max-width: 700px) { .viz-container { grid-template-columns: 1fr; } }
+</style>

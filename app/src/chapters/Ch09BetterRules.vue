@@ -1,0 +1,298 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const color = getPartColor(9)
+
+// --- Section 1: Inflation Target Feedback Simulator ---
+const gamma = ref(0.30)        // fiscal response to debt
+const bStar = ref(0.60)        // debt target
+const rho = ref(0.70)          // shock persistence
+const T = 40
+
+function simFiscalRule() {
+  const g = gamma.value
+  const bT = bStar.value
+  const r = rho.value
+  const beta = 0.97
+  const shockMag = 0.04
+
+  const pi: number[] = []
+  const surplus: number[] = []
+  const debt: number[] = []
+  let b = bT, piT = 0.02, s = 0.01
+  let shock = shockMag
+
+  for (let t = 0; t < T; t++) {
+    // Surplus rule: s = s_bar + gamma*(b - b*)
+    const sBar = 0.01
+    const sT = sBar + g * (b - bT)
+    // Inflation: via fiscal valuation, surprise in surplus → price jump
+    // pi_t = r*b - s_t (simplified)
+    const r_real = 0.03
+    piT = r_real * b - sT + shock * (t === 0 ? 1 : 0)
+    b = (1 + r_real) * b - sT
+    shock *= r
+    pi.push(Math.max(-0.1, Math.min(0.3, piT)))
+    surplus.push(sT)
+    debt.push(b)
+  }
+  return { pi, surplus, debt }
+}
+
+const sim = computed(() => simFiscalRule())
+
+const infSvgRef = ref<SVGSVGElement>()
+const W1 = 560, H1 = 320
+const m1 = { top: 20, right: 110, bottom: 50, left: 60 }
+
+function drawInflationChart() {
+  if (!infSvgRef.value) return
+  const svg = d3.select(infSvgRef.value)
+  svg.selectAll('*').remove()
+  const w = W1 - m1.left - m1.right
+  const h = H1 - m1.top - m1.bottom
+  const g = svg.append('g').attr('transform', `translate(${m1.left},${m1.top})`)
+
+  const periods = Array.from({ length: T }, (_, i) => i)
+  const xSc = d3.scaleLinear().domain([0, T - 1]).range([0, w])
+
+  const allVals = [...sim.value.pi, ...sim.value.surplus, ...sim.value.debt.map(d => d * 0.1)]
+  const yMin = d3.min(allVals)!
+  const yMax = d3.max(allVals)!
+  const ySc = d3.scaleLinear().domain([yMin * 1.1, yMax * 1.1]).range([h, 0])
+
+  g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(xSc).ticks(8))
+    .append('text').attr('x', w / 2).attr('y', 38).attr('fill', 'var(--text-primary)')
+    .attr('text-anchor', 'middle').text('Periods')
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d => `${(+d * 100).toFixed(1)}%`))
+    .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -50)
+    .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Rate (%)')
+
+  // Zero line
+  g.append('line').attr('x1', 0).attr('x2', w).attr('y1', ySc(0)).attr('y2', ySc(0))
+    .attr('stroke', 'var(--border)').attr('stroke-dasharray', '4,4')
+
+  const lineGen = d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(d)).curve(d3.curveCatmullRom)
+
+  const series = [
+    { data: sim.value.pi, color: '#C15F3C', label: 'Inflation π' },
+    { data: sim.value.surplus, color: '#26c6da', label: 'Surplus s' },
+    { data: sim.value.debt.map(d => d * 0.05), color: '#f3df31', label: 'Debt (×5%)' },
+  ]
+
+  series.forEach(s => {
+    g.append('path').datum(s.data).attr('d', lineGen)
+      .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2)
+  })
+
+  // Legend
+  const leg = g.append('g').attr('transform', `translate(${w + 8},10)`)
+  series.forEach((s, i) => {
+    const lg = leg.append('g').attr('transform', `translate(0,${i * 22})`)
+    lg.append('line').attr('x1', 0).attr('x2', 18).attr('y1', 7).attr('y2', 7)
+      .attr('stroke', s.color).attr('stroke-width', 2)
+    lg.append('text').attr('x', 22).attr('y', 11).attr('fill', 'var(--text-secondary)').attr('font-size', 10).text(s.label)
+  })
+}
+
+watch(sim, drawInflationChart)
+onMounted(drawInflationChart)
+
+// --- Section 2: Spread-Targeting Rule ---
+const debtGDP = ref(0.65)
+const surplusCommit = ref(0.02)
+const spreadSvgRef = ref<SVGSVGElement>()
+const W2 = 520, H2 = 300
+const m2 = { top: 20, right: 30, bottom: 50, left: 65 }
+
+function spreadFn(b: number, s: number): number {
+  // Spread = alpha * (b - b_safe) - beta * s
+  const bSafe = 0.40
+  const alpha = 0.08
+  const betaS = 1.2
+  return Math.max(0, alpha * (b - bSafe) - betaS * s)
+}
+
+function drawSpreadChart() {
+  if (!spreadSvgRef.value) return
+  const svg = d3.select(spreadSvgRef.value)
+  svg.selectAll('*').remove()
+  const w = W2 - m2.left - m2.right
+  const h = H2 - m2.top - m2.bottom
+  const g = svg.append('g').attr('transform', `translate(${m2.left},${m2.top})`)
+
+  const bRange = d3.range(0.20, 1.50, 0.01)
+  const xSc = d3.scaleLinear().domain([0.20, 1.50]).range([0, w])
+  const yMax = 0.12
+  const ySc = d3.scaleLinear().domain([0, yMax]).range([h, 0])
+
+  g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(xSc).ticks(6)
+    .tickFormat(d => `${(+d * 100).toFixed(0)}%`))
+    .append('text').attr('x', w / 2).attr('y', 38).attr('fill', 'var(--text-primary)')
+    .attr('text-anchor', 'middle').text('Debt / GDP')
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d => `${(+d * 100).toFixed(1)}%`))
+    .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -52)
+    .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Bond Spread')
+
+  // Spread curve for current surplus
+  const lineGen = d3.line<number>().x(b => xSc(b)).y(b => ySc(spreadFn(b, surplusCommit.value)))
+  g.append('path').datum(bRange).attr('d', lineGen)
+    .attr('fill', 'none').attr('stroke', '#C15F3C').attr('stroke-width', 2.5)
+
+  // Reference: low surplus
+  const lineGenLow = d3.line<number>().x(b => xSc(b)).y(b => ySc(spreadFn(b, 0.005)))
+  g.append('path').datum(bRange).attr('d', lineGenLow)
+    .attr('fill', 'none').attr('stroke', '#e57373').attr('stroke-width', 1.5).attr('stroke-dasharray', '5,3')
+
+  // Current point
+  const cx = xSc(debtGDP.value)
+  const cy = ySc(spreadFn(debtGDP.value, surplusCommit.value))
+  g.append('circle').attr('cx', cx).attr('cy', cy).attr('r', 7)
+    .attr('fill', '#26c6da').attr('stroke', '#fff').attr('stroke-width', 2)
+  g.append('text').attr('x', cx + 10).attr('y', cy - 6).attr('fill', '#26c6da').attr('font-size', 11)
+    .text(`${(spreadFn(debtGDP.value, surplusCommit.value) * 100).toFixed(2)}%`)
+
+  // Legend
+  g.append('line').attr('x1', 10).attr('x2', 30).attr('y1', 16).attr('y2', 16)
+    .attr('stroke', '#C15F3C').attr('stroke-width', 2.5)
+  g.append('text').attr('x', 34).attr('y', 20).attr('fill', 'var(--text-secondary)').attr('font-size', 10).text('Current surplus rule')
+  g.append('line').attr('x1', 10).attr('x2', 30).attr('y1', 32).attr('y2', 32)
+    .attr('stroke', '#e57373').attr('stroke-width', 1.5).attr('stroke-dasharray', '5,3')
+  g.append('text').attr('x', 34).attr('y', 36).attr('fill', 'var(--text-secondary)').attr('font-size', 10).text('Weak surplus (s=0.5%)')
+}
+
+watch([debtGDP, surplusCommit], drawSpreadChart)
+onMounted(drawSpreadChart)
+
+const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value))
+</script>
+
+<template>
+  <div>
+    <div class="chapter-header">
+      <div class="chapter-number" :style="{ color }">Chapter 9</div>
+      <h1 class="chapter-title">Better Rules</h1>
+      <p class="chapter-subtitle">
+        If fiscal policy determines the price level, what rules should fiscal authorities follow?
+        Cochrane explores inflation-targeting feedback rules where the surplus responds to
+        departures of debt from a target, and spread-targeting rules that anchor bond markets.
+      </p>
+    </div>
+
+    <!-- Section 1: Inflation Target Feedback -->
+    <div class="viz-section">
+      <h2>Inflation Target Feedback Simulator</h2>
+      <div class="prose">
+        <p>
+          The surplus rule <strong>s<sub>t</sub> = s̄ + γ(b<sub>t</sub> − b*)</strong> acts as
+          a fiscal Taylor rule. When γ &gt; 0 and sufficiently large, debt is mean-reverting and
+          inflation stabilizes. When γ ≤ 0, surpluses do not respond to debt growth and the
+          fiscal theory implies sustained inflation.
+        </p>
+        <p>
+          Adjust γ below: positive values stabilize debt and anchor inflation; negative values
+          de-stabilize. The shock persistence ρ controls how long the initial impulse lingers.
+        </p>
+      </div>
+
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="gamma" :min="-0.50" :max="1.00" :step="0.05" label="γ — fiscal response to debt" unit="" />
+          <SliderControl v-model="bStar" :min="0.20" :max="1.20" :step="0.05" label="Debt target b*" unit="" />
+          <SliderControl v-model="rho" :min="0.10" :max="0.99" :step="0.05" label="Shock persistence ρ" unit="" />
+        </div>
+
+        <div
+          v-if="gamma <= 0"
+          style="background:#3a1a1a;border:1px solid #e57373;border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;color:#e57373;"
+        >
+          Warning: γ ≤ 0 — surplus does not respond to rising debt. Inflation is unanchored under fiscal theory.
+        </div>
+        <div
+          v-else
+          style="background:#1a2e1a;border:1px solid #4caf50;border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;color:#4caf50;"
+        >
+          γ = {{ gamma.toFixed(2) }} &gt; 0 — active fiscal rule. Debt is mean-reverting and inflation stabilizes.
+        </div>
+
+        <div class="viz-chart">
+          <svg ref="infSvgRef" :width="W1" :height="H1"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Spread-Targeting -->
+    <div class="viz-section">
+      <h2>Spread-Targeting Rule Explorer</h2>
+      <div class="prose">
+        <p>
+          Government bond spreads summarize market beliefs about fiscal sustainability. A
+          spread-targeting rule commits the fiscal authority to adjusting surpluses until spreads
+          return to a desired level — functionally similar to an exchange-rate peg but in bond space.
+          The chart shows how spreads vary with debt/GDP at different surplus commitment levels.
+        </p>
+      </div>
+
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="debtGDP" :min="0.20" :max="1.40" :step="0.05" label="Current Debt / GDP" unit="" />
+          <SliderControl v-model="surplusCommit" :min="0.00" :max="0.08" :step="0.005" label="Surplus commitment (s)" unit="" />
+        </div>
+
+        <div style="display:flex;gap:20px;margin-bottom:12px;flex-wrap:wrap;">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">
+            <span style="color:var(--text-secondary);">Current spread: </span>
+            <span :style="{ color: currentSpread > 0.05 ? '#e57373' : currentSpread > 0.02 ? '#f3df31' : '#4caf50', fontWeight:'700' }">
+              {{ (currentSpread * 100).toFixed(2) }}%
+            </span>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">
+            <span style="color:var(--text-secondary);">Required surplus to zero spread: </span>
+            <span style="color:#26c6da;font-weight:700;">{{ (Math.max(0, 0.08 * (debtGDP - 0.40) / 1.2) * 100).toFixed(2) }}%</span>
+          </div>
+        </div>
+
+        <div class="viz-chart">
+          <svg ref="spreadSvgRef" :width="W2" :height="H2"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Equations -->
+    <div class="key-equations">
+      <h3>Key Equations — Chapter 9</h3>
+      <EquationCard
+        latex="s_t = \\bar{s} + \\gamma (b_t - b^*)"
+        tag="RULE"
+        description="Fiscal surplus rule: surplus rises above its target when debt exceeds the target. γ > 0 is the stabilizing coefficient."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="\\pi_t = r b_t - s_t \\quad \\Rightarrow \\quad \\pi_t = (r - \\gamma) b_t + \\gamma b^* - \\bar{s}"
+        tag="PI"
+        description="Substituting the surplus rule: inflation falls when debt rises if γ > r (active rule). Debt is mean-reverting."
+      />
+      <EquationCard
+        latex="\\text{spread}_t = \\alpha (b_t - b_{safe}) - \\beta s_t"
+        tag="SPR"
+        description="Bond spread is increasing in debt and decreasing in committed surplus. Spread-targeting pins down a combination of both."
+      />
+      <EquationCard
+        latex="\\text{Fiscal Taylor Principle: } \\quad \\gamma > r \\iff \\text{debt stabilized}"
+        tag="FTP"
+        description="Analogous to the monetary Taylor principle: the fiscal response must exceed the real interest rate for debt to be mean-reverting."
+      />
+    </div>
+
+    <EquationDrawer :chapter="9" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-top: 8px; max-width: 720px; line-height: 1.6; }
+</style>

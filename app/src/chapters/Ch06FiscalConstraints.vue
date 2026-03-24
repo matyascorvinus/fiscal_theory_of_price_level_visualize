@@ -1,0 +1,424 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const accentColor = getPartColor(6)
+
+// ─── Viz 1: Present-Value Laffer Curve ───────────────────────────────────────
+
+const svg1Ref = ref<SVGSVGElement>()
+const epsilon = ref(0.5)    // output elasticity to taxes
+const betaL = ref(0.97)     // discount factor
+const Y0 = ref(5.0)         // baseline output
+const G = ref(1.0)          // government spending
+const currentDebt = ref(8)  // current debt level (shown as horizontal line)
+
+/**
+ * Laffer curve: revenue = τ · Y(τ), where Y(τ) = Y₀ · (1-τ)^ε
+ * Net surplus = τ · Y(τ) − G
+ * PV of surplus stream = s / (1 − β) if s > 0 (perpetuity approximation)
+ */
+function laffCurveData(eps: number, beta: number, y0: number, g: number) {
+  const taus = d3.range(0, 1.001, 0.005)
+  return taus.map(tau => {
+    const Y = y0 * Math.pow(Math.max(1 - tau, 0), eps)
+    const revenue = tau * Y
+    const surplus = revenue - g
+    // PV as growing perpetuity: PV = max(s,0) / (1-β)
+    const pv = surplus > 0 ? surplus / (1 - beta) : surplus / (1 - beta)
+    return { tau, revenue, surplus, pv, Y }
+  })
+}
+
+const laffData = computed(() =>
+  laffCurveData(epsilon.value, betaL.value, Y0.value, G.value)
+)
+
+const optimalTau = computed(() => {
+  const data = laffData.value
+  const maxPV = d3.max(data, d => d.pv) ?? 0
+  return data.find(d => d.pv === maxPV)?.tau ?? 0
+})
+
+function drawLaffer() {
+  const el = svg1Ref.value
+  if (!el) return
+
+  const data = laffData.value
+  const W = 680, H = 340
+  const M = { top: 28, right: 20, bottom: 48, left: 64 }
+  const iW = W - M.left - M.right
+  const iH = H - M.top - M.bottom
+
+  d3.select(el).selectAll('*').remove()
+  const svg = d3.select(el).attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'xMidYMid meet')
+  const g = svg.append('g').attr('transform', `translate(${M.left},${M.top})`)
+
+  const xScale = d3.scaleLinear().domain([0, 1]).range([0, iW])
+  const pvVals = data.map(d => d.pv)
+  const yMax = Math.max(d3.max(pvVals) ?? 0, currentDebt.value) * 1.1
+  const yMin = Math.min(d3.min(pvVals) ?? 0, 0) * 1.1
+  const yScale = d3.scaleLinear().domain([yMin, yMax]).range([iH, 0])
+
+  // Gridlines
+  g.append('g').attr('class', 'grid')
+    .call(d3.axisLeft(yScale).ticks(6).tickSize(-iW).tickFormat(() => ''))
+    .selectAll('line').attr('stroke', '#2a2d3e').attr('stroke-dasharray', '3,3')
+  g.select('.grid .domain').remove()
+
+  // Zero line
+  g.append('line').attr('x1', 0).attr('x2', iW)
+    .attr('y1', yScale(0)).attr('y2', yScale(0))
+    .attr('stroke', '#4a4d5e').attr('stroke-width', 1)
+
+  // Shaded: sustainable region (PV > debt)
+  const debtY = yScale(currentDebt.value)
+  const sustainTaus = data.filter(d => d.pv >= currentDebt.value)
+  if (sustainTaus.length > 1) {
+    const area = d3.area<typeof data[0]>()
+      .x(d => xScale(d.tau))
+      .y0(debtY)
+      .y1(d => yScale(d.pv))
+    g.append('path').datum(sustainTaus)
+      .attr('d', area)
+      .attr('fill', '#4caf50').attr('opacity', 0.08)
+  }
+
+  // PV Laffer curve
+  const line = d3.line<typeof data[0]>()
+    .x(d => xScale(d.tau))
+    .y(d => yScale(d.pv))
+    .curve(d3.curveCatmullRom)
+
+  g.append('path').datum(data)
+    .attr('fill', 'none').attr('stroke', accentColor).attr('stroke-width', 2.5)
+    .attr('d', line)
+
+  // Revenue curve (secondary)
+  const revLine = d3.line<typeof data[0]>()
+    .x(d => xScale(d.tau))
+    .y(d => yScale(d.revenue))
+    .curve(d3.curveCatmullRom)
+
+  g.append('path').datum(data)
+    .attr('fill', 'none').attr('stroke', '#26c6da').attr('stroke-width', 1.5)
+    .attr('stroke-dasharray', '5,3')
+    .attr('d', revLine)
+
+  // Horizontal debt line
+  g.append('line').attr('x1', 0).attr('x2', iW)
+    .attr('y1', debtY).attr('y2', debtY)
+    .attr('stroke', '#e05252').attr('stroke-width', 2).attr('stroke-dasharray', '6,3')
+
+  g.append('text').attr('x', iW - 4).attr('y', debtY - 6)
+    .attr('text-anchor', 'end').attr('fill', '#e05252').attr('font-size', '11px').attr('font-weight', '600')
+    .text(`Debt = ${currentDebt.value.toFixed(1)}`)
+
+  // Optimal tau marker
+  const optX = xScale(optimalTau.value)
+  g.append('line').attr('x1', optX).attr('x2', optX)
+    .attr('y1', 0).attr('y2', iH)
+    .attr('stroke', '#f3df31').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,3')
+
+  g.append('text').attr('x', optX + 4).attr('y', 14)
+    .attr('fill', '#f3df31').attr('font-size', '10px')
+    .text(`τ* = ${(optimalTau.value * 100).toFixed(0)}%`)
+
+  // Sustainability label
+  const pvAtOpt = d3.max(data, d => d.pv) ?? 0
+  const label = pvAtOpt >= currentDebt.value ? 'SUSTAINABLE' : 'UNSUSTAINABLE'
+  const labelColor = pvAtOpt >= currentDebt.value ? '#4caf50' : '#e05252'
+  g.append('text').attr('x', iW / 2).attr('y', 20)
+    .attr('text-anchor', 'middle').attr('fill', labelColor)
+    .attr('font-size', '13px').attr('font-weight', '700')
+    .text(label)
+
+  // Axes
+  g.append('g').attr('transform', `translate(0,${iH})`)
+    .call(d3.axisBottom(xScale).ticks(10).tickFormat(d => `${(+d * 100).toFixed(0)}%`))
+    .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
+
+  g.append('g')
+    .call(d3.axisLeft(yScale).ticks(6))
+    .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
+
+  g.append('text').attr('transform', 'rotate(-90)')
+    .attr('y', -52).attr('x', -iH / 2)
+    .attr('text-anchor', 'middle').attr('fill', '#9b97a0').attr('font-size', '12px')
+    .text('PV of Surplus Stream')
+
+  g.append('text').attr('x', iW / 2).attr('y', iH + 38)
+    .attr('text-anchor', 'middle').attr('fill', '#9b97a0').attr('font-size', '12px')
+    .text('Tax Rate τ')
+
+  // Legend
+  const leg = g.append('g').attr('transform', `translate(${iW - 240}, ${iH - 55})`)
+  leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 8).attr('y2', 8)
+    .attr('stroke', accentColor).attr('stroke-width', 2.5)
+  leg.append('text').attr('x', 26).attr('y', 12).attr('fill', '#e8e6e3').attr('font-size', '10px').text('PV Surplus')
+  leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 26).attr('y2', 26)
+    .attr('stroke', '#26c6da').attr('stroke-width', 1.5).attr('stroke-dasharray', '5,3')
+  leg.append('text').attr('x', 26).attr('y', 30).attr('fill', '#e8e6e3').attr('font-size', '10px').text('Revenue τ·Y(τ)')
+  leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 44).attr('y2', 44)
+    .attr('stroke', '#e05252').attr('stroke-width', 2).attr('stroke-dasharray', '6,3')
+  leg.append('text').attr('x', 26).attr('y', 48).attr('fill', '#e8e6e3').attr('font-size', '10px').text('Current debt')
+}
+
+// ─── Viz 2: r < g Sustainability Explorer ────────────────────────────────────
+
+const svg2Ref = ref<SVGSVGElement>()
+const b0 = ref(0.9)        // initial debt/GDP
+const rRate = ref(0.03)    // real interest rate
+const gRate = ref(0.025)   // growth rate
+const surplus = ref(0.01)  // primary surplus/GDP
+
+const YEARS = 50
+
+// Scenarios: baseline + two alternatives
+const scenarios = computed(() => {
+  function trajectory(b0v: number, rv: number, gv: number, sv: number) {
+    const arr = [b0v]
+    for (let t = 1; t <= YEARS; t++) {
+      arr.push(((1 + rv) / (1 + gv)) * arr[t - 1] - sv)
+    }
+    return arr
+  }
+
+  return [
+    {
+      label: 'Baseline (r=' + (rRate.value * 100).toFixed(1) + '%, g=' + (gRate.value * 100).toFixed(1) + '%)',
+      color: accentColor,
+      data: trajectory(b0.value, rRate.value, gRate.value, surplus.value),
+    },
+    {
+      label: 'r < g (r=' + Math.max(0, (rRate.value - 0.015) * 100).toFixed(1) + '%, g=' + ((gRate.value + 0.01) * 100).toFixed(1) + '%)',
+      color: '#4caf50',
+      data: trajectory(b0.value, Math.max(0, rRate.value - 0.015), gRate.value + 0.01, surplus.value),
+    },
+    {
+      label: 'r > g (r=' + ((rRate.value + 0.02) * 100).toFixed(1) + '%, g=' + Math.max(0, (gRate.value - 0.01) * 100).toFixed(1) + '%)',
+      color: '#e05252',
+      data: trajectory(b0.value, rRate.value + 0.02, Math.max(0, gRate.value - 0.01), surplus.value),
+    },
+  ]
+})
+
+function drawRgExplorer() {
+  const el = svg2Ref.value
+  if (!el) return
+
+  const scens = scenarios.value
+  const W = 680, H = 320
+  const M = { top: 28, right: 20, bottom: 48, left: 64 }
+  const iW = W - M.left - M.right
+  const iH = H - M.top - M.bottom
+
+  d3.select(el).selectAll('*').remove()
+  const svg = d3.select(el).attr('viewBox', `0 0 ${W} ${H}`).attr('preserveAspectRatio', 'xMidYMid meet')
+  const g = svg.append('g').attr('transform', `translate(${M.left},${M.top})`)
+
+  const allVals = scens.flatMap(s => s.data)
+  const yExt = d3.extent(allVals) as [number, number]
+  const yPad = Math.abs(yExt[1] - yExt[0]) * 0.1
+  const xScale = d3.scaleLinear().domain([0, YEARS]).range([0, iW])
+  const yScale = d3.scaleLinear().domain([Math.min(0, yExt[0] - yPad), yExt[1] + yPad]).range([iH, 0])
+
+  // r < g shaded region
+  g.append('rect')
+    .attr('x', 0).attr('y', 0).attr('width', iW).attr('height', iH)
+    .attr('fill', rRate.value < gRate.value ? '#4caf50' : '#e05252')
+    .attr('opacity', 0.04)
+
+  g.append('text')
+    .attr('x', iW - 8).attr('y', iH - 10)
+    .attr('text-anchor', 'end').attr('fill', rRate.value < gRate.value ? '#4caf50' : '#e05252')
+    .attr('font-size', '12px').attr('font-weight', '700')
+    .text(rRate.value < gRate.value ? 'r < g regime' : 'r > g regime')
+
+  // Gridlines
+  g.append('g').attr('class', 'grid')
+    .call(d3.axisLeft(yScale).ticks(5).tickSize(-iW).tickFormat(() => ''))
+    .selectAll('line').attr('stroke', '#2a2d3e').attr('stroke-dasharray', '3,3')
+  g.select('.grid .domain').remove()
+
+  // Zero line
+  if (yExt[0] < 0) {
+    g.append('line').attr('x1', 0).attr('x2', iW)
+      .attr('y1', yScale(0)).attr('y2', yScale(0))
+      .attr('stroke', '#4a4d5e').attr('stroke-width', 1.5)
+  }
+
+  // Plot scenarios
+  const line = d3.line<number>()
+    .x((_, i) => xScale(i))
+    .y(d => yScale(d))
+    .curve(d3.curveCatmullRom)
+
+  scens.forEach((sc, si) => {
+    g.append('path').datum(sc.data)
+      .attr('fill', 'none').attr('stroke', sc.color)
+      .attr('stroke-width', si === 0 ? 2.5 : 1.8)
+      .attr('stroke-dasharray', si === 0 ? 'none' : si === 1 ? '6,3' : '3,3')
+      .attr('d', line)
+
+    // End label
+    const lastVal = sc.data[YEARS]
+    if (isFinite(lastVal) && Math.abs(lastVal) < 100) {
+      g.append('text')
+        .attr('x', iW + 4).attr('y', yScale(lastVal))
+        .attr('dominant-baseline', 'middle').attr('fill', sc.color)
+        .attr('font-size', '9px')
+        .text(lastVal.toFixed(1))
+    }
+  })
+
+  // Axes
+  g.append('g').attr('transform', `translate(0,${iH})`)
+    .call(d3.axisBottom(xScale).ticks(10).tickFormat(d => `${d}y`))
+    .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
+
+  g.append('g')
+    .call(d3.axisLeft(yScale).ticks(5).tickFormat(d => `${(+d * 100).toFixed(0)}%`))
+    .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
+
+  g.append('text').attr('transform', 'rotate(-90)')
+    .attr('y', -52).attr('x', -iH / 2)
+    .attr('text-anchor', 'middle').attr('fill', '#9b97a0').attr('font-size', '12px')
+    .text('Debt / GDP')
+
+  g.append('text').attr('x', iW / 2).attr('y', iH + 38)
+    .attr('text-anchor', 'middle').attr('fill', '#9b97a0').attr('font-size', '12px')
+    .text('Years')
+
+  // Legend
+  scens.forEach((sc, si) => {
+    const ly = iH - 60 + si * 18
+    g.append('line').attr('x1', 0).attr('x2', 22).attr('y1', ly).attr('y2', ly)
+      .attr('stroke', sc.color).attr('stroke-width', si === 0 ? 2.5 : 1.8)
+      .attr('stroke-dasharray', si === 0 ? 'none' : si === 1 ? '6,3' : '3,3')
+    g.append('text').attr('x', 28).attr('y', ly + 4).attr('fill', '#9b97a0').attr('font-size', '10px')
+      .text(sc.label)
+  })
+}
+
+watch([epsilon, betaL, Y0, G, currentDebt], drawLaffer)
+watch([b0, rRate, gRate, surplus], drawRgExplorer)
+
+onMounted(() => { drawLaffer(); drawRgExplorer() })
+
+let ro: ResizeObserver | null = null
+onMounted(() => {
+  ro = new ResizeObserver(() => { drawLaffer(); drawRgExplorer() })
+  if (svg1Ref.value?.parentElement) ro.observe(svg1Ref.value.parentElement)
+})
+onUnmounted(() => ro?.disconnect())
+</script>
+
+<template>
+  <div>
+    <header class="chapter-header">
+      <div class="chapter-number" :style="{ color: accentColor }">Chapter 6</div>
+      <h1 class="chapter-title">Fiscal Constraints</h1>
+      <p class="chapter-subtitle">
+        How much debt can a government sustain? The present-value Laffer curve defines a
+        maximum sustainable debt level. The relationship between the real interest rate and
+        growth (r vs g) determines whether debt dynamics are explosive or self-correcting.
+      </p>
+    </header>
+
+    <!-- Viz 1: Laffer Curve -->
+    <section class="viz-section">
+      <h2>Present-Value Laffer Curve</h2>
+      <p class="prose" style="margin-bottom:16px;">
+        <span style="color:var(--text-secondary)">
+          Revenue is τ·Y(τ) where output responds to taxation: Y(τ) = Y₀(1−τ)<sup>ε</sup>.
+          The present value of the surplus stream forms an inverted-U. The red line is current
+          debt — if it lies above the peak, debt is <em style="color:#e05252">unsustainable</em>
+          at any tax rate.
+        </span>
+      </p>
+
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="epsilon" :min="0.1" :max="2" :step="0.05"
+            label="ε (output-tax elasticity)" style="flex:1; min-width:160px;" />
+          <SliderControl v-model="betaL" :min="0.9" :max="0.99" :step="0.005"
+            label="β (discount factor)" style="flex:1; min-width:160px;" />
+          <SliderControl v-model="Y0" :min="1" :max="10" :step="0.5"
+            label="Y₀ (baseline output)" style="flex:1; min-width:160px;" />
+          <SliderControl v-model="G" :min="0.1" :max="3" :step="0.1"
+            label="G (government spending)" style="flex:1; min-width:160px;" />
+          <SliderControl v-model="currentDebt" :min="0" :max="30" :step="0.5"
+            label="Current debt level" style="flex:1; min-width:160px;" />
+        </div>
+        <div class="viz-chart">
+          <svg ref="svg1Ref" style="width:100%; max-width:680px; height:auto;"></svg>
+        </div>
+        <div style="padding:8px 4px; font-size:0.8rem; color:var(--text-tertiary);">
+          Yellow dashed line: revenue-maximising tax rate τ* = {{ (optimalTau * 100).toFixed(1) }}%.
+          Green shading: tax rates where PV surplus exceeds current debt (sustainable zone).
+        </div>
+      </div>
+    </section>
+
+    <!-- Viz 2: r vs g Explorer -->
+    <section class="viz-section">
+      <h2>r vs g Debt Sustainability Explorer</h2>
+      <p class="prose" style="margin-bottom:16px;">
+        <span style="color:var(--text-secondary)">
+          The debt accumulation equation b<sub>t+1</sub> = (1+r)/(1+g)·b<sub>t</sub> − s shows
+          that when r &lt; g, even a government running small deficits can achieve a stable debt ratio.
+          Three scenarios overlay the baseline, a favourable r &lt; g scenario, and an adverse r &gt; g scenario.
+        </span>
+      </p>
+
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="b0" :min="0.1" :max="2" :step="0.05"
+            label="Initial debt/GDP (b₀)" unit="" style="flex:1; min-width:160px;" />
+          <SliderControl v-model="rRate" :min="0" :max="0.08" :step="0.005"
+            label="Real interest rate r" unit="" style="flex:1; min-width:160px;" />
+          <SliderControl v-model="gRate" :min="0" :max="0.06" :step="0.005"
+            label="Growth rate g" unit="" style="flex:1; min-width:160px;" />
+          <SliderControl v-model="surplus" :min="-0.05" :max="0.05" :step="0.005"
+            label="Primary surplus/GDP s" unit="" style="flex:1; min-width:160px;" />
+        </div>
+        <div style="padding:4px 4px 12px; font-size:0.82rem; font-weight:600;"
+          :style="{ color: rRate < gRate ? '#4caf50' : '#e05252' }">
+          Current regime: {{ rRate < gRate ? 'r < g (stabilising)' : rRate === gRate ? 'r = g (neutral)' : 'r > g (explosive)' }}
+          &nbsp;|&nbsp; r − g = {{ ((rRate - gRate) * 100).toFixed(2) }}pp
+        </div>
+        <div class="viz-chart">
+          <svg ref="svg2Ref" style="width:100%; max-width:680px; height:auto;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Equations -->
+    <section class="key-equations">
+      <h3>Key Equations</h3>
+      <EquationCard
+        latex="\frac{B_t}{P_t} \leq E_t \sum_{j=0}^{\infty} \left(\prod_{k=1}^{j} \frac{1+g_{t+k}}{1+r_{t+k}}\right) s^{\max}_{t+j}"
+        tag="6.1"
+        description="Fiscal sustainability constraint: real debt must not exceed the present value of maximum feasible surpluses."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="b_{t+1} = \frac{1+r}{1+g} \, b_t - s_t"
+        tag="6.2"
+        description="Debt-to-GDP accumulation: when r > g, the debt ratio grows without bound absent sufficient surpluses."
+      />
+      <EquationCard
+        latex="R(\tau) = \tau \cdot Y_0 (1-\tau)^{\varepsilon}, \quad \tau^* = \frac{1}{1+\varepsilon}"
+        tag="6.3"
+        description="Revenue function with output-tax elasticity ε. The revenue-maximising tax rate is τ* = 1/(1+ε)."
+      />
+    </section>
+
+    <EquationDrawer :chapter="6" />
+  </div>
+</template>

@@ -1,0 +1,320 @@
+<script setup lang="ts">
+import { ref, onMounted, watch, computed } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const ACCENT = getPartColor(17)
+
+// ── Viz 1: Old-K vs New-K IRF Comparison ────────────────────────────────────
+const irfSvgRef   = ref<SVGSVGElement>()
+const persistence = ref(0.7)
+const policyAgg   = ref(1.5)
+
+function simulateIRF(rho: number, phi: number) {
+  const T = 24
+  // Monetary policy shock: i raised by 1% at t=0
+  const shock = 0.01
+
+  // Old-Keynesian (backward-looking): adaptive expectations
+  const oldPi: number[]    = new Array(T).fill(0)
+  const oldX: number[]     = new Array(T).fill(0)
+  const oldI: number[]     = new Array(T).fill(0)
+  const oldP: number[]     = new Array(T).fill(0)
+  oldI[0] = shock
+  for (let t = 1; t < T; t++) {
+    // Backward-looking IS: x_t = rho*x_{t-1} - (1/sigma)*(i_{t-1} - pi_{t-1})
+    oldX[t] = rho * oldX[t - 1] - 0.8 * (oldI[t - 1] - oldPi[t - 1])
+    // Backward-looking Phillips: pi_t = rho*pi_{t-1} + kappa*x_t
+    oldPi[t] = rho * oldPi[t - 1] + 0.15 * oldX[t]
+    oldI[t]  = Math.max(0, phi * oldPi[t] + 0.5 * oldX[t]) * 0.6 // policy feedback fades
+    oldP[t]  = oldP[t - 1] + oldPi[t]
+  }
+
+  // New-Keynesian (forward-looking): model-consistent expectations
+  const newPi: number[]  = new Array(T).fill(0)
+  const newX: number[]   = new Array(T).fill(0)
+  const newI: number[]   = new Array(T).fill(0)
+  const newP: number[]   = new Array(T).fill(0)
+  // Shock: unexpected tightening — forward-looking agents immediately revise expectations
+  newI[0] = shock
+  // In NK, a surprise rate hike leads to immediate disinflationary impact but
+  // initial "price puzzle" resolved by forward expectations
+  const dampFwd = phi > 1 ? 0.65 : 0.75
+  for (let t = 0; t < T; t++) {
+    const w = Math.pow(dampFwd, t)
+    newX[t]  = -shock * w * 0.9
+    newPi[t] = -shock * w * 0.5 * (t === 0 ? 0.2 : 1.0) // small on impact, deeper later
+    newI[t]  = t === 0 ? shock : Math.max(0, phi * newPi[t])
+    newP[t]  = t === 0 ? 0 : newP[t - 1] + newPi[t]
+  }
+
+  return { oldPi, oldX, oldI, oldP, newPi, newX, newI, newP }
+}
+
+function drawIRF() {
+  const el = irfSvgRef.value
+  if (!el) return
+  const W  = el.clientWidth || 740
+  const H  = 480
+  const nRows = 2, nCols = 2
+  const m  = { top: 14, right: 10, bottom: 32, left: 44 }
+  const pH = (H - 24) / nRows
+  const pW = W / nCols
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const { oldPi, oldX, oldI, oldP, newPi, newX, newI, newP } =
+    simulateIRF(persistence.value, policyAgg.value)
+
+  const panels = [
+    { label: 'Inflation π', old: oldPi, nw: newPi },
+    { label: 'Output gap x', old: oldX, nw: newX },
+    { label: 'Interest rate i', old: oldI, nw: newI },
+    { label: 'Price level P', old: oldP, nw: newP },
+  ]
+
+  const T = oldPi.length
+
+  panels.forEach((panel, idx) => {
+    const col = idx % nCols
+    const row = Math.floor(idx / nCols)
+    const ox = col * pW + m.left
+    const oy = row * pH + m.top + (row === 0 ? 24 : 0)
+    const iW = pW - m.left - m.right
+    const iH = pH - m.top - m.bottom
+
+    const g = svg.append('g').attr('transform', `translate(${ox},${oy})`)
+
+    const all  = [...panel.old, ...panel.nw]
+    const yExt = d3.extent(all) as [number, number]
+    const pad  = Math.max(Math.abs(yExt[1] - yExt[0]) * 0.15, 0.002)
+
+    const xSc = d3.scaleLinear().domain([0, T - 1]).range([0, iW])
+    const ySc = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([iH, 0])
+
+    g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickSize(3))
+    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(d3.format('.3f')))
+    g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
+      .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
+
+    const line = d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(d))
+
+    // Old-K (dashed orange)
+    g.append('path').datum(panel.old).attr('d', line)
+      .attr('fill', 'none').attr('stroke', '#C15F3C').attr('stroke-width', 2).attr('stroke-dasharray', '5,3')
+    // New-K (solid accent)
+    g.append('path').datum(panel.nw).attr('d', line)
+      .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2)
+
+    g.append('text').attr('x', iW / 2).attr('y', -6)
+      .attr('text-anchor', 'middle').attr('font-size', 11).attr('font-weight', '600')
+      .attr('fill', 'var(--text-primary)').text(panel.label)
+  })
+
+  // Global legend
+  const leg = svg.append('g').attr('transform', `translate(${W / 2 - 120}, 8)`)
+  leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 6).attr('y2', 6)
+    .attr('stroke', '#C15F3C').attr('stroke-width', 2).attr('stroke-dasharray', '5,3')
+  leg.append('text').attr('x', 24).attr('y', 10).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('Old-Keynesian (backward)')
+  leg.append('line').attr('x1', 150).attr('x2', 170).attr('y1', 6).attr('y2', 6)
+    .attr('stroke', ACCENT).attr('stroke-width', 2)
+  leg.append('text').attr('x', 174).attr('y', 10).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('New-Keynesian (forward)')
+}
+
+// ── Viz 2: Optimal Policy Determinacy Boundary ─────────────────────────────
+const detSvgRef = ref<SVGSVGElement>()
+const betaParam = ref(0.99)
+const kappaParam = ref(0.10)
+
+function drawDeterminacy() {
+  const el = detSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 520
+  const H = 420
+  const m = { top: 30, right: 30, bottom: 52, left: 56 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const beta  = betaParam.value
+  const kappa = kappaParam.value
+
+  // Determinacy condition from NK model eigenvalues:
+  // (1-β*phi_pi)/kappa + phi_x*(1-β)/kappa < 1  (simplified Woodford condition)
+  // Boundary: phi_pi > 1 + (1-β)/kappa * phi_x  (roughly)
+  const phiPiRange = d3.range(0, 3.05, 0.05)
+  const phiXRange  = d3.range(0, 2.05, 0.05)
+
+  const xSc = d3.scaleLinear().domain([0, 3]).range([0, iW])
+  const ySc = d3.scaleLinear().domain([0, 2]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+
+  // Build determinacy grid
+  const cellW = iW / phiPiRange.length
+  const cellH = iH / phiXRange.length
+
+  phiPiRange.forEach((phi_pi, ci) => {
+    phiXRange.forEach((phi_x, ri) => {
+      // Taylor principle extended: 1-beta + kappa*phi_x/sigma + beta*phi_pi > 1
+      // i.e., beta*(phi_pi - 1) + kappa*phi_x > 0  →  simplified: phi_pi + kappa/beta * phi_x > 1
+      const determinate = (phi_pi - 1) + (kappa / beta) * phi_x > 0 && phi_pi > 0
+      if (determinate) {
+        g.append('rect')
+          .attr('x', xSc(phi_pi) - cellW / 2)
+          .attr('y', ySc(phi_x) - cellH / 2)
+          .attr('width', cellW + 1)
+          .attr('height', cellH + 1)
+          .attr('fill', ACCENT).attr('opacity', 0.18)
+      }
+    })
+  })
+
+  // Boundary line: phi_pi = 1 - kappa/beta * phi_x
+  const boundaryData: [number, number][] = phiXRange.map(fx => {
+    const boundary_pi = 1 - (kappa / beta) * fx
+    return [Math.max(0, boundary_pi), fx]
+  }).filter(([pi]) => pi >= 0 && pi <= 3)
+
+  g.append('path')
+    .datum(boundaryData)
+    .attr('d', d3.line<[number, number]>().x(d => xSc(d[0])).y(d => ySc(d[1])))
+    .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.2)
+
+  // Taylor principle line (phi_pi = 1)
+  g.append('line').attr('x1', xSc(1)).attr('x2', xSc(1)).attr('y1', 0).attr('y2', iH)
+    .attr('stroke', '#888').attr('stroke-width', 1.2).attr('stroke-dasharray', '5,3')
+  g.append('text').attr('x', xSc(1) + 4).attr('y', 16)
+    .attr('font-size', 9.5).attr('fill', '#888').text('φ_π = 1')
+
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 40)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('φ_π (inflation response)')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('φ_x (output gap response)')
+
+  // Labels
+  g.append('text').attr('x', xSc(2.2)).attr('y', ySc(1.5))
+    .attr('font-size', 11).attr('fill', ACCENT).attr('font-weight', '600')
+    .attr('text-anchor', 'middle').text('DETERMINATE')
+  g.append('text').attr('x', xSc(0.3)).attr('y', ySc(0.3))
+    .attr('font-size', 11).attr('fill', '#888').attr('font-weight', '600')
+    .attr('text-anchor', 'middle').text('INDETERMINATE')
+
+  g.append('text').attr('x', iW / 2).attr('y', -12)
+    .attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', '700')
+    .attr('fill', 'var(--text-primary)').text(`β = ${beta.toFixed(2)},  κ = ${kappa.toFixed(2)}`)
+}
+
+onMounted(() => { drawIRF(); drawDeterminacy() })
+watch([persistence, policyAgg], drawIRF)
+watch([betaParam, kappaParam], drawDeterminacy)
+</script>
+
+<template>
+  <div class="chapter-page">
+    <header class="chapter-header">
+      <span class="chapter-number" :style="{ color: ACCENT }">Chapter 17</span>
+      <h1 class="chapter-title">Keynesian Sticky Prices</h1>
+      <p class="chapter-subtitle">
+        Old vs. New Keynesian impulse responses to monetary shocks, and the
+        determinacy boundary in policy-coefficient space.
+      </p>
+    </header>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Old vs. New Keynesian IRF Comparison</h2>
+      <p class="prose">
+        A surprise monetary tightening (i raised 1%) produces starkly different impulse responses
+        depending on whether expectations are backward-looking (Old-K) or forward-looking (New-K).
+        New-K resolves the price puzzle: inflation falls immediately in anticipation.
+      </p>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="persistence" :min="0.1" :max="0.99" :step="0.01" label="Persistence ρ" />
+          <SliderControl v-model="policyAgg"   :min="0.5" :max="3.0"  :step="0.05" label="Policy aggressiveness φ" />
+          <div class="info-box">
+            <strong>Old-K (dashed):</strong> Backward-looking IS and Phillips curves. Inflation responds sluggishly.<br><br>
+            <strong>New-K (solid):</strong> Forward-looking agents. Immediate disinflationary impact — price puzzle resolved.
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="irfSvgRef" style="width:100%;height:480px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Optimal Policy Determinacy Boundary</h2>
+      <p class="prose">
+        The shaded region shows parameter combinations (φ<sub>π</sub>, φ<sub>x</sub>) that yield
+        a determinate (unique) equilibrium in the New-Keynesian model. The boundary shifts with
+        structural parameters β and κ.
+      </p>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="betaParam"  :min="0.90" :max="0.999" :step="0.005" label="Discount factor β" />
+          <SliderControl v-model="kappaParam" :min="0.01" :max="0.50"  :step="0.01"  label="Slope κ (Phillips)" />
+          <div class="info-box">
+            The Taylor principle (φ<sub>π</sub> &gt; 1) is necessary but not sufficient for determinacy.
+            A sufficiently large φ<sub>x</sub> also ensures uniqueness.
+            Steeper Phillips curve (larger κ) widens the determinate region.
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="detSvgRef" style="width:100%;height:420px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="key-equations">
+      <h2>Key Equations</h2>
+      <EquationCard
+        latex="\pi_t = \beta \mathbb{E}_t[\pi_{t+1}] + \kappa x_t \quad \text{(New-K)}"
+        tag="17.1"
+        description="Forward-looking NKPC: current inflation depends on expected future inflation."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="\pi_t = \rho\,\pi_{t-1} + \kappa x_t \quad \text{(Old-K)}"
+        tag="17.2"
+        description="Backward-looking Phillips curve: inflation depends on lagged inflation (adaptive expectations)."
+      />
+      <EquationCard
+        latex="\text{Determinacy: } \beta(\phi_\pi - 1) + \kappa\,\phi_x > 0"
+        tag="17.3"
+        description="Necessary condition for a unique rational-expectations equilibrium (Woodford, 2003)."
+      />
+      <EquationCard
+        latex="i_t = \phi_\pi \pi_t + \phi_x x_t + v_t"
+        tag="17.4"
+        description="Generalized Taylor rule with inflation and output gap targeting, plus exogenous shock v_t."
+      />
+    </section>
+
+    <EquationDrawer :chapter="17" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
+.viz-section { margin: 40px 0; }
+.viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
+.viz-controls { display: flex; flex-direction: column; gap: 4px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+.key-equations { margin: 40px 0 24px; }
+.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+.prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
+@media (max-width: 700px) { .viz-container { grid-template-columns: 1fr; } }
+</style>

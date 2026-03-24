@@ -1,0 +1,341 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import StepAnimator from '../components/StepAnimator.vue'
+import ConvergenceMonitor from '../components/ConvergenceMonitor.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const color = getPartColor(13)
+
+// --- Section 1: Inside Money Multiplier ---
+const reserveRatio = ref(0.10)
+const currentStep = ref(0)
+const isPlaying = ref(false)
+let stepInterval: ReturnType<typeof setInterval> | null = null
+
+const MAX_ROUNDS = 12
+
+// Each round: deposit = initial * (1 - rr)^round
+const initialDeposit = 1.0
+
+const rounds = computed(() => {
+  const rr = reserveRatio.value
+  const arr: { round: number; deposit: number; loan: number; reserve: number; cumDeposit: number }[] = []
+  let cumDep = initialDeposit
+  for (let i = 0; i < MAX_ROUNDS; i++) {
+    const dep = initialDeposit * Math.pow(1 - rr, i)
+    const loan = dep * (1 - rr)
+    const res = dep * rr
+    arr.push({ round: i, deposit: dep, loan, reserve: res, cumDeposit: cumDep })
+    cumDep += loan
+  }
+  return arr
+})
+
+const multiplier = computed(() => 1 / reserveRatio.value)
+const visibleRounds = computed(() => rounds.value.slice(0, Math.max(1, currentStep.value + 1)))
+
+const convError = computed(() => {
+  const actual = visibleRounds.value.reduce((s, r) => s + r.deposit, 0)
+  return Math.abs(actual - multiplier.value)
+})
+
+const converged = computed(() => convError.value < 0.05)
+
+function stepForward() {
+  if (currentStep.value < MAX_ROUNDS - 1) currentStep.value++
+}
+
+function resetSim() {
+  stopPlay()
+  currentStep.value = 0
+}
+
+function startPlay() {
+  if (isPlaying.value) return
+  isPlaying.value = true
+  stepInterval = setInterval(() => {
+    if (currentStep.value >= MAX_ROUNDS - 1) {
+      stopPlay()
+    } else {
+      currentStep.value++
+    }
+  }, 600)
+}
+
+function stopPlay() {
+  isPlaying.value = false
+  if (stepInterval) { clearInterval(stepInterval); stepInterval = null }
+}
+
+function handlePlayToggle(val: boolean) {
+  val ? startPlay() : stopPlay()
+}
+
+watch(reserveRatio, () => { resetSim() })
+
+const multSvgRef = ref<SVGSVGElement>()
+const MW = 560, MH = 300
+const mm = { top: 20, right: 30, bottom: 50, left: 65 }
+
+function drawMultiplier() {
+  if (!multSvgRef.value) return
+  const svg = d3.select(multSvgRef.value)
+  svg.selectAll('*').remove()
+  const w = MW - mm.left - mm.right
+  const h = MH - mm.top - mm.bottom
+  const g = svg.append('g').attr('transform', `translate(${mm.left},${mm.top})`)
+
+  const vis = visibleRounds.value
+  const xSc = d3.scaleBand().domain(vis.map(r => String(r.round))).range([0, w]).padding(0.3)
+  const ySc = d3.scaleLinear().domain([0, initialDeposit * 1.05]).range([h, 0])
+
+  g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(xSc).tickFormat(d => `R${+d}`))
+    .append('text').attr('x', w / 2).attr('y', 38).attr('fill', 'var(--text-primary)')
+    .attr('text-anchor', 'middle').text('Deposit Round')
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d => `${(+d).toFixed(2)}`))
+    .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -50)
+    .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Deposit Created')
+
+  vis.forEach(r => {
+    const bw = xSc.bandwidth()
+    const bx = xSc(String(r.round))!
+
+    // Loan (dark)
+    g.append('rect').attr('x', bx).attr('y', ySc(r.deposit)).attr('width', bw).attr('height', h - ySc(r.deposit))
+      .attr('fill', '#C15F3C').attr('opacity', 0.8).attr('rx', 3)
+
+    // Reserve overlay
+    g.append('rect').attr('x', bx).attr('y', ySc(r.reserve)).attr('width', bw).attr('height', h - ySc(r.reserve))
+      .attr('fill', '#26c6da').attr('opacity', 0.5).attr('rx', 3)
+
+    if (bw > 20) {
+      g.append('text').attr('x', bx + bw / 2).attr('y', ySc(r.deposit) - 3)
+        .attr('fill', 'var(--text-secondary)').attr('font-size', 9).attr('text-anchor', 'middle')
+        .text(r.deposit.toFixed(2))
+    }
+  })
+
+  // Theoretical multiplier line
+  const cumSoFar = vis.reduce((s, r) => s + r.deposit, 0)
+  g.append('text').attr('x', w - 4).attr('y', 14).attr('fill', '#f3df31').attr('font-size', 11)
+    .attr('text-anchor', 'end').attr('font-weight', '700')
+    .text(`Sum: ${cumSoFar.toFixed(2)} / ∞ → ${multiplier.value.toFixed(2)}`)
+}
+
+watch([visibleRounds, reserveRatio], drawMultiplier)
+onMounted(drawMultiplier)
+
+// --- Section 2: Friedman Rule ---
+const moneyElasticity = ref(0.5)
+const friedSvgRef = ref<SVGSVGElement>()
+const FW = 520, FH = 320
+const fm = { top: 30, right: 30, bottom: 55, left: 65 }
+
+function welfareShoeLeather(i: number, eta: number): number {
+  // Welfare loss = 0.5 * eta * i^2 (quadratic approximation)
+  return 0.5 * eta * i * i
+}
+
+function drawFriedman() {
+  if (!friedSvgRef.value) return
+  const svg = d3.select(friedSvgRef.value)
+  svg.selectAll('*').remove()
+  const w = FW - fm.left - fm.right
+  const h = FH - fm.top - fm.bottom
+  const g = svg.append('g').attr('transform', `translate(${fm.left},${fm.top})`)
+
+  const iRange = d3.range(0, 0.152, 0.001)
+  const eta = moneyElasticity.value
+  const xSc = d3.scaleLinear().domain([0, 0.15]).range([0, w])
+  const ySc = d3.scaleLinear().domain([0, welfareShoeLeather(0.15, eta) * 1.15]).range([h, 0])
+
+  // Grid
+  g.append('g').selectAll('line').data(ySc.ticks(5)).enter().append('line')
+    .attr('x1', 0).attr('x2', w).attr('y1', d => ySc(+d)).attr('y2', d => ySc(+d))
+    .attr('stroke', 'var(--border)').attr('opacity', 0.4)
+
+  g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(xSc).ticks(8).tickFormat(d => `${(+d * 100).toFixed(0)}%`))
+    .append('text').attr('x', w / 2).attr('y', 42).attr('fill', 'var(--text-primary)')
+    .attr('text-anchor', 'middle').text('Nominal Interest Rate i')
+  g.append('g').call(d3.axisLeft(ySc).ticks(5))
+    .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -52)
+    .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Welfare Loss (shoe-leather cost)')
+
+  // Welfare loss curve
+  const welfData = iRange.map(i => ({ i, w: welfareShoeLeather(i, eta) }))
+  const welfLine = d3.line<{ i: number; w: number }>().x(d => xSc(d.i)).y(d => ySc(d.w))
+  g.append('path').datum(welfData).attr('d', welfLine)
+    .attr('fill', 'none').attr('stroke', '#C15F3C').attr('stroke-width', 2.5)
+
+  // Friedman optimum at i=0
+  g.append('circle').attr('cx', xSc(0)).attr('cy', ySc(0)).attr('r', 8)
+    .attr('fill', '#4caf50').attr('stroke', '#fff').attr('stroke-width', 2)
+  g.append('text').attr('x', xSc(0) + 12).attr('y', ySc(0) + 4)
+    .attr('fill', '#4caf50').attr('font-size', 11).attr('font-weight', '700').text('Friedman Rule: i = 0')
+
+  // Current policy marker (e.g., i = 4%)
+  const iPol = 0.04
+  const wPol = welfareShoeLeather(iPol, eta)
+  g.append('circle').attr('cx', xSc(iPol)).attr('cy', ySc(wPol)).attr('r', 6)
+    .attr('fill', '#f3df31').attr('stroke', '#fff').attr('stroke-width', 2)
+
+  // Deadweight triangle
+  const triData = [
+    { i: 0, w: 0 },
+    { i: iPol, w: 0 },
+    { i: iPol, w: wPol },
+  ]
+  g.append('polygon')
+    .attr('points', triData.map(d => `${xSc(d.i)},${ySc(d.w)}`).join(' '))
+    .attr('fill', '#e57373').attr('opacity', 0.20)
+
+  g.append('text').attr('x', xSc(iPol / 2)).attr('y', ySc(wPol / 2))
+    .attr('fill', '#e57373').attr('font-size', 10).attr('text-anchor', 'middle').text('DWL')
+
+  // Annotation
+  g.append('text').attr('x', w).attr('y', 14).attr('text-anchor', 'end')
+    .attr('fill', 'var(--text-secondary)').attr('font-size', 10)
+    .text(`η = ${eta.toFixed(2)} | Loss at i=4%: ${welfareShoeLeather(0.04, eta).toFixed(4)}`)
+}
+
+watch([moneyElasticity], drawFriedman)
+onMounted(drawFriedman)
+</script>
+
+<template>
+  <div>
+    <div class="chapter-header">
+      <div class="chapter-number" :style="{ color }">Chapter 13</div>
+      <h1 class="chapter-title">Monetary Institutions</h1>
+      <p class="chapter-subtitle">
+        Banks create inside money through the deposit multiplier. The Friedman rule
+        prescribes a zero nominal interest rate to eliminate the shoe-leather cost of
+        holding money. Both insights interact with fiscal theory: inside money is backed
+        by loans (private credit), outside money by government fiscal capacity.
+      </p>
+    </div>
+
+    <!-- Section 1: Inside Money Multiplier -->
+    <div class="viz-section">
+      <h2>Inside Money Multiplier: Step-Through Visualization</h2>
+      <div class="prose">
+        <p>
+          Starting with $1 of base money deposited in a bank, each round the bank lends out
+          a fraction (1 − rr) and retains rr as required reserves. That loan becomes a deposit
+          at another bank, which again lends (1 − rr) of it. The total deposit creation
+          converges to 1/rr — the money multiplier.
+        </p>
+      </div>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="reserveRatio" :min="0.01" :max="0.50" :step="0.01" label="Reserve ratio (rr)" unit="" />
+        </div>
+
+        <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+          <StepAnimator
+            :playing="isPlaying"
+            @update:playing="handlePlayToggle"
+            @step="stepForward"
+            @reset="resetSim"
+          />
+          <div style="font-size:0.88rem;color:var(--text-secondary);">
+            Round {{ currentStep }} / {{ MAX_ROUNDS - 1 }}
+          </div>
+          <ConvergenceMonitor
+            :iterations="currentStep"
+            :error="convError"
+            :threshold="0.05"
+            :converged="converged"
+          />
+        </div>
+
+        <div style="display:flex;gap:20px;margin-bottom:14px;flex-wrap:wrap;">
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">
+            <span style="color:var(--text-secondary);">Reserve ratio: </span>
+            <span style="color:#26c6da;font-weight:700;">{{ (reserveRatio * 100).toFixed(0) }}%</span>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">
+            <span style="color:var(--text-secondary);">Multiplier 1/rr: </span>
+            <span style="color:#C15F3C;font-weight:700;">{{ multiplier.toFixed(2) }}×</span>
+          </div>
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">
+            <span style="color:var(--text-secondary);">Deposits so far: </span>
+            <span style="color:#4caf50;font-weight:700;">{{ visibleRounds.reduce((s, r) => s + r.deposit, 0).toFixed(2) }}</span>
+          </div>
+        </div>
+
+        <div class="viz-chart">
+          <svg ref="multSvgRef" :width="MW" :height="MH"></svg>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:10px;font-size:0.8rem;color:var(--text-secondary);flex-wrap:wrap;">
+          <span><span style="display:inline-block;width:14px;height:10px;background:#C15F3C;border-radius:2px;vertical-align:middle;margin-right:4px;"></span>New deposit created</span>
+          <span><span style="display:inline-block;width:14px;height:10px;background:#26c6da;border-radius:2px;vertical-align:middle;margin-right:4px;opacity:0.7;"></span>Held as reserve</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Friedman Rule -->
+    <div class="viz-section">
+      <h2>Friedman Rule: The Optimal Nominal Interest Rate</h2>
+      <div class="prose">
+        <p>
+          Milton Friedman argued that the optimal nominal interest rate is zero (or equivalently,
+          deflation at the real rate). Any positive nominal rate creates a wedge between the private
+          cost of holding money (the opportunity cost i) and the social cost of producing it
+          (essentially zero), generating a deadweight loss — the "shoe-leather cost."
+        </p>
+        <p>
+          The welfare loss is approximately ½ × η × i², where η is the interest elasticity of
+          money demand. The Friedman rule (i = 0) eliminates this deadweight triangle.
+        </p>
+      </div>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="moneyElasticity" :min="0.10" :max="2.00" :step="0.05" label="Money demand elasticity η" unit="" />
+        </div>
+        <div class="viz-chart">
+          <svg ref="friedSvgRef" :width="FW" :height="FH"></svg>
+        </div>
+
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-top:12px;font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
+          <strong style="color:var(--text-primary);">Fiscal Theory caveat:</strong> The Friedman
+          rule requires deflation equal to the real rate. But deflation raises the real value of
+          government debt, requiring higher future surpluses. There is a fiscal cost to the Friedman
+          rule — its optimality must be evaluated jointly with fiscal constraints.
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Equations -->
+    <div class="key-equations">
+      <h3>Key Equations — Chapter 13</h3>
+      <EquationCard
+        latex="\\text{Multiplier} = \\frac{1}{rr} \\quad ; \\quad \\Delta D = \\frac{1}{rr} \\cdot \\Delta H"
+        tag="MM"
+        description="Money multiplier: total deposit expansion from $1 of base money (H) equals 1/rr where rr is the reserve ratio."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="W(i) = \\frac{1}{2} \\eta \\cdot i^2 + O(i^3)"
+        tag="FR"
+        description="Welfare (shoe-leather) loss as a function of the nominal rate i. Minimized at i = 0 (Friedman Rule)."
+      />
+      <EquationCard
+        latex="i^* = 0 \\iff \\pi^* = -r \\quad (\\text{deflation at real rate})"
+        tag="OPT"
+        description="Friedman Rule: set inflation equal to minus the real interest rate so nominal rate equals zero. Satiate economy with money."
+      />
+    </div>
+
+    <EquationDrawer :chapter="13" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-top: 8px; max-width: 720px; line-height: 1.6; }
+</style>
