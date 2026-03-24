@@ -4,19 +4,18 @@ import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
-import { CHAPTERS, PARTS } from '../theme/anthropic'
+import { chapters, partColors, getPartColor } from '../theme/anthropic'
 
-// ── Book Map state ──────────────────────────────────────────────────────────
+// ── Book Map ─────────────────────────────────────────────────────────────────
 const mapSvgRef = ref<SVGSVGElement>()
 
-// ── FTPL Core Identity Explorer state ───────────────────────────────────────
+// ── FTPL Core Identity Explorer ──────────────────────────────────────────────
 const barSvgRef = ref<SVGSVGElement>()
-const debtB    = ref(3.0)   // nominal debt
-const surplusS = ref(0.5)   // initial surplus
-const betaDisc = ref(0.95)  // discount factor
-const periodsT = ref(20)    // number of periods
+const debtB    = ref(3.0)
+const surplusS = ref(0.5)
+const betaDisc = ref(0.95)
+const periodsT = ref(20)
 
-// Derived: discounted surplus stream
 const surplusStream = computed(() => {
   const arr: { j: number; pv: number; cumPV: number }[] = []
   let cum = 0
@@ -36,69 +35,66 @@ const impliedP = computed(() =>
   presentValue.value > 0 ? debtB.value / presentValue.value : Infinity
 )
 
-// ── Draw Book Map (force-directed) ──────────────────────────────────────────
+// ── Draw Book Map ────────────────────────────────────────────────────────────
 function drawMap() {
   const el = mapSvgRef.value
   if (!el) return
-  const W = el.clientWidth || 700
-  const H = 480
+  const W = 860
+  const H = 520
 
   const svg = d3.select(el)
   svg.attr('viewBox', `0 0 ${W} ${H}`)
   svg.selectAll('*').remove()
 
-  // Defs: arrowhead
-  const defs = svg.append('defs')
-  defs.append('marker')
+  // Arrowhead marker
+  svg.append('defs').append('marker')
     .attr('id', 'arrow')
     .attr('viewBox', '0 -4 8 8')
-    .attr('refX', 16).attr('refY', 0)
-    .attr('markerWidth', 6).attr('markerHeight', 6)
+    .attr('refX', 18).attr('refY', 0)
+    .attr('markerWidth', 5).attr('markerHeight', 5)
     .attr('orient', 'auto')
-    .append('path').attr('d', 'M0,-4L8,0L0,4').attr('fill', '#888')
+    .append('path').attr('d', 'M0,-3L8,0L0,3').attr('fill', '#6a6158')
 
-  // Chapter dependency edges
+  // Edges (chapter prerequisites)
   const edges: [number, number][] = [
-    [1,2],[2,3],[3,5],[3,4],[5,16],[16,17],[5,6],[6,7],
-    [8,9],[9,10],[11,12],[12,13],[13,14],[14,15],
-    [2,8],[5,11],[17,18],[18,19],[19,20],[20,21],
-    [22,23],[23,24],[24,25],[17,22],
+    [0,1],[1,2],[2,3],[3,4],[3,5],[3,6],[3,7],
+    [5,16],[16,17],[17,18],
+    [7,8],[8,9],[8,10],
+    [10,11],[11,12],[11,13],[11,14],[14,15],
+    [3,19],[16,20],[19,20],[4,21],[20,21],
+    [16,22],[22,24],[4,24],[23,24],
   ]
 
-  // Nodes: chapters 0-25 (exclude 0 from force, treat separately)
-  type NodeDatum = { id: number; part: number; x: number; y: number; vx: number; vy: number; fx?: number; fy?: number }
-  const nodes: NodeDatum[] = CHAPTERS.map(ch => ({
+  type NodeDatum = d3.SimulationNodeDatum & { id: number; part: string }
+  const nodes: NodeDatum[] = chapters.map(ch => ({
     id: ch.id,
     part: ch.part,
-    x: W / 2 + (Math.random() - 0.5) * 200,
-    y: H / 2 + (Math.random() - 0.5) * 200,
-    vx: 0,
-    vy: 0,
+    x: W / 2 + (Math.random() - 0.5) * 100,
+    y: H / 2 + (Math.random() - 0.5) * 100,
   }))
 
   const nodeById = new Map(nodes.map(n => [n.id, n]))
-
   const links = edges
     .filter(([s, t]) => nodeById.has(s) && nodeById.has(t))
     .map(([s, t]) => ({ source: nodeById.get(s)!, target: nodeById.get(t)! }))
 
   const g = svg.append('g')
 
-  // Zoom
+  // Pan + zoom
   svg.call(
     d3.zoom<SVGSVGElement, unknown>()
-      .scaleExtent([0.3, 3])
+      .scaleExtent([0.4, 3])
       .on('zoom', (ev) => g.attr('transform', ev.transform))
   )
 
+  // Links
   const linkSel = g.append('g').selectAll('line')
     .data(links).join('line')
-    .attr('stroke', '#555').attr('stroke-opacity', 0.6)
-    .attr('stroke-width', 1.2)
+    .attr('stroke', '#3a352b').attr('stroke-opacity', 0.7)
+    .attr('stroke-width', 1)
     .attr('marker-end', 'url(#arrow)')
 
-  const partColors = new Map(PARTS.map(p => [p.id, p.color]))
-
+  // Nodes
   const nodeSel = g.append('g').selectAll<SVGGElement, NodeDatum>('g')
     .data(nodes).join('g')
     .attr('cursor', 'grab')
@@ -110,50 +106,58 @@ function drawMap() {
     )
 
   nodeSel.append('circle')
-    .attr('r', d => d.id === 0 ? 18 : 13)
-    .attr('fill', d => partColors.get(d.part) || '#888')
-    .attr('fill-opacity', 0.85)
-    .attr('stroke', '#fff').attr('stroke-width', 1.5)
+    .attr('r', d => d.id === 0 ? 16 : 12)
+    .attr('fill', d => partColors[d.part] || '#9a9389')
+    .attr('fill-opacity', 0.9)
+    .attr('stroke', '#1a1815').attr('stroke-width', 2)
 
   nodeSel.append('text')
     .text(d => d.id)
     .attr('text-anchor', 'middle').attr('dy', '0.35em')
-    .attr('font-size', d => d.id === 0 ? 11 : 9)
+    .attr('font-size', d => d.id === 0 ? 10 : 9)
     .attr('fill', '#fff').attr('font-weight', '700')
+    .attr('font-family', 'var(--font-mono)')
     .attr('pointer-events', 'none')
 
   // Tooltip
-  const tip = g.append('text').attr('fill', 'var(--text-primary)')
-    .attr('font-size', 11).attr('pointer-events', 'none').attr('opacity', 0)
+  const tip = g.append('g').attr('opacity', 0)
+  const tipBg = tip.append('rect').attr('rx', 4).attr('fill', '#201d18').attr('stroke', '#3a352b')
+  const tipText = tip.append('text').attr('fill', '#e8e6e3').attr('font-size', 11).attr('dy', '0.35em')
 
   nodeSel
     .on('mouseover', (_ev, d) => {
-      const ch = CHAPTERS.find(c => c.id === d.id)
-      tip.text(`Ch ${d.id}: ${ch?.title || ''}`)
-        .attr('x', d.x + 16).attr('y', d.y - 8).attr('opacity', 1)
+      const ch = chapters.find(c => c.id === d.id)
+      const label = `Ch.${d.id}: ${ch?.title || ''}`
+      tipText.text(label)
+      const bbox = (tipText.node() as SVGTextElement).getBBox()
+      tipBg.attr('x', bbox.x - 6).attr('y', bbox.y - 4).attr('width', bbox.width + 12).attr('height', bbox.height + 8)
+      tip.attr('transform', `translate(${(d.x || 0) + 18},${d.y || 0})`).attr('opacity', 1)
     })
     .on('mouseout', () => tip.attr('opacity', 0))
 
   // Legend
-  const leg = svg.append('g').attr('transform', 'translate(12,12)')
-  PARTS.forEach((p, i) => {
+  const parts = Object.entries(partColors)
+  const leg = svg.append('g').attr('transform', 'translate(14,14)')
+  parts.forEach(([name, color], i) => {
     const row = leg.append('g').attr('transform', `translate(0,${i * 18})`)
-    row.append('rect').attr('width', 12).attr('height', 12).attr('rx', 3).attr('fill', p.color)
-    row.append('text').text(p.title).attr('x', 16).attr('y', 10)
-      .attr('font-size', 10).attr('fill', 'var(--text-secondary)')
+    row.append('rect').attr('width', 10).attr('height', 10).attr('rx', 2).attr('fill', color)
+    row.append('text').text(name).attr('x', 15).attr('y', 9)
+      .attr('font-size', 10).attr('fill', '#9a9389')
   })
 
+  // Force simulation
   const sim = d3.forceSimulation<NodeDatum>(nodes)
-    .force('link', d3.forceLink(links).id((d: any) => d.id).distance(80).strength(1))
-    .force('charge', d3.forceManyBody().strength(-220))
+    .force('link', d3.forceLink(links).id((d: any) => d.id).distance(65).strength(0.8))
+    .force('charge', d3.forceManyBody().strength(-180))
     .force('center', d3.forceCenter(W / 2, H / 2))
-    .force('collide', d3.forceCollide(22))
+    .force('collide', d3.forceCollide(20))
+    .force('x', d3.forceX(W / 2).strength(0.05))
+    .force('y', d3.forceY(H / 2).strength(0.05))
     .on('tick', () => {
       linkSel
-        .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
-        .attr('x2', d => d.target.x).attr('y2', d => d.target.y)
+        .attr('x1', d => (d.source as any).x).attr('y1', d => (d.source as any).y)
+        .attr('x2', d => (d.target as any).x).attr('y2', d => (d.target as any).y)
       nodeSel.attr('transform', d => `translate(${d.x},${d.y})`)
-      tip.attr('x', parseFloat(tip.attr('x'))).attr('y', parseFloat(tip.attr('y')))
     })
 }
 
@@ -161,9 +165,8 @@ function drawMap() {
 function drawBars() {
   const el = barSvgRef.value
   if (!el) return
-  const W = el.clientWidth || 640
-  const H = 300
-  const margin = { top: 20, right: 30, bottom: 50, left: 60 }
+  const W = 580, H = 280
+  const margin = { top: 16, right: 24, bottom: 44, left: 52 }
   const iW = W - margin.left - margin.right
   const iH = H - margin.top - margin.bottom
 
@@ -175,24 +178,22 @@ function drawBars() {
   const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
 
   const x = d3.scaleBand().domain(data.map(d => String(d.j))).range([0, iW]).padding(0.15)
-  const yMax = Math.max(...data.map(d => d.pv)) * 1.1
+  const yMax = Math.max(...data.map(d => d.pv)) * 1.15
   const y = d3.scaleLinear().domain([0, yMax]).range([iH, 0])
 
   // Axes
-  g.append('g').attr('transform', `translate(0,${iH})`).call(
-    d3.axisBottom(x).tickValues(
-      data.filter(d => d.j % Math.max(1, Math.floor(periodsT.value / 8)) === 0).map(d => String(d.j))
-    )
-  )
+  const tickFilter = data.filter(d => d.j % Math.max(1, Math.floor(periodsT.value / 8)) === 0).map(d => String(d.j))
+  g.append('g').attr('transform', `translate(0,${iH})`)
+    .call(d3.axisBottom(x).tickValues(tickFilter))
+    .selectAll('text').attr('fill', '#6a6158').attr('font-size', 9)
   g.append('g').call(d3.axisLeft(y).ticks(5))
+    .selectAll('text').attr('fill', '#6a6158').attr('font-size', 9)
 
   // Axis labels
-  g.append('text').attr('x', iW / 2).attr('y', iH + 38)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)')
-    .text('Period j')
-  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -46)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)')
-    .text('β^j · s')
+  g.append('text').attr('x', iW / 2).attr('y', iH + 36)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#9a9389').text('Period j')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -40)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#9a9389').text('β^j · s')
 
   // Bars
   g.selectAll('rect').data(data).join('rect')
@@ -200,93 +201,87 @@ function drawBars() {
     .attr('y', d => y(d.pv))
     .attr('width', x.bandwidth())
     .attr('height', d => iH - y(d.pv))
-    .attr('fill', '#C15F3C').attr('opacity', 0.8)
-    .attr('rx', 2)
+    .attr('fill', '#C15F3C').attr('opacity', 0.85)
+    .attr('rx', 1)
 
   // Cumulative PV line
-  const y2 = d3.scaleLinear().domain([0, presentValue.value * 1.05]).range([iH, 0])
+  const y2 = d3.scaleLinear().domain([0, presentValue.value * 1.08]).range([iH, 0])
   g.append('path').datum(data)
     .attr('d', d3.line<{ j: number; cumPV: number }>()
       .x(d => x(String(d.j))! + x.bandwidth() / 2)
       .y(d => y2(d.cumPV))
     )
-    .attr('fill', 'none').attr('stroke', '#26c6da').attr('stroke-width', 2)
+    .attr('fill', 'none').attr('stroke', '#26c6da').attr('stroke-width', 1.5)
 
-  // PV label
-  g.append('text').attr('x', iW).attr('y', y2(presentValue.value))
-    .attr('text-anchor', 'end').attr('dy', -4).attr('font-size', 11)
-    .attr('fill', '#26c6da').text(`PV = ${presentValue.value.toFixed(2)}`)
+  g.append('text').attr('x', iW - 4).attr('y', y2(presentValue.value) - 6)
+    .attr('text-anchor', 'end').attr('font-size', 10)
+    .attr('fill', '#26c6da').attr('font-family', 'var(--font-mono)')
+    .text(`PV = ${presentValue.value.toFixed(2)}`)
 }
 
-onMounted(() => {
-  drawMap()
-  drawBars()
-})
-
+onMounted(() => { drawMap(); drawBars() })
 watch([debtB, surplusS, betaDisc, periodsT], drawBars)
 </script>
 
 <template>
   <div class="chapter-page">
-    <!-- Header -->
     <header class="chapter-header">
-      <span class="chapter-number">Chapter 0</span>
-      <h1 class="chapter-title">Introduction</h1>
+      <div class="part-badge" :style="{ color: getPartColor(0) }">Introduction</div>
+      <h1 class="chapter-title">The Fiscal Theory of the Price Level</h1>
       <p class="chapter-subtitle">
-        A guided tour of the Fiscal Theory of the Price Level: core ideas, the book's architecture,
-        and the central government valuation identity.
+        A guided tour of Cochrane's framework: the core government valuation identity,
+        the book's architecture, and how fiscal surpluses determine the price level.
       </p>
     </header>
 
-    <!-- Visualization 1: Book Map -->
+    <!-- Viz 1: Book Map -->
     <section class="viz-section">
-      <h2 class="viz-title">Book Map — Chapter Dependencies</h2>
+      <h2>Book Map — Chapter Dependencies</h2>
       <p class="prose">
-        Each node is a chapter colored by part. Drag nodes, scroll to zoom.
+        Each node is a chapter colored by part. Drag nodes to rearrange, scroll to zoom.
         Arrows show prerequisite relationships through the textbook.
       </p>
-      <div class="viz-container map-container">
-        <svg ref="mapSvgRef" class="map-svg" style="width:100%;height:480px;"></svg>
+      <div class="map-wrap">
+        <svg ref="mapSvgRef"></svg>
       </div>
     </section>
 
-    <!-- Visualization 2: FTPL Core Identity Explorer -->
+    <!-- Viz 2: FTPL Core Identity -->
     <section class="viz-section">
-      <h2 class="viz-title">FTPL Core Identity Explorer</h2>
+      <h2>FTPL Core Identity Explorer</h2>
       <p class="prose">
-        The central equation of the fiscal theory: the real value of government debt equals
-        the present value of future primary surpluses.
-        Adjust the parameters to see how the price level <em>P</em> is determined.
+        The central equation: the real value of government debt equals the present value
+        of future primary surpluses. Adjust parameters to see how <em>P</em> is determined.
       </p>
 
-      <div class="viz-container">
-        <div class="viz-controls">
-          <SliderControl v-model="debtB"    :min="0.5"  :max="10"   :step="0.1"   label="Nominal Debt B" />
+      <div class="identity-layout">
+        <div class="param-box">
+          <SliderControl v-model="debtB"    :min="0.5"  :max="10"   :step="0.1"   label="Nominal Debt B" :decimals="1" />
           <SliderControl v-model="surplusS" :min="0.05" :max="2"    :step="0.05"  label="Initial Surplus s" />
           <SliderControl v-model="betaDisc" :min="0.80" :max="0.999" :step="0.005" label="Discount Factor β" />
-          <SliderControl v-model="periodsT" :min="5"    :max="60"   :step="1"     label="Periods T" />
+          <SliderControl v-model="periodsT" :min="5"    :max="60"   :step="1"     label="Periods T" :decimals="0" />
 
-          <div class="identity-readout">
+          <div class="readout">
             <div class="readout-row">
-              <span class="readout-label">Present Value of Surpluses</span>
-              <span class="readout-value">{{ presentValue.toFixed(3) }}</span>
+              <span class="readout-label">PV(surpluses)</span>
+              <span class="readout-val mono">{{ presentValue.toFixed(3) }}</span>
             </div>
-            <div class="readout-row highlight-row">
-              <span class="readout-label">Implied Price Level  P = B / PV(s)</span>
-              <span class="readout-value accent">{{ impliedP.toFixed(3) }}</span>
+            <div class="readout-row accent-row">
+              <span class="readout-label">Price Level P = B / PV(s)</span>
+              <span class="readout-val accent mono">{{ impliedP.toFixed(3) }}</span>
             </div>
             <div class="readout-row">
-              <span class="readout-label">Real Value of Debt  B / P</span>
-              <span class="readout-value">{{ (debtB / impliedP).toFixed(3) }}</span>
+              <span class="readout-label">Real Debt B/P</span>
+              <span class="readout-val mono">{{ (debtB / impliedP).toFixed(3) }}</span>
             </div>
           </div>
         </div>
 
-        <div class="viz-chart">
-          <svg ref="barSvgRef" style="width:100%;height:300px;"></svg>
-          <p class="chart-caption">
-            Bars: discounted surplus β<sup>j</sup>·s at each period.
-            Cyan line: cumulative present value (right scale).
+        <div class="chart-wrap">
+          <svg ref="barSvgRef"></svg>
+          <p class="caption">
+            Bars: discounted surplus β<sup>j</sup>·s per period.
+            Cyan line: cumulative present value.
           </p>
         </div>
       </div>
@@ -294,22 +289,20 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
 
     <!-- Key Equations -->
     <section class="key-equations">
-      <h2>Key Equations</h2>
-      <EquationCard
-        latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
-        tag="0.1"
-        description="The government valuation identity: real value of nominal debt equals expected present value of primary surpluses."
-        :highlighted="true"
-      />
-      <EquationCard
-        latex="P_t = \frac{B_{t-1}}{\mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}}"
-        tag="0.2"
-        description="Solving for the price level: fiscal surpluses anchor the price level just as dividends anchor stock prices."
-      />
-      <EquationCard
-        latex="\text{PV}(s) = s \cdot \frac{1 - \beta^T}{1 - \beta}"
-        description="Finite-horizon present value of a constant surplus stream s over T periods."
-      />
+      <h3>Key Equations</h3>
+      <div class="eq-grid">
+        <EquationCard
+          latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+          tag="0.1"
+          description="Government valuation identity: real debt equals expected PV of surpluses."
+          :highlighted="true"
+        />
+        <EquationCard
+          latex="P_t = \frac{B_{t-1}}{\mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}}"
+          tag="0.2"
+          description="Price level determination: surpluses anchor P just as dividends anchor stock prices."
+        />
+      </div>
     </section>
 
     <EquationDrawer :chapter="0" />
@@ -317,24 +310,79 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
-.viz-title { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
-.map-container { padding: 0; overflow: hidden; }
-.map-svg { display: block; background: var(--surface); border-radius: 8px; border: 1px solid var(--border); }
-.viz-container { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
-.viz-controls { display: flex; flex-direction: column; gap: 4px; }
-.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
-.identity-readout { margin-top: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
-.readout-row { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.map-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.map-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.identity-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.param-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.readout {
+  margin-top: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+.readout-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+}
 .readout-row:last-child { border-bottom: none; }
-.highlight-row { background: var(--surface-highlight, rgba(193,95,60,0.07)); border-radius: 4px; padding: 6px 4px; }
-.readout-label { font-size: 0.8rem; color: var(--text-secondary); }
-.readout-value { font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 700; color: var(--text-primary); }
-.readout-value.accent { color: #C15F3C; font-size: 1.2rem; }
-.chart-caption { font-size: 0.78rem; color: var(--text-tertiary); margin: 6px 0 0; text-align: center; }
-.key-equations { margin: 40px 0 24px; }
-.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+.accent-row {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border-radius: 3px;
+  padding: 5px 4px;
+  margin: 2px -4px;
+}
+.readout-label { font-size: 11px; color: var(--muted); }
+.readout-val { font-size: 13px; font-weight: 700; color: var(--text); }
+.readout-val.accent { color: var(--accent); font-size: 15px; }
+
+.chart-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.caption {
+  font-size: 11px;
+  color: var(--dim);
+  text-align: center;
+  margin-top: 6px;
+}
+
 @media (max-width: 700px) {
-  .viz-container { grid-template-columns: 1fr; }
+  .identity-layout { grid-template-columns: 1fr; }
 }
 </style>

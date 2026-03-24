@@ -24,7 +24,7 @@ const PAGE_SIZE = 30
 async function loadEquations() {
   if (loaded.value) return
   const data = await import('../data/equations.json')
-  const chEqs = data.chapters[String(props.chapter)] || []
+  const chEqs = (data as any).chapters[String(props.chapter)] || []
   equations.value = chEqs
   loaded.value = true
 }
@@ -43,7 +43,6 @@ const displayed = computed(() =>
   filtered.value.slice(page.value * PAGE_SIZE, (page.value + 1) * PAGE_SIZE)
 )
 
-// Group displayed equations by section
 const grouped = computed(() => {
   const groups: { section: string; equations: Equation[] }[] = []
   let currentSection = ''
@@ -73,21 +72,23 @@ const grouped = computed(() => {
         </label>
         <div v-if="pageCount > 1" class="pagination">
           <button :disabled="page === 0" @click="page--">←</button>
-          <span>{{ page + 1 }} / {{ pageCount }}</span>
+          <span class="mono">{{ page + 1 }} / {{ pageCount }}</span>
           <button :disabled="page >= pageCount - 1" @click="page++">→</button>
         </div>
       </div>
       <div v-for="group in grouped" :key="group.section" class="eq-group">
         <h4 class="eq-section-title">§ {{ group.section }}</h4>
-        <EquationCard
-          v-for="(eq, i) in group.equations"
-          :key="i"
-          :latex="eq.latex"
-          :tag="eq.tag || undefined"
-          :description="eq.description"
-        />
+        <div class="eq-grid">
+          <EquationCard
+            v-for="(eq, i) in group.equations"
+            :key="i"
+            :latex="eq.latex"
+            :tag="eq.tag || undefined"
+            :description="eq.description"
+          />
+        </div>
       </div>
-      <div v-if="filtered.length === 0" class="no-equations">
+      <div v-if="filtered.length === 0" class="hint-box">
         No equations found for this chapter.
       </div>
     </div>
@@ -95,39 +96,62 @@ const grouped = computed(() => {
 </template>
 
 <style scoped>
-.equation-drawer { margin: 32px 0; border: 1px solid var(--border); border-radius: 8px; }
+.equation-drawer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
 .drawer-toggle {
   width: 100%;
-  padding: 14px 20px;
-  background: var(--surface);
+  padding: 12px 16px;
+  background: var(--card);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius);
   cursor: pointer;
-  font-size: 0.95rem;
+  font-size: 13px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text);
   text-align: left;
   display: flex;
   align-items: center;
   gap: 8px;
+  transition: background 0.15s;
 }
-.drawer-toggle:hover { background: var(--surface-hover); }
-.drawer-icon { font-size: 0.8rem; }
-.drawer-count { color: var(--text-secondary); font-weight: 400; }
-.drawer-content { padding: 16px 20px; border-top: 1px solid var(--border); }
-.drawer-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.toggle-label { font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; gap: 6px; }
-.pagination { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; }
-.pagination button {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 4px 10px;
+.drawer-toggle:hover { background: var(--highlight); }
+.drawer-icon { font-size: 11px; }
+.drawer-count { color: var(--muted); font-weight: 400; }
+.drawer-content { padding: 16px; border-top: 1px solid var(--border); }
+.drawer-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.toggle-label {
+  font-size: 12px;
+  color: var(--muted);
   cursor: pointer;
-  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
+.pagination { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.pagination button {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 3px 10px;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 11px;
+  transition: border-color 0.15s;
+}
+.pagination button:hover { border-color: var(--dim); }
 .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
 .eq-group { margin: 16px 0; }
-.eq-section-title { font-size: 0.9rem; color: var(--accent); margin: 12px 0 8px; font-weight: 600; }
-.no-equations { color: var(--text-tertiary); font-style: italic; padding: 20px; text-align: center; }
+.eq-section-title {
+  font-size: 12px;
+  color: var(--accent);
+  margin: 12px 0 8px;
+  font-weight: 600;
+}
 </style>

@@ -28,8 +28,8 @@ withDefaults(defineProps<{
 
 <style scoped>
 .matrix-display { overflow-x: auto; margin: 12px 0; }
-table { border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+table { border-collapse: collapse; font-family: var(--font-mono); font-size: 11px; }
 th, td { padding: 6px 12px; border: 1px solid var(--border); text-align: right; }
-th { background: var(--surface); color: var(--text-secondary); font-weight: 600; }
-td { color: var(--text-primary); }
+th { background: var(--panel); color: var(--muted); font-weight: 600; }
+td { color: var(--text); }
 </style>

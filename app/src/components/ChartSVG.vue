@@ -27,6 +27,6 @@ const innerHeight = computed(() => props.height - props.margin.top - props.margi
 .chart-svg {
   max-width: 100%;
   height: auto;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 </style>

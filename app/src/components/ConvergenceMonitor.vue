@@ -28,20 +28,20 @@ withDefaults(defineProps<{
 
 <style scoped>
 .convergence-monitor {
-  background: var(--surface);
+  background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 10px 14px;
-  font-size: 0.8rem;
-  font-family: 'JetBrains Mono', monospace;
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  font-size: 11px;
+  font-family: var(--font-mono);
   display: inline-flex;
   flex-direction: column;
   gap: 4px;
 }
-.convergence-monitor.converged { border-color: #4caf50; }
+.convergence-monitor.converged { border-color: var(--green); }
 .conv-row { display: flex; gap: 8px; }
-.conv-label { color: var(--text-secondary); }
-.conv-value { color: var(--text-primary); font-weight: 600; }
+.conv-label { color: var(--muted); }
+.conv-value { color: var(--text); font-weight: 600; }
 .conv-status { color: var(--accent); }
-.conv-status.done { color: #4caf50; }
+.conv-status.done { color: var(--green); }
 </style>

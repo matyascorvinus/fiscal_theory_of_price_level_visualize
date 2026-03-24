@@ -24,16 +24,17 @@ const emit = defineEmits<{
 <style scoped>
 .step-animator { display: flex; gap: 8px; align-items: center; }
 .anim-btn {
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 6px 12px;
   cursor: pointer;
-  font-size: 1rem;
-  color: var(--text-primary);
+  font-size: 14px;
+  color: var(--text);
   transition: all 0.15s;
 }
-.anim-btn:hover { background: var(--surface-hover); border-color: var(--accent); }
-.anim-btn.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.anim-btn:hover { background: var(--highlight); border-color: var(--dim); }
+.anim-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.anim-btn.primary:hover { background: var(--accent-dark); }
 .anim-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>

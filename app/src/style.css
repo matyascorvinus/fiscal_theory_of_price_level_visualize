@@ -1,198 +1,343 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
-@import 'katex/dist/katex.min.css';
-
+/* ============================================================
+   Anthropic Warm Dark Theme — Global CSS Variables
+   ============================================================ */
 :root {
-  --bg: #0f1117;
-  --bg-sidebar: #161820;
-  --surface: #1c1e2a;
-  --surface-hover: #242636;
-  --surface-highlight: #1e2438;
-  --border: #2a2d3e;
-  --accent: #C15F3C;
-  --accent-light: #d4785a;
-  --text-primary: #e8e6e3;
-  --text-secondary: #9b97a0;
-  --text-tertiary: #6b6774;
-  --sidebar-width: 280px;
-  --sidebar-collapsed: 56px;
+  --bg:           #1a1815;
+  --panel:        #201d18;
+  --card:         #2a251d;
+  --highlight:    #252118;
+  --border:       #3a352b;
+  --text:         #e8e6e3;
+  --muted:        #9a9389;
+  --dim:          #6a6158;
+  --accent:       #C15F3C;
+  --accent-dark:  #A14A2F;
+  --accent-light: #D4795A;
+  --red:          #ff6b6b;
+  --green:        #4caf50;
+  --yellow:       #f3df31;
+  --blue:         #42a5f5;
+  --magenta:      #ab47bc;
+  --cyan:         #26c6da;
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --radius:    6px;
+  --radius-lg: 10px;
+  --gap:       16px;
+
+  /* Sidebar */
+  --sidebar-w: 260px;
+
+  /* Legacy aliases for chapter components that use the old variable names */
+  --surface: var(--card);
+  --surface-hover: var(--highlight);
+  --surface-highlight: var(--highlight);
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --text-tertiary: var(--dim);
+  --bg-sidebar: var(--panel);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ============================================================
+   Reset & Base
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-html, body, #app {
+html, body {
   height: 100%;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background: var(--bg);
-  color: var(--text-primary);
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 #app {
+  height: 100%;
   display: flex;
-  overflow: hidden;
 }
 
-.sidebar {
-  width: var(--sidebar-width);
-  min-width: var(--sidebar-width);
-  height: 100vh;
-  background: var(--bg-sidebar);
-  border-right: 1px solid var(--border);
+/* ============================================================
+   Scrollbars
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--panel);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dim);
+}
+
+/* ============================================================
+   Typography utilities
+   ============================================================ */
+.mono {
+  font-family: var(--font-mono);
+}
+
+.text-accent   { color: var(--accent); }
+.text-muted    { color: var(--muted); }
+.text-dim      { color: var(--dim); }
+.text-cyan     { color: var(--cyan); }
+.text-yellow   { color: var(--yellow); }
+.text-magenta  { color: var(--magenta); }
+.text-blue     { color: var(--blue); }
+.text-green    { color: var(--green); }
+.text-red      { color: var(--red); }
+
+/* ============================================================
+   KaTeX overrides — match warm dark theme
+   ============================================================ */
+@import 'katex/dist/katex.min.css';
+
+.katex {
+  color: var(--text);
+  font-size: 1.05em;
+}
+.katex-display {
+  margin: 0.8em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ============================================================
+   Layout utilities
+   ============================================================ */
+.flex         { display: flex; }
+.flex-col     { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.gap-2        { gap: 8px; }
+.gap-4        { gap: 16px; }
+.gap-6        { gap: 24px; }
+.flex-1       { flex: 1; }
+
+/* ============================================================
+   Transitions
+   ============================================================ */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.25s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ============================================================
+   Chapter page layout
+   ============================================================ */
+.chapter-page {
+  padding: 32px 40px 60px;
+  max-width: 960px;
   display: flex;
   flex-direction: column;
-  transition: width 0.25s, min-width 0.25s;
-  overflow: hidden;
-}
-.sidebar.collapsed {
-  width: var(--sidebar-collapsed);
-  min-width: var(--sidebar-collapsed);
+  gap: 48px;
 }
 
-.sidebar-header {
-  padding: 16px;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 56px;
-}
-.sidebar-toggle {
-  background: none;
-  border: none;
-  color: var(--text-secondary);
-  cursor: pointer;
-  font-size: 1.2rem;
-  padding: 4px;
-  border-radius: 4px;
-  flex-shrink: 0;
-}
-.sidebar-toggle:hover { color: var(--text-primary); background: var(--surface); }
-.sidebar-title {
-  font-size: 0.85rem;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.sidebar-nav {
-  flex: 1;
-  overflow-y: auto;
-  padding: 8px 0;
-}
-.sidebar-nav::-webkit-scrollbar { width: 4px; }
-.sidebar-nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-
-.part-group { margin: 4px 0; }
-.part-label {
-  padding: 8px 16px 4px;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 16px;
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  text-decoration: none;
-  white-space: nowrap;
-  overflow: hidden;
-  transition: all 0.15s;
-  border-left: 3px solid transparent;
-}
-.nav-link:hover { color: var(--text-primary); background: var(--surface); }
-.nav-link.router-link-active {
-  color: var(--text-primary);
-  background: var(--surface-highlight);
-  font-weight: 600;
-}
-
-.nav-ch-num {
-  font-size: 0.7rem;
-  font-weight: 600;
-  width: 22px;
-  height: 22px;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: white;
-}
-
-.main-content {
-  flex: 1;
-  overflow-y: auto;
-  padding: 32px 48px;
-  max-width: 100%;
-}
-
+/* Chapter header */
 .chapter-header {
-  margin-bottom: 32px;
+  margin-bottom: 0;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
 }
-.chapter-number {
-  font-size: 0.8rem;
-  font-weight: 600;
+.chapter-number,
+.part-badge {
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 4px;
+  color: var(--accent);
 }
 .chapter-title {
-  font-size: 1.8rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text);
 }
 .chapter-subtitle {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
   line-height: 1.5;
 }
 
-.viz-section { margin: 40px 0; }
-.viz-section h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 16px; }
-.viz-section h3 { font-size: 1rem; font-weight: 600; margin: 24px 0 12px; color: var(--text-secondary); }
+/* ============================================================
+   Viz sections
+   ============================================================ */
+.viz-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.viz-section h2,
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+.viz-section h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 8px 0 4px;
+}
 
 .viz-container {
-  background: var(--surface);
+  background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 24px;
-  margin: 16px 0;
+  border-radius: var(--radius);
+  padding: 16px;
 }
-.viz-controls {
+
+.viz-controls,
+.param-box {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 20px;
-  padding: 16px;
-  background: var(--bg);
-  border-radius: 8px;
+  gap: var(--gap);
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
+
 .viz-chart {
   display: flex;
   justify-content: center;
   overflow-x: auto;
 }
 
-.key-equations { margin: 24px 0; }
-.key-equations h3 { font-size: 0.95rem; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+.viz-chart svg,
+.viz-container svg {
+  max-width: 100%;
+  height: auto;
+}
 
-.prose { max-width: 720px; }
-.prose p { margin: 12px 0; color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; }
+/* ============================================================
+   Key equations panel
+   ============================================================ */
+.key-equations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
+.key-equations h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Equation grids */
+.eq-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.param-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--gap);
+}
+
+/* ============================================================
+   Prose
+   ============================================================ */
+.prose {
+  max-width: 720px;
+}
+.prose p {
+  margin: 10px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover { background: var(--accent-dark); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-outline {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-outline:hover { color: var(--text); border-color: var(--dim); }
+.btn-outline.active { color: var(--accent); border-color: var(--accent); }
+
+/* ============================================================
+   Badges
+   ============================================================ */
+.badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+/* ============================================================
+   Hint box
+   ============================================================ */
+.hint-box {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  font-size: 13px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
 @media (max-width: 768px) {
-  .sidebar { position: fixed; z-index: 100; }
-  .sidebar.collapsed { width: 0; min-width: 0; border: none; }
-  .main-content { padding: 20px 16px; }
-  .chapter-title { font-size: 1.4rem; }
+  .chapter-page {
+    padding: 20px 16px 40px;
+    gap: 32px;
+  }
+  .chapter-title { font-size: 18px; }
 }
