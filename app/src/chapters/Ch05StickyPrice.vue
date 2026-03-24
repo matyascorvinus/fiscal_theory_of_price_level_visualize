@@ -335,7 +335,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <header class="chapter-header">
       <div class="chapter-number" :style="{ color: accentColor }">Chapter 5</div>
       <h1 class="chapter-title">Sticky Price Models</h1>
@@ -372,7 +372,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
             label="ρ (shock persistence)" style="flex:1; min-width:150px;" />
         </div>
         <div class="viz-chart">
-          <svg ref="svg1Ref" style="width:100%; max-width:700px; height:auto;"></svg>
+          <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
         </div>
         <div style="padding:8px 0; font-size:0.78rem; color:var(--text-tertiary); text-align:center;">
           Horizontal axis: quarters. Vertical: deviation from steady state (normalised to unit shock).
@@ -421,7 +421,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
 
         <!-- Bar chart -->
         <div class="viz-chart" style="margin-top:16px;">
-          <svg ref="svg2Ref" style="width:100%; max-width:680px; height:auto;"></svg>
+          <svg ref="svg2Ref" style="width:100%; height:auto;"></svg>
         </div>
 
         <!-- Controls -->

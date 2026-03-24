@@ -186,7 +186,7 @@ watch([debtB0, surplusS1], drawEq1)
         </div>
 
         <div class="viz-chart">
-          <svg ref="eq1SvgRef" style="width:100%;height:360px;"></svg>
+          <svg ref="eq1SvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>
@@ -284,7 +284,7 @@ watch([debtB0, surplusS1], drawEq1)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-section { margin: 40px 0; }
 .viz-title { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; color: var(--text-primary); }
 .viz-container { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; margin-top: 16px; }

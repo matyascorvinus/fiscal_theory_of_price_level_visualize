@@ -238,7 +238,7 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
         The fiscal shock preceded and drove the M2 surge under FTPL logic.
       </p>
       <div class="viz-chart wide">
-        <svg ref="timelineSvgRef" style="width:100%;height:380px;"></svg>
+        <svg ref="timelineSvgRef" style="width:100%; height:auto;"></svg>
       </div>
     </section>
 
@@ -261,7 +261,7 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
           </div>
         </div>
         <div class="viz-chart">
-          <svg ref="decompSvgRef" style="width:100%;height:360px;"></svg>
+          <svg ref="decompSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>
@@ -290,7 +290,7 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
 .viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }

@@ -241,7 +241,7 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
         </div>
 
         <div class="viz-chart">
-          <svg ref="heatSvgRef" style="width:100%;height:380px;"></svg>
+          <svg ref="heatSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>
@@ -336,7 +336,7 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-section { margin: 40px 0; }
 .viz-title { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; color: var(--text-primary); }
 .viz-container { display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: start; margin-top: 16px; }

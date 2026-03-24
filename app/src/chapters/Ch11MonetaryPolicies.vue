@@ -46,6 +46,7 @@ function lerp(a: number, b: number, t: number) { return a + (b - a) * t }
 function drawOMO() {
   if (!omoSvgRef.value) return
   const svg = d3.select(omoSvgRef.value)
+  svg.attr('viewBox', `0 0 ${OW} ${OH}`)
   svg.selectAll('*').remove()
   const t = animProgress.value
   const g = svg.append('g').attr('transform', `translate(${om.left},${om.top})`)
@@ -145,7 +146,7 @@ const frameworkInfo = {
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <div class="chapter-header">
       <div class="chapter-number" :style="{ color }">Chapter 11</div>
       <h1 class="chapter-title">Monetary Policies</h1>
@@ -192,7 +193,7 @@ const frameworkInfo = {
         </div>
 
         <div class="viz-chart">
-          <svg ref="omoSvgRef" :width="OW" :height="OH"></svg>
+          <svg ref="omoSvgRef" style="width:100%; height:auto;"></svg>
         </div>
 
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.85rem;color:var(--text-secondary);">
@@ -236,7 +237,7 @@ const frameworkInfo = {
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
-          <div>
+          <div class="chapter-page">
             <h4 style="font-size:0.85rem;font-weight:700;color:var(--text-secondary);margin-bottom:10px;">MECHANISM</h4>
             <ul style="list-style:none;padding:0;">
               <li
@@ -249,7 +250,7 @@ const frameworkInfo = {
               </li>
             </ul>
           </div>
-          <div>
+          <div class="chapter-page">
             <h4 style="font-size:0.85rem;font-weight:700;color:var(--text-secondary);margin-bottom:10px;">CRITIQUE</h4>
             <p style="font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
               {{ frameworkInfo[framework].critique }}

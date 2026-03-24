@@ -84,6 +84,7 @@ const mm = { top: 20, right: 30, bottom: 50, left: 65 }
 function drawMultiplier() {
   if (!multSvgRef.value) return
   const svg = d3.select(multSvgRef.value)
+  svg.attr('viewBox', `0 0 ${MW} ${MH}`)
   svg.selectAll('*').remove()
   const w = MW - mm.left - mm.right
   const h = MH - mm.top - mm.bottom
@@ -143,6 +144,7 @@ function welfareShoeLeather(i: number, eta: number): number {
 function drawFriedman() {
   if (!friedSvgRef.value) return
   const svg = d3.select(friedSvgRef.value)
+  svg.attr('viewBox', `0 0 ${FW} ${FH}`)
   svg.selectAll('*').remove()
   const w = FW - fm.left - fm.right
   const h = FH - fm.top - fm.bottom
@@ -207,7 +209,7 @@ onMounted(drawFriedman)
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <div class="chapter-header">
       <div class="chapter-number" :style="{ color }">Chapter 13</div>
       <h1 class="chapter-title">Monetary Institutions</h1>
@@ -269,7 +271,7 @@ onMounted(drawFriedman)
         </div>
 
         <div class="viz-chart">
-          <svg ref="multSvgRef" :width="MW" :height="MH"></svg>
+          <svg ref="multSvgRef" style="width:100%; height:auto;"></svg>
         </div>
 
         <div style="display:flex;gap:12px;margin-top:10px;font-size:0.8rem;color:var(--text-secondary);flex-wrap:wrap;">
@@ -299,7 +301,7 @@ onMounted(drawFriedman)
           <SliderControl v-model="moneyElasticity" :min="0.10" :max="2.00" :step="0.05" label="Money demand elasticity η" unit="" />
         </div>
         <div class="viz-chart">
-          <svg ref="friedSvgRef" :width="FW" :height="FH"></svg>
+          <svg ref="friedSvgRef" style="width:100%; height:auto;"></svg>
         </div>
 
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-top:12px;font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">

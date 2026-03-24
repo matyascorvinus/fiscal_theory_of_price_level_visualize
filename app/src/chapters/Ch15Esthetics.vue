@@ -65,7 +65,7 @@ const viewColors = {
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <div class="chapter-header">
       <div class="chapter-number" :style="{ color }">Chapter 15</div>
       <h1 class="chapter-title">Esthetics and Philosophy</h1>

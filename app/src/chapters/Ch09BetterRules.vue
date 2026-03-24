@@ -53,6 +53,7 @@ const m1 = { top: 20, right: 110, bottom: 50, left: 60 }
 function drawInflationChart() {
   if (!infSvgRef.value) return
   const svg = d3.select(infSvgRef.value)
+  svg.attr('viewBox', `0 0 ${W1} ${H1}`)
   svg.selectAll('*').remove()
   const w = W1 - m1.left - m1.right
   const h = H1 - m1.top - m1.bottom
@@ -121,6 +122,7 @@ function spreadFn(b: number, s: number): number {
 function drawSpreadChart() {
   if (!spreadSvgRef.value) return
   const svg = d3.select(spreadSvgRef.value)
+  svg.attr('viewBox', `0 0 ${W2} ${H2}`)
   svg.selectAll('*').remove()
   const w = W2 - m2.left - m2.right
   const h = H2 - m2.top - m2.bottom
@@ -173,7 +175,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <div class="chapter-header">
       <div class="chapter-number" :style="{ color }">Chapter 9</div>
       <h1 class="chapter-title">Better Rules</h1>
@@ -221,7 +223,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
         </div>
 
         <div class="viz-chart">
-          <svg ref="infSvgRef" :width="W1" :height="H1"></svg>
+          <svg ref="infSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </div>
@@ -258,7 +260,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
         </div>
 
         <div class="viz-chart">
-          <svg ref="spreadSvgRef" :width="W2" :height="H2"></svg>
+          <svg ref="spreadSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </div>

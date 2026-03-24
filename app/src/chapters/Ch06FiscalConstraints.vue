@@ -319,7 +319,7 @@ onUnmounted(() => ro?.disconnect())
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <header class="chapter-header">
       <div class="chapter-number" :style="{ color: accentColor }">Chapter 6</div>
       <h1 class="chapter-title">Fiscal Constraints</h1>
@@ -356,7 +356,7 @@ onUnmounted(() => ro?.disconnect())
             label="Current debt level" style="flex:1; min-width:160px;" />
         </div>
         <div class="viz-chart">
-          <svg ref="svg1Ref" style="width:100%; max-width:680px; height:auto;"></svg>
+          <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
         </div>
         <div style="padding:8px 4px; font-size:0.8rem; color:var(--text-tertiary);">
           Yellow dashed line: revenue-maximising tax rate τ* = {{ (optimalTau * 100).toFixed(1) }}%.
@@ -393,7 +393,7 @@ onUnmounted(() => ro?.disconnect())
           &nbsp;|&nbsp; r − g = {{ ((rRate - gRate) * 100).toFixed(2) }}pp
         </div>
         <div class="viz-chart">
-          <svg ref="svg2Ref" style="width:100%; max-width:680px; height:auto;"></svg>
+          <svg ref="svg2Ref" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>

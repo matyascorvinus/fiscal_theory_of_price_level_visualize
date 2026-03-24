@@ -86,6 +86,7 @@ const margin = { top: 20, right: 100, bottom: 50, left: 60 }
 function drawRegimeChart() {
   if (!regimeSvgRef.value) return
   const svg = d3.select(regimeSvgRef.value)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
   svg.selectAll('*').remove()
   const w = W - margin.left - margin.right
   const h = H - margin.top - margin.bottom
@@ -182,7 +183,7 @@ const pegNullclines = computed(() => {
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <div class="chapter-header">
       <div class="chapter-number" :style="{ color }">Chapter 8</div>
       <h1 class="chapter-title">Assets and Choices</h1>
@@ -237,7 +238,7 @@ const pegNullclines = computed(() => {
         </div>
 
         <div class="viz-chart">
-          <svg ref="regimeSvgRef" :width="W" :height="H"></svg>
+          <svg ref="regimeSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </div>

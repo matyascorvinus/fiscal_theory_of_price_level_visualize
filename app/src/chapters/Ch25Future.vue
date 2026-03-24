@@ -255,7 +255,7 @@ onMounted(drawMap)
         and open questions. Drag to rearrange; scroll to zoom.
       </p>
       <div class="viz-chart map-chart">
-        <svg ref="mapSvgRef" style="width:100%;height:540px;"></svg>
+        <svg ref="mapSvgRef" style="width:100%; height:auto;"></svg>
       </div>
 
       <!-- Detail panel -->
@@ -353,7 +353,7 @@ onMounted(drawMap)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
 .viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }

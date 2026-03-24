@@ -146,7 +146,6 @@ html, body {
    ============================================================ */
 .chapter-page {
   padding: 32px 40px 60px;
-  max-width: 960px;
   display: flex;
   flex-direction: column;
   gap: 48px;
@@ -230,9 +229,13 @@ html, body {
 }
 
 .viz-chart svg,
-.viz-container svg {
-  max-width: 100%;
+.viz-container svg,
+.chart-wrap svg,
+.map-wrap svg {
+  display: block;
+  width: 100%;
   height: auto;
+  max-width: 100%;
 }
 
 /* ============================================================

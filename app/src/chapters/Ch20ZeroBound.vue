@@ -262,7 +262,7 @@ watch([stimulusSize], drawFiscalResolution)
       </div>
       <div class="dual-chart">
         <div class="viz-chart">
-          <svg ref="nkSvgRef" style="width:100%;height:280px;"></svg>
+          <svg ref="nkSvgRef" style="width:100%; height:auto;"></svg>
           <div class="legend-row">
             <span class="leg-item" style="color:v-bind(ACCENT)">— Inflation</span>
             <span class="leg-item" style="color:#26c6da">— Output gap</span>
@@ -270,7 +270,7 @@ watch([stimulusSize], drawFiscalResolution)
           </div>
         </div>
         <div class="viz-chart">
-          <svg ref="nfSvgRef" style="width:100%;height:280px;"></svg>
+          <svg ref="nfSvgRef" style="width:100%; height:auto;"></svg>
           <div class="legend-row">
             <span class="leg-item" style="color:v-bind(ACCENT)">— Inflation</span>
             <span class="leg-item" style="color:#26c6da">— Output gap</span>
@@ -296,7 +296,7 @@ watch([stimulusSize], drawFiscalResolution)
           </div>
         </div>
         <div class="viz-chart">
-          <svg ref="fiscSvgRef" style="width:100%;height:340px;"></svg>
+          <svg ref="fiscSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>
@@ -326,7 +326,7 @@ watch([stimulusSize], drawFiscalResolution)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
 .viz-controls-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0; }

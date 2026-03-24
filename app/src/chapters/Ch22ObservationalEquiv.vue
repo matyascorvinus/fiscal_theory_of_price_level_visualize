@@ -249,7 +249,7 @@ watch([dataLength, noiseLevel], drawBohnTest)
         </template>
       </div>
       <div class="viz-chart" style="margin-top:16px;">
-        <svg ref="irfSvgRef" style="width:100%;height:400px;"></svg>
+        <svg ref="irfSvgRef" style="width:100%; height:auto;"></svg>
       </div>
     </section>
 
@@ -271,7 +271,7 @@ watch([dataLength, noiseLevel], drawBohnTest)
           </div>
         </div>
         <div class="viz-chart">
-          <svg ref="bohnSvgRef" style="width:100%;height:380px;"></svg>
+          <svg ref="bohnSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>
@@ -300,7 +300,7 @@ watch([dataLength, noiseLevel], drawBohnTest)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
 .regime-toggle { display: flex; gap: 12px; margin: 16px 0 12px; flex-wrap: wrap; }

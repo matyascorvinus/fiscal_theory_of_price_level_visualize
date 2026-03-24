@@ -89,6 +89,7 @@ const hm = { top: 20, right: 130, bottom: 55, left: 70 }
 function drawHyper() {
   if (!hypSvgRef.value) return
   const svg = d3.select(hypSvgRef.value)
+  svg.attr('viewBox', `0 0 ${HW} ${HH}`)
   svg.selectAll('*').remove()
   const w = HW - hm.left - hm.right
   const h = HH - hm.top - hm.bottom
@@ -227,6 +228,7 @@ const warLanes: WarLane[] = [
 function drawWar() {
   if (!warSvgRef.value) return
   const svg = d3.select(warSvgRef.value)
+  svg.attr('viewBox', `0 0 ${WW} ${WH}`)
   svg.selectAll('*').remove()
 
   const w = WW - wm.left - wm.right
@@ -315,7 +317,7 @@ onMounted(drawWar)
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <div class="chapter-header">
       <div class="chapter-number" :style="{ color }">Chapter 14</div>
       <h1 class="chapter-title">Stories and Histories</h1>
@@ -355,7 +357,7 @@ onMounted(drawWar)
           >{{ ep.label }}</button>
         </div>
         <div class="viz-chart">
-          <svg ref="hypSvgRef" :width="HW" :height="HH"></svg>
+          <svg ref="hypSvgRef" style="width:100%; height:auto;"></svg>
         </div>
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
           <strong style="color:var(--text-primary);">Fiscal Theory interpretation:</strong>
@@ -384,7 +386,7 @@ onMounted(drawWar)
       </div>
       <div class="viz-container">
         <div class="viz-chart">
-          <svg ref="warSvgRef" :width="WW" :height="WH"></svg>
+          <svg ref="warSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </div>

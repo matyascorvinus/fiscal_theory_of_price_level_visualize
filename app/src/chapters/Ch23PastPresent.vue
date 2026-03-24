@@ -187,7 +187,7 @@ onMounted(drawTimeline)
         Colored by contribution type: orange = FTPL foundational, cyan = empirical, yellow = critique, grey = pre-FTPL.
       </p>
       <div class="viz-chart timeline-chart">
-        <svg ref="timelineSvgRef" style="width:100%;height:440px;"></svg>
+        <svg ref="timelineSvgRef" style="width:100%; height:auto;"></svg>
       </div>
 
       <!-- Detail panel -->
@@ -280,7 +280,7 @@ onMounted(drawTimeline)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
 .viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }

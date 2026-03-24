@@ -408,7 +408,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <header class="chapter-header">
       <div class="chapter-number" :style="{ color: accentColor }">Chapter 7</div>
       <h1 class="chapter-title">Long-Term Debt Dynamics</h1>
@@ -448,7 +448,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
         </div>
 
         <div class="viz-chart">
-          <svg ref="svg1Ref" style="width:100%; max-width:700px; height:auto;"></svg>
+          <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; padding:12px 0 0; font-size:0.82rem;">
@@ -487,7 +487,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
         </div>
 
         <div class="viz-chart" style="margin-top:8px;">
-          <svg ref="svg2Ref" style="width:100%; max-width:700px; height:auto;"></svg>
+          <svg ref="svg2Ref" style="width:100%; height:auto;"></svg>
         </div>
 
         <div style="display:flex; align-items:center; gap:16px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">

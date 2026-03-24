@@ -20,6 +20,7 @@ const sm = { top: 30, right: 20, bottom: 20, left: 20 }
 function drawSankey() {
   if (!sankeySvgRef.value) return
   const svg = d3.select(sankeySvgRef.value)
+  svg.attr('viewBox', `0 0 ${SW} ${SH}`)
   svg.selectAll('*').remove()
 
   const mc = moneyCreation.value
@@ -111,6 +112,7 @@ const tm = { top: 40, right: 20, bottom: 30, left: 20 }
 function drawTAccount() {
   if (!tbSvgRef.value) return
   const svg = d3.select(tbSvgRef.value)
+  svg.attr('viewBox', `0 0 ${TW} ${TH}`)
   svg.selectAll('*').remove()
 
   const w = TW - tm.left - tm.right
@@ -197,7 +199,7 @@ onMounted(drawTAccount)
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <div class="chapter-header">
       <div class="chapter-number" :style="{ color }">Chapter 10</div>
       <h1 class="chapter-title">Balance Sheets</h1>
@@ -226,7 +228,7 @@ onMounted(drawTAccount)
           <SliderControl v-model="taxRevenue" :min="0.10" :max="0.80" :step="0.05" label="Tax revenue" unit="" />
         </div>
         <div class="viz-chart">
-          <svg ref="sankeySvgRef" :width="SW" :height="SH"></svg>
+          <svg ref="sankeySvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </div>
@@ -264,7 +266,7 @@ onMounted(drawTAccount)
         </div>
 
         <div class="viz-chart">
-          <svg ref="tbSvgRef" :width="TW" :height="TH"></svg>
+          <svg ref="tbSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </div>

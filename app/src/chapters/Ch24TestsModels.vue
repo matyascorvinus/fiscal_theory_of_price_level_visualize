@@ -270,7 +270,7 @@ watch([samplePeriod], drawFX)
           </div>
         </div>
         <div class="viz-chart">
-          <svg ref="varSvgRef" style="width:100%;height:360px;"></svg>
+          <svg ref="varSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>
@@ -298,7 +298,7 @@ watch([samplePeriod], drawFX)
           </div>
         </div>
         <div class="viz-chart">
-          <svg ref="fxSvgRef" style="width:100%;height:380px;"></svg>
+          <svg ref="fxSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>
@@ -327,7 +327,7 @@ watch([samplePeriod], drawFX)
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
 .viz-container { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; margin-top: 16px; }

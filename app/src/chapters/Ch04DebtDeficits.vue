@@ -323,7 +323,7 @@ onUnmounted(() => resizeObs?.disconnect())
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <header class="chapter-header">
       <div class="chapter-number" :style="{ color: accentColor }">Chapter 4</div>
       <h1 class="chapter-title">Debt, Deficits, Discount Rates, and Inflation</h1>
@@ -367,7 +367,7 @@ onUnmounted(() => resizeObs?.disconnect())
           </div>
         </div>
         <div class="viz-chart">
-          <svg ref="svg1Ref" style="width:100%; max-width:720px; height:auto;"></svg>
+          <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>
@@ -400,7 +400,7 @@ onUnmounted(() => resizeObs?.disconnect())
           Dashed line = total unexpected inflation.
         </div>
         <div class="viz-chart">
-          <svg ref="svg2Ref" style="width:100%; max-width:720px; height:auto;"></svg>
+          <svg ref="svg2Ref" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </section>

@@ -237,10 +237,10 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
       </div>
       <div class="dual-chart">
         <div class="viz-chart">
-          <svg ref="adaptSvgRef" style="width:100%;height:260px;"></svg>
+          <svg ref="adaptSvgRef" style="width:100%; height:auto;"></svg>
         </div>
         <div class="viz-chart">
-          <svg ref="reSvgRef" style="width:100%;height:260px;"></svg>
+          <svg ref="reSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
       <p class="chart-caption">
@@ -256,7 +256,7 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         in data alone. Click a model box to highlight its structural interpretation.
       </p>
       <div class="viz-chart wide-chart">
-        <svg ref="confSvgRef" style="width:100%;height:340px;"></svg>
+        <svg ref="confSvgRef" style="width:100%; height:auto;"></svg>
       </div>
     </section>
 
@@ -284,7 +284,7 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
 </template>
 
 <style scoped>
-.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.chapter-page { padding: 32px 40px 60px; }
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
 .viz-controls-row { max-width: 340px; margin: 12px 0; }

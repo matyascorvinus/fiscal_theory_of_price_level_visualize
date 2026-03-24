@@ -25,6 +25,7 @@ function taylorRate(pi: number, x = 0): number {
 function drawTaylor() {
   if (!taylorSvgRef.value) return
   const svg = d3.select(taylorSvgRef.value)
+  svg.attr('viewBox', `0 0 ${TW} ${TH}`)
   svg.selectAll('*').remove()
   const w = TW - tm.left - tm.right
   const h = TH - tm.top - tm.bottom
@@ -139,6 +140,7 @@ const im2 = { top: 20, right: 20, bottom: 40, left: 55 }
 function drawIRF() {
   if (!irfSvgRef.value) return
   const svg = d3.select(irfSvgRef.value)
+  svg.attr('viewBox', `0 0 ${IW} ${IH}`)
   svg.selectAll('*').remove()
 
   const { pi, y, rate, s } = irfs.value
@@ -194,7 +196,7 @@ onMounted(drawIRF)
 </script>
 
 <template>
-  <div>
+  <div class="chapter-page">
     <div class="chapter-header">
       <div class="chapter-number" :style="{ color }">Chapter 12</div>
       <h1 class="chapter-title">Interest Rate Targets</h1>
@@ -239,7 +241,7 @@ onMounted(drawIRF)
         </div>
 
         <div class="viz-chart">
-          <svg ref="taylorSvgRef" :width="TW" :height="TH"></svg>
+          <svg ref="taylorSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </div>
@@ -261,7 +263,7 @@ onMounted(drawIRF)
           <SliderControl v-model="surplusPersist" :min="0.10" :max="0.99" :step="0.05" label="Surplus persistence ρ" unit="" />
         </div>
         <div class="viz-chart">
-          <svg ref="irfSvgRef" :width="IW" :height="IH"></svg>
+          <svg ref="irfSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
     </div>
