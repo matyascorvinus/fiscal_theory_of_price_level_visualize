@@ -321,16 +321,25 @@ onMounted(drawFriedman)
         tag="MM"
         description="Money multiplier: total deposit expansion from $1 of base money (H) equals 1/rr where rr is the reserve ratio."
         :highlighted="true"
+        purpose="Quantifies the total inside money created from a given injection of base money through the banking system."
+        intuition="Each dollar of base money deposited in a bank leads to a cascade of lending and re-depositing. The bank keeps a fraction rr as reserves and lends the rest, which becomes a new deposit elsewhere. The geometric series converges to 1/rr. Under fiscal theory, inside money creation does not threaten price stability because each new deposit is backed by a private loan — an asset that offsets the liability."
+        notation="rr — required reserve ratio; Delta D — change in total deposits (inside money); Delta H — change in base money (outside money); 1/rr — money multiplier"
       />
       <EquationCard
         :latex="'W(i) = \\frac{1}{2} \\eta \\cdot i^2 + O(i^3)'"
         tag="FR"
         description="Welfare (shoe-leather) loss as a function of the nominal rate i. Minimized at i = 0 (Friedman Rule)."
+        purpose="Measures the deadweight welfare loss from holding non-interest-bearing money at a positive nominal rate."
+        intuition="A positive nominal interest rate creates a wedge between the private opportunity cost of holding money (the forgone interest i) and the social cost of producing it (essentially zero). This wedge generates a Harberger triangle of deadweight loss proportional to i squared. The Friedman rule eliminates this loss by setting i = 0, satiating the economy with liquidity."
+        notation="W(i) — welfare (shoe-leather) cost; eta — interest elasticity of money demand; i — nominal interest rate; O(i^3) — higher-order terms"
       />
       <EquationCard
         :latex="'i^* = 0 \\iff \\pi^* = -r \\quad (\\text{deflation at real rate})'"
         tag="OPT"
         description="Friedman Rule: set inflation equal to minus the real interest rate so nominal rate equals zero. Satiate economy with money."
+        purpose="States the optimal monetary policy prescription that eliminates the opportunity cost of holding money."
+        intuition="From the Fisher equation i = r + pi, setting i = 0 requires deflation at the real interest rate. This satiates the economy with liquidity — money and bonds become perfect substitutes. The fiscal theory caveat: deflation raises the real value of government debt, requiring higher future surpluses, so the Friedman rule has a fiscal cost that must be evaluated jointly with fiscal constraints."
+        notation="i* — optimal nominal interest rate; pi* — optimal inflation rate; r — real interest rate"
       />
     </div>
 

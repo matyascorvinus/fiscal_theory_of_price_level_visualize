@@ -258,21 +258,33 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         tag="16.1"
         description="New Keynesian Phillips Curve: inflation driven by expected future inflation and the output gap."
         :highlighted="true"
+        purpose="Links current inflation to expected future inflation and real activity in the canonical NK model."
+        intuition="Firms set prices based on expected future costs and current demand pressure. Higher expected future inflation feeds back into current pricing decisions. The output gap captures real marginal cost, which drives the cost-push component of inflation."
+        notation="pi_t — inflation rate at time t; beta — household discount factor; E_t — conditional expectation; kappa — Phillips curve slope (function of price stickiness); x_t — output gap"
       />
       <EquationCard
         :latex="'x_t = \\mathbb{E}_t[x_{t+1}] - \\tfrac{1}{\\sigma}\\!\\left(i_t - \\mathbb{E}_t[\\pi_{t+1}] - r^*_t\\right)'"
         tag="16.2"
         description="Dynamic IS curve: output gap responds to real interest rate relative to natural rate."
+        purpose="Determines aggregate demand as a function of the real interest rate gap and expected future output."
+        intuition="Households smooth consumption intertemporally. When the real interest rate exceeds the natural rate, saving becomes more attractive and current spending falls, opening a negative output gap. Forward-looking agents also respond to expected future conditions, making the IS curve inherently dynamic."
+        notation="x_t — output gap; sigma — inverse elasticity of intertemporal substitution; i_t — nominal interest rate; r*_t — natural (Wicksellian) real rate of interest"
       />
       <EquationCard
         :latex="'i_t = \\max\\!\\bigl(0,\\; r^* + \\phi_\\pi \\pi_t + \\phi_x x_t\\bigr)'"
         tag="16.3"
         description="Taylor rule with zero lower bound constraint."
+        purpose="Specifies the central bank's interest rate policy rule, constrained by the zero lower bound."
+        intuition="The central bank raises rates more than one-for-one with inflation (Taylor principle: phi_pi > 1) to stabilize expectations. The max operator captures the zero lower bound: nominal rates cannot go negative, creating a nonlinearity that can trap the economy in a deflationary equilibrium."
+        notation="i_t — nominal interest rate (policy rate); r* — long-run real rate; phi_pi — inflation response coefficient; phi_x — output gap response coefficient"
       />
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="16.4"
         description="Fiscal valuation: selects the unique equilibrium from the NK multiplicity."
+        purpose="Resolves the NK indeterminacy problem by pinning down the price level through the government debt valuation equation."
+        intuition="The NK model with a Taylor rule admits multiple equilibria (sunspots). The fiscal theory adds one more equation: the real value of government debt must equal expected discounted surpluses. This pins down the price level uniquely, eliminating all sunspot solutions without needing an arbitrary selection device."
+        notation="B_{t-1} — nominal government debt carried from last period; P_t — price level; s_{t+j} — real primary surplus in period t+j; beta — discount factor"
       />
     </section>
 

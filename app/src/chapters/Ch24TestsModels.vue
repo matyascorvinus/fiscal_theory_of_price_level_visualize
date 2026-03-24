@@ -310,15 +310,24 @@ watch([samplePeriod], drawFX)
         tag="24.1"
         description="VAR(p) system for surplus, debt, and inflation. Impulse responses reveal dynamic fiscal-inflation linkages."
         :highlighted="true"
+        purpose="Specifies the VAR system used to empirically test FTPL predictions about surplus-debt-inflation dynamics."
+        intuition="By estimating a vector autoregression with surplus, debt, and inflation, we can trace out how a fiscal shock propagates through the economy. Under FTPL, a positive surplus shock should lower inflation (higher present value of surpluses raises the real value of debt, requiring deflation). The VAR coefficients in A_1 capture the persistence and cross-variable feedback that the valuation equation implies."
+        notation="s_t — primary surplus-to-GDP; b_t — debt-to-GDP; pi_t — inflation rate; A_1 — VAR coefficient matrix at lag 1; varepsilon_t — vector of structural shocks"
       />
       <EquationCard
         :latex="'e_t = \\alpha + \\beta\\, \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right] + u_t'"
         tag="24.2"
         description="Exchange rate fiscal model: exchange rate change regressed on revision to expected surplus present value."
+        purpose="Tests the FTPL prediction that exchange rates reflect revisions in expected fiscal fundamentals across countries."
+        intuition="In an open economy, the exchange rate reflects the relative real value of two governments' liabilities. When a country receives good fiscal news — an upward revision in the present value of future surpluses — its currency should appreciate because the real backing of its debt has increased. This regression tests whether cross-country exchange rate movements line up with fiscal surplus innovations."
+        notation="e_t — exchange rate change (appreciation positive); Delta E_t — revision in expectations (news); s_{t+j} — future primary surpluses; beta — discount factor; u_t — residual"
       />
       <EquationCard
         :latex="'\\hat{\\beta}_{OLS} > 0 \\Rightarrow \\text{Fiscal surpluses appreciate the currency}'"
         description="FTPL exchange rate prediction: better fiscal position → higher real value of government debt → currency appreciation."
+        purpose="Summarizes the key empirical prediction of the open-economy fiscal theory for exchange rates."
+        intuition="If FTPL is correct, countries with unexpectedly higher surpluses should see their currencies strengthen. A positive OLS slope beta confirms this channel: fiscal fundamentals drive exchange rates, not just interest rate differentials or monetary policy. The effect should be stronger in more recent samples as markets increasingly price fiscal risk."
+        notation="beta_hat_OLS — estimated regression coefficient of exchange rate on surplus news; > 0 — fiscal improvement appreciates the currency"
       />
     </section>
 

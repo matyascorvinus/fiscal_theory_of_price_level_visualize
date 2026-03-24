@@ -282,21 +282,33 @@ watch([betaParam, kappaParam], drawDeterminacy)
         tag="17.1"
         description="Forward-looking NKPC: current inflation depends on expected future inflation."
         :highlighted="true"
+        purpose="Describes inflation dynamics under rational, forward-looking price setting in the New-Keynesian tradition."
+        intuition="In the NK model, firms that can reset prices look ahead to expected future inflation and marginal costs. A monetary tightening that credibly lowers future inflation immediately reduces current inflation through the expectations channel. This forward-looking structure is what distinguishes NK from Old-Keynesian dynamics and resolves the 'price puzzle' in IRFs."
+        notation="pi_t — inflation; beta — discount factor; E_t[pi_{t+1}] — expected future inflation; kappa — Phillips curve slope; x_t — output gap"
       />
       <EquationCard
         :latex="'\\pi_t = \\rho\\,\\pi_{t-1} + \\kappa x_t \\quad \\text{(Old-K)}'"
         tag="17.2"
         description="Backward-looking Phillips curve: inflation depends on lagged inflation (adaptive expectations)."
+        purpose="Captures the Old-Keynesian view where inflation has intrinsic inertia due to backward-looking expectations."
+        intuition="Under adaptive expectations, agents extrapolate from past inflation rather than forming model-consistent forecasts. This makes inflation sluggish: a monetary tightening reduces output first, and inflation falls only gradually as past inflation fades. The resulting IRFs show the classic pattern where output leads inflation, producing the 'price puzzle' in VARs."
+        notation="pi_t — current inflation; rho — persistence parameter (weight on lagged inflation); pi_{t-1} — last period's inflation; kappa — slope of Phillips curve; x_t — output gap"
       />
       <EquationCard
         :latex="'\\text{Determinacy: } \\beta(\\phi_\\pi - 1) + \\kappa\\,\\phi_x > 0'"
         tag="17.3"
         description="Necessary condition for a unique rational-expectations equilibrium (Woodford, 2003)."
+        purpose="Defines the boundary in policy-coefficient space that separates determinate from indeterminate NK equilibria."
+        intuition="For the Taylor rule to pin down a unique equilibrium, the central bank must raise the real interest rate when inflation rises. The generalized Taylor principle requires phi_pi > 1 (respond more than one-for-one to inflation), but a sufficiently aggressive output gap response phi_x can compensate for a weaker inflation response. The boundary tilts with structural parameters beta and kappa."
+        notation="beta — discount factor; phi_pi — Taylor rule inflation coefficient; phi_x — Taylor rule output gap coefficient; kappa — Phillips curve slope"
       />
       <EquationCard
         :latex="'i_t = \\phi_\\pi \\pi_t + \\phi_x x_t + v_t'"
         tag="17.4"
         description="Generalized Taylor rule with inflation and output gap targeting, plus exogenous shock v_t."
+        purpose="Describes the central bank's systematic policy reaction function with an exogenous monetary policy shock."
+        intuition="The Taylor rule decomposes monetary policy into a systematic component (reacting to inflation and output) and a surprise component v_t. Monetary policy shocks (v_t) identify the causal effect of rate changes on the economy in structural VARs. The coefficients phi_pi and phi_x determine whether the equilibrium is determinate."
+        notation="i_t — nominal interest rate; phi_pi — inflation response coefficient; pi_t — inflation; phi_x — output gap response coefficient; x_t — output gap; v_t — exogenous monetary policy shock"
       />
     </section>
 

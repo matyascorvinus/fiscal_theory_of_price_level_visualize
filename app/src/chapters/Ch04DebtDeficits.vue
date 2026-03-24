@@ -412,17 +412,26 @@ onUnmounted(() => resizeObs?.disconnect())
         :latex="'\\frac{B_{t-1}}{P_t} = \\sum_{j=0}^{\\infty} \\beta^j \\, s_{t+j}'"
         tag="4.1"
         description="Real value of outstanding nominal debt equals the present value of future real primary surpluses. This is the central FTPL government budget constraint."
+        purpose="Restates the core FTPL valuation identity in the context of debt and deficit analysis, serving as the departure point for decomposing inflation into its fiscal sources."
+        intuition="This equation is the government's intertemporal budget constraint read as a price-level determination equation. Whatever the path of debt and deficits, the price level must always adjust to make this equation hold. Large accumulated debt (high B) relative to expected surpluses must be resolved by a higher price level -- there is no free lunch from deficit spending."
+        notation="B_{t-1} — nominal government debt; P_t — price level; beta — discount factor; s_{t+j} — real primary surplus at t+j"
       />
       <EquationCard
         :latex="'\\pi_t^u \\approx -\\sum_{j=1}^{\\infty} \\beta^j \\Delta^e s_{t+j} + \\sum_{j=1}^{\\infty} \\beta^j \\Delta^e r_{t+j} - \\sum_{j=1}^{\\infty} \\beta^j \\Delta^e g_{t+j}'"
         tag="4.2"
         description="Unexpected inflation is driven by news about future surpluses (negative), real discount rates (positive), and output growth (negative) — identical in structure to stock price revisions."
         :highlighted="true"
+        purpose="Decomposes unexpected inflation into three orthogonal news components -- surplus news, discount rate news, and growth news -- providing a structural variance decomposition for empirical analysis."
+        intuition="Just as unexpected stock returns can be decomposed into cashflow news and discount rate news (Campbell-Shiller), unexpected inflation decomposes into fiscal news. Bad news about future surpluses raises inflation. Higher expected discount rates raise inflation by reducing the present value of future surpluses. Higher expected growth lowers inflation by expanding the tax base. This decomposition maps directly to the data."
+        notation="pi_t^u — unexpected inflation; Delta^e s_{t+j} — revision in expected future surplus; Delta^e r_{t+j} — revision in expected real discount rate; Delta^e g_{t+j} — revision in expected output growth; beta — discount factor"
       />
       <EquationCard
         :latex="'b_t = E_t \\sum_{j=0}^{\\infty} \\left(\\prod_{k=1}^{j} \\frac{1+g_{t+k}}{1+r_{t+k}}\\right) s_{t+j}'"
         tag="4.3"
         description="Debt-to-GDP ratio equals present value of surplus-to-GDP ratios, with growth-adjusted discount factors."
+        purpose="Expresses the valuation identity in ratio-to-GDP form with growth-adjusted discount factors, making it directly comparable to observed debt-to-GDP and surplus-to-GDP data."
+        intuition="When the economy grows, the same surplus becomes a smaller fraction of GDP. The effective discount factor is (1+g)/(1+r) rather than just 1/(1+r). When g > r, even modest surpluses can support large debt ratios because growth dilutes debt faster than interest accumulates. This is why the r vs g comparison is central to fiscal sustainability debates."
+        notation="b_t — debt-to-GDP ratio; E_t — expectations operator; g_{t+k} — output growth rate; r_{t+k} — real interest rate; s_{t+j} — primary surplus-to-GDP ratio"
       />
     </section>
 

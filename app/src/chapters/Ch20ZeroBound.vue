@@ -308,16 +308,25 @@ watch([stimulusSize], drawFiscalResolution)
         tag="20.1"
         description="Fisher equation: nominal rate = real rate + expected inflation. At ZLB: i=0 → E[π] = -r*."
         :highlighted="true"
+        purpose="Links nominal interest rates, real rates, and expected inflation -- the key equilibrium relation that drives zero-bound paradoxes."
+        intuition="The Fisher equation is an equilibrium condition, not a causal mechanism. At the zero lower bound (i=0), it implies expected inflation must equal minus the natural real rate. If r* is negative, this means positive inflation -- the Neo-Fisherian result. The standard NK view and the Neo-Fisherian view agree on this equation but disagree on the adjustment dynamics."
+        notation="i_t — nominal interest rate; r* — natural real interest rate; E_t[pi_{t+1}] — expected inflation"
       />
       <EquationCard
         :latex="'i_t = 0 \\Rightarrow \\mathbb{E}_t[\\pi_{t+1}] = -r^*_t'"
         tag="20.2"
         description="Neo-Fisherian implication: pegging i=0 anchors inflation at -r*. If r*<0, inflation is positive."
+        purpose="Derives the long-run inflation outcome when the nominal rate is pegged at zero, yielding the Neo-Fisherian prediction."
+        intuition="If the central bank pegs i=0 permanently, the Fisher equation pins down long-run expected inflation at -r*. With a negative natural rate, this implies positive inflation, not deflation. This contradicts the standard NK prediction of a deflationary spiral. The resolution depends on fiscal policy: without fiscal backing, the NK model has multiple equilibria at the ZLB; with it, the fiscal theory selects one."
+        notation="i_t — nominal interest rate (pegged at zero); E_t[pi_{t+1}] — expected inflation; r*_t — natural real interest rate"
       />
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="20.3"
         description="Fiscal resolution: an increase in expected surpluses raises P_t, generating the inflation needed to escape the trap."
+        purpose="Shows how fiscal policy resolves the zero-bound puzzle by directly determining the price level through the government debt valuation equation."
+        intuition="At the ZLB, monetary policy is stuck. But the fiscal valuation equation still operates: a fiscal expansion that lowers expected future surpluses raises P_t, generating inflation without any change in the nominal rate. This is the fiscal theory's resolution of the liquidity trap -- the escape comes from fiscal commitments, not forward guidance about future interest rates."
+        notation="B_{t-1} — nominal government debt; P_t — price level; s_{t+j} — real primary surplus in future period t+j; beta — discount factor"
       />
     </section>
 

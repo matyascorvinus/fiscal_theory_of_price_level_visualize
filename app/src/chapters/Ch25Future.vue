@@ -335,16 +335,25 @@ onMounted(drawMap)
         tag="25.1"
         description="The valuation identity remains the unifying foundation. Future research extends the objects: heterogeneous agents, multiple countries, stochastic surpluses, climate risks."
         :highlighted="true"
+        purpose="Restates the core FTPL identity as the foundation on which all future extensions must build."
+        intuition="Every frontier of fiscal theory research — heterogeneous agents, open economy, climate, digital money — must ultimately connect back to this valuation equation. The equation is deceptively simple: all the complexity lies in what determines the surplus process s_{t+j} and how the discount factor beta is priced. Future work enriches each of these objects while preserving the fundamental identity."
+        notation="B_{t-1} — nominal government debt; P_t — price level; beta — discount factor; s_{t+j} — real primary surplus; E_t — conditional expectation"
       />
       <EquationCard
         :latex="'\\text{HA-FTPL: } \\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} + \\text{distribution effects}'"
         tag="25.2"
         description="Heterogeneous agents modify the valuation equation through MPC heterogeneity and distributional feedback."
+        purpose="Extends the valuation equation to economies with heterogeneous households, where the wealth distribution affects price-level determination."
+        intuition="In a HANK framework, households differ in their marginal propensities to consume (MPC). A fiscal transfer to high-MPC households generates more aggregate demand — and more inflation — than the same transfer to wealthy savers. The 'distribution effects' term captures how the composition of who holds government debt and who receives fiscal transfers alters the price-level response beyond what the representative-agent valuation equation predicts."
+        notation="B_{t-1}/P_t — real value of government debt; s_{t+j} — aggregate primary surplus; distribution effects — additional terms from MPC heterogeneity and wealth inequality"
       />
       <EquationCard
         :latex="'e_t \\cdot \\frac{B^*_{t-1}}{P^*_t} + \\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="25.3"
         description="Open economy FTPL: the valuation must hold jointly across domestic and foreign-currency debt, linking exchange rates to fiscal fundamentals."
+        purpose="Extends the fiscal valuation equation to an open economy where the government issues debt in both domestic and foreign currency."
+        intuition="When a government borrows in foreign currency, the exchange rate becomes part of the fiscal equilibrium. A decline in expected surpluses must be absorbed by some combination of domestic inflation (raising P_t), currency depreciation (raising e_t), or default. Currency crises can thus be understood as fiscal crises — a sudden reassessment of the present value of surpluses collapses the exchange rate. This links sovereign debt sustainability directly to exchange rate dynamics."
+        notation="e_t — nominal exchange rate (domestic per foreign); B*_{t-1} — foreign-currency denominated debt; P*_t — foreign price level; B_{t-1} — domestic-currency debt; P_t — domestic price level; s_{t+j} — total real primary surpluses"
       />
     </section>
 

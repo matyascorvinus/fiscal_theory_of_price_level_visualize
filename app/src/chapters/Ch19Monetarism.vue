@@ -320,20 +320,32 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         tag="19.1"
         description="Money demand decreasing in the nominal interest rate (opportunity cost of holding money)."
         :highlighted="true"
+        purpose="Specifies how real money balances respond to the nominal interest rate under the money-in-utility framework."
+        intuition="Holding money provides liquidity services but forgoes the nominal interest rate on bonds. As the nominal rate rises, agents economize on money holdings. The elasticity epsilon governs how sensitive money demand is to interest rates. This functional form determines the shape of the seigniorage Laffer curve and whether there are one or two stationary inflation equilibria."
+        notation="m(i) — real money demand; i — nominal interest rate (opportunity cost of money); epsilon — interest elasticity of money demand"
       />
       <EquationCard
         :latex="'T^{seig} = \\frac{\\mu}{1+\\mu} \\cdot m(\\mu + r)'"
         tag="19.2"
         description="Seigniorage revenue as money growth times real money balances. Has a Laffer curve peak."
+        purpose="Computes the government's inflation tax revenue as a function of money growth, revealing the seigniorage Laffer curve."
+        intuition="Seigniorage is the inflation tax: the government prints money at rate mu, diluting existing real balances. But faster money growth raises the nominal rate (via Fisher equation), shrinking money demand m(mu+r). Revenue is the product of the tax rate and the tax base. Beyond the Laffer peak, further money growth reduces the base faster than it raises the rate, lowering total seigniorage."
+        notation="T^{seig} — seigniorage (inflation tax) revenue; mu — money growth rate; r — real interest rate; m(.) — real money demand function"
       />
       <EquationCard
         :latex="'B_{t+1} = (1+r)B_t - d_t - T^{seig}_t'"
         tag="19.3"
         description="Government budget constraint: debt grows unless covered by primary surpluses or seigniorage."
+        purpose="Describes the evolution of government debt as a function of interest costs, primary deficits, and seigniorage revenue."
+        intuition="Government debt grows at the real interest rate r. It can be reduced by running primary surpluses (d_t > 0) or by collecting seigniorage from money creation. If the primary deficit exceeds seigniorage, debt accumulates, eventually forcing either fiscal adjustment or higher money growth. This is the accounting identity that drives the Sargent-Wallace unpleasant arithmetic."
+        notation="B_{t+1} — next-period real government debt; r — real interest rate; B_t — current debt; d_t — primary surplus; T^{seig}_t — seigniorage revenue"
       />
       <EquationCard
         :latex="'\\mu^*_t \\uparrow \\Longleftrightarrow B_t \\text{ unsustainable under low } \\mu'"
         description="Sargent-Wallace: fiscal pressure eventually forces money growth higher, even if CB resists today."
+        purpose="Summarizes the core Sargent-Wallace unpleasant monetarist arithmetic result: tight money today can mean more inflation tomorrow."
+        intuition="If the central bank keeps money growth low while the fiscal authority runs persistent deficits, debt accumulates at the real interest rate. Eventually debt becomes unsustainable, forcing the central bank to monetize. The longer tight money is maintained, the larger the accumulated debt and the greater the eventual monetization required. Paradoxically, fighting inflation today produces worse inflation later."
+        notation="mu^*_t — required money growth rate for debt sustainability; B_t — government debt; mu — current money growth rate"
       />
     </section>
 

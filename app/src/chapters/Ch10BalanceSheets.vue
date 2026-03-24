@@ -278,17 +278,26 @@ onMounted(drawTAccount)
         :latex="'A_{CB} = L_{CB} + E_{CB} \\quad \\Leftrightarrow \\quad B^{gov} + R^* + Loans = M + Res + Eq'"
         tag="BS"
         description="Central bank balance sheet identity. Assets (bonds, reserves, loans) equal liabilities (money, bank reserves) plus equity."
+        purpose="Defines the central bank's balance sheet identity, showing how its asset holdings are financed by monetary liabilities and residual equity."
+        intuition="The central bank holds government bonds, foreign reserves, and loans on its asset side, financed by issuing currency and accepting bank reserve deposits. Equity is the residual. When the central bank buys bonds via QE, both assets and liabilities expand equally -- but the composition of government liabilities held by the public shifts from bonds to money, which matters for liquidity but not for the consolidated fiscal position."
+        notation="A_CB — total central bank assets; L_CB — total liabilities (money + reserves); E_CB — central bank equity (net worth); B^gov — government bond holdings; R* — foreign exchange reserves; M — currency in circulation; Res — bank reserve deposits; Eq — equity"
       />
       <EquationCard
         :latex="'\\frac{M_t + B_t}{P_t} = \\sum_{j=0}^\\infty \\beta^j s_{t+j}'"
         tag="FV"
         description="Consolidated government: total nominal liabilities (money + bonds) deflated by price level equals PV of surpluses."
         :highlighted="true"
+        purpose="Extends the fiscal valuation equation to the consolidated government, showing that all nominal liabilities -- money and bonds together -- are backed by the same stream of fiscal surpluses."
+        intuition="Money and bonds are both IOUs of the government. When treasury and central bank balance sheets are consolidated, the distinction between money and bonds disappears: both are nominal claims whose real value must be backed by future surpluses. This is the 'three pots' insight -- whether the government finances itself via seigniorage, bond issuance, or taxation, the total real value of its liabilities is pinned down by the surplus stream."
+        notation="M_t — nominal money (currency + reserves) outstanding; B_t — nominal government bonds held by the public; P_t — price level; beta — discount factor; s_{t+j} — real primary surplus at t+j"
       />
       <EquationCard
         :latex="'\\Delta B^{CB} = -\\Delta M \\quad (\\text{OMO: swap bonds for money})'"
         tag="OMO"
         description="Open market operation: CB buys bonds, issues money. Total net wealth unchanged. See Ch. 11 for neutrality."
+        purpose="Shows that an open market operation merely swaps one government liability (bonds) for another (money), leaving the consolidated government's net position unchanged."
+        intuition="When the central bank buys government bonds and pays with newly created reserves, the public holds less bonds but more money. From the consolidated government's perspective, nothing fundamental has changed -- total nominal liabilities are the same, and the fiscal backing behind them is unchanged. This is why open market operations are neutral in fiscal theory: they reshuffle the composition of government debt but do not alter the surplus stream that ultimately determines the price level."
+        notation="Delta B^CB — change in central bank bond holdings (positive = purchase); Delta M — change in money supply (negative sign means money increases when bonds are bought)"
       />
     </div>
 

@@ -267,15 +267,24 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         tag="18.1"
         description="Adaptive expectations update: agents revise forecast by fraction g of recent forecast error."
         :highlighted="true"
+        purpose="Specifies how agents form inflation expectations under adaptive (backward-looking) learning."
+        intuition="Agents do not know the true model and instead update their beliefs by correcting a fraction g of their most recent forecast error. Small g means slow learning with long memory; large g means rapid adjustment but susceptibility to noise. This mechanism can generate inflation persistence and self-fulfilling dynamics that look like an expectations-augmented Phillips curve."
+        notation="pi^e_t — expected inflation at time t; pi_{t-1} — realized inflation last period; g — learning gain (adaptation speed)"
       />
       <EquationCard
         :latex="'\\pi^e_t = \\mathbb{E}_t[\\pi_t] \\text{ (model-consistent)}'"
         tag="18.2"
         description="Rational expectations: expectations equal the mathematical expectation conditional on the model."
+        purpose="Defines the rational expectations benchmark where subjective forecasts coincide with model-implied conditional expectations."
+        intuition="Under rational expectations, agents know the model structure and form forecasts that are correct on average. There is no systematic forecast error to exploit. This assumption gives the NK model its sharp forward-looking properties but raises the question of whether observed data can distinguish RE from sufficiently well-calibrated adaptive learning."
+        notation="pi^e_t — expected inflation; E_t[pi_t] — mathematical expectation conditional on time-t information and the true model"
       />
       <EquationCard
         :latex="'g \\to 0 \\Rightarrow \\text{slow convergence};\\quad g \\to 1 \\Rightarrow \\text{naive updating}'"
         description="Learning gain governs the speed of belief updating. Small g = long memory, large g = myopic."
+        purpose="Characterizes the two extremes of adaptive learning behavior and their implications for convergence."
+        intuition="The learning gain g controls the trade-off between stability and responsiveness. With g near zero, agents average over a long history and converge slowly but reliably to the RE equilibrium. With g near one, agents essentially use only last period's inflation as their forecast, making beliefs volatile and potentially destabilizing if the economy has multiple equilibria."
+        notation="g — learning gain (weight on most recent forecast error)"
       />
     </section>
 

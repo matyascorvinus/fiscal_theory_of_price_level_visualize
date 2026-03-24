@@ -290,16 +290,25 @@ const viewColors = {
         tag="COMP"
         description="The two competing theories of the price level. Quantity theory: P proportional to M. Fiscal theory: P determined by ratio of debt to fiscal backing."
         :highlighted="true"
+        purpose="Places the two competing paradigms side by side as the central intellectual choice in monetary economics."
+        intuition="The quantity theory requires a special theory of money demand, stable velocity, and a sharp distinction between money and near-money. The fiscal theory requires none of these — it treats money as just another government liability whose real value is determined by fiscal backing, exactly as equity value is determined by future dividends. The 2020-22 inflation episode sharpens the choice: QE swapped bonds for reserves without changing total liabilities, yet large fiscal deficits without surplus commitments drove inflation."
+        notation="M — money supply; V — velocity of money; P — price level; Y — real output; B_t — nominal government debt; s_{t+j} — real primary surplus; beta — discount factor"
       />
       <EquationCard
         :latex="'P_t = \\frac{\\text{Nominal government liabilities}}{\\text{PV of fiscal surpluses}} = \\frac{B_t}{PV(s)}'"
         tag="FT"
         description="Government valuation equation — identical in form to the dividend discount model for equities. Inflation is a fiscal phenomenon."
+        purpose="Expresses the fiscal theory's core insight as an asset-pricing equation for government debt."
+        intuition="Just as a firm's stock price equals the present value of its future dividends (P = E/r), the real value of government debt equals the present value of future fiscal surpluses. The price level is the 'exchange rate' between nominal government liabilities and real goods. This framing requires no special theory of money demand, no velocity assumption, and no sharp distinction between money and bonds."
+        notation="P_t — price level; B_t — total nominal government liabilities; PV(s) — present value of future real primary surpluses"
       />
       <EquationCard
         :latex="'\\min_{\\text{assumptions}} \\frac{\\text{phenomena explained}}{\\text{assumptions made}}'"
         tag="EST"
         description="Cochrane's esthetic criterion: a theory is beautiful if it explains many phenomena with few special assumptions. Fiscal theory requires no special theory of money or velocity."
+        purpose="Formalizes Cochrane's meta-criterion for evaluating competing macroeconomic theories."
+        intuition="A beautiful theory maximizes explanatory power per assumption. The monetarist framework requires special assumptions: a unique 'money' asset, a stable velocity, an interest-elastic money demand function, and a sharp money/near-money boundary that modern financial innovation has blurred. The fiscal theory dispenses with all of these, using only the government budget constraint and standard asset pricing — tools every economist already accepts for firms."
+        notation="assumptions — special modeling postulates required by the theory; phenomena explained — range of macroeconomic observations the theory accounts for"
       />
     </div>
 

@@ -276,16 +276,25 @@ onMounted(drawIRF)
         tag="TR"
         description="Taylor rule. φ_π > 1 is the Taylor principle — monetary policy must respond more than one-for-one with inflation."
         :highlighted="true"
+        purpose="Prescribes how the central bank should set the nominal interest rate in response to inflation and the output gap."
+        intuition="When inflation rises above target, the central bank raises the nominal rate more than one-for-one (phi_pi > 1), increasing the real interest rate and restraining demand. If it responds less than one-for-one, the real rate falls with inflation, creating a destabilizing feedback loop that requires fiscal theory to pin down the price level."
+        notation="i_t — nominal interest rate; r* — natural (equilibrium) real rate; phi_pi — inflation response coefficient; pi_t — current inflation; pi* — inflation target; phi_x — output gap response coefficient; x_t — output gap"
       />
       <EquationCard
         :latex="'\\phi_\\pi > 1 \\iff \\text{determinate (AM/PF)} \\quad ; \\quad \\phi_\\pi < 1 \\iff \\text{fiscal theory determines } P_t'"
         tag="TP"
         description="Taylor principle divides active monetary / passive fiscal (AMPF) from passive monetary / active fiscal (PMAF) regimes."
+        purpose="Classifies monetary-fiscal regime coordination by the inflation response coefficient."
+        intuition="Active monetary policy (phi_pi > 1) pins down inflation only if fiscal policy passively adjusts surpluses to satisfy the government budget constraint at any price level. If fiscal policy is active — surpluses do not adjust — then monetary policy must be passive (phi_pi < 1), and the fiscal valuation equation determines the price level instead."
+        notation="phi_pi — Taylor rule inflation coefficient; AM/PF — active monetary / passive fiscal regime; P_t — price level"
       />
       <EquationCard
         :latex="'i_t = \\bar{\\imath} \\implies P_t = \\frac{B_{t-1}}{E_t \\sum_{j} \\beta^j s_{t+j}}'"
         tag="PEG"
         description="Under a peg, fiscal theory uniquely determines the price level from government debt and expected surpluses."
+        purpose="Demonstrates that an interest rate peg is stable and determinate under fiscal theory."
+        intuition="Classic monetarist doctrine holds that pegging the interest rate leads to unstable or indeterminate inflation. Fiscal theory overturns this: even with a fixed nominal rate, the price level is uniquely determined by the ratio of inherited government debt to the present value of expected surpluses. The Fisher equation pins expected inflation; fiscal policy pins the level."
+        notation="i_t — nominal interest rate; i-bar — pegged rate; P_t — price level; B_{t-1} — inherited nominal government debt; s_{t+j} — real primary surplus in period t+j; beta — discount factor"
       />
     </div>
 

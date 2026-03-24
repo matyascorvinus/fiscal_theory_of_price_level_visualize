@@ -273,21 +273,33 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
         tag="RULE"
         description="Fiscal surplus rule: surplus rises above its target when debt exceeds the target. γ > 0 is the stabilizing coefficient."
         :highlighted="true"
+        purpose="Defines a systematic fiscal feedback rule where the government adjusts its surplus in response to deviations of debt from a target level."
+        intuition="This is the fiscal analogue of a Taylor rule for monetary policy. When debt drifts above the target b*, the government raises surpluses to bring it back. The parameter gamma controls how aggressively the government responds: large gamma means strong debt stabilization, while gamma near zero or negative means surpluses ignore rising debt, leaving inflation unanchored under fiscal theory."
+        notation="s_t — real primary surplus at time t; s-bar — baseline surplus level; gamma — fiscal response coefficient; b_t — debt-to-GDP ratio; b* — debt target"
       />
       <EquationCard
         :latex="'\\pi_t = r b_t - s_t \\quad \\Rightarrow \\quad \\pi_t = (r - \\gamma) b_t + \\gamma b^* - \\bar{s}'"
         tag="PI"
         description="Substituting the surplus rule: inflation falls when debt rises if γ > r (active rule). Debt is mean-reverting."
+        purpose="Reveals how the surplus rule transforms the relationship between debt and inflation, and identifies the critical condition for fiscal stabilization."
+        intuition="By substituting the surplus rule into the flow budget identity, we see that inflation depends on (r - gamma) times debt. When gamma exceeds the real interest rate r, the coefficient on debt is negative: higher debt triggers enough surplus response to actually reduce inflation pressure. When gamma < r, surpluses respond too weakly, debt grows explosively, and inflation follows."
+        notation="pi_t — inflation rate; r — real interest rate; b_t — debt-to-GDP ratio; s_t — surplus (substituted from the rule); gamma — fiscal response; b* — debt target; s-bar — baseline surplus"
       />
       <EquationCard
         :latex="'\\text{spread}_t = \\alpha(b_t - b_{\\text{safe}}) - \\beta s_t'"
         tag="SPR"
         description="Bond spread is increasing in debt and decreasing in committed surplus. Spread-targeting pins down a combination of both."
+        purpose="Models the government bond spread as a function of fiscal fundamentals, providing the basis for a spread-targeting policy rule."
+        intuition="Bond spreads reflect the market's assessment of fiscal risk. Debt above a safe threshold pushes spreads up because default or inflation risk rises. Committed surpluses push spreads down because they signal the government's ability to service debt. A spread-targeting rule works like a currency peg for bond markets: the government commits to adjusting surpluses until spreads reach a target, anchoring fiscal credibility."
+        notation="spread_t — yield spread over risk-free rate; alpha — sensitivity of spread to debt; b_t — current debt-to-GDP; b_safe — debt threshold below which spread is zero; beta — sensitivity of spread to surplus; s_t — committed surplus"
       />
       <EquationCard
         :latex="'\\gamma > r \\iff \\text{debt stabilized}'"
         tag="FTP"
         description="Analogous to the monetary Taylor principle: the fiscal response must exceed the real interest rate for debt to be mean-reverting."
+        purpose="States the fiscal Taylor principle: the surplus response coefficient must exceed the real interest rate for debt dynamics to be stable."
+        intuition="When gamma > r, each unit of excess debt generates more than enough surplus to cover the interest cost, so debt shrinks back toward target. When gamma < r, the surplus response is too weak -- interest compounds faster than the government repays, debt spirals upward, and the fiscal theory predicts explosive inflation. This mirrors the monetary Taylor principle where the central bank must raise nominal rates more than one-for-one with inflation."
+        notation="gamma — fiscal surplus response to debt deviations; r — real interest rate on government debt"
       />
     </div>
 

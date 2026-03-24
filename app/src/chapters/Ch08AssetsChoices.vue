@@ -290,23 +290,35 @@ const pegNullclines = computed(() => {
         :latex="'\\frac{B_t}{P_t} = \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="FV"
         description="Fiscal valuation: real value of nominal debt equals expected present value of surpluses."
+        purpose="Determines the price level by equating the real value of outstanding nominal government debt to the discounted stream of future primary surpluses."
+        intuition="Government debt is like equity in a firm: its real value equals the present value of the 'dividends' the government will pay, namely future surpluses. If expected surpluses fall, the price level P must rise to reduce the real burden of nominal debt, just as a stock price falls when expected dividends decline."
+        notation="B_t — nominal government debt outstanding at t; P_t — price level; beta — discount factor; s_{t+j} — real primary surplus at t+j"
       />
       <EquationCard
         :latex="'\\Delta \\ln P_t \\approx -\\frac{\\Delta \\mathbb{E}_t[PV(s)]}{B_t / P_t}'"
         tag="NOM"
         description="Surprise surplus shortfall raises the price level proportionally. Debt is real-value-stabilized through inflation."
         :highlighted="regime === 'nominal'"
+        purpose="Shows how unexpected changes in the present value of surpluses translate into unexpected inflation when debt is nominal."
+        intuition="With nominal debt, the price level acts as a shock absorber. A negative surprise to expected surpluses forces P upward so that the real value of debt B/P shrinks to match the now-lower surplus stream. The larger the outstanding debt, the smaller the percentage price change needed for a given surplus shortfall -- debt acts as a buffer."
+        notation="Delta ln P_t — log change in price level (inflation surprise); Delta E_t[PV(s)] — revision to expected present value of surpluses; B_t/P_t — real value of nominal debt"
       />
       <EquationCard
         :latex="'\\Delta b_t^{\\text{real}} = 0 \\implies \\Delta s_t = r \\cdot b^{\\text{real}}'"
         tag="IDX"
         description="Real debt is pre-fixed; fiscal policy must adjust. No inflation channel available."
         :highlighted="regime === 'indexed'"
+        purpose="Shows that with indexed (real) debt, fiscal shocks cannot be absorbed by inflation and must be met with explicit surplus adjustments."
+        intuition="Indexed debt is denominated in real terms, so inflation cannot erode its value. When a fiscal shortfall occurs, the government has no escape valve through price-level adjustment -- it must raise taxes or cut spending to cover the gap. This eliminates the fiscal theory's automatic stabilizer but also removes the risk of surprise inflation for bondholders."
+        notation="Delta b^real_t — change in real debt (zero by construction for indexed bonds); Delta s_t — required change in real surplus; r — real interest rate; b^real — outstanding real (indexed) debt"
       />
       <EquationCard
         :latex="'V_{\\text{govt}} = PV(\\text{taxes}) - PV(\\text{spending})'"
         tag="MM"
         description="Government 'Modigliani–Miller': the composition of nominal vs. indexed debt doesn't change net wealth, only who bears inflation risk."
+        purpose="Establishes that the government's net fiscal position depends only on the present value of surpluses, not on how debt is divided between nominal, indexed, or foreign-currency instruments."
+        intuition="Just as Modigliani-Miller says a firm's value depends on its cash flows, not its capital structure, the government's real fiscal capacity is determined by the present value of taxes minus spending. Issuing nominal vs. indexed debt only changes who bears inflation risk -- bondholders or taxpayers -- not the total fiscal pie. This is the corporate finance of government borrowing."
+        notation="V_govt — net fiscal value of the government; PV(taxes) — present value of future tax revenue; PV(spending) — present value of future government expenditure"
       />
     </div>
 

@@ -366,15 +366,24 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
         tag="2.1"
         description="The infinite-horizon government valuation identity: real debt equals PV of all future primary surpluses."
         :highlighted="true"
+        purpose="Extends the two-period valuation equation to an infinite horizon, establishing that the price level is anchored by the entire expected future path of government surpluses."
+        intuition="Government debt is a perpetual claim on future fiscal resources. The price level at any date t must adjust so that the real value of outstanding debt exactly equals what the government is expected to repay over all future periods, discounted by beta. This is the infinite-horizon heart of the fiscal theory."
+        notation="b_{t-1} — nominal government debt from last period; P_t — price level; E_t — conditional expectations operator; beta — discount factor; s_{t+j} — real primary surplus in period t+j"
       />
       <EquationCard
         :latex="'\\hat{v}_t = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j \\hat{s}_{t+j}'"
         tag="2.6"
         description="Log-linearized version: percentage change in real debt value equals discounted sum of percentage surplus changes."
+        purpose="Provides the log-linearized version of the valuation identity, expressing percentage deviations from steady state for easier analytical manipulation."
+        intuition="Around steady state, a 1% increase in the present value of surpluses corresponds to a 1% increase in the real value of debt (equivalently, a 1% decrease in the price level). This linearized form is the workhorse for deriving impulse responses and variance decompositions in the fiscal theory."
+        notation="v_hat_t — log deviation of real debt value from steady state; s_hat_{t+j} — log deviation of surplus from steady state; beta — discount factor"
       />
       <EquationCard
         :latex="'\\Delta P_t = -\\frac{B_{t-1}}{P_t^2} \\cdot \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right]'"
         description="Instantaneous price jump formula: a surprise increase in expected surpluses lowers the price level proportionally."
+        purpose="Shows how surprise revisions to expected fiscal surpluses translate into immediate jumps in the price level -- the fiscal theory's analogue of an asset-price jump on news."
+        intuition="Because markets are forward-looking, any new information about future surpluses is immediately capitalized into the price level. Good fiscal news (higher expected surpluses) strengthens the currency and lowers P; bad fiscal news raises P. There is no gradual adjustment -- the price level jumps instantly, just as a stock price jumps on earnings news."
+        notation="Delta P_t — change in price level; B_{t-1} — nominal debt; P_t — price level; Delta E_t — revision in expectations (innovation); s_{t+j} — future surplus; beta — discount factor"
       />
     </section>
 

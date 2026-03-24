@@ -399,16 +399,25 @@ onMounted(drawWar)
         tag="FT"
         description="Hyperinflation: PV(surpluses) → 0 drives P_t → ∞. Stabilization requires credible commitment to positive future surpluses."
         :highlighted="true"
+        purpose="Explains why hyperinflations are fundamentally fiscal phenomena, not monetary ones."
+        intuition="As markets lose confidence in the government's ability to run future surpluses, PV(s) collapses toward zero, driving the price level to infinity. Governments print money in hyperinflations, but a central bank that refused to print would not stop a fiscal hyperinflation — people would still try to unload government debt by buying real goods. Stabilization requires credible, structural fiscal adjustment."
+        notation="P_t — price level; B_{t-1} — inherited nominal government debt; s_{t+j} — real primary surplus in period t+j; beta — discount factor; E_t — expectation conditional on time-t information"
       />
       <EquationCard
         :latex="'\\Delta \\ln P_t < 0 \\iff \\Delta E_t[PV(s)] > 0'"
         tag="STAB"
         description="Prices fall when the market updates upward its expectation of future surpluses — fiscal credibility, not just monetary tightening."
+        purpose="Identifies the mechanism by which hyperinflations are stabilized: an upward revision in expected fiscal surpluses."
+        intuition="Disinflation occurs when the market revises upward its forecast of future government surpluses. This is why every successful hyperinflation stabilization — Germany 1923, Hungary 1946, Bolivia 1985 — involved a structural fiscal reform (balanced budgets, tax reform, spending cuts) that restored confidence, not merely a monetary contraction."
+        notation="Delta ln P_t — change in log price level (inflation); Delta E_t[PV(s)] — revision in expected present value of future surpluses"
       />
       <EquationCard
         :latex="'G_t - T_t = \\Delta B_t + \\Delta M_t \\implies s_{t+j} \\uparrow \\; \\text{or} \\; P_t \\uparrow'"
         tag="WAR"
         description="War deficits must be repaid with future surpluses or inflated away. The path of prices reveals market expectations of future fiscal adjustment."
+        purpose="Captures the intertemporal tradeoff in war finance: deficit spending must be resolved by future surpluses or current inflation."
+        intuition="Wartime governments spend far beyond tax revenue, financing the gap by issuing money and bonds. The fiscal valuation equation says this debt must be repaid with future surpluses, or the price level must rise to reduce its real value. The Civil War greenback, WWI, and WWII episodes all show prices rising during war and stabilizing only when credible fiscal adjustment was established."
+        notation="G_t — government spending; T_t — tax revenue; Delta B_t — change in bond issuance; Delta M_t — change in money issuance; s_{t+j} — future primary surplus; P_t — price level"
       />
     </div>
 

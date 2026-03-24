@@ -517,6 +517,9 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
         tag="7.1"
         description="Zero-coupon bond price Q(j) equals the expectation of the product of discount factors over j periods."
         :highlighted="true"
+        purpose="Prices a j-period zero-coupon government bond as the expected product of one-period nominal discount factors, connecting the term structure of interest rates to the FTPL."
+        intuition="A long-term bond is a chain of one-period bets on future short rates. Its price today reflects the market's expectations of all future short rates between now and maturity. Under FTPL, these bond prices matter directly: the market value of the government's entire bond portfolio -- not the face value -- enters the debt valuation equation. Changes in expected fiscal policy thus ripple through the entire yield curve."
+        notation="Q^{(j)}_t — price of a j-period zero-coupon bond at time t; i_{t+k} — nominal short rate at time t+k; E_t — expectations operator"
       />
       <EquationCard
         :latex="'y(j) = \\beta_0 + \\beta_1 \\frac{1-e^{-j/\\tau}}{j/\\tau} + \\beta_2 \\left(\\frac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right)'"

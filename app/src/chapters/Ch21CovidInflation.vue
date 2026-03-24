@@ -273,15 +273,24 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
         tag="21.1"
         description="FTPL: COVID transfers reduced expected future surpluses → price level rose immediately."
         :highlighted="true"
+        purpose="Applies the fiscal valuation equation to the COVID episode: massive transfers reduced expected surpluses, causing the 2021-2022 inflation."
+        intuition="The CARES Act, December 2020 stimulus, and American Rescue Plan together transferred roughly $5 trillion to households, financed by new debt. Under FTPL, agents recognized that these transfers reduced expected future surpluses. The price level P_t had to rise to revalue nominal debt B_{t-1} downward in real terms until it matched the now-lower surplus stream. The inflation was fiscal, not monetary."
+        notation="B_{t-1} — pre-COVID nominal government debt; P_t — price level (rose to revalue debt); s_{t+j} — expected future real primary surpluses (fell due to transfers); beta — discount factor"
       />
       <EquationCard
         :latex="'\\Delta \\ln P_t \\approx -\\mathbb{E}_t \\Delta \\ln\\!\\left(\\sum \\beta^j s_{t+j}\\right)'"
         tag="21.2"
         description="Inflation equals the surprise decrease in expected future surpluses — fiscal news channel."
+        purpose="Expresses inflation as the log-change in the price level driven by fiscal news -- surprises to expected future surpluses."
+        intuition="Taking logs and first-differencing the valuation equation shows that inflation is driven by bad fiscal news: a downward revision in expected surpluses. Each COVID stimulus announcement was a negative surplus shock. The cumulative surprise across CARES, December 2020, and ARP explains the bulk of the 2021-2022 inflation surge under FTPL, with the timing matching when households received and spent the transfers."
+        notation="Delta ln P_t — inflation (log price level change); E_t Delta — revision in expectations (fiscal news); s_{t+j} — future real primary surpluses; beta — discount factor"
       />
       <EquationCard
         :latex="'\\pi \\approx \\pi^{fiscal} + \\pi^{monetary} + \\pi^{supply}'"
         description="Decomposition: COVID inflation attributed to fiscal transfers, monetary accommodation, and supply disruptions."
+        purpose="Decomposes observed COVID-era inflation into three competing causal channels for empirical attribution."
+        intuition="The 2021-2022 inflation had three plausible drivers: fiscal transfers raising household wealth and demand, monetary expansion (M2 surge) lowering the cost of borrowing, and supply-chain disruptions raising costs. Under FTPL, the fiscal channel dominates because transfers directly reduce expected surpluses. M2 growth was an endogenous response to fiscal deficits, not an independent cause. Supply disruptions contributed to relative price changes but not the sustained aggregate price level increase."
+        notation="pi — total observed inflation; pi^{fiscal} — component from fiscal transfers and deficit spending; pi^{monetary} — component from M2 expansion and monetary accommodation; pi^{supply} — component from supply-chain disruptions and cost shocks"
       />
     </section>
 

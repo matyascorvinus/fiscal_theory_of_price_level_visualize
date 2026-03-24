@@ -406,16 +406,25 @@ onUnmounted(() => ro?.disconnect())
         tag="6.1"
         description="Fiscal sustainability constraint: real debt must not exceed the present value of maximum feasible surpluses."
         :highlighted="true"
+        purpose="Defines the fiscal limit: the maximum debt a government can sustain equals the present value of maximum feasible surpluses, beyond which no price level can restore solvency."
+        intuition="There is an upper bound on how much surplus a government can extract -- the tax base has a Laffer curve peak. If accumulated debt exceeds the present value of this maximum surplus stream, no price level adjustment can make the government solvent. This is the fiscal theory's analogue of a sovereign debt crisis: not a choice to default, but an impossibility of generating enough surpluses."
+        notation="B_t — nominal government debt; P_t — price level; g_{t+k} — output growth rate; r_{t+k} — real interest rate; s^{max}_{t+j} — maximum feasible surplus at t+j"
       />
       <EquationCard
         :latex="'b_{t+1} = \\frac{1+r}{1+g} \\, b_t - s_t'"
         tag="6.2"
         description="Debt-to-GDP accumulation: when r > g, the debt ratio grows without bound absent sufficient surpluses."
+        purpose="Describes the law of motion for the debt-to-GDP ratio, showing how the r-minus-g differential determines whether debt dynamics are stable or explosive."
+        intuition="Each period, the debt ratio grows by the factor (1+r)/(1+g) -- interest costs net of GDP growth -- and is reduced by the primary surplus. When r > g, this factor exceeds 1 and debt snowballs unless surpluses are large enough to offset it. When r < g, even zero surpluses can stabilize debt because growth dilutes the ratio. This is the central equation in all fiscal sustainability analysis."
+        notation="b_{t+1} — next-period debt-to-GDP ratio; r — real interest rate; g — output growth rate; b_t — current debt-to-GDP ratio; s_t — primary surplus-to-GDP ratio"
       />
       <EquationCard
         :latex="'R(\\tau) = \\tau \\cdot Y_0 (1-\\tau)^{\\varepsilon}, \\quad \\tau^* = \\frac{1}{1+\\varepsilon}'"
         tag="6.3"
         description="Revenue function with output-tax elasticity ε. The revenue-maximising tax rate is τ* = 1/(1+ε)."
+        purpose="Defines the Laffer curve for tax revenue, establishing that there is a maximum feasible revenue and hence a maximum feasible surplus for the fiscal limit calculation."
+        intuition="Higher tax rates raise revenue per unit of output but shrink the tax base because output falls with taxation (elasticity epsilon). The revenue-maximising rate tau* balances these two effects. Beyond tau*, raising rates actually reduces revenue. The present value of revenue at tau* defines the absolute fiscal limit -- the highest debt level that can ever be sustained."
+        notation="R(tau) — tax revenue as a function of the tax rate; tau — tax rate; Y_0 — baseline output level; epsilon — elasticity of output to taxation; tau* — revenue-maximising tax rate"
       />
     </section>
 

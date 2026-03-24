@@ -296,11 +296,17 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
           tag="0.1"
           description="Government valuation identity: real debt equals expected PV of surpluses."
           :highlighted="true"
+          purpose="The master equation of the fiscal theory: the price level adjusts so that the real value of nominal government debt equals the expected present value of all future primary surpluses."
+          intuition="Government bonds are claims on future tax revenues net of spending. Just as a stock price equals the present value of dividends, the price level P adjusts to make the real value of debt B/P equal to the stream of surpluses the government will generate. More debt or lower expected surpluses means a higher price level."
+          notation="B_{t-1} — nominal government debt outstanding from last period; P_t — price level at time t; E_t — expectations operator conditional on time-t information; beta — discount factor; s_{t+j} — real primary surplus in period t+j"
         />
         <EquationCard
           :latex="'P_t = \\frac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}}'"
           tag="0.2"
           description="Price level determination: surpluses anchor P just as dividends anchor stock prices."
+          purpose="Solves the valuation identity explicitly for the price level, showing that P is uniquely determined by the ratio of nominal debt to expected discounted surpluses."
+          intuition="This is the FTPL in its clearest form: the price level is an endogenous variable that clears the government's intertemporal budget. Higher nominal debt in the numerator raises P; higher expected surpluses in the denominator lower P. The analogy to stock pricing is exact -- P is the 'share price' of a unit of currency."
+          notation="P_t — price level (the variable being determined); B_{t-1} — inherited nominal debt; beta — discount factor; s_{t+j} — future real primary surplus"
         />
       </div>
     </section>

@@ -261,17 +261,26 @@ onMounted(drawTimeline)
         :latex="'MV = PY \\quad \\text{(Fisher, 1911)}'"
         tag="23.1"
         description="Quantity theory: price level determined by money supply. The baseline FTPL challenges."
+        purpose="States the classical quantity theory equation that dominated monetary economics for a century before FTPL."
+        intuition="In the quantity theory, the price level P is mechanically tied to the money supply M. Double the money, double the price level. Velocity V and real output Y are treated as roughly constant or exogenous. FTPL challenges this by showing the price level can be determined entirely by fiscal fundamentals, with money supply passively adjusting via the central bank providing whatever money people demand."
+        notation="M — money supply; V — velocity of money; P — price level; Y — real output"
       />
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\text{(Sims/Woodford, 1994)}'"
         tag="23.2"
         description="Fiscal theory valuation equation: the cornerstone identity developed in the 1990s."
         :highlighted="true"
+        purpose="The central equation of FTPL: the price level is determined by the present value of expected future government surpluses."
+        intuition="Government debt is like equity in the government. Just as a stock price equals the present value of expected dividends, the real value of government debt B/P equals the present value of expected primary surpluses. If surpluses fall unexpectedly, the price level must rise to reduce the real value of outstanding debt — this is the fiscal mechanism of inflation. The equation is an equilibrium condition, not a budget constraint."
+        notation="B_{t-1} — nominal government debt outstanding; P_t — price level; beta — discount factor; s_{t+j} — real primary surplus at time t+j; E_t — expectation conditional on time-t information"
       />
       <EquationCard
         :latex="'\\phi_\\pi \\gtrless 1 \\Longleftrightarrow \\text{Active/Passive MP} \\quad \\text{(Leeper, 1991)}'"
         tag="23.3"
         description="Leeper's regime classification: the Taylor principle threshold separating active and passive monetary policy."
+        purpose="Establishes the regime taxonomy that structures all of modern FTPL analysis."
+        intuition="Leeper showed that the economy's equilibrium depends on whether monetary and fiscal policy are each 'active' or 'passive.' If the central bank raises rates more than one-for-one with inflation (phi > 1, active monetary), it can stabilize prices — but only if fiscal policy passively adjusts surpluses. If phi < 1 (passive monetary), the central bank accommodates, and fiscal policy must be active to pin down the price level via the valuation equation."
+        notation="phi_pi — coefficient on inflation in the Taylor rule (i_t = phi_pi * pi_t + ...); > 1 — active monetary policy (Taylor principle satisfied); < 1 — passive monetary policy"
       />
     </section>
 

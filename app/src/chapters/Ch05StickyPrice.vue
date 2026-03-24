@@ -447,21 +447,33 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
         tag="5.1"
         description="New Keynesian Phillips Curve: current inflation equals discounted expected future inflation plus κ times the output gap."
         :highlighted="true"
+        purpose="The New Keynesian Phillips Curve relates current inflation to expected future inflation and real activity, providing the supply side of the NK-FTPL model."
+        intuition="Firms set prices based on marginal costs, which are tied to the output gap. When the output gap is positive (economy overheating), firms raise prices, generating inflation. But firms also look forward -- expected future inflation feeds into today's pricing decisions because of staggered price setting (Calvo contracts). The slope kappa measures how responsive inflation is to real activity."
+        notation="pi_t — inflation rate; beta — discount factor; E_t pi_{t+1} — expected future inflation; kappa — Phillips curve slope (price flexibility); x_t — output gap"
       />
       <EquationCard
         :latex="'x_t = E_t x_{t+1} - \\sigma \\left( i_t - E_t \\pi_{t+1} - r_t^n \\right)'"
         tag="5.2"
         description="Dynamic IS curve: output gap equals expected future output gap minus σ times the real interest rate gap."
+        purpose="The forward-looking IS curve provides the demand side of the NK model: higher real interest rates reduce current output by inducing households to save rather than consume."
+        intuition="Households smooth consumption over time. When the real interest rate (i minus expected inflation) exceeds the natural rate r_n, households postpone spending, reducing the output gap today. The parameter sigma governs the interest elasticity of demand. Because the equation is forward-looking, expected future output gaps also matter -- anticipated booms raise current demand."
+        notation="x_t — output gap; E_t x_{t+1} — expected future output gap; sigma — intertemporal elasticity of substitution; i_t — nominal interest rate; E_t pi_{t+1} — expected inflation; r_t^n — natural real rate of interest"
       />
       <EquationCard
         :latex="'i_t = r^* + \\phi_\\pi \\pi_t + \\phi_x x_t'"
         tag="5.3"
         description="Taylor rule: central bank sets the nominal rate in response to inflation and the output gap."
+        purpose="Specifies the central bank's interest rate rule, closing the NK model by linking monetary policy to macroeconomic conditions."
+        intuition="The central bank raises the nominal rate when inflation exceeds target or the output gap is positive. The Taylor principle requires phi_pi > 1: rates must rise more than one-for-one with inflation to raise the real rate and cool the economy. Under FTPL, whether the Taylor principle holds or not, the fiscal valuation equation still pins down the price level -- the Taylor rule shapes dynamics but does not determine the equilibrium on its own."
+        notation="i_t — nominal interest rate set by the central bank; r* — steady-state real interest rate; phi_pi — Taylor coefficient on inflation; phi_x — Taylor coefficient on the output gap; pi_t — inflation; x_t — output gap"
       />
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="5.4"
         description="FTPL valuation equation: selects the unique price level consistent with government solvency, even when the Taylor principle holds."
+        purpose="Provides the fiscal anchor that selects a unique equilibrium in the NK model: the price level is pinned by the government budget constraint regardless of whether the Taylor principle holds."
+        intuition="Standard NK models with active Taylor rules have multiple equilibria (sunspot indeterminacy) or require Blanchard-Kahn conditions. The fiscal valuation equation resolves this: even if the central bank follows phi_pi > 1, the initial price level P_t is uniquely determined by fiscal fundamentals. The NK equations then govern dynamics around that fiscally determined starting point."
+        notation="B_{t-1} — nominal government debt; P_t — price level; E_t — expectations operator; beta — discount factor; s_{t+j} — real primary surplus at t+j"
       />
     </section>
 

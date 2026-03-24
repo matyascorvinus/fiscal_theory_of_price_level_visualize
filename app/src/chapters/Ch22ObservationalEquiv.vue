@@ -283,15 +283,24 @@ watch([dataLength, noiseLevel], drawBohnTest)
         tag="22.1"
         description="Active Fiscal regime: surplus is exogenous, monetary policy is accommodating (passive)."
         :highlighted="true"
+        purpose="Defines the Active Fiscal / Passive Monetary regime where fiscal policy drives the price level."
+        intuition="When the central bank responds less than one-for-one to inflation (phi < 1), it accommodates fiscal shocks rather than fighting them. The surplus process is exogenous — the government does not adjust spending or taxes to stabilize debt. Instead, the price level adjusts via the valuation equation to make the real value of debt equal the present value of surpluses."
+        notation="phi_pi — Taylor rule inflation coefficient (< 1 means passive monetary); rho_s — surplus response to debt (= 0 means active fiscal, surplus ignores debt)"
       />
       <EquationCard
         :latex="'\\text{PF/AM: } \\phi_\\pi > 1,\\quad s_t = \\mu + \\gamma b_{t-1} + \\varepsilon_t,\\;\\gamma > 0'"
         tag="22.2"
         description="Passive Fiscal regime: surplus responds positively to debt, monetary policy is active."
+        purpose="Defines the Passive Fiscal / Active Monetary regime where monetary policy controls inflation and fiscal policy stabilizes debt."
+        intuition="When the central bank follows the Taylor principle (phi > 1), it raises rates more than one-for-one with inflation, actively stabilizing prices. Fiscal policy is passive: surpluses rise when debt increases (gamma > 0), ensuring government solvency. The price level is pinned down by monetary policy, not fiscal fundamentals."
+        notation="phi_pi — Taylor rule coefficient (> 1 means active monetary); gamma — surplus response to debt (> 0 means passive/stabilizing fiscal); s_t — primary surplus; b_{t-1} — lagged debt-to-GDP; varepsilon_t — fiscal shock"
       />
       <EquationCard
         :latex="'\\hat{\\gamma}_{OLS} \\xrightarrow{T\\to\\infty} \\gamma \\quad \\text{but slowly}'"
         description="Bohn test consistency: slope converges to truth asymptotically, but finite-sample inference is unreliable."
+        purpose="Highlights the fundamental empirical difficulty of testing whether fiscal policy is active or passive."
+        intuition="Bohn (1998) proposed regressing surpluses on lagged debt to estimate gamma. While the OLS estimator is consistent, convergence is very slow because debt is highly persistent and surplus data is noisy. With realistic sample sizes (40-60 years of annual data), the confidence interval for gamma typically includes both zero and positive values, making it impossible to distinguish active from passive fiscal policy."
+        notation="gamma_hat_OLS — estimated surplus-debt slope from OLS regression; gamma — true surplus response coefficient; T — sample size"
       />
     </section>
 

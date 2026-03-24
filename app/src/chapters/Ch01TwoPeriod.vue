@@ -266,16 +266,25 @@ watch([debtB0, surplusS1], drawEq1)
         tag="1.1"
         description="The two-period government budget constraint: real value of debt equals the surplus."
         :highlighted="true"
+        purpose="Determines the price level in a one-period economy: P adjusts so the real value of nominal debt equals the government surplus."
+        intuition="The government must repay its debt B_0 in real terms. Since it can only repay with the surplus s_1, the price level P_1 must adjust to make B_0/P_1 = s_1. More debt or less surplus means higher prices."
+        notation="B_0 — nominal government debt; P_1 — price level; s_1 — real primary surplus"
       />
       <EquationCard
         :latex="'\\frac{B_{-1}}{P_0} = s_0 + \\beta\\, \\mathbb{E}_0(s_1)'"
         tag="1.5"
         description="The time-0 valuation equation: debt is backed by current and discounted future surpluses."
+        purpose="Extends the one-period identity to two periods: the real value of inherited debt equals the current surplus plus the discounted expected future surplus."
+        intuition="Bondholders hold claims on the government that span two periods. The price level at time 0 must adjust so that the real value of those claims equals the total fiscal backing -- today's surplus plus the discounted value of tomorrow's expected surplus. This is the first multi-period version of the FTPL equation."
+        notation="B_{-1} — nominal debt inherited from the past; P_0 — current price level; s_0 — current real surplus; beta — discount factor; E_0(s_1) — expected future surplus"
       />
       <EquationCard
         :latex="'\\frac{1}{1+i_0} = \\beta\\, \\mathbb{E}_0\\!\\left(\\frac{P_0}{P_1}\\right)'"
         tag="1.9"
         description="Fisher equation / bond pricing: nominal return equals real return times expected inflation."
+        purpose="Links the nominal interest rate to the discount factor and expected inflation, establishing how bond prices reflect expected future price-level changes."
+        intuition="A bond that costs 1/(1+i) today pays 1 unit of currency tomorrow. In real terms, that unit buys 1/P_1 goods. Equilibrium requires that this discounted real payoff matches the bond price. Higher expected inflation (higher P_1/P_0) means lower real returns, so nominal rates must rise to compensate -- the Fisher effect."
+        notation="i_0 — nominal interest rate; beta — household discount factor (time preference); P_0 — current price level; P_1 — future price level"
       />
     </section>
 

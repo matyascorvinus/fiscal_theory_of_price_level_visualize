@@ -319,15 +319,24 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
         tag="3.1"
         description="Generalized valuation identity: log-linearized real bond value equals discounted sum of real returns and surplus ratios."
         :highlighted="true"
+        purpose="Provides the most general log-linearized form of the government debt valuation equation, decomposing real debt value into four distinct channels: nominal returns, inflation, growth, and surpluses."
+        intuition="Real government debt value depends on four forces. Nominal returns r_n raise debt value (the government pays more to bondholders). Inflation pi erodes it. Output growth g dilutes the debt-to-GDP ratio. Surpluses s tilde retire debt. Any unexpected change in the price level must be traced to news about one of these four channels -- this decomposition is Cochrane's workhorse for empirical analysis."
+        notation="v_hat_t — log deviation of real debt value; rho — linearization discount factor; r_{n,t+j} — nominal return on government bonds; pi_{t+j} — inflation rate; g_{t+j} — output growth rate; s_tilde_{t+j} — surplus-to-debt ratio"
       />
       <EquationCard
         :latex="'Q^{(j)}_t = \\mathbb{E}_t\\!\\left[\\exp\\!\\left(-\\sum_{k=1}^{j} r_{t+k}\\right)\\right]'"
         tag="3.4"
         description="Zero-coupon bond price of maturity j equals the expected discounted value under the risk-neutral measure."
+        purpose="Defines the price of a j-period zero-coupon government bond as the expected cumulative discount factor, connecting the yield curve to interest rate expectations."
+        intuition="A zero-coupon bond paying $1 in j periods is worth today's expectation of the product of one-period discount factors between now and maturity. When future short rates are expected to rise, long-term bond prices fall. Under FTPL, these bond prices matter because the market value of the government's bond portfolio -- not its face value -- enters the debt valuation equation."
+        notation="Q^{(j)}_t — price at time t of a zero-coupon bond maturing in j periods; r_{t+k} — one-period real interest rate at time t+k; E_t — expectations operator"
       />
       <EquationCard
         :latex="'\\dot{b} = (r - g)\\,b - s, \\quad \\dot{s} = -\\phi(b - b^*)'"
         description="Continuous-time ODE system: debt accumulation and fiscal adjustment rule. Steady state at b*, s* = (r−g)b*."
+        purpose="Characterizes the joint dynamics of debt and surpluses in continuous time, showing how fiscal rules determine whether the system converges to a stable steady state."
+        intuition="Debt grows at rate (r-g) and is paid down by surpluses s. The fiscal rule says the government raises surpluses when debt exceeds its target b*. If phi > 0 (passive fiscal policy), the system spirals toward the steady state. If phi = 0, debt follows an explosive path unless r < g. The phase portrait reveals whether fiscal policy is stabilizing or not."
+        notation="b_dot — time derivative of debt-to-GDP ratio; r — real interest rate; g — output growth rate; s — primary surplus-to-GDP ratio; phi — fiscal rule responsiveness; b* — debt target"
       />
     </section>
 
