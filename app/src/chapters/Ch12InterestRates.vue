@@ -272,18 +272,18 @@ onMounted(drawIRF)
     <div class="key-equations">
       <h3>Key Equations — Chapter 12</h3>
       <EquationCard
-        latex="i_t = r^* + \\phi_\\pi (\\pi_t - \\pi^*) + \\phi_x x_t"
+        :latex="'i_t = r^* + \\phi_\\pi (\\pi_t - \\pi^*) + \\phi_x x_t'"
         tag="TR"
         description="Taylor rule. φ_π > 1 is the Taylor principle — monetary policy must respond more than one-for-one with inflation."
         :highlighted="true"
       />
       <EquationCard
-        latex="\\phi_\\pi > 1 \\iff \\text{determinate (AM/PF)} \\quad ; \\quad \\phi_\\pi < 1 \\iff \\text{fiscal theory determines } P_t"
+        :latex="'\\phi_\\pi > 1 \\iff \\text{determinate (AM/PF)} \\quad ; \\quad \\phi_\\pi < 1 \\iff \\text{fiscal theory determines } P_t'"
         tag="TP"
         description="Taylor principle divides active monetary / passive fiscal (AMPF) from passive monetary / active fiscal (PMAF) regimes."
       />
       <EquationCard
-        latex="i_t = \\bar{\\imath} \\implies P_t = \\frac{B_{t-1}}{E_t \\sum_{j} \\beta^j s_{t+j}}"
+        :latex="'i_t = \\bar{\\imath} \\implies P_t = \\frac{B_{t-1}}{E_t \\sum_{j} \\beta^j s_{t+j}}'"
         tag="PEG"
         description="Under a peg, fiscal theory uniquely determines the price level from government debt and expected surpluses."
       />

@@ -278,23 +278,23 @@ watch([betaParam, kappaParam], drawDeterminacy)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\pi_t = \beta \mathbb{E}_t[\pi_{t+1}] + \kappa x_t \quad \text{(New-K)}"
+        :latex="'\\pi_t = \\beta \\mathbb{E}_t[\\pi_{t+1}] + \\kappa x_t \\quad \\text{(New-K)}'"
         tag="17.1"
         description="Forward-looking NKPC: current inflation depends on expected future inflation."
         :highlighted="true"
       />
       <EquationCard
-        latex="\pi_t = \rho\,\pi_{t-1} + \kappa x_t \quad \text{(Old-K)}"
+        :latex="'\\pi_t = \\rho\\,\\pi_{t-1} + \\kappa x_t \\quad \\text{(Old-K)}'"
         tag="17.2"
         description="Backward-looking Phillips curve: inflation depends on lagged inflation (adaptive expectations)."
       />
       <EquationCard
-        latex="\text{Determinacy: } \beta(\phi_\pi - 1) + \kappa\,\phi_x > 0"
+        :latex="'\\text{Determinacy: } \\beta(\\phi_\\pi - 1) + \\kappa\\,\\phi_x > 0'"
         tag="17.3"
         description="Necessary condition for a unique rational-expectations equilibrium (Woodford, 2003)."
       />
       <EquationCard
-        latex="i_t = \phi_\pi \pi_t + \phi_x x_t + v_t"
+        :latex="'i_t = \\phi_\\pi \\pi_t + \\phi_x x_t + v_t'"
         tag="17.4"
         description="Generalized Taylor rule with inflation and output gap targeting, plus exogenous shock v_t."
       />

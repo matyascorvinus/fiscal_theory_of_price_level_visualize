@@ -262,18 +262,18 @@ watch([debtB0, surplusS1], drawEq1)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\frac{B_0}{P_1} = s_1"
+        :latex="'\\frac{B_0}{P_1} = s_1'"
         tag="1.1"
         description="The two-period government budget constraint: real value of debt equals the surplus."
         :highlighted="true"
       />
       <EquationCard
-        latex="\frac{B_{-1}}{P_0} = s_0 + \beta\, \mathbb{E}_0(s_1)"
+        :latex="'\\frac{B_{-1}}{P_0} = s_0 + \\beta\\, \\mathbb{E}_0(s_1)'"
         tag="1.5"
         description="The time-0 valuation equation: debt is backed by current and discounted future surpluses."
       />
       <EquationCard
-        latex="\frac{1}{1+i_0} = \beta\, \mathbb{E}_0\!\left(\frac{P_0}{P_1}\right)"
+        :latex="'\\frac{1}{1+i_0} = \\beta\\, \\mathbb{E}_0\\!\\left(\\frac{P_0}{P_1}\\right)'"
         tag="1.9"
         description="Fisher equation / bond pricing: nominal return equals real return times expected inflation."
       />

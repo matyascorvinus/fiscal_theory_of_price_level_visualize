@@ -443,23 +443,23 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
     <section class="key-equations">
       <h3>Key Equations</h3>
       <EquationCard
-        latex="\pi_t = \beta \, E_t \pi_{t+1} + \kappa x_t"
+        :latex="'\\pi_t = \\beta \\, E_t \\pi_{t+1} + \\kappa x_t'"
         tag="5.1"
         description="New Keynesian Phillips Curve: current inflation equals discounted expected future inflation plus κ times the output gap."
         :highlighted="true"
       />
       <EquationCard
-        latex="x_t = E_t x_{t+1} - \sigma \left( i_t - E_t \pi_{t+1} - r_t^n \right)"
+        :latex="'x_t = E_t x_{t+1} - \\sigma \\left( i_t - E_t \\pi_{t+1} - r_t^n \\right)'"
         tag="5.2"
         description="Dynamic IS curve: output gap equals expected future output gap minus σ times the real interest rate gap."
       />
       <EquationCard
-        latex="i_t = r^* + \phi_\pi \pi_t + \phi_x x_t"
+        :latex="'i_t = r^* + \\phi_\\pi \\pi_t + \\phi_x x_t'"
         tag="5.3"
         description="Taylor rule: central bank sets the nominal rate in response to inflation and the output gap."
       />
       <EquationCard
-        latex="\frac{B_{t-1}}{P_t} = E_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+        :latex="'\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="5.4"
         description="FTPL valuation equation: selects the unique price level consistent with government solvency, even when the Taylor principle holds."
       />

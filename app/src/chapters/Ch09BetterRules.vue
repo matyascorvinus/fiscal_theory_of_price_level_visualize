@@ -269,23 +269,23 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
     <div class="key-equations">
       <h3>Key Equations — Chapter 9</h3>
       <EquationCard
-        latex="s_t = \\bar{s} + \\gamma (b_t - b^*)"
+        :latex="'s_t = \\bar{s} + \\gamma (b_t - b^*)'"
         tag="RULE"
         description="Fiscal surplus rule: surplus rises above its target when debt exceeds the target. γ > 0 is the stabilizing coefficient."
         :highlighted="true"
       />
       <EquationCard
-        latex="\\pi_t = r b_t - s_t \\quad \\Rightarrow \\quad \\pi_t = (r - \\gamma) b_t + \\gamma b^* - \\bar{s}"
+        :latex="'\\pi_t = r b_t - s_t \\quad \\Rightarrow \\quad \\pi_t = (r - \\gamma) b_t + \\gamma b^* - \\bar{s}'"
         tag="PI"
         description="Substituting the surplus rule: inflation falls when debt rises if γ > r (active rule). Debt is mean-reverting."
       />
       <EquationCard
-        latex="\\text{spread}_t = \\alpha (b_t - b_{safe}) - \\beta s_t"
+        :latex="'\\text{spread}_t = \\alpha(b_t - b_{\\text{safe}}) - \\beta s_t'"
         tag="SPR"
         description="Bond spread is increasing in debt and decreasing in committed surplus. Spread-targeting pins down a combination of both."
       />
       <EquationCard
-        latex="\\text{Fiscal Taylor Principle: } \\quad \\gamma > r \\iff \\text{debt stabilized}"
+        :latex="'\\gamma > r \\iff \\text{debt stabilized}'"
         tag="FTP"
         description="Analogous to the monetary Taylor principle: the fiscal response must exceed the real interest rate for debt to be mean-reverting."
       />

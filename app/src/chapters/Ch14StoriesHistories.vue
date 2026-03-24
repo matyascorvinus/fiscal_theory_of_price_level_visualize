@@ -395,18 +395,18 @@ onMounted(drawWar)
     <div class="key-equations">
       <h3>Key Equations — Chapter 14</h3>
       <EquationCard
-        latex="P_t = \\frac{B_{t-1}}{E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}}"
+        :latex="'P_t = \\frac{B_{t-1}}{E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}}'"
         tag="FT"
         description="Hyperinflation: PV(surpluses) → 0 drives P_t → ∞. Stabilization requires credible commitment to positive future surpluses."
         :highlighted="true"
       />
       <EquationCard
-        latex="\\text{Stabilization: } \\quad \\Delta \\ln P_t < 0 \\iff \\Delta E_t[PV(s)] > 0"
+        :latex="'\\Delta \\ln P_t < 0 \\iff \\Delta E_t[PV(s)] > 0'"
         tag="STAB"
         description="Prices fall when the market updates upward its expectation of future surpluses — fiscal credibility, not just monetary tightening."
       />
       <EquationCard
-        latex="\\text{War deficit: } \\quad G_t - T_t = \\Delta B_t + \\Delta M_t \\implies \\text{future } s_{t+j} \\uparrow \\text{ or } P_t \\uparrow"
+        :latex="'G_t - T_t = \\Delta B_t + \\Delta M_t \\implies s_{t+j} \\uparrow \\; \\text{or} \\; P_t \\uparrow'"
         tag="WAR"
         description="War deficits must be repaid with future surpluses or inflated away. The path of prices reveals market expectations of future fiscal adjustment."
       />

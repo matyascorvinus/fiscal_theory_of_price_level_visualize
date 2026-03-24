@@ -331,18 +331,18 @@ onMounted(drawMap)
     <section class="key-equations">
       <h2>Looking Forward: Structural Questions</h2>
       <EquationCard
-        latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j} \quad \text{— the unifying identity}"
+        :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\text{— the unifying identity}'"
         tag="25.1"
         description="The valuation identity remains the unifying foundation. Future research extends the objects: heterogeneous agents, multiple countries, stochastic surpluses, climate risks."
         :highlighted="true"
       />
       <EquationCard
-        latex="\text{HA-FTPL: } \frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j} + \text{distribution effects}"
+        :latex="'\\text{HA-FTPL: } \\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} + \\text{distribution effects}'"
         tag="25.2"
         description="Heterogeneous agents modify the valuation equation through MPC heterogeneity and distributional feedback."
       />
       <EquationCard
-        latex="e_t \cdot \frac{B^*_{t-1}}{P^*_t} + \frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+        :latex="'e_t \\cdot \\frac{B^*_{t-1}}{P^*_t} + \\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="25.3"
         description="Open economy FTPL: the valuation must hold jointly across domestic and foreign-currency debt, linking exchange rates to fiscal fundamentals."
       />

@@ -269,18 +269,18 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+        :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="21.1"
         description="FTPL: COVID transfers reduced expected future surpluses → price level rose immediately."
         :highlighted="true"
       />
       <EquationCard
-        latex="\Delta \ln P_t \approx -\mathbb{E}_t \Delta \ln\!\left(\sum \beta^j s_{t+j}\right)"
+        :latex="'\\Delta \\ln P_t \\approx -\\mathbb{E}_t \\Delta \\ln\\!\\left(\\sum \\beta^j s_{t+j}\\right)'"
         tag="21.2"
         description="Inflation equals the surprise decrease in expected future surpluses — fiscal news channel."
       />
       <EquationCard
-        latex="\pi \approx \pi^{fiscal} + \pi^{monetary} + \pi^{supply}"
+        :latex="'\\pi \\approx \\pi^{fiscal} + \\pi^{monetary} + \\pi^{supply}'"
         description="Decomposition: COVID inflation attributed to fiscal transfers, monetary accommodation, and supply disruptions."
       />
     </section>

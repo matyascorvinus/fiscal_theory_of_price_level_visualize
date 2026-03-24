@@ -292,13 +292,13 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
       <h3>Key Equations</h3>
       <div class="eq-grid">
         <EquationCard
-          latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+          :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
           tag="0.1"
           description="Government valuation identity: real debt equals expected PV of surpluses."
           :highlighted="true"
         />
         <EquationCard
-          latex="P_t = \frac{B_{t-1}}{\mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}}"
+          :latex="'P_t = \\frac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}}'"
           tag="0.2"
           description="Price level determination: surpluses anchor P just as dividends anchor stock prices."
         />

@@ -306,18 +306,18 @@ watch([samplePeriod], drawFX)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\begin{pmatrix} s_t \\ b_t \\ \pi_t \end{pmatrix} = A_1 \begin{pmatrix} s_{t-1} \\ b_{t-1} \\ \pi_{t-1} \end{pmatrix} + \cdots + \varepsilon_t"
+        :latex="'\\begin{pmatrix} s_t \\\\ b_t \\\\ \\pi_t \\end{pmatrix} = A_1 \\begin{pmatrix} s_{t-1} \\\\ b_{t-1} \\\\ \\pi_{t-1} \\end{pmatrix} + \\cdots + \\varepsilon_t'"
         tag="24.1"
         description="VAR(p) system for surplus, debt, and inflation. Impulse responses reveal dynamic fiscal-inflation linkages."
         :highlighted="true"
       />
       <EquationCard
-        latex="e_t = \alpha + \beta\, \Delta \mathbb{E}_t\!\left[\sum_{j=0}^\infty \beta^j s_{t+j}\right] + u_t"
+        :latex="'e_t = \\alpha + \\beta\\, \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right] + u_t'"
         tag="24.2"
         description="Exchange rate fiscal model: exchange rate change regressed on revision to expected surplus present value."
       />
       <EquationCard
-        latex="\hat{\beta}_{OLS} > 0 \Rightarrow \text{Fiscal surpluses appreciate the currency}"
+        :latex="'\\hat{\\beta}_{OLS} > 0 \\Rightarrow \\text{Fiscal surpluses appreciate the currency}'"
         description="FTPL exchange rate prediction: better fiscal position → higher real value of government debt → currency appreciation."
       />
     </section>

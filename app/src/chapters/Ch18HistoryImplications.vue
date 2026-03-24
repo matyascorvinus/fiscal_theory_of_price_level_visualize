@@ -263,18 +263,18 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\pi^e_t = \pi^e_{t-1} + g\bigl(\pi_{t-1} - \pi^e_{t-1}\bigr)"
+        :latex="'\\pi^e_t = \\pi^e_{t-1} + g\\bigl(\\pi_{t-1} - \\pi^e_{t-1}\\bigr)'"
         tag="18.1"
         description="Adaptive expectations update: agents revise forecast by fraction g of recent forecast error."
         :highlighted="true"
       />
       <EquationCard
-        latex="\pi^e_t = \mathbb{E}_t[\pi_t] \text{ (model-consistent)}"
+        :latex="'\\pi^e_t = \\mathbb{E}_t[\\pi_t] \\text{ (model-consistent)}'"
         tag="18.2"
         description="Rational expectations: expectations equal the mathematical expectation conditional on the model."
       />
       <EquationCard
-        latex="g \to 0 \Rightarrow \text{slow convergence};\quad g \to 1 \Rightarrow \text{naive updating}"
+        :latex="'g \\to 0 \\Rightarrow \\text{slow convergence};\\quad g \\to 1 \\Rightarrow \\text{naive updating}'"
         description="Learning gain governs the speed of belief updating. Small g = long memory, large g = myopic."
       />
     </section>

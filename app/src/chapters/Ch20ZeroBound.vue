@@ -304,18 +304,18 @@ watch([stimulusSize], drawFiscalResolution)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="i_t = r^* + \mathbb{E}_t[\pi_{t+1}] \quad \text{(Fisher equation)}"
+        :latex="'i_t = r^* + \\mathbb{E}_t[\\pi_{t+1}] \\quad \\text{(Fisher equation)}'"
         tag="20.1"
         description="Fisher equation: nominal rate = real rate + expected inflation. At ZLB: i=0 → E[π] = -r*."
         :highlighted="true"
       />
       <EquationCard
-        latex="i_t = 0 \Rightarrow \mathbb{E}_t[\pi_{t+1}] = -r^*_t"
+        :latex="'i_t = 0 \\Rightarrow \\mathbb{E}_t[\\pi_{t+1}] = -r^*_t'"
         tag="20.2"
         description="Neo-Fisherian implication: pegging i=0 anchors inflation at -r*. If r*<0, inflation is positive."
       />
       <EquationCard
-        latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+        :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="20.3"
         description="Fiscal resolution: an increase in expected surpluses raises P_t, generating the inflation needed to escape the trap."
       />

@@ -409,18 +409,18 @@ onUnmounted(() => resizeObs?.disconnect())
     <section class="key-equations">
       <h3>Key Equations</h3>
       <EquationCard
-        latex="\frac{B_{t-1}}{P_t} = \sum_{j=0}^{\infty} \beta^j \, s_{t+j}"
+        :latex="'\\frac{B_{t-1}}{P_t} = \\sum_{j=0}^{\\infty} \\beta^j \\, s_{t+j}'"
         tag="4.1"
         description="Real value of outstanding nominal debt equals the present value of future real primary surpluses. This is the central FTPL government budget constraint."
       />
       <EquationCard
-        latex="\pi_t^u \approx -\sum_{j=1}^{\infty} \beta^j \Delta^e s_{t+j} + \sum_{j=1}^{\infty} \beta^j \Delta^e r_{t+j} - \sum_{j=1}^{\infty} \beta^j \Delta^e g_{t+j}"
+        :latex="'\\pi_t^u \\approx -\\sum_{j=1}^{\\infty} \\beta^j \\Delta^e s_{t+j} + \\sum_{j=1}^{\\infty} \\beta^j \\Delta^e r_{t+j} - \\sum_{j=1}^{\\infty} \\beta^j \\Delta^e g_{t+j}'"
         tag="4.2"
         description="Unexpected inflation is driven by news about future surpluses (negative), real discount rates (positive), and output growth (negative) — identical in structure to stock price revisions."
         :highlighted="true"
       />
       <EquationCard
-        latex="b_t = E_t \sum_{j=0}^{\infty} \left(\prod_{k=1}^{j} \frac{1+g_{t+k}}{1+r_{t+k}}\right) s_{t+j}"
+        :latex="'b_t = E_t \\sum_{j=0}^{\\infty} \\left(\\prod_{k=1}^{j} \\frac{1+g_{t+k}}{1+r_{t+k}}\\right) s_{t+j}'"
         tag="4.3"
         description="Debt-to-GDP ratio equals present value of surplus-to-GDP ratios, with growth-adjusted discount factors."
       />

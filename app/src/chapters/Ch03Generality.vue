@@ -315,18 +315,18 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\hat{v}_t = \mathbb{E}_t \sum_{j=0}^{\infty} \rho^j \!\left(r_{n,t+j} - \pi_{t+j} - g_{t+j} + \tilde{s}_{t+j}\right)"
+        :latex="'\\hat{v}_t = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\rho^j \\!\\left(r_{n,t+j} - \\pi_{t+j} - g_{t+j} + \\tilde{s}_{t+j}\\right)'"
         tag="3.1"
         description="Generalized valuation identity: log-linearized real bond value equals discounted sum of real returns and surplus ratios."
         :highlighted="true"
       />
       <EquationCard
-        latex="Q^{(j)}_t = \mathbb{E}_t\!\left[\exp\!\left(-\sum_{k=1}^{j} r_{t+k}\right)\right]"
+        :latex="'Q^{(j)}_t = \\mathbb{E}_t\\!\\left[\\exp\\!\\left(-\\sum_{k=1}^{j} r_{t+k}\\right)\\right]'"
         tag="3.4"
         description="Zero-coupon bond price of maturity j equals the expected discounted value under the risk-neutral measure."
       />
       <EquationCard
-        latex="\dot{b} = (r - g)\,b - s, \quad \dot{s} = -\phi(b - b^*)"
+        :latex="'\\dot{b} = (r - g)\\,b - s, \\quad \\dot{s} = -\\phi(b - b^*)'"
         description="Continuous-time ODE system: debt accumulation and fiscal adjustment rule. Steady state at b*, s* = (r−g)b*."
       />
     </section>

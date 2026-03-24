@@ -275,18 +275,18 @@ onMounted(drawTAccount)
     <div class="key-equations">
       <h3>Key Equations — Chapter 10</h3>
       <EquationCard
-        latex="A_{CB} = L_{CB} + E_{CB} \\quad \\Leftrightarrow \\quad B^{gov} + R^* + Loans = M + Res + Eq"
+        :latex="'A_{CB} = L_{CB} + E_{CB} \\quad \\Leftrightarrow \\quad B^{gov} + R^* + Loans = M + Res + Eq'"
         tag="BS"
         description="Central bank balance sheet identity. Assets (bonds, reserves, loans) equal liabilities (money, bank reserves) plus equity."
       />
       <EquationCard
-        latex="\\frac{M_t + B_t}{P_t} = \\sum_{j=0}^\\infty \\beta^j s_{t+j}"
+        :latex="'\\frac{M_t + B_t}{P_t} = \\sum_{j=0}^\\infty \\beta^j s_{t+j}'"
         tag="FV"
         description="Consolidated government: total nominal liabilities (money + bonds) deflated by price level equals PV of surpluses."
         :highlighted="true"
       />
       <EquationCard
-        latex="\\Delta B^{CB} = -\\Delta M \\quad (\\text{OMO: swap bonds for money})"
+        :latex="'\\Delta B^{CB} = -\\Delta M \\quad (\\text{OMO: swap bonds for money})'"
         tag="OMO"
         description="Open market operation: CB buys bonds, issues money. Total net wealth unchanged. See Ch. 11 for neutrality."
       />

@@ -279,18 +279,18 @@ watch([dataLength, noiseLevel], drawBohnTest)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\text{AF/PM: } \phi_\pi < 1,\quad \rho_s = 0 \text{ (active fiscal)}"
+        :latex="'\\text{AF/PM: } \\phi_\\pi < 1,\\quad \\rho_s = 0 \\text{ (active fiscal)}'"
         tag="22.1"
         description="Active Fiscal regime: surplus is exogenous, monetary policy is accommodating (passive)."
         :highlighted="true"
       />
       <EquationCard
-        latex="\text{PF/AM: } \phi_\pi > 1,\quad s_t = \mu + \gamma b_{t-1} + \varepsilon_t,\;\gamma > 0"
+        :latex="'\\text{PF/AM: } \\phi_\\pi > 1,\\quad s_t = \\mu + \\gamma b_{t-1} + \\varepsilon_t,\\;\\gamma > 0'"
         tag="22.2"
         description="Passive Fiscal regime: surplus responds positively to debt, monetary policy is active."
       />
       <EquationCard
-        latex="\hat{\gamma}_{OLS} \xrightarrow{T\to\infty} \gamma \quad \text{but slowly}"
+        :latex="'\\hat{\\gamma}_{OLS} \\xrightarrow{T\\to\\infty} \\gamma \\quad \\text{but slowly}'"
         description="Bohn test consistency: slope converges to truth asymptotically, but finite-sample inference is unreliable."
       />
     </section>

@@ -254,23 +254,23 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\pi_t = \beta \,\mathbb{E}_t[\pi_{t+1}] + \kappa\, x_t"
+        :latex="'\\pi_t = \\beta \\,\\mathbb{E}_t[\\pi_{t+1}] + \\kappa\\, x_t'"
         tag="16.1"
         description="New Keynesian Phillips Curve: inflation driven by expected future inflation and the output gap."
         :highlighted="true"
       />
       <EquationCard
-        latex="x_t = \mathbb{E}_t[x_{t+1}] - \tfrac{1}{\sigma}\!\left(i_t - \mathbb{E}_t[\pi_{t+1}] - r^*_t\right)"
+        :latex="'x_t = \\mathbb{E}_t[x_{t+1}] - \\tfrac{1}{\\sigma}\\!\\left(i_t - \\mathbb{E}_t[\\pi_{t+1}] - r^*_t\\right)'"
         tag="16.2"
         description="Dynamic IS curve: output gap responds to real interest rate relative to natural rate."
       />
       <EquationCard
-        latex="i_t = \max\!\bigl(0,\; r^* + \phi_\pi \pi_t + \phi_x x_t\bigr)"
+        :latex="'i_t = \\max\\!\\bigl(0,\\; r^* + \\phi_\\pi \\pi_t + \\phi_x x_t\\bigr)'"
         tag="16.3"
         description="Taylor rule with zero lower bound constraint."
       />
       <EquationCard
-        latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+        :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="16.4"
         description="Fiscal valuation: selects the unique equilibrium from the NK multiplicity."
       />

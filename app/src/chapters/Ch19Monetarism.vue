@@ -316,23 +316,23 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="m(i) = i^{-\varepsilon} \quad \text{(log form)}"
+        :latex="'m(i) = i^{-\\varepsilon} \\quad \\text{(log form)}'"
         tag="19.1"
         description="Money demand decreasing in the nominal interest rate (opportunity cost of holding money)."
         :highlighted="true"
       />
       <EquationCard
-        latex="T^{seig} = \frac{\mu}{1+\mu} \cdot m(\mu + r)"
+        :latex="'T^{seig} = \\frac{\\mu}{1+\\mu} \\cdot m(\\mu + r)'"
         tag="19.2"
         description="Seigniorage revenue as money growth times real money balances. Has a Laffer curve peak."
       />
       <EquationCard
-        latex="B_{t+1} = (1+r)B_t - d_t - T^{seig}_t"
+        :latex="'B_{t+1} = (1+r)B_t - d_t - T^{seig}_t'"
         tag="19.3"
         description="Government budget constraint: debt grows unless covered by primary surpluses or seigniorage."
       />
       <EquationCard
-        latex="\mu^*_t \uparrow \Longleftrightarrow B_t \text{ unsustainable under low } \mu"
+        :latex="'\\mu^*_t \\uparrow \\Longleftrightarrow B_t \\text{ unsustainable under low } \\mu'"
         description="Sargent-Wallace: fiscal pressure eventually forces money growth higher, even if CB resists today."
       />
     </section>

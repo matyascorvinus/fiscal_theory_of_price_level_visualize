@@ -287,24 +287,24 @@ const pegNullclines = computed(() => {
     <div class="key-equations">
       <h3>Key Equations — Chapter 8</h3>
       <EquationCard
-        latex="\\frac{B_t}{P_t} = \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}"
+        :latex="'\\frac{B_t}{P_t} = \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="FV"
         description="Fiscal valuation: real value of nominal debt equals expected present value of surpluses."
       />
       <EquationCard
-        latex="\\text{Nominal debt regime: } \\quad \\Delta \\ln P_t \\approx -\\frac{\\Delta \\mathbb{E}_t [PV(s)]}{B_t/P_t}"
+        :latex="'\\Delta \\ln P_t \\approx -\\frac{\\Delta \\mathbb{E}_t[PV(s)]}{B_t / P_t}'"
         tag="NOM"
         description="Surprise surplus shortfall raises the price level proportionally. Debt is real-value-stabilized through inflation."
         :highlighted="regime === 'nominal'"
       />
       <EquationCard
-        latex="\\text{Indexed debt: } \\quad \\Delta b^{real}_t = 0 \\implies \\Delta s_t = r \\cdot b^{real}"
+        :latex="'\\Delta b_t^{\\text{real}} = 0 \\implies \\Delta s_t = r \\cdot b^{\\text{real}}'"
         tag="IDX"
         description="Real debt is pre-fixed; fiscal policy must adjust. No inflation channel available."
         :highlighted="regime === 'indexed'"
       />
       <EquationCard
-        latex="\\text{MM irrelevance: } \\quad V_{govt} = PV(taxes) - PV(spending) \\text{ regardless of debt mix}"
+        :latex="'V_{\\text{govt}} = PV(\\text{taxes}) - PV(\\text{spending})'"
         tag="MM"
         description="Government 'Modigliani–Miller': the composition of nominal vs. indexed debt doesn't change net wealth, only who bears inflation risk."
       />

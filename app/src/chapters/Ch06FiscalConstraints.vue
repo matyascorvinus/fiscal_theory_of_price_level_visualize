@@ -402,18 +402,18 @@ onUnmounted(() => ro?.disconnect())
     <section class="key-equations">
       <h3>Key Equations</h3>
       <EquationCard
-        latex="\frac{B_t}{P_t} \leq E_t \sum_{j=0}^{\infty} \left(\prod_{k=1}^{j} \frac{1+g_{t+k}}{1+r_{t+k}}\right) s^{\max}_{t+j}"
+        :latex="'\\frac{B_t}{P_t} \\leq E_t \\sum_{j=0}^{\\infty} \\left(\\prod_{k=1}^{j} \\frac{1+g_{t+k}}{1+r_{t+k}}\\right) s^{\\max}_{t+j}'"
         tag="6.1"
         description="Fiscal sustainability constraint: real debt must not exceed the present value of maximum feasible surpluses."
         :highlighted="true"
       />
       <EquationCard
-        latex="b_{t+1} = \frac{1+r}{1+g} \, b_t - s_t"
+        :latex="'b_{t+1} = \\frac{1+r}{1+g} \\, b_t - s_t'"
         tag="6.2"
         description="Debt-to-GDP accumulation: when r > g, the debt ratio grows without bound absent sufficient surpluses."
       />
       <EquationCard
-        latex="R(\tau) = \tau \cdot Y_0 (1-\tau)^{\varepsilon}, \quad \tau^* = \frac{1}{1+\varepsilon}"
+        :latex="'R(\\tau) = \\tau \\cdot Y_0 (1-\\tau)^{\\varepsilon}, \\quad \\tau^* = \\frac{1}{1+\\varepsilon}'"
         tag="6.3"
         description="Revenue function with output-tax elasticity ε. The revenue-maximising tax rate is τ* = 1/(1+ε)."
       />

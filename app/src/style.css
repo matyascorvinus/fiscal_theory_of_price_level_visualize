@@ -1,3 +1,5 @@
+@import 'katex/dist/katex.min.css';
+
 /* ============================================================
    Anthropic Warm Dark Theme — Global CSS Variables
    ============================================================ */
@@ -105,8 +107,6 @@ html, body {
 /* ============================================================
    KaTeX overrides — match warm dark theme
    ============================================================ */
-@import 'katex/dist/katex.min.css';
-
 .katex {
   color: var(--text);
   font-size: 1.05em;

@@ -513,23 +513,23 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
     <section class="key-equations">
       <h3>Key Equations</h3>
       <EquationCard
-        latex="Q^{(j)}_t = E_t \prod_{k=1}^{j} \frac{1}{1 + i_{t+k}}"
+        :latex="'Q^{(j)}_t = E_t \\prod_{k=1}^{j} \\frac{1}{1 + i_{t+k}}'"
         tag="7.1"
         description="Zero-coupon bond price Q(j) equals the expectation of the product of discount factors over j periods."
         :highlighted="true"
       />
       <EquationCard
-        latex="y(j) = \beta_0 + \beta_1 \frac{1-e^{-j/\tau}}{j/\tau} + \beta_2 \left(\frac{1-e^{-j/\tau}}{j/\tau} - e^{-j/\tau}\right)"
+        :latex="'y(j) = \\beta_0 + \\beta_1 \\frac{1-e^{-j/\\tau}}{j/\\tau} + \\beta_2 \\left(\\frac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right)'"
         tag="7.2"
         description="Nelson-Siegel yield curve: β₀ is the long-run level, β₁ captures slope, β₂ captures hump shape, τ controls decay."
       />
       <EquationCard
-        latex="D = \frac{\sum_{t=1}^{T} t \cdot C_t \cdot v^t}{\sum_{t=1}^{T} C_t \cdot v^t}, \quad v = \frac{1}{1+y}"
+        :latex="'D = \\frac{\\sum_{t=1}^{T} t \\cdot C_t \\cdot v^t}{\\sum_{t=1}^{T} C_t \\cdot v^t}, \\quad v = \\frac{1}{1+y}'"
         tag="7.3"
         description="Macaulay duration: cash-flow-weighted average maturity. A 1pp yield rise reduces bond price by approximately D/(1+y) percent."
       />
       <EquationCard
-        latex="\frac{B_{t-1}^{(\text{long})}}{P_t} = \frac{B_{t-1}^{(\text{long})}}{P_{t-1}} \cdot \frac{P_{t-1}}{P_t} + \Delta Q_t \cdot N_t"
+        :latex="'\\frac{B_{t-1}^{(\\text{long})}}{P_t} = \\frac{B_{t-1}^{(\\text{long})}}{P_{t-1}} \\cdot \\frac{P_{t-1}}{P_t} + \\Delta Q_t \\cdot N_t'"
         tag="7.4"
         description="Long-term debt revaluation: unexpected inflation erodes the real value, but capital gains/losses on bond prices also enter. The maturity structure determines the split."
       />

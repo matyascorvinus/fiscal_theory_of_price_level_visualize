@@ -280,18 +280,18 @@ const frameworkInfo = {
     <div class="key-equations">
       <h3>Key Equations — Chapter 11</h3>
       <EquationCard
-        latex="\\frac{M_t + B_t}{P_t} = E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}"
+        :latex="'\\frac{M_t + B_t}{P_t} = E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}'"
         tag="FV"
         description="Total nominal government liabilities (money + bonds) equal PV of surpluses. OMO swaps M for B, leaving LHS unchanged → no price effect."
       />
       <EquationCard
-        latex="\\Delta M_t = -\\Delta B_t^{CB} \\quad \\Rightarrow \\quad \\Delta P_t = 0"
+        :latex="'\\Delta M_t = -\\Delta B_t^{CB} \\quad \\Rightarrow \\quad \\Delta P_t = 0'"
         tag="OMO"
         description="Open market operation: money rises, CB bond holdings rise equally. No change in government net worth → price level unchanged."
         :highlighted="true"
       />
       <EquationCard
-        latex="MV = PY \\quad \\text{vs.} \\quad \\frac{B_t}{P_t} = PV(s)"
+        :latex="'MV = PY \\quad \\text{vs.} \\quad \\frac{B_t}{P_t} = PV(s)'"
         tag="QT"
         description="Quantity theory pins P via M and V. Fiscal theory pins P via B and fiscal backing. Under FTPL, M can grow without inflation if accompanied by surplus growth."
       />

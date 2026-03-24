@@ -286,18 +286,18 @@ const viewColors = {
     <div class="key-equations">
       <h3>Key Equations — Chapter 15</h3>
       <EquationCard
-        latex="MV = PY \\quad \\text{(Quantity Theory)} \\qquad \\text{vs.} \\qquad \\frac{B_t}{P_t} = E_t \\sum \\beta^j s_{t+j} \\text{ (Fiscal Theory)}"
+        :latex="'MV = PY \\quad \\text{(Quantity Theory)} \\qquad \\text{vs.} \\qquad \\frac{B_t}{P_t} = E_t \\sum \\beta^j s_{t+j} \\text{ (Fiscal Theory)}'"
         tag="COMP"
         description="The two competing theories of the price level. Quantity theory: P proportional to M. Fiscal theory: P determined by ratio of debt to fiscal backing."
         :highlighted="true"
       />
       <EquationCard
-        latex="P_t = \\frac{\\text{Nominal government liabilities}}{\\text{PV of fiscal surpluses}} = \\frac{B_t}{PV(s)}"
+        :latex="'P_t = \\frac{\\text{Nominal government liabilities}}{\\text{PV of fiscal surpluses}} = \\frac{B_t}{PV(s)}'"
         tag="FT"
         description="Government valuation equation — identical in form to the dividend discount model for equities. Inflation is a fiscal phenomenon."
       />
       <EquationCard
-        latex="\\text{Beautiful theory: } \\min_{\\text{assumptions}} \\frac{\\text{phenomena explained}}{\\text{assumptions made}}"
+        :latex="'\\min_{\\text{assumptions}} \\frac{\\text{phenomena explained}}{\\text{assumptions made}}'"
         tag="EST"
         description="Cochrane's esthetic criterion: a theory is beautiful if it explains many phenomena with few special assumptions. Fiscal theory requires no special theory of money or velocity."
       />

@@ -317,18 +317,18 @@ onMounted(drawFriedman)
     <div class="key-equations">
       <h3>Key Equations — Chapter 13</h3>
       <EquationCard
-        latex="\\text{Multiplier} = \\frac{1}{rr} \\quad ; \\quad \\Delta D = \\frac{1}{rr} \\cdot \\Delta H"
+        :latex="'\\frac{1}{rr} \\quad ; \\quad \\Delta D = \\frac{1}{rr} \\cdot \\Delta H'"
         tag="MM"
         description="Money multiplier: total deposit expansion from $1 of base money (H) equals 1/rr where rr is the reserve ratio."
         :highlighted="true"
       />
       <EquationCard
-        latex="W(i) = \\frac{1}{2} \\eta \\cdot i^2 + O(i^3)"
+        :latex="'W(i) = \\frac{1}{2} \\eta \\cdot i^2 + O(i^3)'"
         tag="FR"
         description="Welfare (shoe-leather) loss as a function of the nominal rate i. Minimized at i = 0 (Friedman Rule)."
       />
       <EquationCard
-        latex="i^* = 0 \\iff \\pi^* = -r \\quad (\\text{deflation at real rate})"
+        :latex="'i^* = 0 \\iff \\pi^* = -r \\quad (\\text{deflation at real rate})'"
         tag="OPT"
         description="Friedman Rule: set inflation equal to minus the real interest rate so nominal rate equals zero. Satiate economy with money."
       />

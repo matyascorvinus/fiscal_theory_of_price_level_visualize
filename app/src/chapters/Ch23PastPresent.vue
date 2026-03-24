@@ -258,18 +258,18 @@ onMounted(drawTimeline)
     <section class="key-equations">
       <h2>Key Equations of the History</h2>
       <EquationCard
-        latex="MV = PY \quad \text{(Fisher, 1911)}"
+        :latex="'MV = PY \\quad \\text{(Fisher, 1911)}'"
         tag="23.1"
         description="Quantity theory: price level determined by money supply. The baseline FTPL challenges."
       />
       <EquationCard
-        latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j} \quad \text{(Sims/Woodford, 1994)}"
+        :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\text{(Sims/Woodford, 1994)}'"
         tag="23.2"
         description="Fiscal theory valuation equation: the cornerstone identity developed in the 1990s."
         :highlighted="true"
       />
       <EquationCard
-        latex="\phi_\pi \gtrless 1 \Longleftrightarrow \text{Active/Passive MP} \quad \text{(Leeper, 1991)}"
+        :latex="'\\phi_\\pi \\gtrless 1 \\Longleftrightarrow \\text{Active/Passive MP} \\quad \\text{(Leeper, 1991)}'"
         tag="23.3"
         description="Leeper's regime classification: the Taylor principle threshold separating active and passive monetary policy."
       />

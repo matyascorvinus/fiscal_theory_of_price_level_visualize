@@ -362,18 +362,18 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        latex="\frac{b_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j}"
+        :latex="'\\frac{b_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="2.1"
         description="The infinite-horizon government valuation identity: real debt equals PV of all future primary surpluses."
         :highlighted="true"
       />
       <EquationCard
-        latex="\hat{v}_t = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j \hat{s}_{t+j}"
+        :latex="'\\hat{v}_t = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j \\hat{s}_{t+j}'"
         tag="2.6"
         description="Log-linearized version: percentage change in real debt value equals discounted sum of percentage surplus changes."
       />
       <EquationCard
-        latex="\Delta P_t = -\frac{B_{t-1}}{P_t^2} \cdot \Delta \mathbb{E}_t\!\left[\sum_{j=0}^\infty \beta^j s_{t+j}\right]"
+        :latex="'\\Delta P_t = -\\frac{B_{t-1}}{P_t^2} \\cdot \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right]'"
         description="Instantaneous price jump formula: a surprise increase in expected surpluses lowers the price level proportionally."
       />
     </section>
