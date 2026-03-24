@@ -16,9 +16,6 @@ const idScheme    = ref<'cholesky' | 'sign'>('cholesky')
 // Synthetic VAR impulse responses: surplus shock → debt, inflation, and feedback
 function computeVARirf(lags: number, scheme: string) {
   const H = 20
-  // Horizon × variable (surplus, debt, inflation)
-  const rho = 1 - 1 / lags  // persistence increases with lags
-
   // Impulse: positive 1% surplus shock
   const surplus: { irf: number[]; lo: number[]; hi: number[] } = { irf: [], lo: [], hi: [] }
   const debt:    { irf: number[]; lo: number[]; hi: number[] } = { irf: [], lo: [], hi: [] }
@@ -195,7 +192,6 @@ function drawFX() {
     .attr('font-size', 8.5).attr('fill', 'var(--text-tertiary)').text(d => d.country)
 
   // OLS regression + confidence band
-  const n = data.length
   const xm = d3.mean(data, d => d.surplus)!
   const ym = d3.mean(data, d => d.fx)!
   const slope = d3.sum(data.map(d => (d.surplus - xm) * (d.fx - ym))) /

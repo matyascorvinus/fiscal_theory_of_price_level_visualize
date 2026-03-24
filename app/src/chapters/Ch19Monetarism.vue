@@ -136,8 +136,8 @@ function simulateSargentWallace(deficit: number, mu: number, eps: number, scen: 
   const T = 40
   const r = 0.03
 
-  const pi:   number[] = new Array(T).fill(0)
-  const debt: number[] = new Array(T).fill(0)
+  const pi:     number[] = new Array(T).fill(0)
+  const debt:   number[] = new Array(T).fill(0)
   const muPath: number[] = new Array(T).fill(mu)
 
   debt[0] = 0.5  // initial debt/GDP
@@ -189,7 +189,7 @@ function drawSargentWallace() {
   svg.attr('viewBox', `0 0 ${W} ${H}`)
   svg.selectAll('*').remove()
 
-  const { pi, debt, muPath } = simulateSargentWallace(
+  const { pi, debt } = simulateSargentWallace(
     initDeficit.value, moneyGrowth.value, seignElast.value, scenario.value
   )
   const T = pi.length
