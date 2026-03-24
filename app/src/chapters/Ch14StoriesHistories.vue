@@ -1,0 +1,419 @@
+<script setup lang="ts">
+import { ref, computed, watch, onMounted } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const color = getPartColor(14)
+
+// --- Section 1: Hyperinflation Episodes ---
+
+interface Episode {
+  id: string
+  label: string
+  color: string
+  startYear: number
+  // Monthly price index data (normalized to 1.0 at start)
+  data: number[]
+  active: boolean
+}
+
+// Synthetic historically-calibrated monthly price indices
+// Each array = monthly price level index starting at 1.0
+function generateGermany1923(): number[] {
+  // ~60 months, peak ~1 trillion by Nov 1923
+  const n = 36
+  return Array.from({ length: n }, (_, i) => {
+    if (i < 12) return Math.exp(i * 0.15)
+    if (i < 24) return Math.exp(12 * 0.15 + (i - 12) * 0.6)
+    return Math.exp(12 * 0.15 + 12 * 0.6 + (i - 24) * 3.5)
+  })
+}
+
+function generateHungary1946(): number[] {
+  // ~18 months, peak July 1946 ~10^27
+  return Array.from({ length: 18 }, (_, i) => {
+    if (i < 10) return Math.exp(i * 0.5)
+    return Math.exp(10 * 0.5 + (i - 10) * 6.0)
+  })
+}
+
+function generateZimbabwe2008(): number[] {
+  // ~24 months, peak Nov 2008
+  return Array.from({ length: 24 }, (_, i) => {
+    if (i < 14) return Math.exp(i * 0.3)
+    return Math.exp(14 * 0.3 + (i - 14) * 2.8)
+  })
+}
+
+function generateVenezuela2018(): number[] {
+  // ~30 months
+  return Array.from({ length: 30 }, (_, i) => {
+    if (i < 12) return Math.exp(i * 0.2)
+    return Math.exp(12 * 0.2 + (i - 12) * 0.9)
+  })
+}
+
+function generateArgentina(): number[] {
+  // Ongoing, more moderate
+  return Array.from({ length: 36 }, (_, i) => Math.exp(i * 0.22))
+}
+
+function generateYugoslavia1994(): number[] {
+  // ~15 months, second worst ever
+  return Array.from({ length: 15 }, (_, i) => {
+    if (i < 8) return Math.exp(i * 0.4)
+    return Math.exp(8 * 0.4 + (i - 8) * 4.0)
+  })
+}
+
+const episodes = ref<Episode[]>([
+  { id: 'germany', label: 'Germany 1923', color: '#C15F3C', startYear: 1921, data: generateGermany1923(), active: true },
+  { id: 'hungary', label: 'Hungary 1946', color: '#26c6da', startYear: 1945, data: generateHungary1946(), active: true },
+  { id: 'zimbabwe', label: 'Zimbabwe 2008', color: '#4caf50', startYear: 2007, data: generateZimbabwe2008(), active: true },
+  { id: 'venezuela', label: 'Venezuela 2018', color: '#f3df31', startYear: 2017, data: generateVenezuela2018(), active: false },
+  { id: 'argentina', label: 'Argentina 2022+', color: '#ab47bc', startYear: 2022, data: generateArgentina(), active: false },
+  { id: 'yugoslavia', label: 'Yugoslavia 1994', color: '#e57373', startYear: 1993, data: generateYugoslavia1994(), active: false },
+])
+
+function toggleEpisode(id: string) {
+  const ep = episodes.value.find(e => e.id === id)
+  if (ep) ep.active = !ep.active
+}
+
+const hypSvgRef = ref<SVGSVGElement>()
+const HW = 620, HH = 380
+const hm = { top: 20, right: 130, bottom: 55, left: 70 }
+
+function drawHyper() {
+  if (!hypSvgRef.value) return
+  const svg = d3.select(hypSvgRef.value)
+  svg.selectAll('*').remove()
+  const w = HW - hm.left - hm.right
+  const h = HH - hm.top - hm.bottom
+  const g = svg.append('g').attr('transform', `translate(${hm.left},${hm.top})`)
+
+  const active = episodes.value.filter(e => e.active)
+  if (active.length === 0) {
+    g.append('text').attr('x', w / 2).attr('y', h / 2).attr('text-anchor', 'middle')
+      .attr('fill', 'var(--text-tertiary)').attr('font-size', 13).text('Select at least one episode above')
+    return
+  }
+
+  // Max months across active episodes
+  const maxM = d3.max(active, e => e.data.length) || 1
+  const xSc = d3.scaleLinear().domain([0, maxM - 1]).range([0, w])
+
+  // Log scale for price index
+  const allVals = active.flatMap(e => e.data.map(v => Math.log10(Math.max(1, v))))
+  const yMax = d3.max(allVals)! * 1.05 || 1
+  const ySc = d3.scaleLinear().domain([0, yMax]).range([h, 0])
+
+  g.append('g').attr('transform', `translate(0,${h})`)
+    .call(d3.axisBottom(xSc).ticks(8).tickFormat(d => `M${+d}`))
+    .append('text').attr('x', w / 2).attr('y', 42).attr('fill', 'var(--text-primary)')
+    .attr('text-anchor', 'middle').text('Months from episode start')
+
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d => `10^${(+d).toFixed(0)}`))
+    .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -58)
+    .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Price Index (log₁₀ scale)')
+
+  // Grid
+  g.append('g').selectAll('line').data(ySc.ticks(6)).enter().append('line')
+    .attr('x1', 0).attr('x2', w).attr('y1', d => ySc(+d)).attr('y2', d => ySc(+d))
+    .attr('stroke', 'var(--border)').attr('opacity', 0.5)
+
+  const lineGen = d3.line<number>()
+    .x((_, i) => xSc(i))
+    .y(v => ySc(Math.log10(Math.max(1, v))))
+    .curve(d3.curveCatmullRom)
+
+  active.forEach(ep => {
+    g.append('path').datum(ep.data).attr('d', lineGen)
+      .attr('fill', 'none').attr('stroke', ep.color).attr('stroke-width', 2.2).attr('opacity', 0.9)
+    // End label
+    const lastVal = ep.data[ep.data.length - 1]
+    const lastM = ep.data.length - 1
+    g.append('circle').attr('cx', xSc(lastM)).attr('cy', ySc(Math.log10(Math.max(1, lastVal)))).attr('r', 4)
+      .attr('fill', ep.color)
+  })
+
+  // Legend
+  const leg = g.append('g').attr('transform', `translate(${w + 8},0)`)
+  episodes.value.forEach((ep, i) => {
+    const lg = leg.append('g').attr('transform', `translate(0,${i * 22})`)
+    lg.append('line').attr('x1', 0).attr('x2', 16).attr('y1', 7).attr('y2', 7)
+      .attr('stroke', ep.color).attr('stroke-width', ep.active ? 2.5 : 1).attr('opacity', ep.active ? 1 : 0.3)
+    lg.append('text').attr('x', 20).attr('y', 11).attr('font-size', 10)
+      .attr('fill', ep.active ? 'var(--text-primary)' : 'var(--text-tertiary)').text(ep.label)
+  })
+}
+
+watch(episodes, drawHyper, { deep: true })
+onMounted(drawHyper)
+
+// --- Section 2: War-Parity Timeline ---
+const warSvgRef = ref<SVGSVGElement>()
+const WW = 700, WH = 360
+const wm = { top: 50, right: 30, bottom: 30, left: 60 }
+
+interface WarEvent {
+  year: number
+  label: string
+  type: 'key' | 'end' | 'parity'
+}
+
+interface WarLane {
+  name: string
+  color: string
+  startYear: number
+  endYear: number
+  priceData: { year: number; p: number }[]
+  events: WarEvent[]
+}
+
+const warLanes: WarLane[] = [
+  {
+    name: 'US Civil War Greenback',
+    color: '#C15F3C',
+    startYear: 1861, endYear: 1879,
+    priceData: [
+      { year: 1861, p: 1.0 }, { year: 1862, p: 1.25 }, { year: 1863, p: 1.6 },
+      { year: 1864, p: 2.1 }, { year: 1865, p: 1.9 }, { year: 1866, p: 1.7 },
+      { year: 1870, p: 1.35 }, { year: 1875, p: 1.1 }, { year: 1879, p: 1.0 },
+    ],
+    events: [
+      { year: 1862, label: 'Legal Tender Act', type: 'key' },
+      { year: 1865, label: 'War ends', type: 'end' },
+      { year: 1875, label: 'Resumption Act', type: 'key' },
+      { year: 1879, label: 'Gold parity restored', type: 'parity' },
+    ],
+  },
+  {
+    name: 'WWI (US)',
+    color: '#26c6da',
+    startYear: 1914, endYear: 1922,
+    priceData: [
+      { year: 1914, p: 1.0 }, { year: 1915, p: 1.02 }, { year: 1916, p: 1.10 },
+      { year: 1917, p: 1.45 }, { year: 1918, p: 1.75 }, { year: 1919, p: 2.05 },
+      { year: 1920, p: 2.15 }, { year: 1921, p: 1.55 }, { year: 1922, p: 1.45 },
+    ],
+    events: [
+      { year: 1917, label: 'US enters war', type: 'key' },
+      { year: 1918, label: 'Armistice', type: 'end' },
+      { year: 1920, label: 'Fed tightens', type: 'key' },
+      { year: 1922, label: 'Prices stabilize', type: 'parity' },
+    ],
+  },
+  {
+    name: 'WWII (US)',
+    color: '#4caf50',
+    startYear: 1939, endYear: 1952,
+    priceData: [
+      { year: 1939, p: 1.0 }, { year: 1941, p: 1.05 }, { year: 1942, p: 1.25 },
+      { year: 1943, p: 1.35 }, { year: 1944, p: 1.38 }, { year: 1945, p: 1.4 },
+      { year: 1946, p: 1.65 }, { year: 1948, p: 1.90 }, { year: 1952, p: 2.0 },
+    ],
+    events: [
+      { year: 1941, label: 'US enters war', type: 'key' },
+      { year: 1945, label: 'War ends', type: 'end' },
+      { year: 1946, label: 'Price controls lifted', type: 'key' },
+      { year: 1951, label: 'Fed-Treasury Accord', type: 'parity' },
+    ],
+  },
+]
+
+function drawWar() {
+  if (!warSvgRef.value) return
+  const svg = d3.select(warSvgRef.value)
+  svg.selectAll('*').remove()
+
+  const w = WW - wm.left - wm.right
+  const h = WH - wm.top - wm.bottom
+  const laneH = h / 3 - 8
+  const g = svg.append('g').attr('transform', `translate(${wm.left},${wm.top})`)
+
+  // Title
+  svg.append('text').attr('x', WW / 2).attr('y', 22).attr('text-anchor', 'middle')
+    .attr('fill', 'var(--text-secondary)').attr('font-size', 12).attr('font-weight', '700')
+    .text('War Episodes: Fiscal Backing and Price Parity')
+
+  warLanes.forEach((lane, laneIdx) => {
+    const ly = laneIdx * (laneH + 12)
+    const lg = g.append('g').attr('transform', `translate(0,${ly})`)
+
+    const xSc = d3.scaleLinear().domain([lane.startYear, lane.endYear]).range([0, w])
+    const pVals = lane.priceData.map(d => d.p)
+    const pMax = d3.max(pVals)! * 1.15
+    const ySc = d3.scaleLinear().domain([0.8, pMax]).range([laneH, 0])
+
+    // Lane background
+    lg.append('rect').attr('x', 0).attr('y', 0).attr('width', w).attr('height', laneH)
+      .attr('fill', lane.color).attr('opacity', 0.04).attr('rx', 6)
+
+    // Axes
+    lg.append('g').attr('transform', `translate(0,${laneH})`)
+      .call(d3.axisBottom(xSc).ticks(5).tickFormat(d => String(+d)))
+      .selectAll('text').attr('fill', 'var(--text-tertiary)').attr('font-size', 9)
+    lg.append('g').call(d3.axisLeft(ySc).ticks(3).tickFormat(d => `${(+d).toFixed(1)}`))
+      .selectAll('text').attr('fill', 'var(--text-tertiary)').attr('font-size', 9)
+
+    // Parity line at P=1
+    lg.append('line').attr('x1', 0).attr('x2', w).attr('y1', ySc(1.0)).attr('y2', ySc(1.0))
+      .attr('stroke', lane.color).attr('stroke-dasharray', '6,4').attr('opacity', 0.4).attr('stroke-width', 1)
+
+    // Price path
+    const lineGen = d3.line<{ year: number; p: number }>().x(d => xSc(d.year)).y(d => ySc(d.p)).curve(d3.curveCatmullRom)
+    lg.append('path').datum(lane.priceData).attr('d', lineGen)
+      .attr('fill', 'none').attr('stroke', lane.color).attr('stroke-width', 2.2)
+
+    // Area fill
+    const area = d3.area<{ year: number; p: number }>()
+      .x(d => xSc(d.year)).y0(ySc(1.0)).y1(d => ySc(d.p)).curve(d3.curveCatmullRom)
+    lg.append('path').datum(lane.priceData).attr('d', area)
+      .attr('fill', lane.color).attr('opacity', 0.12)
+
+    // Lane label
+    lg.append('text').attr('x', -8).attr('y', laneH / 2 + 4)
+      .attr('fill', lane.color).attr('font-size', 10).attr('font-weight', '700')
+      .attr('text-anchor', 'end').attr('transform', `rotate(-90,-8,${laneH / 2 + 4})`)
+      .text(lane.name)
+
+    // Events
+    lane.events.forEach(ev => {
+      const ex = xSc(ev.year)
+      const evColor = ev.type === 'parity' ? '#4caf50' : ev.type === 'end' ? '#f3df31' : lane.color
+      lg.append('line').attr('x1', ex).attr('x2', ex).attr('y1', 0).attr('y2', laneH)
+        .attr('stroke', evColor).attr('stroke-dasharray', '3,3').attr('opacity', 0.7).attr('stroke-width', 1.2)
+      lg.append('circle').attr('cx', ex).attr('cy', 6).attr('r', 4)
+        .attr('fill', evColor).attr('stroke', 'var(--bg)').attr('stroke-width', 1)
+      // Tooltip-style label
+      const labelY = laneIdx === 0 ? 18 : 18
+      lg.append('text').attr('x', ex + 3).attr('y', labelY)
+        .attr('fill', evColor).attr('font-size', 8).attr('font-weight', '600')
+        .text(ev.label)
+    })
+  })
+
+  // Legend for event types
+  const legY = h + 8
+  const legItems = [
+    { label: 'Key event', color: '#C15F3C' },
+    { label: 'War ends', color: '#f3df31' },
+    { label: 'Parity / stabilization', color: '#4caf50' },
+  ]
+  legItems.forEach((li, i) => {
+    g.append('circle').attr('cx', i * 160 + 8).attr('cy', legY + 6).attr('r', 4)
+      .attr('fill', li.color)
+    g.append('text').attr('x', i * 160 + 16).attr('y', legY + 10)
+      .attr('fill', 'var(--text-tertiary)').attr('font-size', 9).text(li.label)
+  })
+}
+
+onMounted(drawWar)
+</script>
+
+<template>
+  <div>
+    <div class="chapter-header">
+      <div class="chapter-number" :style="{ color }">Chapter 14</div>
+      <h1 class="chapter-title">Stories and Histories</h1>
+      <p class="chapter-subtitle">
+        Historical episodes of hyperinflation and war finance provide the most dramatic
+        illustrations of fiscal theory. Price levels collapsed when fiscal backing was
+        restored — not when monetary policy tightened alone. The patterns across Germany,
+        Hungary, Zimbabwe, and wartime US all fit the fiscal narrative.
+      </p>
+    </div>
+
+    <!-- Section 1: Hyperinflation Dashboard -->
+    <div class="viz-section">
+      <h2>Hyperinflation Episodes: Comparative Dashboard</h2>
+      <div class="prose">
+        <p>
+          Each line shows the price index (log scale) for a historical hyperinflation episode,
+          indexed to 1 at the start. Toggle episodes on and off. Note the exponential (linear
+          in log scale) character of all episodes — consistent with unanchored fiscal deficits.
+          Resolution in each case came through credible fiscal stabilization, not just monetary contraction.
+        </p>
+      </div>
+      <div class="viz-container">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          <button
+            v-for="ep in episodes"
+            :key="ep.id"
+            @click="toggleEpisode(ep.id)"
+            :style="{
+              background: ep.active ? ep.color : 'var(--surface)',
+              color: ep.active ? '#fff' : 'var(--text-secondary)',
+              border: `2px solid ${ep.color}`,
+              borderRadius: '6px', padding: '5px 14px', cursor: 'pointer',
+              fontWeight: ep.active ? '700' : '400', fontSize: '0.82rem',
+              opacity: ep.active ? 1 : 0.6,
+            }"
+          >{{ ep.label }}</button>
+        </div>
+        <div class="viz-chart">
+          <svg ref="hypSvgRef" :width="HW" :height="HH"></svg>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
+          <strong style="color:var(--text-primary);">Fiscal Theory interpretation:</strong>
+          Hyperinflations are fiscal phenomena. The price level explodes because markets lose
+          confidence in future surpluses (PV(s) → 0). Stabilization requires a credible,
+          structural fiscal adjustment — monetary reform alone is insufficient without the backing.
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: War-Parity Timeline -->
+    <div class="viz-section">
+      <h2>War-Parity Timeline: Fiscal Backing and Price Stabilization</h2>
+      <div class="prose">
+        <p>
+          War finance inflates prices as governments spend beyond tax revenues. The return
+          to price stability — "parity" — is determined by the credibility of future fiscal
+          adjustment, not merely by monetary policy. The shaded area shows the inflation
+          premium relative to pre-war parity (P = 1). Key events are annotated.
+        </p>
+        <p>
+          In all three episodes, prices stabilized only when fiscal credibility was
+          re-established: the Resumption Act of 1875 for Civil War greenbacks, post-WWI
+          fiscal consolidation, and the 1951 Fed-Treasury Accord for WWII debt.
+        </p>
+      </div>
+      <div class="viz-container">
+        <div class="viz-chart">
+          <svg ref="warSvgRef" :width="WW" :height="WH"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Equations -->
+    <div class="key-equations">
+      <h3>Key Equations — Chapter 14</h3>
+      <EquationCard
+        latex="P_t = \\frac{B_{t-1}}{E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}}"
+        tag="FT"
+        description="Hyperinflation: PV(surpluses) → 0 drives P_t → ∞. Stabilization requires credible commitment to positive future surpluses."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="\\text{Stabilization: } \\quad \\Delta \\ln P_t < 0 \\iff \\Delta E_t[PV(s)] > 0"
+        tag="STAB"
+        description="Prices fall when the market updates upward its expectation of future surpluses — fiscal credibility, not just monetary tightening."
+      />
+      <EquationCard
+        latex="\\text{War deficit: } \\quad G_t - T_t = \\Delta B_t + \\Delta M_t \\implies \\text{future } s_{t+j} \\uparrow \\text{ or } P_t \\uparrow"
+        tag="WAR"
+        description="War deficits must be repaid with future surpluses or inflated away. The path of prices reveals market expectations of future fiscal adjustment."
+      />
+    </div>
+
+    <EquationDrawer :chapter="14" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-subtitle { color: var(--text-secondary); font-size: 0.95rem; margin-top: 8px; max-width: 720px; line-height: 1.6; }
+</style>

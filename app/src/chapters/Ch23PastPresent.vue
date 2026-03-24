@@ -1,0 +1,303 @@
+<script setup lang="ts">
+import { ref, onMounted } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const ACCENT = getPartColor(23)
+const timelineSvgRef = ref<SVGSVGElement>()
+const selectedNode   = ref<string | null>(null)
+
+interface Milestone {
+  id: string
+  year: number
+  author: string
+  title: string
+  description: string
+  color: string
+  type: 'foundational' | 'empirical' | 'critique' | 'application'
+}
+
+const MILESTONES: Milestone[] = [
+  {
+    id: 'fisher1911', year: 1911, author: 'Fisher', title: 'Quantity Theory',
+    description: 'Irving Fisher formalizes MV=PY. Establishes the monetarist baseline that FTPL later challenges and extends.',
+    color: '#888', type: 'foundational',
+  },
+  {
+    id: 'keynes1930', year: 1930, author: 'Keynes', title: 'Treatise on Money',
+    description: 'Keynes develops non-quantity-theoretic views of money, emphasizing credit channels and policy transmission.',
+    color: '#888', type: 'foundational',
+  },
+  {
+    id: 'friedman1963', year: 1963, author: 'Friedman & Schwartz', title: 'Monetary History',
+    description: '"Inflation is always and everywhere a monetary phenomenon." The foundation that FTPL will later challenge.',
+    color: '#C15F3C', type: 'foundational',
+  },
+  {
+    id: 'sargent1981', year: 1981, author: 'Sargent & Wallace', title: 'Unpleasant Monetarist Arithmetic',
+    description: 'Shows fiscal deficits constrain monetary policy. Tight money today can mean more inflation tomorrow. Key predecessor to FTPL.',
+    color: ACCENT, type: 'foundational',
+  },
+  {
+    id: 'leeper1991', year: 1991, author: 'Leeper', title: 'Equilibria Under Active/Passive Policies',
+    description: 'Formalizes the Active Fiscal / Passive Monetary and Passive Fiscal / Active Monetary regimes. Cornerstone of the modern FTPL framework.',
+    color: ACCENT, type: 'foundational',
+  },
+  {
+    id: 'sims1994', year: 1994, author: 'Sims', title: '"A Simple Model for Study of the Price Level"',
+    description: 'Coins the term "Fiscal Theory of the Price Level". Shows price level is determined by fiscal policy, not just money.',
+    color: ACCENT, type: 'foundational',
+  },
+  {
+    id: 'woodford1994', year: 1994, author: 'Woodford', title: 'FTPL Foundations',
+    description: 'Provides rigorous micro-foundations for FTPL. Shows the government intertemporal budget constraint as an equilibrium condition, not a constraint.',
+    color: ACCENT, type: 'foundational',
+  },
+  {
+    id: 'cochrane1998', year: 1998, author: 'Cochrane', title: '"A Frictionless View of US Inflation"',
+    description: 'Applies FTPL empirically to US data. Argues fiscal news can account for inflation dynamics without money. Provokes significant debate.',
+    color: ACCENT, type: 'empirical',
+  },
+  {
+    id: 'buiter2002', year: 2002, author: 'Buiter', title: 'Critique of FTPL',
+    description: '"The Fiscal Theory of the Price Level: A Critique." Argues FTPL imposes incorrect restrictions; triggers important theoretical debate.',
+    color: '#f3df31', type: 'critique',
+  },
+  {
+    id: 'woodford2003', year: 2003, author: 'Woodford', title: 'Interest and Prices',
+    description: 'Comprehensive New-Keynesian framework incorporating FTPL and determinacy analysis. The standard graduate reference for a decade.',
+    color: ACCENT, type: 'foundational',
+  },
+  {
+    id: 'bianchi2010', year: 2010, author: 'Bianchi', title: 'Regime Switches',
+    description: 'Markov-switching models of fiscal/monetary regimes. Estimates historical episodes of AF vs. PF regimes in US data.',
+    color: '#26c6da', type: 'empirical',
+  },
+  {
+    id: 'cochrane2018', year: 2018, author: 'Cochrane', title: '"Michelson-Morley, Fisher, and Occam"',
+    description: 'Revisits the ZLB debate. Argues Neo-Fisherian predictions follow from FTPL and empirical evidence supports FTPL over standard NK.',
+    color: ACCENT, type: 'application',
+  },
+  {
+    id: 'cochrane2023', year: 2023, author: 'Cochrane', title: 'The Fiscal Theory of the Price Level (book)',
+    description: 'Comprehensive treatise synthesizing 30 years of FTPL research. This interactive visualization accompanies the book.',
+    color: ACCENT, type: 'foundational',
+  },
+]
+
+function drawTimeline() {
+  const el = timelineSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 960
+  const H = 440
+  const m = { top: 60, right: 40, bottom: 50, left: 40 }
+  const iW = W - m.left - m.right
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const yearExt = [1905, 2027]
+  const xSc = d3.scaleLinear().domain(yearExt).range([0, iW])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+
+  // Timeline spine
+  const spineY = H / 2 - m.top
+  g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', spineY).attr('y2', spineY)
+    .attr('stroke', 'var(--border)').attr('stroke-width', 2)
+
+  // Decade ticks
+  d3.range(1910, 2030, 10).forEach(decade => {
+    g.append('line').attr('x1', xSc(decade)).attr('x2', xSc(decade))
+      .attr('y1', spineY - 6).attr('y2', spineY + 6)
+      .attr('stroke', 'var(--border)').attr('stroke-width', 1)
+    g.append('text').attr('x', xSc(decade)).attr('y', spineY + 18)
+      .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', 'var(--text-tertiary)')
+      .text(String(decade))
+  })
+
+  // Nodes: alternate above/below spine
+  MILESTONES.forEach((ms, idx) => {
+    const above = idx % 2 === 0
+    const cx = xSc(ms.year)
+    const cy = spineY
+    const ry = above ? spineY - 90 - (idx % 4 === 0 ? 20 : 0) : spineY + 90 + (idx % 4 === 2 ? 20 : 0)
+    const isSelected = selectedNode.value === ms.id
+
+    // Connector line
+    g.append('line').attr('x1', cx).attr('x2', cx).attr('y1', cy).attr('y2', ry)
+      .attr('stroke', ms.color).attr('stroke-width', isSelected ? 2 : 1).attr('opacity', 0.6)
+
+    // Circle
+    const circle = g.append('circle').attr('cx', cx).attr('cy', ry).attr('r', isSelected ? 9 : 6)
+      .attr('fill', ms.color).attr('fill-opacity', isSelected ? 0.9 : 0.7)
+      .attr('stroke', '#fff').attr('stroke-width', 1.5).attr('cursor', 'pointer')
+
+    // Label
+    g.append('text').attr('x', cx).attr('y', above ? ry - 12 : ry + 18)
+      .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', 'var(--text-secondary)')
+      .attr('pointer-events', 'none').text(`${ms.year}`)
+    g.append('text').attr('x', cx).attr('y', above ? ry - 22 : ry + 28)
+      .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('font-weight', isSelected ? '700' : '400')
+      .attr('fill', isSelected ? ms.color : 'var(--text-secondary)')
+      .attr('pointer-events', 'none').text(ms.author)
+
+    circle.on('click', () => {
+      selectedNode.value = selectedNode.value === ms.id ? null : ms.id
+      drawTimeline()
+    })
+  })
+
+  // Type legend
+  const types = [
+    { label: 'Foundational', color: ACCENT },
+    { label: 'Empirical', color: '#26c6da' },
+    { label: 'Critique', color: '#f3df31' },
+    { label: 'Pre-FTPL', color: '#888' },
+  ]
+  const leg = svg.append('g').attr('transform', `translate(${m.left},12)`)
+  types.forEach((t, i) => {
+    leg.append('circle').attr('cx', i * 130).attr('cy', 7).attr('r', 5).attr('fill', t.color).attr('opacity', 0.8)
+    leg.append('text').attr('x', i * 130 + 9).attr('y', 11).attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text(t.label)
+  })
+}
+
+onMounted(drawTimeline)
+</script>
+
+<template>
+  <div class="chapter-page">
+    <header class="chapter-header">
+      <span class="chapter-number" :style="{ color: ACCENT }">Chapter 23</span>
+      <h1 class="chapter-title">Past and Present</h1>
+      <p class="chapter-subtitle">
+        A century of intellectual history: from Fisher's quantity theory through
+        Friedman's monetarism to Leeper, Sims, Woodford, and the modern fiscal theory.
+      </p>
+    </header>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Intellectual History Timeline</h2>
+      <p class="prose">
+        Key milestones in the development of monetary and fiscal theory, 1911–2023.
+        Click any node to expand its description. Nodes alternate above and below the timeline spine.
+        Colored by contribution type: orange = FTPL foundational, cyan = empirical, yellow = critique, grey = pre-FTPL.
+      </p>
+      <div class="viz-chart timeline-chart">
+        <svg ref="timelineSvgRef" style="width:100%;height:440px;"></svg>
+      </div>
+
+      <!-- Detail panel -->
+      <transition name="slide">
+        <div v-if="selectedNode" class="detail-panel">
+          <template v-for="ms in MILESTONES" :key="ms.id">
+            <div v-if="ms.id === selectedNode" class="detail-content" :style="{ borderColor: ms.color }">
+              <div class="detail-header">
+                <span class="detail-year" :style="{ color: ms.color }">{{ ms.year }}</span>
+                <span class="detail-author">{{ ms.author }}</span>
+                <span class="detail-type detail-type--{{ ms.type }}">{{ ms.type }}</span>
+              </div>
+              <h3 class="detail-title">{{ ms.title }}</h3>
+              <p class="detail-desc">{{ ms.description }}</p>
+            </div>
+          </template>
+        </div>
+      </transition>
+    </section>
+
+    <!-- Prose sections -->
+    <section class="prose-section">
+      <h2 class="section-heading">From Quantity Theory to Fiscal Theory</h2>
+      <p class="prose">
+        For most of the twentieth century, monetary economists accepted that "inflation is always
+        and everywhere a monetary phenomenon" (Friedman, 1963). The central bank controlled the
+        money supply, and through some variant of MV = PY, the price level followed. Fiscal policy
+        was either irrelevant to inflation (Ricardian equivalence) or a source of seigniorage
+        pressure on the central bank.
+      </p>
+      <p class="prose">
+        The intellectual seeds of FTPL were planted by Sargent and Wallace (1981), who showed that
+        a central bank facing a persistent fiscal deficit could not simultaneously control inflation
+        and remain solvent. The question was not whether fiscal dominance was possible — it clearly
+        was — but whether it was the <em>normal</em> state of affairs.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2 class="section-heading">The 1990s Synthesis</h2>
+      <p class="prose">
+        Eric Leeper (1991) gave the modern framework its structure: active vs. passive monetary
+        policy, active vs. passive fiscal policy, and the resulting regimes of price-level
+        determination. Sims (1994) coined the term and showed it was mathematically coherent.
+        Woodford (1994, 1995, 2003) provided rigorous microfoundations and integrated FTPL with
+        the New-Keynesian model, making it part of the mainstream macro toolkit.
+      </p>
+    </section>
+
+    <section class="prose-section">
+      <h2 class="section-heading">Debate and Consolidation (2000s–2020s)</h2>
+      <p class="prose">
+        Buiter (2002) and others challenged the internal consistency of FTPL, arguing the
+        government budget constraint is always just a constraint, never an equilibrium condition.
+        Cochrane (2005) and Woodford responded, clarifying the off-equilibrium transversality
+        conditions at issue. By the 2010s, the theory was well-established in academic research
+        if not yet in central-bank practice.
+      </p>
+      <p class="prose">
+        The COVID-19 inflation episode (2021–2023) brought FTPL to wider attention. Massive
+        fiscal transfers, unprecedented deficits, and subsequent inflation — without equivalent
+        money growth in the early phase — fit the FTPL narrative better than the purely monetary
+        story. Cochrane's 2023 book synthesizes three decades of development into a unified
+        framework.
+      </p>
+    </section>
+
+    <section class="key-equations">
+      <h2>Key Equations of the History</h2>
+      <EquationCard
+        latex="MV = PY \quad \text{(Fisher, 1911)}"
+        tag="23.1"
+        description="Quantity theory: price level determined by money supply. The baseline FTPL challenges."
+      />
+      <EquationCard
+        latex="\frac{B_{t-1}}{P_t} = \mathbb{E}_t \sum_{j=0}^{\infty} \beta^j s_{t+j} \quad \text{(Sims/Woodford, 1994)}"
+        tag="23.2"
+        description="Fiscal theory valuation equation: the cornerstone identity developed in the 1990s."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="\phi_\pi \gtrless 1 \Longleftrightarrow \text{Active/Passive MP} \quad \text{(Leeper, 1991)}"
+        tag="23.3"
+        description="Leeper's regime classification: the Taylor principle threshold separating active and passive monetary policy."
+      />
+    </section>
+
+    <EquationDrawer :chapter="23" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
+.viz-section { margin: 40px 0; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.timeline-chart { overflow-x: auto; }
+.detail-panel { margin-top: 16px; }
+.detail-content { border-left: 4px solid; border-radius: 0 8px 8px 0; padding: 16px 20px; background: var(--surface); }
+.detail-header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
+.detail-year { font-size: 1.3rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+.detail-author { font-size: 1rem; font-weight: 700; color: var(--text-primary); }
+.detail-type { font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; background: var(--border); color: var(--text-tertiary); font-weight: 600; text-transform: uppercase; }
+.detail-title { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 4px 0 8px; }
+.detail-desc { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin: 0; }
+.slide-enter-active, .slide-leave-active { transition: all 0.25s ease; }
+.slide-enter-from, .slide-leave-to { opacity: 0; transform: translateY(-8px); }
+.prose-section { margin: 36px 0; }
+.section-heading { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); margin: 0 0 10px; }
+.key-equations { margin: 40px 0 24px; }
+.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+.prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.7; margin: 0 0 12px; }
+</style>

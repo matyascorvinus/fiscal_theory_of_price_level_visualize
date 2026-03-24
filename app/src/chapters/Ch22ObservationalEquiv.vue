@@ -1,0 +1,318 @@
+<script setup lang="ts">
+import { ref, onMounted, watch } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const ACCENT = getPartColor(22)
+
+// ── Viz 1: Active/Passive Regime Toggle ─────────────────────────────────────
+const irfSvgRef = ref<SVGSVGElement>()
+const regime    = ref<'AF' | 'PF'>('AF')  // Active Fiscal or Passive Fiscal
+
+// Same underlying IRF data — interpreted differently under each regime
+function computeIRF() {
+  const T = 20
+  const pi:   number[] = new Array(T).fill(0)
+  const surp: number[] = new Array(T).fill(0)
+  const debt: number[] = new Array(T).fill(0)
+  const nom:  number[] = new Array(T).fill(0)
+
+  // Base IRF: a positive fiscal shock
+  for (let t = 0; t < T; t++) {
+    const decay = Math.exp(-t * 0.25)
+    pi[t]   = 0.015 * decay
+    surp[t] = -0.01 * decay  // surplus falls on impact
+    debt[t] = 0.3 * (1 - Math.exp(-t * 0.15))  // debt rises
+    nom[t]  = 0.008 * decay
+  }
+  return { pi, surp, debt, nom }
+}
+
+function drawIRF() {
+  const el = irfSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 740
+  const H = 400
+  const nRows = 2, nCols = 2
+  const pH = (H - 40) / nRows
+  const pW = W / nCols
+  const m  = { top: 14, right: 8, bottom: 34, left: 46 }
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const { pi, surp, debt, nom } = computeIRF()
+
+  const panels = [
+    { label: 'Inflation π', data: pi },
+    { label: 'Primary Surplus s', data: surp },
+    { label: 'Debt B/Y', data: debt },
+    { label: 'Nominal Rate i', data: nom },
+  ]
+
+  const isAF = regime.value === 'AF'
+  const colorAF = ACCENT
+  const colorPF = '#26c6da'
+  const mainColor = isAF ? colorAF : colorPF
+
+  const captions = {
+    AF: ['Fiscal shock → inflation', 'Surplus falls (active fiscal)', 'Debt temporarily rises', 'CB accommodates: rate follows'],
+    PF: ['MP shock → inflation', 'Surplus adjusts to stabilize debt', 'Debt rises then falls (passive fiscal)', 'CB raises rate to fight inflation'],
+  }
+
+  const T = pi.length
+
+  panels.forEach((panel, idx) => {
+    const col = idx % nCols
+    const row = Math.floor(idx / nCols)
+    const ox = col * pW + m.left
+    const oy = row * pH + m.top + (row === 0 ? 32 : 4)
+    const iW = pW - m.left - m.right
+    const iH = pH - m.top - m.bottom
+
+    const g = svg.append('g').attr('transform', `translate(${ox},${oy})`)
+
+    const yExt = d3.extent(panel.data) as [number, number]
+    const pad  = Math.max(Math.abs(yExt[1] - yExt[0]) * 0.2, 0.003)
+    const xSc  = d3.scaleLinear().domain([0, T - 1]).range([0, iW])
+    const ySc  = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([iH, 0])
+
+    g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(5).tickSize(3))
+    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(d3.format('.3f')))
+    g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
+      .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
+
+    g.append('path').datum(panel.data)
+      .attr('d', d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(d)))
+      .attr('fill', 'none').attr('stroke', mainColor).attr('stroke-width', 2.2)
+
+    g.append('text').attr('x', iW / 2).attr('y', -5)
+      .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', '600')
+      .attr('fill', 'var(--text-primary)').text(panel.label)
+
+    // Caption changes by regime
+    const cap = isAF ? captions.AF[idx] : captions.PF[idx]
+    g.append('text').attr('x', iW / 2).attr('y', iH + 28)
+      .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', mainColor)
+      .text(cap)
+  })
+
+  // Header
+  const headerText = isAF
+    ? 'Active Fiscal / Passive Monetary — Fiscal shocks drive inflation, CB accommodates'
+    : 'Passive Fiscal / Active Monetary — MP determines inflation, fiscal adjusts'
+  svg.append('text').attr('x', W / 2).attr('y', 20)
+    .attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', '700')
+    .attr('fill', mainColor).text(headerText)
+
+  svg.append('text').attr('x', W / 2).attr('y', H - 4)
+    .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', 'var(--text-tertiary)')
+    .text('Same IRF shapes — structurally different interpretations. Toggle regime to compare.')
+}
+
+// ── Viz 2: Regime Test (Bohn Test) ──────────────────────────────────────────
+const bohnSvgRef   = ref<SVGSVGElement>()
+const dataLength   = ref(40)
+const noiseLevel   = ref(0.02)
+
+function generateBohnData(T: number, noise: number, seed = 99) {
+  // Bohn test: regress s_t on b_{t-1} to check if surplus responds positively to debt
+  // Under active fiscal: slope ≈ 0 (surplus does not respond)
+  // Under passive fiscal: slope > 0 (surplus increases with debt → stable)
+  let rng = seed
+  function rand() { rng = (rng * 1664525 + 1013904223) & 0xffffffff; return ((rng >>> 0) / 0xffffffff) * 2 - 1 }
+
+  const b: number[] = [0.4]
+  const s: number[] = []
+  for (let t = 0; t < T; t++) {
+    const bi = b[t]
+    // True data generation: mild positive response + noise
+    const st = 0.03 * bi + 0.01 + rand() * noise
+    s.push(st)
+    b.push(Math.max(0, bi * 1.02 - st + rand() * 0.02))
+  }
+  return { b: b.slice(0, T), s }
+}
+
+function drawBohnTest() {
+  const el = bohnSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 520
+  const H = 380
+  const m = { top: 30, right: 30, bottom: 54, left: 60 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const { b, s } = generateBohnData(dataLength.value, noiseLevel.value)
+
+  const xExt = d3.extent(b) as [number, number]
+  const yExt = d3.extent(s) as [number, number]
+  const xPad = (xExt[1] - xExt[0]) * 0.1 || 0.05
+  const yPad = (yExt[1] - yExt[0]) * 0.1 || 0.01
+
+  const xSc = d3.scaleLinear().domain([xExt[0] - xPad, xExt[1] + xPad]).range([0, iW])
+  const ySc = d3.scaleLinear().domain([yExt[0] - yPad, yExt[1] + yPad]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(d3.format('.2f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d3.format('.3f')))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 42)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Debt/GDP b_{t-1}')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -48)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Primary Surplus s_t')
+
+  // Scatter points
+  g.selectAll('circle').data(b.map((bi, i) => ({ b: bi, s: s[i] }))).join('circle')
+    .attr('cx', d => xSc(d.b)).attr('cy', d => ySc(d.s))
+    .attr('r', 3.5).attr('fill', ACCENT).attr('opacity', 0.65)
+
+  // OLS regression line
+  const bMean = d3.mean(b)!
+  const sMean = d3.mean(s)!
+  const slope = d3.sum(b.map((bi, i) => (bi - bMean) * (s[i] - sMean))) /
+                d3.sum(b.map(bi => (bi - bMean) ** 2))
+  const inter = sMean - slope * bMean
+
+  const xMin = xExt[0] - xPad
+  const xMax = xExt[1] + xPad
+  g.append('line')
+    .attr('x1', xSc(xMin)).attr('y1', ySc(inter + slope * xMin))
+    .attr('x2', xSc(xMax)).attr('y2', ySc(inter + slope * xMax))
+    .attr('stroke', '#26c6da').attr('stroke-width', 2)
+
+  // Slope annotation
+  const slopeText = slope > 0.01
+    ? `Bohn slope = ${slope.toFixed(3)} > 0 → Passive fiscal (stabilizing)`
+    : slope < -0.01
+    ? `Bohn slope = ${slope.toFixed(3)} < 0 → Active fiscal (destabilizing?)`
+    : `Bohn slope ≈ 0 → Indeterminate with T=${dataLength.value}`
+
+  svg.append('text').attr('x', W / 2).attr('y', 20)
+    .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', '#26c6da').attr('font-weight', '600')
+    .text(slopeText)
+  svg.append('text').attr('x', W / 2).attr('y', H - 4)
+    .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', 'var(--text-tertiary)')
+    .text(`T=${dataLength.value} observations, noise σ=${noiseLevel.value.toFixed(3)}. Identification is difficult in practice.`)
+}
+
+onMounted(() => { drawIRF(); drawBohnTest() })
+watch([regime], drawIRF)
+watch([dataLength, noiseLevel], drawBohnTest)
+</script>
+
+<template>
+  <div class="chapter-page">
+    <header class="chapter-header">
+      <span class="chapter-number" :style="{ color: ACCENT }">Chapter 22</span>
+      <h1 class="chapter-title">Observational Equivalence</h1>
+      <p class="chapter-subtitle">
+        The same data can be interpreted under Active Fiscal / Passive Monetary or
+        Passive Fiscal / Active Monetary regimes. Statistical tests struggle to distinguish them.
+      </p>
+    </header>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Active / Passive Regime Toggle</h2>
+      <p class="prose">
+        These four panels show the same impulse-response shapes — but the structural interpretation
+        changes completely depending on the regime. Toggle below to see how the same IRFs are read
+        as evidence for opposite causal mechanisms.
+      </p>
+      <div class="regime-toggle">
+        <button :class="['regime-btn', regime === 'AF' ? 'active' : '']" @click="regime = 'AF'">
+          Active Fiscal / Passive Monetary
+        </button>
+        <button :class="['regime-btn', regime === 'PF' ? 'active' : '']" @click="regime = 'PF'">
+          Passive Fiscal / Active Monetary
+        </button>
+      </div>
+      <div class="regime-description" :style="{ borderColor: regime === 'AF' ? ACCENT : '#26c6da' }">
+        <template v-if="regime === 'AF'">
+          <strong style="color:v-bind(ACCENT)">Active Fiscal / Passive Monetary:</strong>
+          The government runs a deficit, raising household wealth. Inflation rises to restore the
+          fiscal valuation equation. The central bank accommodates — it does not fight inflation.
+          Fiscal shocks are the primitive cause of price-level changes.
+        </template>
+        <template v-else>
+          <strong style="color:#26c6da">Passive Fiscal / Active Monetary:</strong>
+          The central bank raises rates to fight inflation. The fiscal authority adjusts surpluses
+          endogenously to stabilize debt. Monetary policy is the primitive cause. The same IRFs
+          emerge because agents' optimization links all variables.
+        </template>
+      </div>
+      <div class="viz-chart" style="margin-top:16px;">
+        <svg ref="irfSvgRef" style="width:100%;height:400px;"></svg>
+      </div>
+    </section>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Regime Identification: The Bohn Test</h2>
+      <p class="prose">
+        Bohn's (1998) test regresses primary surpluses on lagged debt. A positive slope suggests
+        fiscal policy is passive (stabilizing). But with realistic sample sizes and noise,
+        the estimate is imprecise — making it hard to identify the true regime.
+        Increase noise or reduce the sample to see how identification breaks down.
+      </p>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="dataLength" :min="10" :max="150" :step="5" label="Sample length T" />
+          <SliderControl v-model="noiseLevel" :min="0.001" :max="0.08" :step="0.002" label="Noise level σ" />
+          <div class="info-box">
+            Blue regression line: OLS estimate of the surplus-debt relationship.
+            High noise or short samples blur the slope estimate — the identification problem of FTPL.
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="bohnSvgRef" style="width:100%;height:380px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="key-equations">
+      <h2>Key Equations</h2>
+      <EquationCard
+        latex="\text{AF/PM: } \phi_\pi < 1,\quad \rho_s = 0 \text{ (active fiscal)}"
+        tag="22.1"
+        description="Active Fiscal regime: surplus is exogenous, monetary policy is accommodating (passive)."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="\text{PF/AM: } \phi_\pi > 1,\quad s_t = \mu + \gamma b_{t-1} + \varepsilon_t,\;\gamma > 0"
+        tag="22.2"
+        description="Passive Fiscal regime: surplus responds positively to debt, monetary policy is active."
+      />
+      <EquationCard
+        latex="\hat{\gamma}_{OLS} \xrightarrow{T\to\infty} \gamma \quad \text{but slowly}"
+        description="Bohn test consistency: slope converges to truth asymptotically, but finite-sample inference is unreliable."
+      />
+    </section>
+
+    <EquationDrawer :chapter="22" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
+.viz-section { margin: 40px 0; }
+.regime-toggle { display: flex; gap: 12px; margin: 16px 0 12px; flex-wrap: wrap; }
+.regime-btn { padding: 9px 18px; border: 1.5px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text-secondary); font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.18s; }
+.regime-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.regime-description { padding: 12px 16px; border-left: 3px solid; border-radius: 0 6px 6px 0; background: var(--surface); font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 4px; }
+.viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
+.viz-controls { display: flex; flex-direction: column; gap: 4px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+.key-equations { margin: 40px 0 24px; }
+.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+.prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
+@media (max-width: 700px) { .viz-container { grid-template-columns: 1fr; } .regime-toggle { flex-direction: column; } }
+</style>

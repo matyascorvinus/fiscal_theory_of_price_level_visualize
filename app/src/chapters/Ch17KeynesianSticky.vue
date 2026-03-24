@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, watch, computed } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
@@ -162,8 +162,8 @@ function drawDeterminacy() {
   const cellW = iW / phiPiRange.length
   const cellH = iH / phiXRange.length
 
-  phiPiRange.forEach((phi_pi, ci) => {
-    phiXRange.forEach((phi_x, ri) => {
+  phiPiRange.forEach((phi_pi) => {
+    phiXRange.forEach((phi_x) => {
       // Taylor principle extended: 1-beta + kappa*phi_x/sigma + beta*phi_pi > 1
       // i.e., beta*(phi_pi - 1) + kappa*phi_x > 0  →  simplified: phi_pi + kappa/beta * phi_x > 1
       const determinate = (phi_pi - 1) + (kappa / beta) * phi_x > 0 && phi_pi > 0
@@ -179,10 +179,9 @@ function drawDeterminacy() {
   })
 
   // Boundary line: phi_pi = 1 - kappa/beta * phi_x
-  const boundaryData: [number, number][] = phiXRange.map(fx => {
-    const boundary_pi = 1 - (kappa / beta) * fx
-    return [Math.max(0, boundary_pi), fx]
-  }).filter(([pi]) => pi >= 0 && pi <= 3)
+  const boundaryData: [number, number][] = phiXRange
+    .map((fx): [number, number] => [Math.max(0, 1 - (kappa / beta) * fx), fx])
+    .filter(([pi]) => pi >= 0 && pi <= 3)
 
   g.append('path')
     .datum(boundaryData)

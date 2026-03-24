@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue'
+import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
@@ -13,8 +13,9 @@ const ACCENT = getPartColor(18)
 const adaptSvgRef   = ref<SVGSVGElement>()
 const reSvgRef      = ref<SVGSVGElement>()
 const learningGain  = ref(0.05)
-const animStep      = ref(0)
-const MAX_STEPS     = 60
+const animStep    = ref(0)
+const isPlaying   = ref(false)
+const MAX_STEPS   = 60
 
 function runAdaptiveLearning(gain: number, steps: number) {
   // Adaptive expectations: π^e_t = π^e_{t-1} + gain * (π_{t-1} - π^e_{t-1})
@@ -63,7 +64,6 @@ function drawPanel(
 
   const display = steps > 0 ? truePath.slice(0, steps) : truePath
   const expDisp = steps > 0 ? expPath.slice(0, steps) : expPath
-  const T       = display.length
 
   const all  = [...display, ...expDisp]
   const yExt = d3.extent(all) as [number, number]
@@ -188,7 +188,19 @@ function drawConfusion() {
     .text('Click a model box to highlight its structural differences.')
 }
 
+let playInterval: ReturnType<typeof setInterval> | null = null
+watch(isPlaying, val => {
+  if (val) {
+    playInterval = setInterval(() => {
+      animStep.value = animStep.value >= MAX_STEPS ? 0 : animStep.value + 1
+    }, 150)
+  } else {
+    if (playInterval) { clearInterval(playInterval); playInterval = null }
+  }
+})
+
 onMounted(() => { drawAdaptive(); drawRE(); drawConfusion() })
+onUnmounted(() => { if (playInterval) clearInterval(playInterval) })
 watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
 </script>
 
@@ -214,11 +226,15 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
       <div class="viz-controls-row">
         <SliderControl v-model="learningGain" :min="0.01" :max="0.5" :step="0.01" label="Learning gain g" />
       </div>
-      <StepAnimator
-        v-model="animStep"
-        :max-steps="MAX_STEPS"
-        label="Time period"
-      />
+      <div class="anim-controls">
+        <StepAnimator
+          :playing="isPlaying"
+          @update:playing="isPlaying = $event"
+          @step="animStep = Math.min(animStep + 1, MAX_STEPS)"
+          @reset="animStep = 0"
+        />
+        <span class="step-label">Step: {{ animStep }} / {{ MAX_STEPS }}</span>
+      </div>
       <div class="dual-chart">
         <div class="viz-chart">
           <svg ref="adaptSvgRef" style="width:100%;height:260px;"></svg>
@@ -279,5 +295,7 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
 .key-equations { margin: 40px 0 24px; }
 .key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
 .prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
+.anim-controls { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.step-label { font-size: 0.85rem; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; }
 @media (max-width: 700px) { .dual-chart { grid-template-columns: 1fr; } }
 </style>

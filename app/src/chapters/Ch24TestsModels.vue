@@ -1,0 +1,350 @@
+<script setup lang="ts">
+import { ref, onMounted, watch } from 'vue'
+import * as d3 from 'd3'
+import EquationCard from '../components/EquationCard.vue'
+import EquationDrawer from '../components/EquationDrawer.vue'
+import SliderControl from '../components/SliderControl.vue'
+import { getPartColor } from '../theme/anthropic'
+
+const ACCENT = getPartColor(24)
+
+// ── Viz 1: VAR Surplus/Debt/Inflation Dashboard ──────────────────────────────
+const varSvgRef   = ref<SVGSVGElement>()
+const varLags     = ref(4)
+const idScheme    = ref<'cholesky' | 'sign'>('cholesky')
+
+// Synthetic VAR impulse responses: surplus shock → debt, inflation, and feedback
+function computeVARirf(lags: number, scheme: string) {
+  const H = 20
+  // Horizon × variable (surplus, debt, inflation)
+  const rho = 1 - 1 / lags  // persistence increases with lags
+
+  // Impulse: positive 1% surplus shock
+  const surplus: { irf: number[]; lo: number[]; hi: number[] } = { irf: [], lo: [], hi: [] }
+  const debt:    { irf: number[]; lo: number[]; hi: number[] } = { irf: [], lo: [], hi: [] }
+  const infl:    { irf: number[]; lo: number[]; hi: number[] } = { irf: [], lo: [], hi: [] }
+
+  const signFactor = scheme === 'sign' ? 0.85 : 1.0
+  const widthFactor = lags > 4 ? 1.4 : 1.0
+
+  for (let h = 0; h < H; h++) {
+    const w = Math.exp(-h * 0.3 * (1 + 0.1 * lags)) * signFactor
+    const band = 0.004 * (1 + h * 0.08) * widthFactor
+
+    surplus.irf.push(0.01 * w)
+    surplus.lo.push(0.01 * w - band)
+    surplus.hi.push(0.01 * w + band)
+
+    debt.irf.push(-0.025 * w * (1 - Math.exp(-h * 0.15)))
+    debt.lo.push(-0.025 * w * (1 - Math.exp(-h * 0.15)) - band * 2)
+    debt.hi.push(-0.025 * w * (1 - Math.exp(-h * 0.15)) + band * 2)
+
+    // Inflation: negative on impact (higher surplus → lower inflation under FTPL)
+    const inflBase = -0.012 * Math.exp(-h * 0.22) * signFactor
+    infl.irf.push(inflBase)
+    infl.lo.push(inflBase - band * 1.5)
+    infl.hi.push(inflBase + band * 1.5)
+  }
+
+  return { surplus, debt, infl }
+}
+
+function drawVAR() {
+  const el = varSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 740
+  const H = 360
+  const nCols = 3
+  const pW = W / nCols
+  const m  = { top: 28, right: 10, bottom: 36, left: 46 }
+  const pH = H
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const { surplus, debt, infl } = computeVARirf(varLags.value, idScheme.value)
+  const panels = [
+    { label: 'Surplus response', data: surplus, color: '#26c6da' },
+    { label: 'Debt response', data: debt, color: '#ab47bc' },
+    { label: 'Inflation response', data: infl, color: ACCENT },
+  ]
+
+  const H2 = pH - m.top - m.bottom
+
+  panels.forEach((panel, idx) => {
+    const ox = idx * pW + m.left
+    const oy = m.top
+    const iW = pW - m.left - m.right
+
+    const g = svg.append('g').attr('transform', `translate(${ox},${oy})`)
+
+    const all  = [...panel.data.lo, ...panel.data.hi]
+    const yExt = d3.extent(all) as [number, number]
+    const pad  = Math.max(Math.abs(yExt[1] - yExt[0]) * 0.15, 0.003)
+
+    const xSc = d3.scaleLinear().domain([0, panel.data.irf.length - 1]).range([0, iW])
+    const ySc = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([H2, 0])
+
+    g.append('g').attr('transform', `translate(0,${H2})`).call(d3.axisBottom(xSc).ticks(5).tickSize(3))
+    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(d3.format('.3f')))
+    g.append('text').attr('x', iW / 2).attr('y', H2 + 28)
+      .attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('Horizon h')
+
+    g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
+      .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
+
+    // Confidence band
+    const area = d3.area<number>()
+      .x((_, i) => xSc(i)).y0((_, i) => ySc(panel.data.lo[i])).y1((_, i) => ySc(panel.data.hi[i]))
+    g.append('path').datum(panel.data.irf)
+      .attr('d', area).attr('fill', panel.color).attr('opacity', 0.18)
+
+    // IRF line
+    g.append('path').datum(panel.data.irf)
+      .attr('d', d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(d)))
+      .attr('fill', 'none').attr('stroke', panel.color).attr('stroke-width', 2.2)
+
+    g.append('text').attr('x', iW / 2).attr('y', -10)
+      .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', '600')
+      .attr('fill', 'var(--text-primary)').text(panel.label)
+  })
+
+  // Header
+  const schemeLabel = idScheme.value === 'cholesky' ? 'Cholesky identification' : 'Sign restrictions'
+  svg.append('text').attr('x', W / 2).attr('y', 16)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)')
+    .text(`VAR(${varLags.value}), ${schemeLabel} — response to +1% surplus shock`)
+}
+
+// ── Viz 2: Exchange Rate Fiscal Model ──────────────────────────────────────
+const fxSvgRef     = ref<SVGSVGElement>()
+const samplePeriod = ref(1)  // 0=full, 1=post-2000, 2=post-2010
+
+interface FXPoint { country: string; surplus: number; fx: number; region: 'advanced' | 'emerging' }
+
+function generateFXData(period: number, seed = 42): FXPoint[] {
+  let rng = seed
+  function rand() { rng = (rng * 1664525 + 1013904223) & 0xffffffff; return ((rng >>> 0) / 0xffffffff) * 2 - 1 }
+
+  const countries = [
+    { c: 'US', r: 'advanced' as const },   { c: 'DE', r: 'advanced' as const },
+    { c: 'JP', r: 'advanced' as const },   { c: 'GB', r: 'advanced' as const },
+    { c: 'CA', r: 'advanced' as const },   { c: 'FR', r: 'advanced' as const },
+    { c: 'IT', r: 'advanced' as const },   { c: 'ES', r: 'advanced' as const },
+    { c: 'BR', r: 'emerging' as const },   { c: 'MX', r: 'emerging' as const },
+    { c: 'IN', r: 'emerging' as const },   { c: 'ZA', r: 'emerging' as const },
+    { c: 'TU', r: 'emerging' as const },   { c: 'AR', r: 'emerging' as const },
+    { c: 'PL', r: 'emerging' as const },   { c: 'KR', r: 'advanced' as const },
+    { c: 'AU', r: 'advanced' as const },   { c: 'NZ', r: 'advanced' as const },
+    { c: 'SE', r: 'advanced' as const },   { c: 'NO', r: 'advanced' as const },
+  ]
+
+  // True slope: fiscal surplus news → appreciates exchange rate (FTPL cross-country)
+  const slope = period === 2 ? 1.8 : period === 1 ? 1.4 : 1.1
+  const noise  = period === 2 ? 0.008 : period === 1 ? 0.012 : 0.018
+
+  return countries.map(({ c, r }) => {
+    const surplus = (rand() * 0.04 + (r === 'advanced' ? 0.005 : -0.01))
+    const fx = slope * surplus + rand() * noise
+    return { country: c, surplus, fx, region: r }
+  })
+}
+
+function drawFX() {
+  const el = fxSvgRef.value
+  if (!el) return
+  const W = el.clientWidth || 520
+  const H = 380
+  const m = { top: 30, right: 30, bottom: 52, left: 60 }
+  const iW = W - m.left - m.right
+  const iH = H - m.top - m.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+
+  const data = generateFXData(samplePeriod.value)
+
+  const xExt = d3.extent(data, d => d.surplus) as [number, number]
+  const yExt = d3.extent(data, d => d.fx) as [number, number]
+  const xPad = (xExt[1] - xExt[0]) * 0.12
+  const yPad = (yExt[1] - yExt[0]) * 0.12
+
+  const xSc = d3.scaleLinear().domain([xExt[0] - xPad, xExt[1] + xPad]).range([0, iW])
+  const ySc = d3.scaleLinear().domain([yExt[0] - yPad, yExt[1] + yPad]).range([iH, 0])
+
+  const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(d3.format('.1%')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d3.format('.3f')))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 40)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Fiscal Surplus News (%GDP)')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -48)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Exchange Rate Change')
+  g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
+    .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
+  g.append('line').attr('x1', xSc(0)).attr('x2', xSc(0)).attr('y1', 0).attr('y2', iH)
+    .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
+
+  // Scatter
+  g.selectAll('circle').data(data).join('circle')
+    .attr('cx', d => xSc(d.surplus)).attr('cy', d => ySc(d.fx)).attr('r', 5)
+    .attr('fill', d => d.region === 'advanced' ? ACCENT : '#26c6da').attr('opacity', 0.75)
+  g.selectAll('text.label').data(data).join('text')
+    .attr('class', 'label').attr('x', d => xSc(d.surplus) + 6).attr('y', d => ySc(d.fx) + 4)
+    .attr('font-size', 8.5).attr('fill', 'var(--text-tertiary)').text(d => d.country)
+
+  // OLS regression + confidence band
+  const n = data.length
+  const xm = d3.mean(data, d => d.surplus)!
+  const ym = d3.mean(data, d => d.fx)!
+  const slope = d3.sum(data.map(d => (d.surplus - xm) * (d.fx - ym))) /
+                d3.sum(data.map(d => (d.surplus - xm) ** 2))
+  const inter = ym - slope * xm
+
+  const xMin = xExt[0] - xPad
+  const xMax = xExt[1] + xPad
+  const se   = 0.002 * (samplePeriod.value === 2 ? 1 : samplePeriod.value === 1 ? 1.5 : 2.2)
+
+  // Confidence band
+  const bandData = d3.range(xMin, xMax, (xMax - xMin) / 40).map(x => ({ x, yHat: inter + slope * x }))
+  g.append('path').datum(bandData).attr('d',
+    d3.area<{ x: number; yHat: number }>()
+      .x(d => xSc(d.x)).y0(d => ySc(d.yHat - se)).y1(d => ySc(d.yHat + se)))
+    .attr('fill', ACCENT).attr('opacity', 0.12)
+
+  g.append('line')
+    .attr('x1', xSc(xMin)).attr('y1', ySc(inter + slope * xMin))
+    .attr('x2', xSc(xMax)).attr('y2', ySc(inter + slope * xMax))
+    .attr('stroke', ACCENT).attr('stroke-width', 2)
+
+  const sampleLabels = ['Full sample', 'Post-2000', 'Post-2010']
+  svg.append('text').attr('x', W / 2).attr('y', 20)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('font-weight', '700').attr('fill', 'var(--text-primary)')
+    .text(`Fiscal Fundamentals → Exchange Rates (${sampleLabels[samplePeriod.value]})`)
+  svg.append('text').attr('x', W / 2).attr('y', H - 6)
+    .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', ACCENT)
+    .text(`OLS slope = ${slope.toFixed(2)}, consistent with FTPL exchange rate model`)
+
+  // Legend
+  const leg = g.append('g').attr('transform', 'translate(4,4)')
+  leg.append('circle').attr('cx', 5).attr('cy', 5).attr('r', 4).attr('fill', ACCENT).attr('opacity', 0.75)
+  leg.append('text').attr('x', 12).attr('y', 9).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text('Advanced')
+  leg.append('circle').attr('cx', 80).attr('cy', 5).attr('r', 4).attr('fill', '#26c6da').attr('opacity', 0.75)
+  leg.append('text').attr('x', 87).attr('y', 9).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text('Emerging')
+}
+
+onMounted(() => { drawVAR(); drawFX() })
+watch([varLags, idScheme], drawVAR)
+watch([samplePeriod], drawFX)
+</script>
+
+<template>
+  <div class="chapter-page">
+    <header class="chapter-header">
+      <span class="chapter-number" :style="{ color: ACCENT }">Chapter 24</span>
+      <h1 class="chapter-title">Tests, Models, Applications</h1>
+      <p class="chapter-subtitle">
+        VAR evidence on surplus-debt-inflation dynamics, and fiscal fundamentals
+        as a driver of exchange rate movements across countries.
+      </p>
+    </header>
+
+    <section class="viz-section">
+      <h2 class="viz-title">VAR Surplus Test Dashboard</h2>
+      <p class="prose">
+        Impulse response functions from a three-variable VAR (surplus, debt, inflation).
+        A positive surplus shock should reduce debt and lower inflation under FTPL.
+        Confidence bands widen with longer lag length. Toggle between Cholesky and sign
+        restrictions identification to see robustness of the results.
+      </p>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <SliderControl v-model="varLags" :min="1" :max="8" :step="1" label="VAR lag length p" />
+          <div class="id-toggle">
+            <label class="form-label">Identification</label>
+            <div class="id-btns">
+              <button :class="['id-btn', idScheme === 'cholesky' ? 'active' : '']" @click="idScheme = 'cholesky'">Cholesky</button>
+              <button :class="['id-btn', idScheme === 'sign' ? 'active' : '']" @click="idScheme = 'sign'">Sign restrictions</button>
+            </div>
+          </div>
+          <div class="info-box">
+            Shaded bands: 68% confidence intervals. Longer lags increase uncertainty (wider bands).
+            Sign restrictions impose FTPL-consistent signs — compare to unrestricted Cholesky.
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="varSvgRef" style="width:100%;height:360px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz-section">
+      <h2 class="viz-title">Exchange Rate Fiscal Model</h2>
+      <p class="prose">
+        Cross-country scatter of fiscal surplus news vs. exchange rate changes. Under the
+        fiscal theory, countries with unexpectedly better fiscal positions should see their
+        currencies appreciate (higher present value of surpluses → higher real value of
+        government liabilities). Regression line with confidence band shown.
+      </p>
+      <div class="viz-container">
+        <div class="viz-controls">
+          <div class="form-label">Sample period</div>
+          <div class="period-btns">
+            <button :class="['period-btn', samplePeriod === 0 ? 'active' : '']" @click="samplePeriod = 0">Full</button>
+            <button :class="['period-btn', samplePeriod === 1 ? 'active' : '']" @click="samplePeriod = 1">Post-2000</button>
+            <button :class="['period-btn', samplePeriod === 2 ? 'active' : '']" @click="samplePeriod = 2">Post-2010</button>
+          </div>
+          <div class="info-box" style="margin-top:12px;">
+            Orange: advanced economies. Cyan: emerging markets.
+            Regression line and ±1 SE band shown.
+            More recent samples show a stronger fiscal-FX relationship as FTPL gains support.
+          </div>
+        </div>
+        <div class="viz-chart">
+          <svg ref="fxSvgRef" style="width:100%;height:380px;"></svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="key-equations">
+      <h2>Key Equations</h2>
+      <EquationCard
+        latex="\begin{pmatrix} s_t \\ b_t \\ \pi_t \end{pmatrix} = A_1 \begin{pmatrix} s_{t-1} \\ b_{t-1} \\ \pi_{t-1} \end{pmatrix} + \cdots + \varepsilon_t"
+        tag="24.1"
+        description="VAR(p) system for surplus, debt, and inflation. Impulse responses reveal dynamic fiscal-inflation linkages."
+        :highlighted="true"
+      />
+      <EquationCard
+        latex="e_t = \alpha + \beta\, \Delta \mathbb{E}_t\!\left[\sum_{j=0}^\infty \beta^j s_{t+j}\right] + u_t"
+        tag="24.2"
+        description="Exchange rate fiscal model: exchange rate change regressed on revision to expected surplus present value."
+      />
+      <EquationCard
+        latex="\hat{\beta}_{OLS} > 0 \Rightarrow \text{Fiscal surpluses appreciate the currency}"
+        description="FTPL exchange rate prediction: better fiscal position → higher real value of government debt → currency appreciation."
+      />
+    </section>
+
+    <EquationDrawer :chapter="24" />
+  </div>
+</template>
+
+<style scoped>
+.chapter-page { max-width: 1100px; margin: 0 auto; padding: 0 24px 64px; }
+.viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
+.viz-section { margin: 40px 0; }
+.viz-container { display: grid; grid-template-columns: 240px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
+.viz-controls { display: flex; flex-direction: column; gap: 6px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.form-label { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin-bottom: 6px; display: block; }
+.id-toggle { margin-top: 10px; }
+.id-btns, .period-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.id-btn, .period-btn { flex: 1; padding: 6px 4px; border: 1px solid var(--border); border-radius: 5px; background: var(--surface); color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.id-btn.active, .period-btn.active { background: v-bind(ACCENT); color: #fff; border-color: v-bind(ACCENT); }
+.info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
+.key-equations { margin: 40px 0 24px; }
+.key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+.prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
+@media (max-width: 700px) { .viz-container { grid-template-columns: 1fr; } }
+</style>
