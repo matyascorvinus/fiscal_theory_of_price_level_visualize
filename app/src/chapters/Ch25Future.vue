@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const ACCENT = getPartColor(25)
 const mapSvgRef   = ref<SVGSVGElement>()
@@ -261,6 +262,7 @@ onMounted(drawMap)
         programs; edges indicate intellectual connections. Click a node to expand its description
         and open questions. Drag to rearrange; scroll to zoom.
       </p>
+      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\xrightarrow{?} \\quad \\text{heterogeneous agents, open economy, climate, digital money}'" label="Open Frontiers" />
       <div class="viz-chart map-chart">
         <svg ref="mapSvgRef" style="width:100%; height:auto;"></svg>
       </div>

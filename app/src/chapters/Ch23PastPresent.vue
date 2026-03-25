@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const ACCENT = getPartColor(23)
 const timelineSvgRef = ref<SVGSVGElement>()
@@ -193,6 +194,7 @@ onMounted(drawTimeline)
         Click any node to expand its description. Nodes alternate above and below the timeline spine.
         Colored by contribution type: orange = FTPL foundational, cyan = empirical, yellow = critique, grey = pre-FTPL.
       </p>
+      <VizEquation :latex="'\\underbrace{MV = PY}_{\\text{Fisher 1911}} \\;\\longrightarrow\\; \\underbrace{\\text{IS-LM}}_{\\text{Keynes}} \\;\\longrightarrow\\; \\underbrace{\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t\\!\\sum \\beta^j s_{t+j}}_{\\text{FTPL 1991}}'" label="Intellectual Lineage" />
       <div class="viz-chart timeline-chart">
         <svg ref="timelineSvgRef" style="width:100%; height:auto;"></svg>
       </div>

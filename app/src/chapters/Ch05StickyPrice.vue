@@ -8,6 +8,7 @@ import StepAnimator from '../components/StepAnimator.vue'
 import { useAnimation } from '../composables/useAnimation'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const accentColor = getPartColor(5)
 
@@ -364,6 +365,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
           parameters to see how monetary-fiscal interactions shape the responses.
         </span>
       </p>
+      <VizEquation :latex="'\\pi_t = \\beta\\,\\mathbb{E}_t\\pi_{t+1} + \\kappa x_t, \\qquad x_t = \\mathbb{E}_t x_{t+1} - \\sigma(i_t - \\mathbb{E}_t\\pi_{t+1})'" label="NK System" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -396,6 +398,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
           from the initial balance-sheet revaluation to the new equilibrium.
         </span>
       </p>
+      <VizEquation :latex="'s_t = \\rho_s\\, s_{t-1} + \\varepsilon_t^s'" label="Surplus Process" />
 
       <div class="viz-container">
         <!-- Step progress indicator -->

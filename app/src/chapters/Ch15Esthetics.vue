@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import VizEquation from '../components/VizEquation.vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import { getPartColor } from '../theme/anthropic'
@@ -158,6 +159,8 @@ const viewColors = {
     <!-- Comparison Table Visualization -->
     <div class="viz-section">
       <h2>Fiscal vs. Monetarist: Side-by-Side Comparison</h2>
+
+      <VizEquation :latex="'\\underbrace{MV = PY}_{\\text{Monetarist}} \\qquad \\text{vs} \\qquad \\underbrace{\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t\\!\\sum \\beta^j s_{t+j}}_{\\text{Fiscal Theory}}'" label="Two Worldviews" />
 
       <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
         <button

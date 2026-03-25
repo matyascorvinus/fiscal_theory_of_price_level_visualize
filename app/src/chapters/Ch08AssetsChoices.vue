@@ -8,6 +8,7 @@ import ChartSVG from '../components/ChartSVG.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const color = getPartColor(8)
 
@@ -213,6 +214,7 @@ const pegNullclines = computed(() => {
           forces an exchange-rate depreciation.
         </p>
       </div>
+      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\quad (\\text{nominal: }P_t\\text{ adjusts; indexed: }s_t\\text{ adjusts})'" label="Regime Identity" />
 
       <div class="viz-container">
         <!-- Regime Toggle -->
@@ -262,6 +264,7 @@ const pegNullclines = computed(() => {
           drains reserves until the peg collapses.
         </p>
       </div>
+      <VizEquation :latex="'e_t = \\bar{e} \\implies P_t = e_t P_t^* \\quad (\\text{price level imported from peg anchor})'" label="Currency Peg" />
 
       <div class="viz-container">
         <div class="viz-controls">

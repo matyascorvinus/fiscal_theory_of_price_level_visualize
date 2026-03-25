@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 // ── Viz 1: Price Level Determination ────────────────────────────────────────
 const eq1SvgRef = ref<SVGSVGElement>()
@@ -159,6 +160,7 @@ watch([debtB0, surplusS1], drawEq1)
         outstanding debt equals the primary surplus. Shift the sliders to move the hyperbolic
         debt curve and the horizontal surplus line; their intersection pins the equilibrium price.
       </p>
+      <VizEquation :latex="'P_1 = \\dfrac{B_0}{s_1}'" label="Price Level" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -206,6 +208,7 @@ watch([debtB0, surplusS1], drawEq1)
         The vertical line divides active/passive fiscal policy; the horizontal line divides
         active/passive monetary policy.
       </p>
+      <VizEquation :latex="'\\underbrace{s_t = \\bar{s}}_{\\text{active fiscal}} \\quad \\text{vs} \\quad \\underbrace{s_t = \\phi_b b_t}_{\\text{passive fiscal (Ricardian)}}'" label="Regime Condition" />
 
       <div class="viz-container">
         <div class="viz-controls">

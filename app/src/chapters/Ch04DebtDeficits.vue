@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const accentColor = getPartColor(4)
 
@@ -352,6 +353,7 @@ onUnmounted(() => resizeObs?.disconnect())
           the post-2008 and COVID-era surges are all visible.
         </span>
       </p>
+      <VizEquation :latex="'\\dfrac{B_t}{P_t Y_t} = \\dfrac{1+r}{1+g}\\cdot\\dfrac{B_{t-1}}{P_{t-1}Y_{t-1}} - \\dfrac{S_t}{Y_t}'" label="Debt-to-GDP Dynamics" />
 
       <div class="viz-container">
         <div class="viz-controls" style="flex-direction:column; gap:8px;">
@@ -390,6 +392,7 @@ onUnmounted(() => resizeObs?.disconnect())
           drive inflation across historical episodes.
         </span>
       </p>
+      <VizEquation :latex="'-\\hat{\\pi}_t = \\underbrace{\\Delta \\tilde{s}_t}_{\\text{surplus news}} - \\underbrace{\\Delta r_t}_{\\text{discount rate}} + \\underbrace{\\Delta g_t}_{\\text{growth}}'" label="Decomposition" />
 
       <div class="viz-container">
         <div class="viz-controls">

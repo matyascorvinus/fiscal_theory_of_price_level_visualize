@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const accentColor = getPartColor(7)
 
@@ -437,6 +438,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
           show how long-maturity bonds amplify price sensitivity to yield changes.
         </span>
       </p>
+      <VizEquation :latex="'\\sum_{n} \\dfrac{Q_t^{(n)} B_t^{(n)}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Long-Term Valuation" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -486,6 +488,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
           money.
         </span>
       </p>
+      <VizEquation :latex="'\\Delta M = -\\Delta B^{(n)} \\implies \\dfrac{M + \\sum_n Q^{(n)}B^{(n)}}{P} = \\text{const}'" label="QE Neutrality" />
 
       <div class="viz-container">
         <div class="viz-controls">

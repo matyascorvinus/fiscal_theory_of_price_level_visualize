@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const accentColor = getPartColor(6)
 
@@ -348,6 +349,7 @@ onUnmounted(() => ro?.disconnect())
           at any tax rate.
         </span>
       </p>
+      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} \\leq \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}^{\\max}'" label="Fiscal Limit" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -382,6 +384,7 @@ onUnmounted(() => ro?.disconnect())
           Three scenarios overlay the baseline, a favourable r &lt; g scenario, and an adverse r &gt; g scenario.
         </span>
       </p>
+      <VizEquation :latex="'b_{t+1} = \\dfrac{1+r}{1+g}\\, b_t - s_t'" label="Debt Dynamics" />
 
       <div class="viz-container">
         <div class="viz-controls">

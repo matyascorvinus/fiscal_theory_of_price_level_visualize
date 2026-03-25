@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const color = getPartColor(9)
 
@@ -208,6 +209,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
           de-stabilize. The shock persistence ρ controls how long the initial impulse lingers.
         </p>
       </div>
+      <VizEquation :latex="'s_t = \\bar{s} + \\phi_b(b_t - \\bar{b})'" label="Fiscal Feedback Rule" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -246,6 +248,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
           The chart shows how spreads vary with debt/GDP at different surplus commitment levels.
         </p>
       </div>
+      <VizEquation :latex="'i_t^{\\text{spread}} = \\alpha - \\gamma(b_t - \\bar{b})'" label="Spread-Targeting Rule" />
 
       <div class="viz-container">
         <div class="viz-controls">

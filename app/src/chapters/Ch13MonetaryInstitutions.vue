@@ -8,6 +8,7 @@ import StepAnimator from '../components/StepAnimator.vue'
 import ConvergenceMonitor from '../components/ConvergenceMonitor.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const color = getPartColor(13)
 
@@ -239,6 +240,7 @@ onMounted(drawFriedman)
           converges to 1/rr — the money multiplier.
         </p>
       </div>
+      <VizEquation :latex="'M = m \\cdot \\text{MB}, \\quad m = \\dfrac{1}{\\text{rr} + \\text{er}}'" label="Money Multiplier" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="reserveRatio" :min="0.01" :max="0.50" :step="0.01" label="Reserve ratio (rr)" unit="" />
@@ -303,6 +305,7 @@ onMounted(drawFriedman)
           money demand. The Friedman rule (i = 0) eliminates this deadweight triangle.
         </p>
       </div>
+      <VizEquation :latex="'i_n^* = 0 \\iff r = -\\pi \\quad (\\text{satiate real money demand})'" label="Friedman Rule" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="moneyElasticity" :min="0.10" :max="2.00" :step="0.05" label="Money demand elasticity η" unit="" />

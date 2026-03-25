@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, watch } from 'vue'
 import * as d3 from 'd3'
+import VizEquation from '../components/VizEquation.vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
@@ -230,6 +231,7 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         recent forecast error. Rational expectations agents immediately know the model-consistent
         forecast. Use the step animator to watch the time evolution side by side.
       </p>
+      <VizEquation :latex="'\\pi_t^e = (1-\\lambda)\\,\\pi_{t-1}^e + \\lambda\\,\\pi_{t-1} \\quad (\\text{adaptive}) \\qquad \\text{vs} \\qquad \\pi_t^e = \\mathbb{E}_t\\pi_{t+1} \\quad (\\text{rational})'" label="Expectations Formation" />
       <div class="viz-controls-row">
         <SliderControl v-model="learningGain" :min="0.01" :max="0.5" :step="0.01" label="Learning gain g" />
       </div>
@@ -262,6 +264,7 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         Both models can produce similar-looking impulse responses, making them hard to distinguish
         in data alone. Click a model box to highlight its structural interpretation.
       </p>
+      <VizEquation :latex="'\\{(\\pi_t, x_t, i_t)\\}_t \\text{ identical in equilibrium} \\implies \\text{structural model unidentified from data alone}'" label="Observational Equivalence" />
       <div class="viz-chart wide-chart">
         <svg ref="confSvgRef" style="width:100%; height:auto;"></svg>
       </div>

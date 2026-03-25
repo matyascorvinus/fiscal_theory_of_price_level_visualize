@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 // ── Viz 1: Present-Value Surplus Identity ────────────────────────────────────
 const pvSvgRef = ref<SVGSVGElement>()
@@ -295,6 +296,7 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
         <strong>Click any bar to toggle that period's surplus</strong> — watch the price level
         update instantaneously.
       </p>
+      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Valuation Identity" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -330,6 +332,7 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
         Watch step-by-step how an unexpected improvement in the fiscal surplus instantly
         re-prices the government's debt — and determines a new, lower price level.
       </p>
+      <VizEquation :latex="'P_t^{\\text{new}} = \\dfrac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}^{\\text{new}}}'" label="Price Level Update" />
 
       <div class="viz-container">
         <div class="viz-controls">

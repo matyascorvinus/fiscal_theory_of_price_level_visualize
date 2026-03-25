@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const color = getPartColor(12)
 
@@ -227,6 +228,7 @@ onMounted(drawIRF)
           pin down the price level.
         </p>
       </div>
+      <VizEquation :latex="'i_t = r^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_y x_t \\quad (\\phi_\\pi > 1 \\Rightarrow \\text{determinacy})'" label="Taylor Rule" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="phiPi" :min="0.00" :max="3.00" :step="0.05" label="φ_π — inflation coefficient" unit="" />
@@ -264,6 +266,7 @@ onMounted(drawIRF)
           of inflation, output, the nominal rate, and the surplus to an initial shock.
         </p>
       </div>
+      <VizEquation :latex="'i_t = \\bar{\\imath} \\implies \\pi_t \\text{ indeterminate (NK) or } P_t = B_{t-1}/\\mathbb{E}\\sum \\beta^j s_{t+j} \\text{ (FTPL)}'" label="Interest Rate Peg" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="pegLevel" :min="0.00" :max="0.10" :step="0.005" label="Peg level ī" unit="" />

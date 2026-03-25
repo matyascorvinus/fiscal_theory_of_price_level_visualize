@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import * as d3 from 'd3'
+import VizEquation from '../components/VizEquation.vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
@@ -271,6 +272,7 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         = μ/(1+μ) · m(μ+r) has a peak — the Laffer curve of inflation finance.
         Beyond the peak, higher money growth reduces real seigniorage.
       </p>
+      <VizEquation :latex="'\\dfrac{M_t}{P_t} = L(i_t,\\, Y_t), \\quad L_i < 0,\\; L_Y > 0'" label="Money Demand (MIU)" />
       <div class="viz-container-3col">
         <div class="viz-controls">
           <SliderControl v-model="elasticity" :min="0.1" :max="2.0" :step="0.05" label="Money demand elasticity ε" />
@@ -300,6 +302,7 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         is not reduced. Scenario A accommodates; Scenario B fights inflation but debt accumulates
         until forced monetization produces even higher inflation.
       </p>
+      <VizEquation :latex="'T^s = \\pi \\cdot \\dfrac{M}{P}(\\pi) \\quad \\text{(peaks at moderate }\\pi\\text{, falls in hyperinflation)}'" label="Seigniorage Laffer Curve" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="initDeficit" :min="0.005" :max="0.10" :step="0.005" label="Primary deficit d" />

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import * as d3 from 'd3'
+import VizEquation from '../components/VizEquation.vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
@@ -219,6 +220,7 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         Dashed paths are sunspot equilibria excluded by fiscal discipline.
         Adjust φ<sub>π</sub> to switch regimes.
       </p>
+      <VizEquation :latex="'\\pi_t = \\beta\\,\\mathbb{E}_t\\pi_{t+1} + \\kappa x_t \\quad (\\text{multiple paths satisfy this — need selection device})'" label="NK Phillips Curve" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="phiPi"   :min="0.5"  :max="3.0"  :step="0.05"  label="φ_π (Taylor rule)" />
@@ -242,6 +244,7 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         deflationary spiral when r* is negative (yellow region). A credible fiscal expansion
         anchors expectations and escapes the trap without raising the nominal rate.
       </p>
+      <VizEquation :latex="'i_t = \\max\\!\\left(0,\\; r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*)\\right)'" label="ZLB Constraint" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="naturalRate" :min="-0.05" :max="0.05" :step="0.005" label="Natural rate r*" />

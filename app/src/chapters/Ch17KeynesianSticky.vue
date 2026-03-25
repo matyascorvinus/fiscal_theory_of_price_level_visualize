@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
 import * as d3 from 'd3'
+import VizEquation from '../components/VizEquation.vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
@@ -244,6 +245,7 @@ watch([betaParam, kappaParam], drawDeterminacy)
         depending on whether expectations are backward-looking (Old-K) or forward-looking (New-K).
         New-K resolves the price puzzle: inflation falls immediately in anticipation.
       </p>
+      <VizEquation :latex="'\\underbrace{\\pi_t = \\gamma\\pi_{t-1} + \\kappa x_t}_{\\text{Old Keynesian (adaptive)}} \\qquad \\text{vs} \\qquad \\underbrace{\\pi_t = \\beta\\,\\mathbb{E}_t\\pi_{t+1} + \\kappa x_t}_{\\text{New Keynesian (rational)}}'" label="Phillips Curve Comparison" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="persistence" :min="0.1" :max="0.99" :step="0.01" label="Persistence ρ" />
@@ -266,6 +268,7 @@ watch([betaParam, kappaParam], drawDeterminacy)
         a determinate (unique) equilibrium in the New-Keynesian model. The boundary shifts with
         structural parameters β and κ.
       </p>
+      <VizEquation :latex="'\\phi_\\pi > 1 \\iff \\text{Taylor principle} \\implies \\text{unique determinate equilibrium}'" label="Determinacy Condition" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="betaParam"  :min="0.90" :max="0.999" :step="0.005" label="Discount factor β" />

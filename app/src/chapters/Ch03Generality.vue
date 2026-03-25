@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 // ── Viz 1: Long-Term Debt Valuation Surface ──────────────────────────────────
 const heatSvgRef = ref<SVGSVGElement>()
@@ -220,6 +221,7 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
         The yellow highlight marks the current yield level.
         A positive term slope adds a maturity-dependent premium.
       </p>
+      <VizEquation :latex="'Q^{(n)} = \\dfrac{1}{(1+r)^n}'" label="Bond Price" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -261,6 +263,7 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
         and surpluses adjust via a fiscal rule ṡ = −φ(b − b*).
         Nullclines divide the plane into four quadrants; trajectories show convergence or divergence.
       </p>
+      <VizEquation :latex="'\\dot{b}_t = r_t b_t - s_t'" label="Debt ODE" />
 
       <div class="viz-container">
         <div class="viz-controls">

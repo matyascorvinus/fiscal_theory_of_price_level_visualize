@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import { useAnimation } from '../composables/useAnimation'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const color = getPartColor(11)
 
@@ -175,6 +176,7 @@ const frameworkInfo = {
           (money + bonds) relative to fiscal backing, not its composition.
         </p>
       </div>
+      <VizEquation :latex="'\\Delta M = -\\Delta B \\implies \\dfrac{M_t + B_t}{P_t} = \\text{const} \\quad (\\text{OMO neutral})'" label="OMO Neutrality" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="omoSize" :min="0.01" :max="0.50" :step="0.01" label="OMO size (bonds → money)" unit="" />
@@ -222,6 +224,7 @@ const frameworkInfo = {
           backing, not from the "real" quality of the assets banks lend against.
         </p>
       </div>
+      <VizEquation :latex="'\\dfrac{M_t}{P_t} = \\text{PV}(\\text{real bills backing})'" label="Real Bills Doctrine" />
       <div class="viz-container">
         <div style="display:flex;gap:10px;margin-bottom:20px;">
           <button

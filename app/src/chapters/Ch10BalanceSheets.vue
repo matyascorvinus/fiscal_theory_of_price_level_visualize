@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const color = getPartColor(10)
 
@@ -228,6 +229,7 @@ onMounted(drawTAccount)
           are jointly determined by the fiscal backing constraint.
         </p>
       </div>
+      <VizEquation :latex="'\\dfrac{M_t + B_t}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Consolidated Balance Sheet" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="moneyCreation" :min="0.00" :max="0.80" :step="0.05" label="Money creation rate" unit="" />
@@ -251,6 +253,7 @@ onMounted(drawTAccount)
           without changing net wealth — a key insight for understanding QE and monetary neutrality.
         </p>
       </div>
+      <VizEquation :latex="'\\text{Assets}_{\\text{CB}} = \\text{Bonds} + \\text{FX} \\quad = \\quad \\text{Reserves} + \\text{Currency} = \\text{Liabilities}_{\\text{CB}}'" label="CB T-Account Identity" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="govBonds" :min="0.00" :max="0.80" :step="0.02" label="Gov. bonds (asset)" unit="" />

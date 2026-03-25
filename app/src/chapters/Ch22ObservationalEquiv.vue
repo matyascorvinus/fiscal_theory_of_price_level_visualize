@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const ACCENT = getPartColor(22)
 
@@ -233,6 +234,7 @@ watch([dataLength, noiseLevel], drawBohnTest)
         changes completely depending on the regime. Toggle below to see how the same IRFs are read
         as evidence for opposite causal mechanisms.
       </p>
+      <VizEquation :latex="'\\underbrace{s_t = \\bar{s},\\; i_t = \\phi_\\pi \\pi_t}_{\\text{Active Fiscal / Passive Monetary}} \\quad \\xrightarrow{\\text{same data}} \\quad \\underbrace{s_t = \\phi_b b_t,\\; i_t = \\bar{\\imath}}_{\\text{Passive Fiscal / Active Monetary}}'" label="Observational Equivalence" />
       <div class="regime-toggle">
         <button :class="['regime-btn', regime === 'AF' ? 'active' : '']" @click="regime = 'AF'">
           Active Fiscal / Passive Monetary

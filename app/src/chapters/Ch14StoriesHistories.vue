@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const color = getPartColor(14)
 
@@ -347,6 +348,7 @@ onMounted(drawWar)
           Resolution in each case came through credible fiscal stabilization, not just monetary contraction.
         </p>
       </div>
+      <VizEquation :latex="'P_t = \\dfrac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}} \\uparrow \\infty \\text{ when } \\mathbb{E}[s] \\to 0'" label="Hyperinflation Condition" />
       <div class="viz-container">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
           <button
@@ -391,6 +393,7 @@ onMounted(drawWar)
           fiscal consolidation, and the 1951 Fed-Treasury Accord for WWII debt.
         </p>
       </div>
+      <VizEquation :latex="'P_{\\text{gold}} = \\dfrac{B_{\\text{outstanding}}}{\\mathbb{E}[\\text{PV of war-time surpluses}]}'" label="War Finance" />
       <div class="viz-container">
         <div class="viz-chart">
           <svg ref="warSvgRef" style="width:100%; height:auto;"></svg>

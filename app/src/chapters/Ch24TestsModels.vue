@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const ACCENT = getPartColor(24)
 
@@ -261,6 +262,7 @@ watch([samplePeriod], drawFX)
         Confidence bands widen with longer lag length. Toggle between Cholesky and sign
         restrictions identification to see robustness of the results.
       </p>
+      <VizEquation :latex="'\\mathbf{x}_t = A_1 \\mathbf{x}_{t-1} + \\cdots + A_p \\mathbf{x}_{t-p} + \\boldsymbol{\\varepsilon}_t, \\quad \\mathbf{x}_t = (s_t,\\, b_t,\\, \\pi_t)^{\\prime}'" label="VAR System" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="varLags" :min="1" :max="8" :step="1" label="VAR lag length p" />
@@ -290,6 +292,7 @@ watch([samplePeriod], drawFX)
         currencies appreciate (higher present value of surpluses → higher real value of
         government liabilities). Regression line with confidence band shown.
       </p>
+      <VizEquation :latex="'e_t = \\dfrac{\\mathbb{E}_t \\sum \\beta^{*j} s_{t+j}^*}{\\mathbb{E}_t \\sum \\beta^j s_{t+j}} \\quad (\\text{bilateral fiscal backing ratio})'" label="Fiscal Exchange Rate" />
       <div class="viz-container">
         <div class="viz-controls">
           <div class="form-label">Sample period</div>

@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { chapters, partColors, getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 // ── Book Map ─────────────────────────────────────────────────────────────────
 const mapSvgRef = ref<SVGSVGElement>()
@@ -260,6 +261,7 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
         The central equation: the real value of government debt equals the present value
         of future primary surpluses. Adjust parameters to see how <em>P</em> is determined.
       </p>
+      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Core Identity" />
 
       <div class="identity-layout">
         <div class="param-box">

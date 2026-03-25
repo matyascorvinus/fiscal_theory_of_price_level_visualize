@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const ACCENT = getPartColor(20)
 
@@ -262,6 +263,7 @@ watch([stimulusSize], drawFiscalResolution)
         predicts stable, low inflation because Fisher equation governs expectations.
         Fiscal backing (slider) resolves the NK spiral without changing the interest rate.
       </p>
+      <VizEquation :latex="'i_t = r_t + \\mathbb{E}_t\\pi_{t+1} \\quad (\\text{Fisher equation: higher }i \\Rightarrow \\text{higher }\\pi\\text{ long-run})'" label="Fisher Equation" />
       <div class="viz-controls-row">
         <SliderControl v-model="natRate"       :min="-0.05" :max="0.05" :step="0.005" label="Natural rate r*" />
         <SliderControl v-model="zlbDur"        :min="2"     :max="20"   :step="1"     label="ZLB duration" />
@@ -294,6 +296,7 @@ watch([stimulusSize], drawFiscalResolution)
         escaping the deflationary trap. The nominal rate remains zero; it is the fiscal commitment
         that anchors expectations. The escape is gradual — inflation rises, output recovers.
       </p>
+      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad (\\text{fiscal expansion raises }\\mathbb{E}[s] \\Rightarrow P_t\\text{ stabilizes})'" label="Fiscal ZLB Exit" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="stimulusSize" :min="0.005" :max="0.08" :step="0.005" label="Fiscal stimulus size" />

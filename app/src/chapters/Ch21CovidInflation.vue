@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import VizEquation from '../components/VizEquation.vue'
 
 const ACCENT = getPartColor(21)
 
@@ -244,6 +245,7 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
         Key policy events — CARES Act, December 2020 stimulus, American Rescue Plan — annotated.
         The fiscal shock preceded and drove the M2 surge under FTPL logic.
       </p>
+      <VizEquation :latex="'\\Delta \\ln P_t \\approx \\Delta \\ln B_t - \\Delta \\ln \\!\\left(\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\right)'" label="COVID Fiscal Shock" />
       <div class="viz-chart wide">
         <svg ref="timelineSvgRef" style="width:100%; height:auto;"></svg>
       </div>
