@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const color = getPartColor(12)
 
@@ -206,6 +207,12 @@ onMounted(drawIRF)
         perspective: even with a passive monetary rule (φ<sub>π</sub> &lt; 1), the price
         level can be determined if fiscal policy is "active" (non-Ricardian).
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Taylor principle (φ_π > 1): aggressive response to inflation stabilizes prices in NK models — but requires passive (Ricardian) fiscal policy to work as the sole anchor.',
+        'Interest rate pegs cause NK indeterminacy in standard models — FTPL provides unique price-level determination via the fiscal valuation equation without requiring φ_π > 1.',
+        'Two determinate regimes: active monetary / passive fiscal (Taylor principle selects equilibrium) vs. passive monetary / active fiscal (FTPL selects equilibrium). Both work.',
+        'Neo-Fisherian result: higher permanent nominal rates eventually raise inflation (the Fisher equation i = r + π holds in the long run, regardless of short-run dynamics).',
+      ]" />
     </div>
 
     <!-- Section 1: Taylor Rule Explorer -->

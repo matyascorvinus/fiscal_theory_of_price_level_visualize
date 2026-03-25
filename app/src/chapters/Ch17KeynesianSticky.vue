@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(17)
 
@@ -228,6 +229,12 @@ watch([betaParam, kappaParam], drawDeterminacy)
         Old vs. New Keynesian impulse responses to monetary shocks, and the
         determinacy boundary in policy-coefficient space.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Old Keynesian (IS-LM) has backward-looking adaptive expectations — monetary shocks have persistent real effects and inflation adjusts gradually through wage-price dynamics.',
+        'New Keynesian (Calvo pricing) has rational forward-looking expectations — monetary policy works through expectation management, with current inflation tied to expected future paths.',
+        'Determinacy boundary in (φ_π, φ_y) space separates regions where monetary policy alone anchors inflation from regions requiring fiscal backing to pin the equilibrium.',
+        'Sticky prices create the Phillips curve trade-off — but FTPL shows fiscal policy can achieve price stability even with sticky prices, without aggressive monetary tightening.',
+      ]" />
     </header>
 
     <section class="viz-section">

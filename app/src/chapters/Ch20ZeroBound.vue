@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(20)
 
@@ -245,6 +246,12 @@ watch([stimulusSize], drawFiscalResolution)
         Deflation spirals, the Neo-Fisherian paradox, and how fiscal backing provides
         a coherent resolution of the zero lower bound puzzle.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'ZLB trap (standard NK): zero interest rates combined with deflationary expectations create a self-fulfilling deflationary spiral — conventional monetary policy is exhausted.',
+        'Neo-Fisherian paradox: raising nominal rates permanently raises inflation in the long run — the Fisher equation (i = r + π) dominates over the short-run liquidity effect.',
+        'Fiscal resolution: a credible, targeted fiscal expansion (backed by future surpluses) restores equilibrium at the ZLB without requiring interest rate increases.',
+        'Deflation spiral vs. fiscal exit: which path prevails depends entirely on the fiscal-monetary regime — FTPL provides the theoretical foundation for fiscal stimulus at the ZLB.',
+      ]" />
     </header>
 
     <section class="viz-section">

@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 // ── Viz 1: Long-Term Debt Valuation Surface ──────────────────────────────────
 const heatSvgRef = ref<SVGSVGElement>()
@@ -202,6 +203,12 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
         Extending the basic framework to long-term debt, multiple maturities, and continuous-time
         dynamics. Bond prices encode fiscal sustainability; phase portraits reveal stability regimes.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Long-term bonds introduce bond price Q^(n): a fiscal shock first moves bond prices, then gradually passes through to inflation — speed depends on debt maturity.',
+        'Linearized valuation identity: unexpected inflation = news about future surpluses + discount rates + growth, paralleling the Campbell-Shiller decomposition for stocks.',
+        'Continuous-time dynamics enable phase portrait analysis — stable manifolds correspond to sustainable fiscal paths, unstable ones to hyperinflation or default.',
+        'The FTPL framework works for any debt maturity structure; maturity only shapes the speed and path of fiscal-to-inflation transmission, not the long-run result.',
+      ]" />
     </header>
 
     <!-- Visualization 1: Long-Term Debt Valuation Surface -->

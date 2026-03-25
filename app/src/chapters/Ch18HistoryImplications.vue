@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(18)
 
@@ -214,6 +215,12 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         New-Keynesian and Old-Keynesian models can produce observationally similar data
         from structurally different mechanisms.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Adaptive expectations (Old-K): agents learn slowly from past inflation — policy changes take time to shift expectations, creating persistent inflation inertia after regime changes.',
+        'Rational expectations (New-K): agents jump immediately to the new equilibrium — credible policy announcements work instantly without requiring realized inflation to adjust first.',
+        'NK and Old-K models can produce identical-looking impulse responses under certain parameterizations — distinguishing them requires structural identification, not just data fit.',
+        'Institutional credibility matters: central bank independence and fiscal rules shape how quickly expectations adjust — trust built over decades can be destroyed quickly.',
+      ]" />
     </header>
 
     <section class="viz-section">

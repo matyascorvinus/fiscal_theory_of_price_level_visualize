@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 // ── Viz 1: Price Level Determination ────────────────────────────────────────
 const eq1SvgRef = ref<SVGSVGElement>()
@@ -142,6 +143,12 @@ watch([debtB0, surplusS1], drawEq1)
         The simplest version of the fiscal theory: in a two-period economy, the price level is
         determined by the ratio of nominal debt to the primary surplus.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Simplest FTPL case: P = B₀/s₁. The price level equals nominal debt divided by the primary surplus — like a stock price equals earnings divided by the discount rate.',
+        'Causality runs from fiscal expectations to prices: a credible promise of higher future surplus lowers the price level today, not tomorrow.',
+        '\'Active\' fiscal policy means surpluses do not adjust to validate any price level. This non-Ricardian behavior — not money supply — uniquely pins the equilibrium P.',
+        'Higher debt → higher prices; higher surplus → lower prices. The government budget constraint is the \'exchange rate\' between paper claims and real goods.',
+      ]" />
     </header>
 
     <!-- Visualization 1: P = B/s -->

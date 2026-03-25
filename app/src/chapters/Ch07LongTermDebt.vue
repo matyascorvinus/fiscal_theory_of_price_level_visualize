@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const accentColor = getPartColor(7)
 
@@ -418,6 +419,12 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
         while central bank bond purchases (QE) alter the composition without changing fiscal
         fundamentals under FTPL.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Bond price Q^(n) is more sensitive to discount rate changes for longer maturities — the duration effect applies directly to government debt valuation under FTPL.',
+        'A central bank targeting long-term bond prices pins the fiscal discount rate and thereby anchors inflation — bond price targeting is an alternative to interest-rate targeting.',
+        'QE (buying long bonds, issuing reserves) changes debt maturity but not consolidated fiscal net worth — it is neutral under FTPL unless it changes fiscal expectations.',
+        'Forward guidance in FTPL: long-term yields reflect all expected future surpluses, giving bond markets a direct information role about fiscal sustainability.',
+      ]" />
     </header>
 
     <!-- Viz 1: Yield Curve & Portfolio -->

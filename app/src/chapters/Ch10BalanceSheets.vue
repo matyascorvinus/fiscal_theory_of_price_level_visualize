@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const color = getPartColor(10)
 
@@ -208,6 +209,12 @@ onMounted(drawTAccount)
         Money and bonds are both government liabilities; their real value is backed by the
         present value of fiscal surpluses — the consolidated "three pots" of government finance.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Consolidated government balance sheet: money and bonds are both liabilities backed by the present value of future fiscal surpluses — not by gold, not by GDP directly.',
+        'Three pots: central bank reserves, Treasury bonds, and tax capacity — all ultimately trace back to the government\'s ability to raise future revenue minus spending.',
+        'Central bank profits (seigniorage, interest on reserves) are fiscal transfers between government pockets — they do not represent independent monetary financing.',
+        'Backing vs. quantity: money\'s value comes from its fiscal backing, not just its scarcity. Unbacked money — promises with no future tax revenue behind them — is worthless.',
+      ]" />
     </div>
 
     <!-- Section 1: Three Pots -->

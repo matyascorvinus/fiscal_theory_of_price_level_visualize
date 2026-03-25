@@ -4,6 +4,7 @@ import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const color = getPartColor(14)
 
@@ -327,6 +328,12 @@ onMounted(drawWar)
         restored — not when monetary policy tightened alone. The patterns across Germany,
         Hungary, Zimbabwe, and wartime US all fit the fiscal narrative.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Historical pattern: price level stabilizations follow fiscal consolidations, not merely monetary tightenings — credible future surpluses, not money supply cuts, end hyperinflations.',
+        'German (1923), Hungarian (1946), and Zimbabwe (2008) hyperinflations all ended when fiscal backing was credibly restored — printing stopped because governments could tax again.',
+        'U.S. war finance (Civil War, WWI, WWII): greenbacks and bonds depreciated when fiscal backing was uncertain and recovered when credible surplus paths were established.',
+        'FTPL retrodiction: across all historical episodes, price level stabilizations coincide precisely with regime changes in fiscal policy, not with changes in monetary aggregates.',
+      ]" />
     </div>
 
     <!-- Section 1: Hyperinflation Dashboard -->

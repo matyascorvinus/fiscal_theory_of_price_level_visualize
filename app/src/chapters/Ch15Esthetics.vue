@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const color = getPartColor(15)
 
@@ -75,6 +76,12 @@ const viewColors = {
         to think about inflation. This chapter compares the fiscal and monetarist
         perspectives across the dimensions that matter most for policy and research.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Fiscal theory is Copernican: the fiscal authority determines the price level through the budget constraint, and the central bank accommodates — not the reverse.',
+        'Monetarism is Ptolemaic: central bank money supply is the driving force, fiscal policy is secondary — FTPL argues this reverses the true causal direction.',
+        'Both theories are observationally equivalent in normal times — they diverge only in counterfactuals and off-equilibrium commitments, making empirical discrimination hard.',
+        'The choice between theories reflects priors about institutions, commitment mechanisms, and the transmission channel — it is not simply a matter of fitting the data better.',
+      ]" />
     </div>
 
     <!-- Substantial prose sections -->

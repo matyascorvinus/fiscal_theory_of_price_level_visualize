@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import ConvergenceMonitor from '../components/ConvergenceMonitor.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const color = getPartColor(13)
 
@@ -219,6 +220,12 @@ onMounted(drawFriedman)
         holding money. Both insights interact with fiscal theory: inside money is backed
         by loans (private credit), outside money by government fiscal capacity.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Inside money (bank deposits) is backed by private credit; outside money (reserves/cash) is backed by government fiscal capacity — two distinct backing mechanisms.',
+        'The money multiplier: commercial banks create deposits through lending, amplifying the monetary base — they transmit fiscal capacity into broad money, they do not originate it.',
+        'Friedman rule: zero nominal interest rate is optimal — it eliminates the shoe-leather cost of holding money by saturating money demand at the socially costless level.',
+        'Financial innovation (e-money, stablecoins) changes the velocity of outside money but not its fiscal backing — FTPL applies to the monetary base, not to its substitutes.',
+      ]" />
     </div>
 
     <!-- Section 1: Inside Money Multiplier -->

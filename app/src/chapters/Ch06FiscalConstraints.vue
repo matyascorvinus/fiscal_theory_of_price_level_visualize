@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const accentColor = getPartColor(6)
 
@@ -328,6 +329,12 @@ onUnmounted(() => ro?.disconnect())
         maximum sustainable debt level. The relationship between the real interest rate and
         growth (r vs g) determines whether debt dynamics are explosive or self-correcting.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'The present-value Laffer curve: B/P ≤ E_t Σ β^j s_max defines the maximum sustainable debt. Beyond this ceiling, only default or hyperinflation can restore equilibrium.',
+        'R < G makes debt dynamics locally self-correcting — a perpetually growing economy dilutes the real debt burden even without running primary surpluses.',
+        '\'Fiscal crash\': when expected surpluses collapse suddenly, the price level must jump discretely upward to re-equate the real value of debt to fiscal capacity.',
+        'Policy implication: credible, long-run fiscal commitments are necessary and sufficient for price stability under FTPL — no amount of monetary tightening substitutes.',
+      ]" />
     </header>
 
     <!-- Viz 1: Laffer Curve -->

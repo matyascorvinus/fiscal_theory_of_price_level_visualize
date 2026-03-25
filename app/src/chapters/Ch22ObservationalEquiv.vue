@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(22)
 
@@ -217,6 +218,12 @@ watch([dataLength, noiseLevel], drawBohnTest)
         The same data can be interpreted under Active Fiscal / Passive Monetary or
         Passive Fiscal / Active Monetary regimes. Statistical tests struggle to distinguish them.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Active Fiscal / Passive Monetary (FTPL) and Passive Fiscal / Active Monetary (standard) regimes produce identical data in equilibrium — regimes are not directly observable.',
+        'Regimes differ only in off-equilibrium commitments: what the government promises to do if debt or inflation deviates. These promises are unverifiable from equilibrium data alone.',
+        'VAR tests, Granger causality, and standard econometric methods cannot reliably identify which regime is operating — the identification problem is fundamental, not just empirical.',
+        'Distinguishing regimes requires either natural experiments (regime changes) or structural models with strong theoretical priors — data fitting alone is insufficient.',
+      ]" />
     </header>
 
     <section class="viz-section">

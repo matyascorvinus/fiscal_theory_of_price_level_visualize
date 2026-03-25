@@ -6,6 +6,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { useAnimation } from '../composables/useAnimation'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const color = getPartColor(11)
 
@@ -155,6 +156,12 @@ const frameworkInfo = {
         leaves government net worth unchanged — OMOs are neutral. The real bills doctrine
         and quantity theory offer contrasting views on what backs money's value.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Open market operations (OMOs): swapping bonds for reserves does not change consolidated government net worth — under FTPL, OMOs are neutral with respect to the price level.',
+        'Real bills doctrine: money backed by short-term real assets retains its value. The key is backing, not quantity — a principle that FTPL extends to all government liabilities.',
+        'The quantity theory (MV = PY) is a special case of FTPL when money demand is stable and money is the dominant government liability — it fails when bonds also circulate.',
+        'Helicopter money (permanent money creation with no future tax backing) does raise the price level — because it changes fiscal expectations, not just money supply.',
+      ]" />
     </div>
 
     <!-- Section 1: OMO Neutrality -->

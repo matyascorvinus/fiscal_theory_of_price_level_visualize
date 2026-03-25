@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(21)
 
@@ -228,6 +229,12 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
         The 2020–2023 inflation episode through the fiscal theory lens: massive transfers,
         M2 surge, and attribution of inflation across fiscal, monetary, and supply channels.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'COVID fiscal shock (2020): approximately $5T in transfers created a massive, immediate surge in household net worth — a textbook active-fiscal shock in the FTPL framework.',
+        'FTPL prediction: the price level must rise to devalue the real stock of outstanding debt and absorb the excess purchasing power created by unfunded fiscal transfers.',
+        'Inflation decomposition 2021–2023: fiscal impulse was primary; supply chain disruptions and monetary accommodation were amplifiers, not the root cause.',
+        '2023 disinflation: the credible wind-down of pandemic-era transfer programs reduced inflation without a deep recession — consistent with FTPL, inconsistent with purely monetary stories.',
+      ]" />
     </header>
 
     <section class="viz-section">

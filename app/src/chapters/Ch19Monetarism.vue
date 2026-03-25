@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(19)
 
@@ -255,6 +256,12 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         Money-in-utility demand, the seigniorage Laffer curve, and Sargent-Wallace's
         unpleasant monetarist arithmetic — tight money today can mean more inflation tomorrow.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Money-in-utility (MIU): households value real money balances directly — this generates a standard money demand curve with velocity endogenously determined by nominal rates.',
+        'Seigniorage Laffer curve: revenue from money creation peaks at moderate inflation. Trying to finance too much spending via money printing puts the economy on the wrong side.',
+        'Unpleasant monetarist arithmetic (Sargent-Wallace): tight money today means more bonds issued, which means more money printed later — future inflation can be higher, not lower.',
+        'FTPL vs. monetarism: both imply fiscal backing matters, but FTPL makes it the primary determinant of the price level rather than a supporting constraint on monetary policy.',
+      ]" />
     </header>
 
     <section class="viz-section">

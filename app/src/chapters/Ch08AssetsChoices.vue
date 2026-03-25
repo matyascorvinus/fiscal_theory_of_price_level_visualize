@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import ChartSVG from '../components/ChartSVG.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const color = getPartColor(8)
 
@@ -192,6 +193,12 @@ const pegNullclines = computed(() => {
         Like Modigliani–Miller for firms, fiscal theory asks whether nominal vs. real vs.
         foreign-currency debt truly changes the government's budget constraint.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Government corporate finance: nominal vs. indexed vs. foreign-currency debt changes who bears inflation risk, but does not change total fiscal capacity or sustainability.',
+        'Modigliani-Miller applies to government: absent frictions, the composition of debt does not affect fiscal sustainability — only total promised surpluses matter.',
+        'Currency pegs transfer price-level determination to the anchor country — domestic fiscal credibility must come from elsewhere, typically an external commitment mechanism.',
+        'Indexed debt removes the inflation-tax escape valve: useful for commitment (governments cannot inflate away real debt), but costly when large fiscal shocks hit.',
+      ]" />
     </div>
 
     <!-- Section 1: Regime Comparison -->

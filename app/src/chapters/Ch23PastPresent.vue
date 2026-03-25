@@ -4,6 +4,7 @@ import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(23)
 const timelineSvgRef = ref<SVGSVGElement>()
@@ -177,6 +178,12 @@ onMounted(drawTimeline)
         A century of intellectual history: from Fisher's quantity theory through
         Friedman's monetarism to Leeper, Sims, Woodford, and the modern fiscal theory.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Intellectual lineage: Fisher quantity theory (1911) → Keynesian IS-LM (1936) → Friedman monetarism (1960s) → Lucas rational expectations (1972) → FTPL (Leeper/Sims/Woodford, 1991–94).',
+        'FTPL is not a radical break: it uses the same New Keynesian models but changes the equilibrium selection mechanism from the Taylor principle to the fiscal valuation equation.',
+        'Key critics (Buiter, McCallum, 1998–2002) argued FTPL was logically flawed — the ensuing debates were settled in favor of FTPL\'s internal coherence and applicability.',
+        'The fiscal theory moved from heretical in the 1990s to mainstream in the 2020s, partly because the COVID fiscal shock provided a compelling real-world test case.',
+      ]" />
     </header>
 
     <section class="viz-section">

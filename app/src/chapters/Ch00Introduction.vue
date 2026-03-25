@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { chapters, partColors, getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 // ── Book Map ─────────────────────────────────────────────────────────────────
 const mapSvgRef = ref<SVGSVGElement>()
@@ -232,6 +233,12 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
         A guided tour of Cochrane's framework: the core government valuation identity,
         the book's architecture, and how fiscal surpluses determine the price level.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'The price level is determined by the government\'s budget constraint, not just the central bank\'s money supply — debt holders own equity claims on future fiscal surpluses.',
+        'FTPL core identity: B_{t−1}/P_t = E_t Σ β^j s_{t+j}. The real value of government debt equals the present value of all future primary surpluses.',
+        'Two regimes: active fiscal / passive monetary (FTPL determines P) vs. passive fiscal / active monetary (Taylor rule determines P). Which regime holds is a policy choice.',
+        'The book\'s architecture: Part I builds the core theory from two-period to continuous-time; Parts II–V apply it to policy, history, models, and empirical evidence.',
+      ]" />
     </header>
 
     <!-- Viz 1: Book Map -->

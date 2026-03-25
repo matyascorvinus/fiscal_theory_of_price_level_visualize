@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import { useAnimation } from '../composables/useAnimation'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const accentColor = getPartColor(5)
 
@@ -345,6 +346,12 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
         budget constraint. Fiscal shocks generate unique equilibrium dynamics even under
         active monetary policy.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'NK-FTPL combines the Phillips curve, IS equation, Taylor rule, and government valuation equation into a complete, fully-determined system — fiscal and monetary policy jointly set P.',
+        'A fiscal shock (surprise surplus change) generates an immediate price-level jump even without any change in monetary policy — the fiscal channel bypasses sticky prices.',
+        'Long-term debt slows the inflation response: fiscal surprises hit bond prices first, with inflation passing through gradually over the bond maturity horizon.',
+        'FTPL provides unique equilibrium selection in the NK model — even when the Taylor rule alone (φ_π < 1) would leave the model indeterminate.',
+      ]" />
     </header>
 
     <!-- Viz 1: IRF Panel -->

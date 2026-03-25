@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 // ── Viz 1: Present-Value Surplus Identity ────────────────────────────────────
 const pvSvgRef = ref<SVGSVGElement>()
@@ -277,6 +278,12 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
         Extending the two-period model to infinite horizons: the government valuation equation,
         present-value surplus streams, and how surprise fiscal news instantly moves the price level.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Infinite-horizon government valuation: B_{t−1}/P_t = E_t Σ β^j s_{t+j}. Real outstanding debt equals the expected present value of all future primary surpluses.',
+        'Surprise fiscal news (an unexpected revision to future surpluses) causes an immediate jump in the price level — just as dividend news moves stock prices instantly.',
+        'Unlike the quantity theory, causality here runs from fiscal expectations to prices, not from money supply to prices. Central bank operations are secondary.',
+        'Transversality condition rules out bubble solutions: the only valid equilibrium is the one backed by fiscal fundamentals, giving FTPL uniqueness.',
+      ]" />
     </header>
 
     <!-- Visualization 1: Present-Value Surplus Identity -->

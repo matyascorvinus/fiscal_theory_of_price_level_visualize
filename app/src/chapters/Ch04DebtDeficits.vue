@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const accentColor = getPartColor(4)
 
@@ -333,6 +334,12 @@ onUnmounted(() => resizeObs?.disconnect())
         future surpluses, real discount rates, and growth — paralleling the dividend-discount
         model for stocks.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Campbell-Shiller for government: surprise inflation = unexpected news about future surpluses + real discount rates + growth — identical structure to stock return decomposition.',
+        'U.S. data (1947–2023): primary surplus variation is low, implying that discount rate and growth news — not surplus news — dominate observed inflation movements.',
+        'R vs G debate: when the real interest rate exceeds economic growth, debt dynamics require sustained primary surpluses to avoid an explosive path.',
+        'Fiscal present value accounting: implicit liabilities (pensions, healthcare) matter for price stability — credible long-run fiscal adjustment is necessary, not just current surpluses.',
+      ]" />
     </header>
 
     <!-- Viz 1: US Fiscal Time Series -->

@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const color = getPartColor(9)
 
@@ -184,6 +185,12 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
         Cochrane explores inflation-targeting feedback rules where the surplus responds to
         departures of debt from a target, and spread-targeting rules that anchor bond markets.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Good fiscal rule: surplus responds to deviations of debt-to-GDP from a target — makes fiscal policy \'passive\' (Ricardian) and lets monetary policy control inflation.',
+        'Spread-targeting rule: government adjusts debt issuance to target bond spreads, giving markets a direct mechanism to signal fiscal sustainability concerns.',
+        'Optimal FTPL fiscal rules are analogous to Taylor rules in monetary policy — both provide stabilizing feedback that prevents explosive dynamics.',
+        'Without a credible fiscal rule, the price level is indeterminate even with a perfect Taylor rule — monetary and fiscal rules are complements, not substitutes.',
+      ]" />
     </div>
 
     <!-- Section 1: Inflation Target Feedback -->

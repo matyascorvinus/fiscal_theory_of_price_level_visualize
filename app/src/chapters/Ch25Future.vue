@@ -4,6 +4,7 @@ import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(25)
 const mapSvgRef   = ref<SVGSVGElement>()
@@ -244,6 +245,12 @@ onMounted(drawMap)
         in the decades to come: heterogeneous agents, open economy, climate, digital money,
         and the ever-present challenge of empirical identification.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'Open questions: heterogeneous-agent FTPL (who bears the inflation tax — rich or poor?), open-economy extensions, and fiscal risks from climate change and aging demographics.',
+        'Digital money and stablecoins introduce new private backing mechanisms that challenge the government monopoly on outside money — FTPL must be extended to these new liabilities.',
+        'The fiscal theory has moved from theoretical curiosity to policy-relevant framework — future central banks may explicitly incorporate FTPL into their monetary-fiscal coordination.',
+        'Empirical frontier: better data on fiscal expectations (sovereign CDS spreads, survey forecasts) will enable sharper, more credible tests of FTPL mechanisms going forward.',
+      ]" />
     </header>
 
     <!-- Research frontier map -->

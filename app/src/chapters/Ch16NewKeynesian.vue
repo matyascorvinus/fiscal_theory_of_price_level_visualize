@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(16)
 
@@ -202,6 +203,12 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         Equilibrium selection under active vs. passive fiscal policy, and dynamics
         at the zero lower bound — resolved through the fiscal theory lens.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'NK sunspot problem: the standard NK model has infinitely many forward-looking equilibrium paths — the Taylor principle (φ_π > 1) selects among them by ruling out explosive ones.',
+        'FTPL provides an alternative equilibrium selector: the government valuation equation rules out explosive paths without requiring aggressive monetary policy responses.',
+        'At the zero lower bound, standard NK models predict deflationary spirals — FTPL offers a fiscal exit by changing expected future surpluses, not interest rates.',
+        'The two selection devices (Taylor principle vs. FTPL) are observationally equivalent in equilibrium — they differ only in what happens off the equilibrium path.',
+      ]" />
     </header>
 
     <section class="viz-section">

@@ -5,6 +5,7 @@ import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
+import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
 const ACCENT = getPartColor(24)
 
@@ -244,6 +245,12 @@ watch([samplePeriod], drawFX)
         VAR evidence on surplus-debt-inflation dynamics, and fiscal fundamentals
         as a driver of exchange rate movements across countries.
       </p>
+      <ChapterKeyIntuitions :items="[
+        'VAR evidence on surplus-debt-inflation comovement is broadly consistent with FTPL but hard to distinguish from Ricardian alternatives — identification is the core challenge.',
+        'Cross-country evidence: high-debt / low-surplus countries have higher average inflation, consistent with fiscal theory predictions about the price-level-to-fiscal-backing link.',
+        'Exchange rate fiscal model: currency values reflect relative fiscal backing across countries — fiscal fundamentals help predict exchange rate movements beyond purchasing power parity.',
+        'Natural experiments (COVID, European debt crisis, 1980s disinflation) offer the cleanest identification tests — regime changes allow before/after comparisons of fiscal mechanisms.',
+      ]" />
     </header>
 
     <section class="viz-section">
