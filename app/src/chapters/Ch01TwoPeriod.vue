@@ -248,10 +248,10 @@ watch([debtB0, surplusS1], drawEq1)
           <!-- Quadrant background labels -->
           <div class="phase-overlay">
             <div class="quadrant-labels">
-              <div class="ql top-left" style="color:#aaa;">Indeterminate</div>
-              <div class="ql top-right" style="color:#C15F3C;">FTPL<br><small>AF / PM</small></div>
-              <div class="ql bot-left" style="color:#26c6da;">NK Standard<br><small>PF / AM</small></div>
-              <div class="ql bot-right" style="color:#e57373;">Indeterminate</div>
+              <div class="ql top-left" style="color:#26c6da;">NK Standard<br><small>PF / AM</small></div>
+              <div class="ql top-right" style="color:#e57373;">Indeterminate<br><small>AF / AM</small></div>
+              <div class="ql bot-left" style="color:#aaa;">Indeterminate<br><small>PF / PM</small></div>
+              <div class="ql bot-right" style="color:#C15F3C;">FTPL<br><small>AF / PM</small></div>
             </div>
           </div>
           <PhasePortrait
