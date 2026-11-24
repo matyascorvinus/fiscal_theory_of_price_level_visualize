@@ -266,7 +266,7 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
       <div class="identity-layout">
         <div class="param-box">
           <SliderControl v-model="debtB"    :min="0.5"  :max="10"   :step="0.1"   label="Nominal Debt B" :decimals="1" />
-          <SliderControl v-model="surplusS" :min="0.05" :max="2"    :step="0.05"  label="Initial Surplus s" />
+          <SliderControl v-model="surplusS" :min="0.05" :max="2"    :step="0.05"  label="Constant Surplus s (every period)" />
           <SliderControl v-model="betaDisc" :min="0.80" :max="0.999" :step="0.005" label="Discount Factor β" />
           <SliderControl v-model="periodsT" :min="5"    :max="60"   :step="1"     label="Periods T" :decimals="0" />
 
@@ -291,6 +291,8 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
           <p class="caption">
             Bars: discounted surplus β<sup>j</sup>·s per period.
             Cyan line: cumulative present value.
+            The chart truncates the infinite sum at T periods; the omitted tail is
+            β<sup>T</sup>·s/(1−β) for a constant surplus, small when β<sup>T</sup> is small.
           </p>
         </div>
       </div>
@@ -302,7 +304,6 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
       <div class="eq-grid">
         <EquationCard
           :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
-          tag="0.1"
           description="Government valuation identity: real debt equals expected PV of surpluses."
           :highlighted="true"
           purpose="The master equation of the fiscal theory: the price level adjusts so that the real value of nominal government debt equals the expected present value of all future primary surpluses."
@@ -311,7 +312,6 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
         />
         <EquationCard
           :latex="'P_t = \\frac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}}'"
-          tag="0.2"
           description="Price level determination: surpluses anchor P just as dividends anchor stock prices."
           purpose="Solves the valuation identity explicitly for the price level, showing that P is uniquely determined by the ratio of nominal debt to expected discounted surpluses."
           intuition="This is the FTPL in its clearest form: the price level is an endogenous variable that clears the government's intertemporal budget. Higher nominal debt in the numerator raises P; higher expected surpluses in the denominator lower P. The analogy to stock pricing is exact -- P is the 'share price' of a unit of currency."

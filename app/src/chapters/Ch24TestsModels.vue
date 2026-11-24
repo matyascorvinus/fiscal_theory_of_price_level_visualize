@@ -179,7 +179,7 @@ function drawFX() {
   g.append('text').attr('x', iW / 2).attr('y', iH + 40)
     .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Fiscal Surplus News (%GDP)')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -48)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Exchange Rate Change')
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Currency Appreciation')
   g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
     .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
   g.append('line').attr('x1', xSc(0)).attr('x2', xSc(0)).attr('y1', 0).attr('y2', iH)
@@ -292,7 +292,7 @@ watch([samplePeriod], drawFX)
         currencies appreciate (higher present value of surpluses → higher real value of
         government liabilities). Regression line with confidence band shown.
       </p>
-      <VizEquation :latex="'e_t = \\dfrac{\\mathbb{E}_t \\sum \\beta^{*j} s_{t+j}^*}{\\mathbb{E}_t \\sum \\beta^j s_{t+j}} \\quad (\\text{bilateral fiscal backing ratio})'" label="Fiscal Exchange Rate" />
+      <VizEquation :latex="'\\mathcal{E}_t = \\dfrac{P_t}{P_t^*} = \\dfrac{B_{t-1}}{B_{t-1}^*} \\cdot \\dfrac{\\mathbb{E}_t \\sum \\beta^{*j} s_{t+j}^*}{\\mathbb{E}_t \\sum \\beta^j s_{t+j}} \\quad (\\text{PPP; home currency per foreign})'" label="Fiscal Exchange Rate" />
       <div class="viz-container">
         <div class="viz-controls">
           <div class="form-label">Sample period</div>
@@ -304,7 +304,7 @@ watch([samplePeriod], drawFX)
           <div class="info-box" style="margin-top:12px;">
             Orange: advanced economies. Cyan: emerging markets.
             Regression line and ±1 SE band shown.
-            More recent samples show a stronger fiscal-FX relationship as FTPL gains support.
+            Synthetic illustration: the slope and noise for each sample period are assumed in the code, not estimated from data.
           </div>
         </div>
         <div class="viz-chart">
@@ -325,19 +325,19 @@ watch([samplePeriod], drawFX)
         notation="s_t — primary surplus-to-GDP; b_t — debt-to-GDP; pi_t — inflation rate; A_1 — VAR coefficient matrix at lag 1; varepsilon_t — vector of structural shocks"
       />
       <EquationCard
-        :latex="'e_t = \\alpha + \\beta\\, \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right] + u_t'"
+        :latex="'\\Delta e_t = a + b\\, \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right] + u_t'"
         tag="24.2"
         description="Exchange rate fiscal model: exchange rate change regressed on revision to expected surplus present value."
         purpose="Tests the FTPL prediction that exchange rates reflect revisions in expected fiscal fundamentals across countries."
         intuition="In an open economy, the exchange rate reflects the relative real value of two governments' liabilities. When a country receives good fiscal news — an upward revision in the present value of future surpluses — its currency should appreciate because the real backing of its debt has increased. This regression tests whether cross-country exchange rate movements line up with fiscal surplus innovations."
-        notation="e_t — exchange rate change (appreciation positive); Delta E_t — revision in expectations (news); s_{t+j} — future primary surpluses; beta — discount factor; u_t — residual"
+        notation="Delta e_t — exchange rate change (appreciation positive); a, b — regression intercept and slope; Delta E_t — revision in expectations (news); s_{t+j} — future primary surpluses; beta — discount factor; u_t — residual"
       />
       <EquationCard
-        :latex="'\\hat{\\beta}_{OLS} > 0 \\Rightarrow \\text{Fiscal surpluses appreciate the currency}'"
+        :latex="'\\hat{b}_{OLS} > 0 \\Rightarrow \\text{Fiscal surpluses appreciate the currency}'"
         description="FTPL exchange rate prediction: better fiscal position → higher real value of government debt → currency appreciation."
         purpose="Summarizes the key empirical prediction of the open-economy fiscal theory for exchange rates."
-        intuition="If FTPL is correct, countries with unexpectedly higher surpluses should see their currencies strengthen. A positive OLS slope beta confirms this channel: fiscal fundamentals drive exchange rates, not just interest rate differentials or monetary policy. The effect should be stronger in more recent samples as markets increasingly price fiscal risk."
-        notation="beta_hat_OLS — estimated regression coefficient of exchange rate on surplus news; > 0 — fiscal improvement appreciates the currency"
+        intuition="If FTPL is correct, countries with unexpectedly higher surpluses should see their currencies strengthen. A positive OLS slope b confirms this channel: fiscal fundamentals drive exchange rates, not just interest rate differentials or monetary policy. The effect should be stronger in more recent samples as markets increasingly price fiscal risk."
+        notation="b_hat_OLS — estimated regression coefficient of exchange rate on surplus news; > 0 — fiscal improvement appreciates the currency"
       />
     </section>
 

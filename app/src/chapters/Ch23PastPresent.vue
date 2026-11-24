@@ -49,7 +49,7 @@ const MILESTONES: Milestone[] = [
   },
   {
     id: 'sims1994', year: 1994, author: 'Sims', title: '"A Simple Model for Study of the Price Level"',
-    description: 'Coins the term "Fiscal Theory of the Price Level". Shows price level is determined by fiscal policy, not just money.',
+    description: 'Full nonlinear model: controlling money might not determine the price level; an interest rate peg can be stable and determinate under fiscal theory. (The term "fiscal theory of the price level" first appears in Woodford 1995, per Cochrane §23.1.)',
     color: ACCENT, type: 'foundational',
   },
   {
@@ -69,11 +69,11 @@ const MILESTONES: Milestone[] = [
   },
   {
     id: 'woodford2003', year: 2003, author: 'Woodford', title: 'Interest and Prices',
-    description: 'Comprehensive New-Keynesian framework incorporating FTPL and determinacy analysis. The standard graduate reference for a decade.',
+    description: 'Comprehensive New-Keynesian framework and the standard graduate reference for a decade. Despite Woodford\'s role in founding fiscal theory, the book abandons it, relying exclusively on explosive-inflation threats (the Taylor principle) to select equilibria (Cochrane §23.1).',
     color: ACCENT, type: 'foundational',
   },
   {
-    id: 'bianchi2010', year: 2010, author: 'Bianchi', title: 'Regime Switches',
+    id: 'bianchi2013', year: 2013, author: 'Bianchi', title: 'Regime Switches',
     description: 'Markov-switching models of fiscal/monetary regimes. Estimates historical episodes of AF vs. PF regimes in US data.',
     color: '#26c6da', type: 'empirical',
   },
@@ -180,7 +180,7 @@ onMounted(drawTimeline)
         Friedman's monetarism to Leeper, Sims, Woodford, and the modern fiscal theory.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Intellectual lineage: Fisher quantity theory (1911) → Keynesian IS-LM (1936) → Friedman monetarism (1960s) → Lucas rational expectations (1972) → FTPL (Leeper/Sims/Woodford, 1991–94).',
+        'Intellectual lineage: Fisher quantity theory (1911) → Hicks IS-LM (1937) → Friedman monetarism (1960s) → Lucas rational expectations (1972) → FTPL (Leeper/Sims/Woodford, 1991–94).',
         'FTPL is not a radical break: it uses the same New Keynesian models but changes the equilibrium selection mechanism from the Taylor principle to the fiscal valuation equation.',
         'Key critics (Buiter, McCallum, 1998–2002) argued FTPL was logically flawed — the ensuing debates were settled in favor of FTPL\'s internal coherence and applicability.',
         'The fiscal theory moved from heretical in the 1990s to mainstream in the 2020s, partly because the COVID fiscal shock provided a compelling real-world test case.',
@@ -194,7 +194,7 @@ onMounted(drawTimeline)
         Click any node to expand its description. Nodes alternate above and below the timeline spine.
         Colored by contribution type: orange = FTPL foundational, cyan = empirical, yellow = critique, grey = pre-FTPL.
       </p>
-      <VizEquation :latex="'\\underbrace{MV = PY}_{\\text{Fisher 1911}} \\;\\longrightarrow\\; \\underbrace{\\text{IS-LM}}_{\\text{Keynes}} \\;\\longrightarrow\\; \\underbrace{\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t\\!\\sum \\beta^j s_{t+j}}_{\\text{FTPL 1991}}'" label="Intellectual Lineage" />
+      <VizEquation :latex="'\\underbrace{MV = PY}_{\\text{Fisher 1911}} \\;\\longrightarrow\\; \\underbrace{\\text{IS-LM}}_{\\text{Hicks 1937}} \\;\\longrightarrow\\; \\underbrace{\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t\\!\\sum \\beta^j s_{t+j}}_{\\text{FTPL 1991}}'" label="Intellectual Lineage" />
       <div class="viz-chart timeline-chart">
         <svg ref="timelineSvgRef" style="width:100%; height:auto;"></svg>
       </div>
@@ -240,9 +240,11 @@ onMounted(drawTimeline)
       <p class="prose">
         Eric Leeper (1991) gave the modern framework its structure: active vs. passive monetary
         policy, active vs. passive fiscal policy, and the resulting regimes of price-level
-        determination. Sims (1994) coined the term and showed it was mathematically coherent.
-        Woodford (1994, 1995, 2003) provided rigorous microfoundations and integrated FTPL with
-        the New-Keynesian model, making it part of the mainstream macro toolkit.
+        determination. Sims (1994) wrote a full nonlinear model showing that an interest rate peg can
+        be stable and determinate. Woodford (1994, 1995, 2001) provided rigorous foundations, and his
+        1995 paper first used the term "fiscal theory of the price level." His 2003 <em>Interest and
+        Prices</em>, however, built the New-Keynesian model on the Taylor principle alone, leaving fiscal
+        theory out.
       </p>
     </section>
 
@@ -257,9 +259,10 @@ onMounted(drawTimeline)
       </p>
       <p class="prose">
         The COVID-19 inflation episode (2021–2023) brought FTPL to wider attention. Massive
-        fiscal transfers, unprecedented deficits, and subsequent inflation — without equivalent
-        money growth in the early phase — fit the FTPL narrative better than the purely monetary
-        story. Cochrane's 2023 book synthesizes three decades of development into a unified
+        fiscal transfers, unprecedented deficits, and subsequent inflation fit the FTPL narrative.
+        M2 did surge (about $5.5T), but it came as deficit-financed transfers, helicopter money
+        rather than open-market purchases, while the large post-2008 QE (swapping reserves for
+        Treasuries) produced no inflation (Cochrane Ch. 21). Cochrane's 2023 book synthesizes three decades of development into a unified
         framework.
       </p>
     </section>

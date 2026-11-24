@@ -296,21 +296,21 @@ const viewColors = {
     <div class="key-equations">
       <h3>Key Equations — Chapter 15</h3>
       <EquationCard
-        :latex="'MV = PY \\quad \\text{(Quantity Theory)} \\qquad \\text{vs.} \\qquad \\frac{B_t}{P_t} = E_t \\sum \\beta^j s_{t+j} \\text{ (Fiscal Theory)}'"
+        :latex="'MV = PY \\quad \\text{(Quantity Theory)} \\qquad \\text{vs.} \\qquad \\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\text{ (Fiscal Theory)}'"
         tag="COMP"
         description="The two competing theories of the price level. Quantity theory: P proportional to M. Fiscal theory: P determined by ratio of debt to fiscal backing."
         :highlighted="true"
         purpose="Places the two competing paradigms side by side as the central intellectual choice in monetary economics."
         intuition="The quantity theory requires a special theory of money demand, stable velocity, and a sharp distinction between money and near-money. The fiscal theory requires none of these — it treats money as just another government liability whose real value is determined by fiscal backing, exactly as equity value is determined by future dividends. The 2020-22 inflation episode sharpens the choice: QE swapped bonds for reserves without changing total liabilities, yet large fiscal deficits without surplus commitments drove inflation."
-        notation="M — money supply; V — velocity of money; P — price level; Y — real output; B_t — nominal government debt; s_{t+j} — real primary surplus; beta — discount factor"
+        notation="M — money supply; V — velocity of money; P — price level; Y — real output; B_{t-1} — nominal government debt outstanding at the start of t; s_{t+j} — real primary surplus; beta — discount factor"
       />
       <EquationCard
-        :latex="'P_t = \\frac{\\text{Nominal government liabilities}}{\\text{PV of fiscal surpluses}} = \\frac{B_t}{PV(s)}'"
+        :latex="'P_t = \\frac{\\text{Nominal government liabilities}}{\\text{PV of fiscal surpluses}} = \\frac{B_{t-1}}{E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}}'"
         tag="FT"
         description="Government valuation equation — identical in form to the dividend discount model for equities. Inflation is a fiscal phenomenon."
         purpose="Expresses the fiscal theory's core insight as an asset-pricing equation for government debt."
         intuition="Just as a firm's stock price equals the present value of its future dividends (P = E/r), the real value of government debt equals the present value of future fiscal surpluses. The price level is the 'exchange rate' between nominal government liabilities and real goods. This framing requires no special theory of money demand, no velocity assumption, and no sharp distinction between money and bonds."
-        notation="P_t — price level; B_t — total nominal government liabilities; PV(s) — present value of future real primary surpluses"
+        notation="P_t — price level; B_{t-1} — total nominal government liabilities outstanding at the start of t; E_t sum beta^j s_{t+j} — present value of current and future real primary surpluses"
       />
       <EquationCard
         :latex="'\\min_{\\text{assumptions}} \\frac{\\text{phenomena explained}}{\\text{assumptions made}}'"

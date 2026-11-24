@@ -128,7 +128,7 @@ const frameworkInfo = {
       'No inflationary pressure if money is "backed" by real output.',
       'Price level determined by the productivity of backed assets.',
     ],
-    critique: 'Critique: The "real" quality of backing is ambiguous. A speculative boom also generates bills. Does not pin the price level — any price level satisfies the doctrine.',
+    critique: 'Classic critique: with M endogenous, M chases Py, so the price level is uncontrolled. Fiscal theory reply (§11.5): new M is matched by real-bill assets on the other side of the valuation equation, so a real bills policy is consistent with a determinate price level.',
     equation: 'M_t = k \\cdot P_t Y_t \\quad (\\text{endogenous } M)',
   },
   quantityTheory: {
@@ -160,7 +160,7 @@ const frameworkInfo = {
       <ChapterKeyIntuitions :items="[
         'Open market operations (OMOs): swapping bonds for reserves does not change consolidated government net worth — under FTPL, OMOs are neutral with respect to the price level.',
         'Real bills doctrine: money backed by short-term real assets retains its value. The key is backing, not quantity — a principle that FTPL extends to all government liabilities.',
-        'The quantity theory (MV = PY) is a special case of FTPL when money demand is stable and money is the dominant government liability — it fails when bonds also circulate.',
+        'The quantity theory (MV = PY) needs controlled M and passive fiscal policy that adjusts surpluses to whatever P money sets. Fiscal theory reverses the roles: active fiscal policy, with the M/B split passively meeting money demand (§11.1).',
         'Helicopter money (permanent money creation with no future tax backing) does raise the price level — because it changes fiscal expectations, not just money supply.',
       ]" />
     </div>
@@ -220,11 +220,12 @@ const frameworkInfo = {
         <p>
           Two competing frameworks for understanding money creation. Toggle between them to see
           how each interprets the link between money, credit, and the price level.
-          The fiscal theory provides a synthesis: money's value ultimately derives from fiscal
-          backing, not from the "real" quality of the assets banks lend against.
+          The fiscal theory provides a synthesis: money's value derives from its backing — surpluses
+          plus any assets the central bank acquires — so a real bills policy, which adds assets as it
+          adds money, is consistent with a determinate price level (§11.5).
         </p>
       </div>
-      <VizEquation :latex="'\\dfrac{M_t}{P_t} = \\text{PV}(\\text{real bills backing})'" label="Real Bills Doctrine" />
+      <VizEquation :latex="'\\Delta M_t = \\Delta A^{\\text{bills}}_t \\implies \\dfrac{M_{t-1} + B_{t-1} - A^{\\text{bills}}_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\text{ unchanged}'" label="Real Bills Doctrine" />
       <div class="viz-container">
         <div style="display:flex;gap:10px;margin-bottom:20px;">
           <button
@@ -281,8 +282,9 @@ const frameworkInfo = {
         <div style="background:var(--surface-highlight);border:1px solid var(--accent);border-radius:8px;padding:14px 18px;margin-top:16px;">
           <p style="font-size:0.88rem;color:var(--text-secondary);margin:0;line-height:1.6;">
             <strong style="color:var(--accent);">Fiscal Theory View:</strong>
-            Both frameworks miss the fiscal constraint. Money's value is backed by the
-            present value of government surpluses — not by gold, real bills, or a velocity constant.
+            The quantity theory misses the fiscal constraint. Money's value is backed by the
+            present value of government surpluses plus central bank assets — not by a velocity constant.
+            Real bills fit inside fiscal theory: money issued against real bills is backed by those bills.
             OMOs that don't change fiscal backing don't change the price level.
           </p>
         </div>
@@ -293,29 +295,29 @@ const frameworkInfo = {
     <div class="key-equations">
       <h3>Key Equations — Chapter 11</h3>
       <EquationCard
-        :latex="'\\frac{M_t + B_t}{P_t} = E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}'"
+        :latex="'\\frac{M_{t-1} + B_{t-1}}{P_t} = E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}'"
         tag="FV"
         description="Total nominal government liabilities (money + bonds) equal PV of surpluses. OMO swaps M for B, leaving LHS unchanged → no price effect."
         purpose="Shows that the price level depends on total government liabilities, not on the money-bond split."
         intuition="Money and bonds are both government liabilities. Think of money as green M&Ms and bonds as red M&Ms — swapping colors does not change your diet. What matters for the price level is the total nominal claim relative to the fiscal backing that supports it."
-        notation="M_t — money supply (cash + reserves); B_t — nominal government bonds; P_t — price level; s_{t+j} — real primary surplus in period t+j; beta — discount factor"
+        notation="M_{t-1} — money (cash + reserves) at the start of t; B_{t-1} — nominal government bonds at the start of t; P_t — price level; s_{t+j} — real primary surplus in period t+j; beta — discount factor"
       />
       <EquationCard
-        :latex="'\\Delta M_t = -\\Delta B_t^{CB} \\quad \\Rightarrow \\quad \\Delta P_t = 0'"
+        :latex="'\\Delta M_t = \\Delta B_t^{CB} = -\\Delta B_t^{\\text{public}} \\quad \\Rightarrow \\quad \\Delta P_t = 0'"
         tag="OMO"
         description="Open market operation: money rises, CB bond holdings rise equally. No change in government net worth → price level unchanged."
         :highlighted="true"
         purpose="Establishes the neutrality of open market operations in fiscal theory."
         intuition="When the central bank buys bonds and issues money, it merely changes the composition of outstanding government liabilities, not their total. Since the fiscal valuation equation depends on M + B, not on M or B separately, the price level is unaffected. This is why QE alone cannot create sustained inflation."
-        notation="Delta M_t — change in money supply; Delta B_t^{CB} — change in central bank bond holdings; Delta P_t — change in price level"
+        notation="Delta M_t — change in money supply; Delta B_t^{CB} — change in central bank bond holdings; Delta B_t^public — change in bonds held by the public; Delta P_t — change in price level"
       />
       <EquationCard
-        :latex="'MV = PY \\quad \\text{vs.} \\quad \\frac{B_t}{P_t} = PV(s)'"
+        :latex="'MV = PY \\quad \\text{vs.} \\quad \\frac{M_{t-1} + B_{t-1}}{P_t} = PV(s)'"
         tag="QT"
-        description="Quantity theory pins P via M and V. Fiscal theory pins P via B and fiscal backing. Under FTPL, M can grow without inflation if accompanied by surplus growth."
+        description="Quantity theory pins P via M and V. Fiscal theory pins P via total liabilities M + B and fiscal backing. Under FTPL, M can grow without inflation if accompanied by surplus growth."
         purpose="Contrasts the two competing theories of price level determination."
         intuition="The quantity theory requires a special theory of money demand and stable velocity. The fiscal theory treats money and bonds symmetrically as government liabilities, pinning the price level through fiscal backing. Under FTPL, money supply growth is inflationary only if it is not matched by greater fiscal backing."
-        notation="M — money supply; V — velocity; P — price level; Y — real output; B_t — nominal government debt; PV(s) — present value of future surpluses"
+        notation="M — money supply; V — velocity; P — price level; Y — real output; M_{t-1} + B_{t-1} — total nominal government liabilities; PV(s) — present value of future surpluses"
       />
     </div>
 

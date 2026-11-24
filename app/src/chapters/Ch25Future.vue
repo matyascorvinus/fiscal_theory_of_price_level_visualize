@@ -357,11 +357,11 @@ onMounted(drawMap)
         notation="B_{t-1}/P_t — real value of government debt; s_{t+j} — aggregate primary surplus; distribution effects — additional terms from MPC heterogeneity and wealth inequality"
       />
       <EquationCard
-        :latex="'e_t \\cdot \\frac{B^*_{t-1}}{P^*_t} + \\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
+        :latex="'\\frac{B_{t-1} + e_t B^*_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}, \\qquad \\frac{e_t B^*_{t-1}}{P_t} \\overset{PPP}{=} \\frac{B^*_{t-1}}{P^*_t}'"
         tag="25.3"
         description="Open economy FTPL: the valuation must hold jointly across domestic and foreign-currency debt, linking exchange rates to fiscal fundamentals."
         purpose="Extends the fiscal valuation equation to an open economy where the government issues debt in both domestic and foreign currency."
-        intuition="When a government borrows in foreign currency, the exchange rate becomes part of the fiscal equilibrium. A decline in expected surpluses must be absorbed by some combination of domestic inflation (raising P_t), currency depreciation (raising e_t), or default. Currency crises can thus be understood as fiscal crises — a sudden reassessment of the present value of surpluses collapses the exchange rate. This links sovereign debt sustainability directly to exchange rate dynamics."
+        intuition="When a government borrows in foreign currency, the exchange rate becomes part of the fiscal equilibrium. A decline in expected surpluses must be absorbed by inflation and depreciation (P_t and e_t rising together), which devalue only the domestic-currency debt B_{t-1}, or by default. Foreign-currency debt cannot be inflated away: under PPP its real value e_t B*_{t-1}/P_t = B*_{t-1}/P*_t does not fall when the currency depreciates, so the more debt is in foreign currency, the larger the depreciation needed, and the likelier default becomes. Currency crises can thus be understood as fiscal crises — a sudden reassessment of the present value of surpluses collapses the exchange rate. This links sovereign debt sustainability directly to exchange rate dynamics."
         notation="e_t — nominal exchange rate (domestic per foreign); B*_{t-1} — foreign-currency denominated debt; P*_t — foreign price level; B_{t-1} — domestic-currency debt; P_t — domestic price level; s_{t+j} — total real primary surpluses"
       />
     </section>

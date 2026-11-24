@@ -190,21 +190,28 @@ const scenarios = computed(() => {
     return arr
   }
 
+  // The alternatives shift r − g down / up relative to the baseline; label each with the
+  // regime it actually lands in (a fixed 'r < g' tag was wrong when r − g ≥ 2.5pp, etc.).
+  const regime = (rv: number, gv: number) => (rv < gv ? 'r < g' : rv > gv ? 'r > g' : 'r = g')
+  const fmt = (rv: number, gv: number) =>
+    regime(rv, gv) + ' (r=' + (rv * 100).toFixed(1) + '%, g=' + (gv * 100).toFixed(1) + '%)'
+  const rLo = Math.max(0, rRate.value - 0.015), gHi = gRate.value + 0.01
+  const rHi = rRate.value + 0.02, gLo = Math.max(0, gRate.value - 0.01)
   return [
     {
-      label: 'Baseline (r=' + (rRate.value * 100).toFixed(1) + '%, g=' + (gRate.value * 100).toFixed(1) + '%)',
+      label: 'Baseline ' + fmt(rRate.value, gRate.value),
       color: accentColor,
       data: trajectory(b0.value, rRate.value, gRate.value, surplus.value),
     },
     {
-      label: 'r < g (r=' + Math.max(0, (rRate.value - 0.015) * 100).toFixed(1) + '%, g=' + ((gRate.value + 0.01) * 100).toFixed(1) + '%)',
+      label: 'Lower r − g: ' + fmt(rLo, gHi),
       color: '#4caf50',
-      data: trajectory(b0.value, Math.max(0, rRate.value - 0.015), gRate.value + 0.01, surplus.value),
+      data: trajectory(b0.value, rLo, gHi, surplus.value),
     },
     {
-      label: 'r > g (r=' + ((rRate.value + 0.02) * 100).toFixed(1) + '%, g=' + Math.max(0, (gRate.value - 0.01) * 100).toFixed(1) + '%)',
+      label: 'Higher r − g: ' + fmt(rHi, gLo),
       color: '#e05252',
-      data: trajectory(b0.value, rRate.value + 0.02, Math.max(0, gRate.value - 0.01), surplus.value),
+      data: trajectory(b0.value, rHi, gLo, surplus.value),
     },
   ]
 })
@@ -340,13 +347,16 @@ onUnmounted(() => ro?.disconnect())
 
     <!-- Viz 1: Laffer Curve -->
     <section class="viz-section">
-      <h2>Present-Value Laffer Curve</h2>
+      <h2>Static Laffer Curve, Scaled to Present Value</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
           Revenue is τ·Y(τ) where output responds to taxation: Y(τ) = Y₀(1−τ)<sup>ε</sup>.
-          The present value of the surplus stream forms an inverted-U. The red line is current
+          The chart takes this static (one-period) Laffer curve and scales the surplus to present
+          value as a constant perpetuity, PV = s/(1−β), so its peak sits exactly at the static
+          τ*. The red line is current
           debt — if it lies above the peak, debt is <em style="color:#e05252">unsustainable</em>
-          at any tax rate.
+          at any tax rate. Cochrane's point is that taxes also lower growth, so the true
+          present-value Laffer limit binds at lower tax rates than this static peak.
         </span>
       </p>
       <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} \\leq \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}^{\\max}'" label="Fiscal Limit" />
@@ -381,7 +391,7 @@ onUnmounted(() => ro?.disconnect())
         <span style="color:var(--text-secondary)">
           The debt accumulation equation b<sub>t+1</sub> = (1+r)/(1+g)·b<sub>t</sub> − s shows
           that when r &lt; g, even a government running small deficits can achieve a stable debt ratio.
-          Three scenarios overlay the baseline, a favourable r &lt; g scenario, and an adverse r &gt; g scenario.
+          Three scenarios overlay the baseline, a favourable lower-(r − g) scenario, and an adverse higher-(r − g) scenario.
         </span>
       </p>
       <VizEquation :latex="'b_{t+1} = \\dfrac{1+r}{1+g}\\, b_t - s_t'" label="Debt Dynamics" />
@@ -412,17 +422,15 @@ onUnmounted(() => ro?.disconnect())
     <section class="key-equations">
       <h3>Key Equations</h3>
       <EquationCard
-        :latex="'\\frac{B_t}{P_t} \\leq E_t \\sum_{j=0}^{\\infty} \\left(\\prod_{k=1}^{j} \\frac{1+g_{t+k}}{1+r_{t+k}}\\right) s^{\\max}_{t+j}'"
-        tag="6.1"
+        :latex="'\\frac{B_{t-1}}{P_t\\, y_t} \\leq \\sum_{j=0}^{\\infty} \\left(\\prod_{k=1}^{j} \\frac{1+g_{t+k}}{1+r_{t+k}}\\right) \\frac{s^{\\max}_{t+j}}{y_{t+j}}'"
         description="Fiscal sustainability constraint: real debt must not exceed the present value of maximum feasible surpluses."
         :highlighted="true"
         purpose="Defines the fiscal limit: the maximum debt a government can sustain equals the present value of maximum feasible surpluses, beyond which no price level can restore solvency."
         intuition="There is an upper bound on how much surplus a government can extract -- the tax base has a Laffer curve peak. If accumulated debt exceeds the present value of this maximum surplus stream, no price level adjustment can make the government solvent. This is the fiscal theory's analogue of a sovereign debt crisis: not a choice to default, but an impossibility of generating enough surpluses."
-        notation="B_t — nominal government debt; P_t — price level; g_{t+k} — output growth rate; r_{t+k} — real interest rate; s^{max}_{t+j} — maximum feasible surplus at t+j"
+        notation="B_{t-1} — nominal debt coming due at t; P_t — price level; y_t — real GDP; g_{t+k} — output growth rate; r_{t+k} — real interest rate; s^{max}_{t+j}/y_{t+j} — maximum feasible surplus-to-GDP ratio (perfect-foresight form; with risk, discount with the stochastic discount factor, not r − g — book §6.4.7)"
       />
       <EquationCard
         :latex="'b_{t+1} = \\frac{1+r}{1+g} \\, b_t - s_t'"
-        tag="6.2"
         description="Debt-to-GDP accumulation: when r > g, the debt ratio grows without bound absent sufficient surpluses."
         purpose="Describes the law of motion for the debt-to-GDP ratio, showing how the r-minus-g differential determines whether debt dynamics are stable or explosive."
         intuition="Each period, the debt ratio grows by the factor (1+r)/(1+g) -- interest costs net of GDP growth -- and is reduced by the primary surplus. When r > g, this factor exceeds 1 and debt snowballs unless surpluses are large enough to offset it. When r < g, even zero surpluses can stabilize debt because growth dilutes the ratio. This is the central equation in all fiscal sustainability analysis."
@@ -430,7 +438,6 @@ onUnmounted(() => ro?.disconnect())
       />
       <EquationCard
         :latex="'R(\\tau) = \\tau \\cdot Y_0 (1-\\tau)^{\\varepsilon}, \\quad \\tau^* = \\frac{1}{1+\\varepsilon}'"
-        tag="6.3"
         description="Revenue function with output-tax elasticity ε. The revenue-maximising tax rate is τ* = 1/(1+ε)."
         purpose="Defines the Laffer curve for tax revenue, establishing that there is a maximum feasible revenue and hence a maximum feasible surplus for the fiscal limit calculation."
         intuition="Higher tax rates raise revenue per unit of output but shrink the tax base because output falls with taxation (elasticity epsilon). The revenue-maximising rate tau* balances these two effects. Beyond tau*, raising rates actually reduces revenue. The present value of revenue at tau* defines the absolute fiscal limit -- the highest debt level that can ever be sustained."

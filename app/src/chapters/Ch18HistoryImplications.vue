@@ -22,13 +22,18 @@ const MAX_STEPS   = 60
 function runAdaptiveLearning(gain: number, steps: number) {
   // Adaptive expectations: π^e_t = π^e_{t-1} + gain * (π_{t-1} - π^e_{t-1})
   // True process: π_t = 0.3 * π^e_t + ε_t  (with RE equilibrium π* = 0)
+  // RE benchmark: π^e_t = E_{t-1}π_t = 0.3 π^e_t ⇒ π^e_t = 0, so π_t = ε_t.
+  // (ε is i.i.d., so no rational forecast can contain the current shock.)
+  // Adaptive dynamics: π^e_t = (1 - 0.7g) π^e_{t-1} + g ε_{t-1} — E-stable for 0 < g < 2/0.7.
   const piTrue: number[]  = new Array(steps).fill(0)
   const piExp: number[]   = new Array(steps).fill(0)
   const piRE: number[]    = new Array(steps).fill(0)
+  const piREActual: number[] = new Array(steps).fill(0)
 
   // Seed: initial mismatch
   piExp[0]  = 0.05
   piTrue[0] = 0.3 * piExp[0] + 0.01
+  piREActual[0] = 0.01
 
   const seed = 42
   let rng = seed
@@ -36,13 +41,13 @@ function runAdaptiveLearning(gain: number, steps: number) {
 
   for (let t = 1; t < steps; t++) {
     const eps = rand() * 0.008
-    piTrue[t] = 0.3 * piExp[t - 1] + eps
     piExp[t]  = piExp[t - 1] + gain * (piTrue[t - 1] - piExp[t - 1])
-    // RE: immediate convergence to model-consistent expectation
-    piRE[t] = eps * 0.5
+    piTrue[t] = 0.3 * piExp[t] + eps
+    piRE[t] = 0
+    piREActual[t] = eps
   }
 
-  return { piTrue, piExp, piRE }
+  return { piTrue, piExp, piRE, piREActual }
 }
 
 function drawPanel(
@@ -109,8 +114,8 @@ function drawAdaptive() {
 function drawRE() {
   const el = reSvgRef.value
   if (!el) return
-  const { piTrue, piRE } = runAdaptiveLearning(learningGain.value, MAX_STEPS)
-  drawPanel(el, piTrue, piRE, 'Rational Expectations', animStep.value, '#26c6da', 'Rational π^e')
+  const { piREActual, piRE } = runAdaptiveLearning(learningGain.value, MAX_STEPS)
+  drawPanel(el, piREActual, piRE, 'Rational Expectations', animStep.value, '#26c6da', 'Rational π^e')
 }
 
 // ── Viz 2: NK/Old-K Confusion Diagram ───────────────────────────────────────
@@ -169,8 +174,10 @@ function drawConfusion() {
   })
 
   // Difference callouts
-  const nkDiffs  = ['Expectations: forward', 'Policy: real effects transitory', 'Equilibrium: unique (with FTPL)']
-  const oldDiffs = ['Expectations: backward', 'Policy: persistent real effects', 'Equilibrium: multiple possible']
+  // Cochrane §17.1: under a peg, adaptive (old-K) inflation is unstable but determinate;
+  // rational-expectations (NK) inflation is stable but indeterminate.
+  const nkDiffs  = ['Expectations: forward', 'Policy: real effects transitory', 'Peg: stable, indeterminate (FTPL selects)']
+  const oldDiffs = ['Expectations: backward', 'Policy: persistent real effects', 'Peg: unstable, but determinate']
   const hlNK  = highlighted.value === 'nk' || highlighted.value === null
   const hlOld = highlighted.value === 'oldk' || highlighted.value === null
 
@@ -231,7 +238,7 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         recent forecast error. Rational expectations agents immediately know the model-consistent
         forecast. Use the step animator to watch the time evolution side by side.
       </p>
-      <VizEquation :latex="'\\pi_t^e = (1-\\lambda)\\,\\pi_{t-1}^e + \\lambda\\,\\pi_{t-1} \\quad (\\text{adaptive}) \\qquad \\text{vs} \\qquad \\pi_t^e = \\mathbb{E}_t\\pi_{t+1} \\quad (\\text{rational})'" label="Expectations Formation" />
+      <VizEquation :latex="'\\pi_t^e = (1-g)\\,\\pi_{t-1}^e + g\\,\\pi_{t-1} \\quad (\\text{adaptive}) \\qquad \\text{vs} \\qquad \\pi_t^e = \\mathbb{E}_{t-1}\\pi_t \\quad (\\text{rational}), \\qquad \\pi_t = 0.3\\,\\pi_t^e + \\varepsilon_t'" label="Expectations Formation" />
       <div class="viz-controls-row">
         <SliderControl v-model="learningGain" :min="0.01" :max="0.5" :step="0.01" label="Learning gain g" />
       </div>
@@ -253,8 +260,9 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         </div>
       </div>
       <p class="chart-caption">
-        Grey: actual inflation. Colored: expected inflation. Adaptive learning (left) may diverge
-        with high gain. Rational expectations (right) track the model solution immediately.
+        Grey: actual inflation. Colored: expected inflation. Adaptive learning (left) converges to the
+        RE equilibrium (π<sup>e</sup> = 0) at rate 1 − 0.7g: slowly for small g, faster but noisier for large g.
+        Rational expectations (right) sit at the model solution from the start.
       </p>
     </section>
 
@@ -282,12 +290,12 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         notation="pi^e_t — expected inflation at time t; pi_{t-1} — realized inflation last period; g — learning gain (adaptation speed)"
       />
       <EquationCard
-        :latex="'\\pi^e_t = \\mathbb{E}_t[\\pi_t] \\text{ (model-consistent)}'"
+        :latex="'\\pi^e_t = \\mathbb{E}_{t-1}[\\pi_t] \\text{ (model-consistent)}'"
         tag="18.2"
         description="Rational expectations: expectations equal the mathematical expectation conditional on the model."
         purpose="Defines the rational expectations benchmark where subjective forecasts coincide with model-implied conditional expectations."
         intuition="Under rational expectations, agents know the model structure and form forecasts that are correct on average. There is no systematic forecast error to exploit. This assumption gives the NK model its sharp forward-looking properties but raises the question of whether observed data can distinguish RE from sufficiently well-calibrated adaptive learning."
-        notation="pi^e_t — expected inflation; E_t[pi_t] — mathematical expectation conditional on time-t information and the true model"
+        notation="pi^e_t — expected inflation; E_{t-1}[pi_t] — mathematical expectation of pi_t conditional on time t-1 information and the true model"
       />
       <EquationCard
         :latex="'g \\to 0 \\Rightarrow \\text{slow convergence};\\quad g \\to 1 \\Rightarrow \\text{naive updating}'"

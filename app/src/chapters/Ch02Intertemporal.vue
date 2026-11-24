@@ -11,7 +11,6 @@ import VizEquation from '../components/VizEquation.vue'
 // ── Viz 1: Present-Value Surplus Identity ────────────────────────────────────
 const pvSvgRef = ref<SVGSVGElement>()
 const beta    = ref(0.96)
-const growth  = ref(0.02)
 const periods = ref(20)
 const debtB   = ref(3.0)
 
@@ -29,12 +28,11 @@ function ensureSurplus() {
 
 const surplusStream = computed(() => {
   ensureSurplus()
-  const disc = 1 / (1 + growth.value)
   let cum = 0
   return Array.from({ length: periods.value }, (_, j) => {
-    const effectiveBeta = Math.pow(beta.value * disc, j)
+    const weight = Math.pow(beta.value, j)
     const s = customSurplus.value[j] ?? 0.5
-    const pv = effectiveBeta * s
+    const pv = weight * s
     cum += pv
     return { j, s, pv, cumPV: cum }
   })
@@ -137,12 +135,12 @@ const shockT    = ref(5)   // which period the shock hits
 const shockSize = ref(0.5) // size of surprise surplus revision
 
 const ANIM_STEPS = 4
-const stepLabels = [
+const stepLabels = computed(() => [
   'Step 1: Initial State — stable debt B and baseline surplus path s',
-  'Step 2: Surprise fiscal shock — surplus revised up at period t=5',
+  `Step 2: Surprise fiscal news — surpluses from period j=${shockT.value} onward revised up by Δs`,
   'Step 3: Present value recalculated — PV(s) jumps up',
   'Step 4: Price level jumps down — P = B / PV(s) falls immediately',
-]
+])
 
 let animTimer: ReturnType<typeof setTimeout> | null = null
 
@@ -266,7 +264,7 @@ onMounted(() => {
   drawAnim()
 })
 
-watch([beta, growth, periods, debtB, customSurplus], drawPV, { deep: true })
+watch([beta, periods, debtB, customSurplus], drawPV, { deep: true })
 watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
 </script>
 
@@ -282,7 +280,7 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
       <ChapterKeyIntuitions :items="[
         'Infinite-horizon government valuation: B_{t−1}/P_t = E_t Σ β^j s_{t+j}. Real outstanding debt equals the expected present value of all future primary surpluses.',
         'Surprise fiscal news (an unexpected revision to future surpluses) causes an immediate jump in the price level — just as dividend news moves stock prices instantly.',
-        'Unlike the quantity theory, causality here runs from fiscal expectations to prices, not from money supply to prices. Central bank operations are secondary.',
+        'Unlike the quantity theory, causality here runs from fiscal expectations to prices, not from money supply to prices. Monetary policy (the interest-rate target) sets expected inflation; fiscal news sets unexpected inflation.',
         'Transversality condition rules out bubble solutions: the only valid equilibrium is the one backed by fiscal fundamentals, giving FTPL uniqueness.',
       ]" />
     </header>
@@ -291,10 +289,12 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
     <section class="viz-section">
       <h2 class="viz-title">Present-Value Surplus Identity</h2>
       <p class="prose">
-        Adjust discount rate β, growth g, and periods T. The bars show each period's discounted
-        surplus contribution. The cyan line shows the cumulative present value.
+        Adjust the discount factor β and horizon T. Each bar is one period's discounted surplus
+        β<sup>j</sup>·s<sub>j</sub>. The cyan line shows the cumulative present value.
         <strong>Click any bar to toggle that period's surplus</strong> — watch the price level
         update instantaneously.
+        The chart truncates the infinite sum at T periods; the omitted tail is
+        β<sup>T</sup>·s/(1−β) for a constant surplus, small when β<sup>T</sup> is small.
       </p>
       <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Valuation Identity" />
 
@@ -302,7 +302,6 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
         <div class="viz-controls">
           <SliderControl v-model="debtB"   :min="0.5" :max="8"    :step="0.1"   label="Nominal Debt B" />
           <SliderControl v-model="beta"    :min="0.9" :max="0.999" :step="0.005" label="Discount Factor β" />
-          <SliderControl v-model="growth"  :min="0"   :max="0.05"  :step="0.005" label="Growth Rate g" />
           <SliderControl v-model="periods" :min="5"   :max="50"   :step="1"     label="Periods T" />
 
           <div class="result-card">
@@ -331,12 +330,14 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
       <p class="prose">
         Watch step-by-step how an unexpected improvement in the fiscal surplus instantly
         re-prices the government's debt — and determines a new, lower price level.
+        The animation uses a fixed 20-period horizon, truncating the infinite sum; the omitted
+        tail is β<sup>20</sup>·s/(1−β) for a constant surplus, small when β<sup>20</sup> is small.
       </p>
       <VizEquation :latex="'P_t^{\\text{new}} = \\dfrac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}^{\\text{new}}}'" label="Price Level Update" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="shockT"    :min="1"   :max="15"  :step="1"    label="Shock Period t" />
+          <SliderControl v-model="shockT"    :min="1"   :max="15"  :step="1"    label="Revision starts at period j" />
           <SliderControl v-model="shockSize" :min="0.1" :max="1.5"  :step="0.1"  label="Shock Size Δs" />
           <SliderControl v-model="debtB"     :min="0.5" :max="8"   :step="0.1"  label="Nominal Debt B" />
           <SliderControl v-model="beta"      :min="0.9" :max="0.999" :step="0.005" label="Discount Factor β" />
@@ -372,24 +373,23 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        :latex="'\\frac{b_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
-        tag="2.1"
+        :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
+        tag="2.7"
         description="The infinite-horizon government valuation identity: real debt equals PV of all future primary surpluses."
         :highlighted="true"
         purpose="Extends the two-period valuation equation to an infinite horizon, establishing that the price level is anchored by the entire expected future path of government surpluses."
         intuition="Government debt is a perpetual claim on future fiscal resources. The price level at any date t must adjust so that the real value of outstanding debt exactly equals what the government is expected to repay over all future periods, discounted by beta. This is the infinite-horizon heart of the fiscal theory."
-        notation="b_{t-1} — nominal government debt from last period; P_t — price level; E_t — conditional expectations operator; beta — discount factor; s_{t+j} — real primary surplus in period t+j"
+        notation="B_{t-1} — nominal government debt from last period; P_t — price level; E_t — conditional expectations operator; beta — discount factor; s_{t+j} — real primary surplus in period t+j"
       />
       <EquationCard
-        :latex="'\\hat{v}_t = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j \\hat{s}_{t+j}'"
-        tag="2.6"
-        description="Log-linearized version: percentage change in real debt value equals discounted sum of percentage surplus changes."
+        :latex="'\\hat{v}_t = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j \\tilde{s}_{t+j}'"
+        description="Linearized version: proportional deviation of real debt value equals the discounted sum of surplus deviations scaled by steady-state debt (Cochrane's tilde notation, cf. eq. 2.17)."
         purpose="Provides the log-linearized version of the valuation identity, expressing percentage deviations from steady state for easier analytical manipulation."
         intuition="Around steady state, a 1% increase in the present value of surpluses corresponds to a 1% increase in the real value of debt (equivalently, a 1% decrease in the price level). This linearized form is the workhorse for deriving impulse responses and variance decompositions in the fiscal theory."
-        notation="v_hat_t — log deviation of real debt value from steady state; s_hat_{t+j} — log deviation of surplus from steady state; beta — discount factor"
+        notation="v_hat_t — proportional deviation of real debt value B_{t-1}/P_t from steady state; s_tilde_{t+j} — surplus deviation divided by steady-state debt value; beta — discount factor"
       />
       <EquationCard
-        :latex="'\\Delta P_t = -\\frac{B_{t-1}}{P_t^2} \\cdot \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right]'"
+        :latex="'\\Delta P_t \\approx -\\frac{P_t^2}{B_{t-1}} \\cdot \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right]'"
         description="Instantaneous price jump formula: a surprise increase in expected surpluses lowers the price level proportionally."
         purpose="Shows how surprise revisions to expected fiscal surpluses translate into immediate jumps in the price level -- the fiscal theory's analogue of an asset-price jump on news."
         intuition="Because markets are forward-looking, any new information about future surpluses is immediately capitalized into the price level. Good fiscal news (higher expected surpluses) strengthens the currency and lowers P; bad fiscal news raises P. There is no gradual adjustment -- the price level jumps instantly, just as a stock price jumps on earnings news."

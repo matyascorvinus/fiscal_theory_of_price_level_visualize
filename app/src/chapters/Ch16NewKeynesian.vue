@@ -20,15 +20,21 @@ function simulateEquilibrium(phi: number, rho: number, shock: number) {
   const T = 40
   const beta = 0.99
 
-  // Fiscal theory equilibrium: surplus anchors a unique inflation path
-  const surp  = Array.from({ length: T }, (_, t) => shock * Math.pow(rho, t))
-  const pvTotal = surp.reduce((a, s, t) => a + Math.pow(beta, t) * s, 0)
+  // Fiscal theory equilibrium: news of a deficit path -shock·ρ^t lowers
+  // E_0 Σ β^j s_j, so B_{-1}/P_0 = E_0 Σ β^j s_j forces unexpected inflation
+  // π_0 = -ΔPV(s) / (B/P)  (debt normalised to 4 × quarterly output).
+  // All news arrives at t = 0, so afterwards π_{t+1} = θ π_t (Cochrane 16.1, 16.12).
+  const deficit = Array.from({ length: T }, (_, t) => shock * Math.pow(rho, t))
+  const pvDeficit = deficit.reduce((a, d, t) => a + Math.pow(beta, t) * d, 0)
 
   const ftpl: number[] = new Array(T).fill(0)
-  ftpl[0] = pvTotal * 0.25
-  const damp = phi > 1 ? 0.70 : 1.04
+  ftpl[0] = pvDeficit * 0.25
+  // φ < 1: rule i_t = φπ_t, so E_tπ_{t+1} = φπ_t — the fiscal path decays at rate φ.
+  // φ > 1: with i_t = θπ*_t + φ(π_t − π*_t) (16.12), φ acts only off-equilibrium;
+  // the observed path follows θ (fixed at 0.7 here), not the explosive φ.
+  const theta = phi > 1 ? 0.70 : phi
   for (let t = 1; t < T; t++) {
-    ftpl[t] = ftpl[t - 1] * damp + surp[t] * 0.08
+    ftpl[t] = ftpl[t - 1] * theta
   }
 
   // Sunspot paths — indeterminate without fiscal anchor
@@ -126,7 +132,7 @@ function simulateZLB(rStar: number, phi: number, zlbT: number) {
     const w = (zlbT - t) / zlbT
     xg[t]   = -deflatFactor * w * (phi > 1 ? 0.75 : 1.2)
     pi[t]   = kappa * xg[t] + beta * pi[t + 1]
-    iNom[t] = 0
+    iNom[t] = Math.max(0, rStar + phi * pi[t])
   }
 
   return { pi, xg, iNom }
@@ -225,9 +231,9 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         <div class="viz-controls">
           <SliderControl v-model="phiPi"   :min="0.5"  :max="3.0"  :step="0.05"  label="φ_π (Taylor rule)" />
           <SliderControl v-model="rhoS"    :min="0.0"  :max="0.99" :step="0.01"  label="Surplus persistence ρ" />
-          <SliderControl v-model="shockSz" :min="0.001" :max="0.1" :step="0.001" label="Shock size" />
+          <SliderControl v-model="shockSz" :min="0.001" :max="0.1" :step="0.001" label="Deficit shock size" />
           <div class="info-box">
-            <strong>φ_π &gt; 1:</strong> Active MP / Passive Fiscal — Taylor principle, FTPL selects unique equilibrium.<br><br>
+            <strong>φ_π &gt; 1:</strong> Other paths explode. Standard NK rules them out by assumption; in the fiscal theory the valuation equation selects the path, and φ acts only off equilibrium.<br><br>
             <strong>φ_π &lt; 1:</strong> Passive MP / Active Fiscal — FTPL directly anchors price level.
           </div>
         </div>
@@ -243,12 +249,15 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         At the zero lower bound, the nominal rate cannot fall further. Standard NK predicts a
         deflationary spiral when r* is negative (yellow region). A credible fiscal expansion
         anchors expectations and escapes the trap without raising the nominal rate.
+        The paths are a stylized illustration of these qualitative predictions, not a numerical
+        solution of the equations shown; the rate follows the max(0, ·) rule, so with r* ≥ 0 the
+        bound may not actually bind inside the shaded window.
       </p>
       <VizEquation :latex="'i_t = \\max\\!\\left(0,\\; r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*)\\right)'" label="ZLB Constraint" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="naturalRate" :min="-0.05" :max="0.05" :step="0.005" label="Natural rate r*" />
-          <SliderControl v-model="phiPiZLB"    :min="0.5"  :max="3.0"  :step="0.05"  label="φ_π (post-ZLB)" />
+          <SliderControl v-model="phiPiZLB"    :min="0.5"  :max="3.0"  :step="0.05"  label="Stylized policy-response scale φ_π" />
           <SliderControl v-model="zlbDuration" :min="1"    :max="20"   :step="1"     label="ZLB duration (periods)" />
           <div class="info-box">
             Yellow region: ZLB binding (i_t = 0). Negative r* deepens the deflationary trap.
@@ -273,12 +282,12 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         notation="pi_t — inflation rate at time t; beta — household discount factor; E_t — conditional expectation; kappa — Phillips curve slope (function of price stickiness); x_t — output gap"
       />
       <EquationCard
-        :latex="'x_t = \\mathbb{E}_t[x_{t+1}] - \\tfrac{1}{\\sigma}\\!\\left(i_t - \\mathbb{E}_t[\\pi_{t+1}] - r^*_t\\right)'"
+        :latex="'x_t = \\mathbb{E}_t[x_{t+1}] - \\sigma\\left(i_t - \\mathbb{E}_t[\\pi_{t+1}] - r^*_t\\right)'"
         tag="16.2"
         description="Dynamic IS curve: output gap responds to real interest rate relative to natural rate."
         purpose="Determines aggregate demand as a function of the real interest rate gap and expected future output."
         intuition="Households smooth consumption intertemporally. When the real interest rate exceeds the natural rate, saving becomes more attractive and current spending falls, opening a negative output gap. Forward-looking agents also respond to expected future conditions, making the IS curve inherently dynamic."
-        notation="x_t — output gap; sigma — inverse elasticity of intertemporal substitution; i_t — nominal interest rate; r*_t — natural (Wicksellian) real rate of interest"
+        notation="x_t — output gap; sigma — elasticity of intertemporal substitution (Cochrane's convention, eq. 17.19); i_t — nominal interest rate; r*_t — natural (Wicksellian) real rate of interest"
       />
       <EquationCard
         :latex="'i_t = \\max\\!\\bigl(0,\\; r^* + \\phi_\\pi \\pi_t + \\phi_x x_t\\bigr)'"

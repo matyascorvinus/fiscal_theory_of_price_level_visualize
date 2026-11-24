@@ -61,8 +61,11 @@ function simNeoFisherian(zlbT: number, rStar: number) {
       xg[t]  = 0 // stable output (neo-Fisherian view)
       nom[t] = 0
     } else {
+      // Continue smoothly from the end-of-ZLB value toward the Fisher long-run value -r*
+      // (previously restarted from 0, producing a spurious drop at t = zlbT)
       const decay = Math.exp(-(t - zlbT) * 0.25)
-      pi[t]  = longRunPi * (1 - decay)
+      const piEnd = zlbT > 0 ? pi[zlbT - 1] : 0
+      pi[t]  = longRunPi + (piEnd - longRunPi) * decay
       xg[t]  = 0
       nom[t] = Math.max(0, rStar + pi[t])
     }
@@ -148,7 +151,7 @@ function simFiscalResolution(stim: number) {
     const decay = t < stimStart ? 0 : Math.exp(-(t - stimStart) * 0.2)
     pi[t] = Math.max(-0.01, fiscEffect * decay - 0.008 * Math.max(0, stimStart - t))
     xg[t] = pi[t] * 1.2
-    nom[t] = Math.max(0, 0.02 + 1.5 * pi[t])
+    nom[t] = 0  // nominal rate stays at the zero bound throughout (see prose)
   }
 
   return { pi, xg, nom, fisc }
@@ -226,13 +229,13 @@ function drawFiscalResolution() {
 }
 
 onMounted(() => {
-  drawZLBPanel(nkSvgRef.value!, simNKatZLB(zlbDur.value, natRate.value, fiscalStance.value), 'Standard NK: Deflation Spiral', zlbDur.value)
+  drawZLBPanel(nkSvgRef.value!, simNKatZLB(zlbDur.value, natRate.value, fiscalStance.value), 'Standard NK: Deflation Jump', zlbDur.value)
   drawZLBPanel(nfSvgRef.value!, simNeoFisherian(zlbDur.value, natRate.value), 'Neo-Fisherian: Stable Low Inflation', zlbDur.value)
   drawFiscalResolution()
 })
 
 watch([zlbDur, natRate, fiscalStance], () => {
-  if (nkSvgRef.value) drawZLBPanel(nkSvgRef.value, simNKatZLB(zlbDur.value, natRate.value, fiscalStance.value), 'Standard NK: Deflation Spiral', zlbDur.value)
+  if (nkSvgRef.value) drawZLBPanel(nkSvgRef.value, simNKatZLB(zlbDur.value, natRate.value, fiscalStance.value), 'Standard NK: Deflation Jump', zlbDur.value)
   if (nfSvgRef.value) drawZLBPanel(nfSvgRef.value, simNeoFisherian(zlbDur.value, natRate.value), 'Neo-Fisherian: Stable Low Inflation', zlbDur.value)
 })
 watch([stimulusSize], drawFiscalResolution)
@@ -248,20 +251,23 @@ watch([stimulusSize], drawFiscalResolution)
         a coherent resolution of the zero lower bound puzzle.
       </p>
       <ChapterKeyIntuitions :items="[
-        'ZLB trap (standard NK): zero interest rates combined with deflationary expectations create a self-fulfilling deflationary spiral — conventional monetary policy is exhausted.',
+        'ZLB trap: old-Keynesian models predict a deflation spiral; standard new-Keynesian models predict sunspot volatility or, with the usual equilibrium selection, a deflation jump. Neither happened — inflation was quiet at the zero bound.',
         'Neo-Fisherian paradox: raising nominal rates permanently raises inflation in the long run — the Fisher equation (i = r + π) dominates over the short-run liquidity effect.',
-        'Fiscal resolution: a credible, targeted fiscal expansion (backed by future surpluses) restores equilibrium at the ZLB without requiring interest rate increases.',
+        'Fiscal resolution: a fiscal expansion that is NOT backed by higher future surpluses raises the price level via the valuation equation, ending deflation at the ZLB without requiring interest rate increases.',
         'Deflation spiral vs. fiscal exit: which path prevails depends entirely on the fiscal-monetary regime — FTPL provides the theoretical foundation for fiscal stimulus at the ZLB.',
       ]" />
     </header>
 
     <section class="viz-section">
-      <h2 class="viz-title">ZLB Experiment: Neo-Fisherian vs. Deflation Spiral</h2>
+      <h2 class="viz-title">ZLB Experiment: Neo-Fisherian vs. NK Deflation Jump</h2>
       <p class="prose">
         Two radically different predictions for the same policy (pegging i = 0). Standard NK
-        (left) predicts a deflationary spiral when r* is negative. The Neo-Fisherian view (right)
+        (left) predicts a deflation jump and output slump when r* is negative, which then steadily
+        improves (Cochrane §20.2.2; the unstable 'spiral' is the old-Keynesian prediction). The Neo-Fisherian view (right)
         predicts stable, low inflation because Fisher equation governs expectations.
         Fiscal backing (slider) resolves the NK spiral without changing the interest rate.
+        Both panels are a stylized illustration of these qualitative predictions, not a numerical
+        solution of the equations shown.
       </p>
       <VizEquation :latex="'i_t = r_t + \\mathbb{E}_t\\pi_{t+1} \\quad (\\text{Fisher equation: higher }i \\Rightarrow \\text{higher }\\pi\\text{ long-run})'" label="Fisher Equation" />
       <div class="viz-controls-row">
@@ -295,14 +301,16 @@ watch([stimulusSize], drawFiscalResolution)
         A fiscal expansion (green shading) raises inflation expectations at the zero lower bound,
         escaping the deflationary trap. The nominal rate remains zero; it is the fiscal commitment
         that anchors expectations. The escape is gradual — inflation rises, output recovers.
+        The paths are a stylized illustration of the qualitative prediction, not a numerical
+        solution of the equation shown.
       </p>
-      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad (\\text{fiscal expansion raises }\\mathbb{E}[s] \\Rightarrow P_t\\text{ stabilizes})'" label="Fiscal ZLB Exit" />
+      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad (\\text{fiscal expansion lowers }\\mathbb{E}[s] \\Rightarrow P_t\\text{ rises})'" label="Fiscal ZLB Exit" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="stimulusSize" :min="0.005" :max="0.08" :step="0.005" label="Fiscal stimulus size" />
           <div class="info-box">
             Green shaded region: fiscal stimulus active. Green area chart: deficit path.
-            FTPL: surplus commitment raises the price level immediately via the valuation equation.
+            FTPL: lower expected future surpluses raise the price level immediately via the valuation equation.
           </div>
         </div>
         <div class="viz-chart">
@@ -333,7 +341,7 @@ watch([stimulusSize], drawFiscalResolution)
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
         tag="20.3"
-        description="Fiscal resolution: an increase in expected surpluses raises P_t, generating the inflation needed to escape the trap."
+        description="Fiscal resolution: a decrease in expected surpluses raises P_t, generating the inflation needed to escape the trap."
         purpose="Shows how fiscal policy resolves the zero-bound puzzle by directly determining the price level through the government debt valuation equation."
         intuition="At the ZLB, monetary policy is stuck. But the fiscal valuation equation still operates: a fiscal expansion that lowers expected future surpluses raises P_t, generating inflation without any change in the nominal rate. This is the fiscal theory's resolution of the liquidity trap -- the escape comes from fiscal commitments, not forward guidance about future interest rates."
         notation="B_{t-1} — nominal government debt; P_t — price level; s_{t+j} — real primary surplus in future period t+j; beta — discount factor"

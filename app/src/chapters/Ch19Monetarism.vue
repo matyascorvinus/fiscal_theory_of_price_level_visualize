@@ -15,16 +15,16 @@ const demandSvgRef  = ref<SVGSVGElement>()
 const laffSvgRef    = ref<SVGSVGElement>()
 const elasticity    = ref(0.5)   // money demand elasticity
 const realRateM     = ref(0.02)  // real interest rate
-const demandForm    = ref<'log' | 'crra' | 'cagan'>('log')
+type DemandForm = 'constElast' | 'cagan'
+const demandForm    = ref<DemandForm>('constElast')
+const FORM_LABEL: Record<DemandForm, string> = { constElast: 'Constant elasticity', cagan: 'Cagan' }
 
-function moneyDemand(i: number, eps: number, form: string): number {
+function moneyDemand(i: number, eps: number, form: DemandForm): number {
   // m(i) = money demand as function of nominal rate i
   if (i <= 0) return 10
   switch (form) {
-    case 'log':   return Math.exp(-eps * Math.log(Math.max(i, 0.001)))  // m = i^{-eps}
-    case 'crra':  return Math.pow(Math.max(i, 0.001), -eps)
-    case 'cagan': return Math.exp(-eps * Math.max(i, 0.001))
-    default:      return 1 / Math.max(i, 0.001)
+    case 'constElast': return Math.pow(Math.max(i, 0.001), -eps)  // m = i^{-eps}
+    case 'cagan':      return Math.exp(-eps * Math.max(i, 0.001))
   }
 }
 
@@ -63,7 +63,7 @@ function drawDemand() {
 
   svg.append('text').attr('x', W / 2).attr('y', 14)
     .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', '600')
-    .attr('fill', 'var(--text-primary)').text(`Money Demand — ${demandForm.value.toUpperCase()} (ε=${elasticity.value.toFixed(2)})`)
+    .attr('fill', 'var(--text-primary)').text(`Money Demand — ${FORM_LABEL[demandForm.value]} (ε=${elasticity.value.toFixed(2)})`)
 }
 
 function drawLaffer() {
@@ -120,7 +120,10 @@ function drawLaffer() {
     .attr('fill', '#fff').attr('stroke', ACCENT).attr('stroke-width', 2)
   g.append('text').attr('x', xSc(peak.mu) + 7).attr('y', ySc(peak.seig) - 4)
     .attr('font-size', 9.5).attr('fill', ACCENT)
-    .text(`peak μ*=${peak.mu.toFixed(2)}`)
+    .text(peakIdx === seignData.length - 1
+      ? 'no interior peak on μ ≤ 1 (demand too inelastic)'
+      : `peak μ*=${peak.mu.toFixed(2)}`)
+    .attr('text-anchor', peakIdx === seignData.length - 1 ? 'end' : 'start')
 
   svg.append('text').attr('x', W / 2).attr('y', 14)
     .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', '600')
@@ -150,7 +153,9 @@ function simulateSargentWallace(deficit: number, mu: number, eps: number, scen: 
       const seig = muPath[t] / (1 + muPath[t]) * Math.exp(-eps * (muPath[t] + r))
       pi[t] = muPath[t] // inflation ≈ money growth in steady state
       if (t > 0) {
-        debt[t] = debt[t - 1] * (1 + r - pi[t - 1]) + deficit - seig
+        // Real (indexed) debt as in Sargent-Wallace (Cochrane §19.6): b_t = (1+r) b_{t-1} + d - seig.
+        // Anticipated inflation does not erode real debt; inflation finances the deficit only via seigniorage.
+        debt[t] = debt[t - 1] * (1 + r) + deficit - seig
         debt[t] = Math.max(0, debt[t])
         muPath[t] = mu  // constant money growth
       }
@@ -164,13 +169,14 @@ function simulateSargentWallace(deficit: number, mu: number, eps: number, scen: 
         pi[t] = muPath[t]
       } else {
         // Eventually must monetize accumulated debt
-        const excessDebt = Math.max(0, debt[Math.min(t, T - 1)] - 0.5)
+        // Use last period's debt: debt[t] has not been computed yet at this point in the loop
+        const excessDebt = Math.max(0, debt[t - 1] - 0.5)
         muPath[t] = mu * 0.4 + excessDebt * 0.8
         pi[t] = muPath[t]
       }
       if (t > 0) {
         const seig = muPath[t] / (1 + muPath[t]) * Math.exp(-eps * (muPath[t] + r))
-        debt[t] = debt[t - 1] * (1 + r - pi[t - 1]) + deficit - seig
+        debt[t] = debt[t - 1] * (1 + r) + deficit - seig
         debt[t] = Math.max(0, Math.min(debt[t], 5))
       }
     }
@@ -280,8 +286,7 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
           <div class="form-select">
             <label class="form-label">Functional form</label>
             <select v-model="demandForm" class="select-input">
-              <option value="log">Log (m = i^{-ε})</option>
-              <option value="crra">CRRA</option>
+              <option value="constElast">Constant elasticity (m = i^{-ε})</option>
               <option value="cagan">Cagan (m = e^{-εi})</option>
             </select>
           </div>
@@ -326,7 +331,7 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        :latex="'m(i) = i^{-\\varepsilon} \\quad \\text{(log form)}'"
+        :latex="'m(i) = i^{-\\varepsilon} \\quad \\text{(constant elasticity)}'"
         tag="19.1"
         description="Money demand decreasing in the nominal interest rate (opportunity cost of holding money)."
         :highlighted="true"
@@ -343,12 +348,12 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         notation="T^{seig} — seigniorage (inflation tax) revenue; mu — money growth rate; r — real interest rate; m(.) — real money demand function"
       />
       <EquationCard
-        :latex="'B_{t+1} = (1+r)B_t - d_t - T^{seig}_t'"
+        :latex="'b_{t+1} = (1+r)\\,b_t + d_t - T^{seig}_t'"
         tag="19.3"
         description="Government budget constraint: debt grows unless covered by primary surpluses or seigniorage."
         purpose="Describes the evolution of government debt as a function of interest costs, primary deficits, and seigniorage revenue."
-        intuition="Government debt grows at the real interest rate r. It can be reduced by running primary surpluses (d_t > 0) or by collecting seigniorage from money creation. If the primary deficit exceeds seigniorage, debt accumulates, eventually forcing either fiscal adjustment or higher money growth. This is the accounting identity that drives the Sargent-Wallace unpleasant arithmetic."
-        notation="B_{t+1} — next-period real government debt; r — real interest rate; B_t — current debt; d_t — primary surplus; T^{seig}_t — seigniorage revenue"
+        intuition="Real (indexed) government debt, as in Sargent-Wallace, grows at the real interest rate r. It grows with the primary deficit d_t and is reduced by seigniorage from money creation. If the primary deficit plus interest exceeds seigniorage, debt accumulates, eventually forcing either fiscal adjustment or higher money growth. This is the accounting identity that drives the Sargent-Wallace unpleasant arithmetic."
+        notation="b_{t+1} — next-period real (indexed) government debt; r — real interest rate; b_t — current debt; d_t — primary deficit (= -s_t); T^{seig}_t — seigniorage revenue"
       />
       <EquationCard
         :latex="'\\mu^*_t \\uparrow \\Longleftrightarrow B_t \\text{ unsustainable under low } \\mu'"

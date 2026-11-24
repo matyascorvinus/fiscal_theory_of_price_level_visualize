@@ -22,12 +22,16 @@ function computeIRF() {
   const debt: number[] = new Array(T).fill(0)
   const nom:  number[] = new Array(T).fill(0)
 
-  // Base IRF: a positive fiscal shock
+  // Base IRF: a deficit shock. Surpluses fall on impact, then turn positive (s-shaped),
+  // so the extra debt is eventually repaid: debt accumulates from the flow constraint
+  // b_t = (1+r) b_{t-1} - s_{t-1}. (A permanent debt rise with never-positive surpluses
+  // would violate the valuation equation / transversality in either regime.)
+  const r = 0.01
   for (let t = 0; t < T; t++) {
     const decay = Math.exp(-t * 0.25)
     pi[t]   = 0.015 * decay
-    surp[t] = -0.01 * decay  // surplus falls on impact
-    debt[t] = 0.3 * (1 - Math.exp(-t * 0.15))  // debt rises
+    surp[t] = -0.01 * Math.exp(-0.3 * t) + 0.005 * (1 - Math.exp(-0.3 * t)) * Math.exp(-0.07 * t)
+    debt[t] = t === 0 ? 0 : (1 + r) * debt[t - 1] - surp[t - 1]
     nom[t]  = 0.008 * decay
   }
   return { pi, surp, debt, nom }
@@ -62,8 +66,8 @@ function drawIRF() {
   const mainColor = isAF ? colorAF : colorPF
 
   const captions = {
-    AF: ['Fiscal shock → inflation', 'Surplus falls (active fiscal)', 'Debt temporarily rises', 'CB accommodates: rate follows'],
-    PF: ['MP shock → inflation', 'Surplus adjusts to stabilize debt', 'Debt rises then falls (passive fiscal)', 'CB raises rate to fight inflation'],
+    AF: ['Fiscal shock → inflation', 'Surplus falls, later partly recovers (exogenous)', 'Debt temporarily rises', 'CB accommodates: rate follows'],
+    PF: ['MP shock → inflation', 'Later surpluses rise to repay debt', 'Debt rises then falls (passive fiscal)', 'CB raises rate to fight inflation'],
   }
 
   const T = pi.length
@@ -191,11 +195,13 @@ function drawBohnTest() {
     .attr('stroke', '#26c6da').attr('stroke-width', 2)
 
   // Slope annotation
+  // Cochrane §22.3: a positive surplus-on-debt slope arises in active-fiscal equilibria too,
+  // so the slope does not identify the regime (it measures α, not the selection parameter γ).
   const slopeText = slope > 0.01
-    ? `Bohn slope = ${slope.toFixed(3)} > 0 → Passive fiscal (stabilizing)`
+    ? `Bohn slope = ${slope.toFixed(3)} > 0 — consistent with passive OR active fiscal`
     : slope < -0.01
-    ? `Bohn slope = ${slope.toFixed(3)} < 0 → Active fiscal (destabilizing?)`
-    : `Bohn slope ≈ 0 → Indeterminate with T=${dataLength.value}`
+    ? `Bohn slope = ${slope.toFixed(3)} < 0`
+    : `Bohn slope ≈ 0 (T=${dataLength.value})`
 
   svg.append('text').attr('x', W / 2).attr('y', 20)
     .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', '#26c6da').attr('font-weight', '600')
@@ -234,7 +240,7 @@ watch([dataLength, noiseLevel], drawBohnTest)
         changes completely depending on the regime. Toggle below to see how the same IRFs are read
         as evidence for opposite causal mechanisms.
       </p>
-      <VizEquation :latex="'\\underbrace{s_t = \\bar{s},\\; i_t = \\phi_\\pi \\pi_t}_{\\text{Active Fiscal / Passive Monetary}} \\quad \\xrightarrow{\\text{same data}} \\quad \\underbrace{s_t = \\phi_b b_t,\\; i_t = \\bar{\\imath}}_{\\text{Passive Fiscal / Active Monetary}}'" label="Observational Equivalence" />
+      <VizEquation :latex="'\\underbrace{s_{t+1} = u_{s,t+1}\\;(\\gamma = 0),\\; i_t = \\phi \\pi_t + u_{it},\\, \\phi < 1}_{\\text{Active Fiscal / Passive Monetary}} \\quad \\xleftrightarrow{\\text{same data}} \\quad \\underbrace{s_{t+1} = \\gamma v_t + u_{s,t+1},\\,\\gamma > 0,\\; i_t = \\phi \\pi_t + u_{it},\\, \\phi > 1}_{\\text{Passive Fiscal / Active Monetary}}'" label="Observational Equivalence" />
       <div class="regime-toggle">
         <button :class="['regime-btn', regime === 'AF' ? 'active' : '']" @click="regime = 'AF'">
           Active Fiscal / Passive Monetary
@@ -265,10 +271,11 @@ watch([dataLength, noiseLevel], drawBohnTest)
     <section class="viz-section">
       <h2 class="viz-title">Regime Identification: The Bohn Test</h2>
       <p class="prose">
-        Bohn's (1998) test regresses primary surpluses on lagged debt. A positive slope suggests
-        fiscal policy is passive (stabilizing). But with realistic sample sizes and noise,
-        the estimate is imprecise — making it hard to identify the true regime.
-        Increase noise or reduce the sample to see how identification breaks down.
+        Bohn's (1998) regression of primary surpluses on lagged debt finds a positive slope, and it is
+        tempting to read that as passive (stabilizing) fiscal policy. But a positive slope also arises in
+        an active-fiscal equilibrium: surpluses that repay past borrowing respond to debt there too
+        (Cochrane §22.3). Noise and short samples make the estimate imprecise, but even a precise slope
+        does not identify the regime.
       </p>
       <div class="viz-container">
         <div class="viz-controls">
@@ -276,7 +283,7 @@ watch([dataLength, noiseLevel], drawBohnTest)
           <SliderControl v-model="noiseLevel" :min="0.001" :max="0.08" :step="0.002" label="Noise level σ" />
           <div class="info-box">
             Blue regression line: OLS estimate of the surplus-debt relationship.
-            High noise or short samples blur the slope estimate — the identification problem of FTPL.
+            High noise or short samples blur the slope estimate; more fundamentally, the regime parameter γ is not identified from equilibrium data at any sample size.
           </div>
         </div>
         <div class="viz-chart">
@@ -305,11 +312,11 @@ watch([dataLength, noiseLevel], drawBohnTest)
         notation="phi_pi — Taylor rule coefficient (> 1 means active monetary); gamma — surplus response to debt (> 0 means passive/stabilizing fiscal); s_t — primary surplus; b_{t-1} — lagged debt-to-GDP; varepsilon_t — fiscal shock"
       />
       <EquationCard
-        :latex="'\\hat{\\gamma}_{OLS} \\xrightarrow{T\\to\\infty} \\gamma \\quad \\text{but slowly}'"
-        description="Bohn test consistency: slope converges to truth asymptotically, but finite-sample inference is unreliable."
-        purpose="Highlights the fundamental empirical difficulty of testing whether fiscal policy is active or passive."
-        intuition="Bohn (1998) proposed regressing surpluses on lagged debt to estimate gamma. While the OLS estimator is consistent, convergence is very slow because debt is highly persistent and surplus data is noisy. With realistic sample sizes (40-60 years of annual data), the confidence interval for gamma typically includes both zero and positive values, making it impossible to distinguish active from passive fiscal policy."
-        notation="gamma_hat_OLS — estimated surplus-debt slope from OLS regression; gamma — true surplus response coefficient; T — sample size"
+        :latex="'s_{t+1} = \\alpha\\, v_t^* + \\gamma\\,(v_t - v_t^*) + u_{s,t+1} \\;\\Rightarrow\\; \\hat{\\gamma}_{OLS} \\xrightarrow{T\\to\\infty} \\alpha, \\text{ not } \\gamma'"
+        description="Nonidentification: in equilibrium v_t = v_t^*, so a surplus-on-debt regression measures alpha, not the regime parameter gamma."
+        purpose="Highlights the fundamental difficulty of testing whether fiscal policy is active or passive."
+        intuition="Bohn (1998) regresses surpluses on lagged debt and finds a positive slope. But the response to debt from past borrowing (alpha) and the off-equilibrium response that validates arbitrary inflation or deflation (gamma) are different parameters. In equilibrium the two debt values coincide, so the regression only measures alpha. A positive slope arises in an active-fiscal equilibrium too (Cochrane 22.3; Leeper and Li 2017). Small samples add noise, but the problem is identification, not sample size."
+        notation="alpha — surplus response to the equilibrium value of debt; gamma — off-equilibrium response (regime parameter); v_t^* — equilibrium value of debt; T — sample size"
       />
     </section>
 

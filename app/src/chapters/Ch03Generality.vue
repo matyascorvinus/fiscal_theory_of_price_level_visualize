@@ -143,16 +143,19 @@ const gRate   = ref(0.02)   // growth rate
 const phi     = ref(0.3)    // fiscal rule: ṡ = -φ(b - b*)
 const bStar   = ref(2.0)    // debt target b*
 
-// ODE: ḃ = (r-g)b - s,   ṡ = -φ(b - b*)
+// ODE: ḃ = (r-g)b - s,   ṡ = φ(b - b*)  (surpluses rise when debt exceeds target)
 // Nullclines:
 //   ḃ=0: s = (r-g)b  → upward sloping line in (b,s) plane
 //   ṡ=0: b = b*       → vertical line at b*
 // Steady state: b=b*, s=(r-g)*b*
+// Jacobian [[r-g, -1], [φ, 0]]: trace = r-g, det = φ.
+// Asymptotically stable iff trace < 0 and det > 0, i.e. φ > 0 and r < g.
+const isStable = computed(() => phi.value > 0 && rRate.value - gRate.value < 0)
 
 const steadyState = computed(() => [{
   x: bStar.value,
   y: (rRate.value - gRate.value) * bStar.value,
-  stable: phi.value > 0,
+  stable: isStable.value,
 }])
 
 const bNullcline = computed(() => {
@@ -180,7 +183,7 @@ const trajectories = computed(() => {
       if (b < -0.5 || b > 6 || s < -0.5 || s > 0.8) break
       pts.push({ x: b, y: s })
       const db = rg * b - s
-      const ds = -phi.value * (b - bStar.value)
+      const ds = phi.value * (b - bStar.value)
       b += dt * db
       s += dt * ds
     }
@@ -216,17 +219,17 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
     <section class="viz-section">
       <h2 class="viz-title">Long-Term Debt Valuation Surface — Q(j, r)</h2>
       <p class="prose">
-        The heatmap shows bond price Q(j) = (1 + r)^{−j} across maturities j (x-axis) and
-        yield levels r (y-axis). Dashed contour lines trace iso-price curves.
+        The heatmap shows bond price Q(j) = (1 + r + κj)^{−j} across maturities j (x-axis) and
+        short-end yield levels r (y-axis), where κ is the term-premium slope (with κ = 0 this is
+        (1 + r)^{−j}). Dashed contour lines trace iso-price curves.
         The yellow highlight marks the current yield level.
-        A positive term slope adds a maturity-dependent premium.
       </p>
-      <VizEquation :latex="'Q^{(n)} = \\dfrac{1}{(1+r)^n}'" label="Bond Price" />
+      <VizEquation :latex="'Q^{(j)} = \\dfrac{1}{(1+r+\\kappa j)^{j}}'" label="Bond Price" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="yieldLevel" :min="0.001" :max="0.12"  :step="0.005" label="Yield Level r" unit="%" />
-          <SliderControl v-model="termSlope"  :min="0"     :max="0.015" :step="0.001" label="Term Premium Slope" unit="/yr" />
+          <SliderControl v-model="yieldLevel" :min="0.001" :max="0.12"  :step="0.005" label="Yield Level r" />
+          <SliderControl v-model="termSlope"  :min="0"     :max="0.015" :step="0.001" label="Term Premium Slope κ" unit="/yr" />
 
           <label class="toggle-row">
             <input type="checkbox" v-model="contourOn" />
@@ -260,10 +263,11 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
       <h2 class="viz-title">Continuous-Time FTPL: Phase Portrait of (b, s)</h2>
       <p class="prose">
         The two-dimensional ODE system: real debt b evolves as ḃ = (r−g)b − s (fiscal equation),
-        and surpluses adjust via a fiscal rule ṡ = −φ(b − b*).
+        and surpluses adjust via a fiscal rule ṡ = φ(b − b*) (surpluses rise when debt is above target).
+        The steady state is stable only if φ &gt; 0 and r &lt; g; with r &gt; g this rule overshoots and spirals outward.
         Nullclines divide the plane into four quadrants; trajectories show convergence or divergence.
       </p>
-      <VizEquation :latex="'\\dot{b}_t = r_t b_t - s_t'" label="Debt ODE" />
+      <VizEquation :latex="'\\dot{b}_t = (r - g)\\, b_t - s_t, \\quad \\dot{s}_t = \\phi\\,(b_t - b^*)'" label="Debt ODE" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -282,9 +286,9 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
               <span class="rv">{{ ((rRate - gRate) * bStar).toFixed(3) }}</span>
             </div>
             <div class="result-row">
-              <span class="rl">Stability (φ > 0)</span>
-              <span class="rv" :style="{ color: phi > 0 ? '#4caf50' : '#e57373' }">
-                {{ phi > 0 ? 'Stable' : 'Unstable' }}
+              <span class="rl">Stability (φ &gt; 0 and r &lt; g)</span>
+              <span class="rv" :style="{ color: isStable ? '#4caf50' : '#e57373' }">
+                {{ isStable ? 'Stable' : 'Unstable' }}
               </span>
             </div>
           </div>
@@ -316,6 +320,9 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
           <p class="chart-caption">
             Orange trajectories from four initial conditions.
             Red dashed: ḃ=0 nullcline. Blue dashed: ṡ=0 nullcline.
+            With only this integral rule the system is stable only if r &lt; g; when r &gt; g debt
+            explodes, which is why surpluses must respond to the level of debt strongly enough
+            (in Cochrane's terms, for the valuation equation to hold without a price-level adjustment).
           </p>
         </div>
       </div>
@@ -325,27 +332,27 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        :latex="'\\hat{v}_t = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\rho^j \\!\\left(r_{n,t+j} - \\pi_{t+j} - g_{t+j} + \\tilde{s}_{t+j}\\right)'"
-        tag="3.1"
-        description="Generalized valuation identity: log-linearized real bond value equals discounted sum of real returns and surplus ratios."
+        :latex="'v_t = \\mathbb{E}_t \\sum_{j=1}^{\\infty} \\rho^{j-1} \\tilde{s}_{t+j} + \\mathbb{E}_t \\sum_{j=1}^{\\infty} \\rho^{j-1} g_{t+j} - \\mathbb{E}_t \\sum_{j=1}^{\\infty} \\rho^{j-1} \\left(r^n_{t+j} - \\pi_{t+j}\\right)'"
+        tag="3.19"
+        description="Linearized valuation identity: log debt-to-GDP equals the present value of scaled surpluses plus GDP growth, discounted at the real return on government debt."
         :highlighted="true"
-        purpose="Provides the most general log-linearized form of the government debt valuation equation, decomposing real debt value into four distinct channels: nominal returns, inflation, growth, and surpluses."
-        intuition="Real government debt value depends on four forces. Nominal returns r_n raise debt value (the government pays more to bondholders). Inflation pi erodes it. Output growth g dilutes the debt-to-GDP ratio. Surpluses s tilde retire debt. Any unexpected change in the price level must be traced to news about one of these four channels -- this decomposition is Cochrane's workhorse for empirical analysis."
-        notation="v_hat_t — log deviation of real debt value; rho — linearization discount factor; r_{n,t+j} — nominal return on government bonds; pi_{t+j} — inflation rate; g_{t+j} — output growth rate; s_tilde_{t+j} — surplus-to-debt ratio"
+        purpose="Provides the linearized form of the government debt valuation equation, decomposing the value of debt into surplus, growth, and real discount-rate (nominal return less inflation) channels."
+        intuition="Iterate the flow identity rho v_{t+1} = v_t + r^n_{t+1} - pi_{t+1} - g_{t+1} - s_tilde_{t+1} (3.17) forward: the value of debt today is high when future surpluses are expected to be high, when future GDP growth is high, and when future real returns (discount rates) are low. Linearizing adds rather than multiplies these effects, so any unexpected change in the value of debt (and hence the price level) can be traced to surplus, growth, or discount-rate news -- Cochrane's workhorse for empirical analysis."
+        notation="v_t — log debt-to-GDP ratio; rho — constant of linearization; r^n_{t+j} — log nominal return on the government bond portfolio; pi_{t+j} — inflation rate; g_{t+j} — log GDP growth; s_tilde_{t+j} — surplus-to-GDP ratio scaled by steady-state debt-to-GDP"
       />
       <EquationCard
-        :latex="'Q^{(j)}_t = \\mathbb{E}_t\\!\\left[\\exp\\!\\left(-\\sum_{k=1}^{j} r_{t+k}\\right)\\right]'"
-        tag="3.4"
-        description="Zero-coupon bond price of maturity j equals the expected discounted value under the risk-neutral measure."
-        purpose="Defines the price of a j-period zero-coupon government bond as the expected cumulative discount factor, connecting the yield curve to interest rate expectations."
-        intuition="A zero-coupon bond paying $1 in j periods is worth today's expectation of the product of one-period discount factors between now and maturity. When future short rates are expected to rise, long-term bond prices fall. Under FTPL, these bond prices matter because the market value of the government's bond portfolio -- not its face value -- enters the debt valuation equation."
-        notation="Q^{(j)}_t — price at time t of a zero-coupon bond maturing in j periods; r_{t+k} — one-period real interest rate at time t+k; E_t — expectations operator"
+        :latex="'Q^{(t+j)}_t = \\mathbb{E}_t\\!\\left(\\beta^j \\frac{P_t}{P_{t+j}}\\right)'"
+        tag="3.1"
+        description="Price at t of a nominal zero-coupon government bond due at t+j: the discounted expected real value of the $1 it pays."
+        purpose="Defines the price of a j-period nominal zero-coupon government bond, connecting long-term bond prices to expected future inflation."
+        intuition="A bond paying $1 at t+j delivers 1/P_{t+j} goods; discounted at beta^j and expressed in today's dollars, its price is E_t(beta^j P_t/P_{t+j}). Higher expected future inflation lowers long-term bond prices -- which is why, with long-term debt, a fiscal shock can be met by lower bond prices (future inflation) instead of a higher P_t. The market value of the bond portfolio -- not its face value -- enters the debt valuation equation."
+        notation="Q^{(t+j)}_t — price at time t of a nominal zero-coupon bond due at t+j; beta — discount factor; P_t — price level; E_t — expectations operator"
       />
       <EquationCard
-        :latex="'\\dot{b} = (r - g)\\,b - s, \\quad \\dot{s} = -\\phi(b - b^*)'"
+        :latex="'\\dot{b} = (r - g)\\,b - s, \\quad \\dot{s} = \\phi(b - b^*)'"
         description="Continuous-time ODE system: debt accumulation and fiscal adjustment rule. Steady state at b*, s* = (r−g)b*."
         purpose="Characterizes the joint dynamics of debt and surpluses in continuous time, showing how fiscal rules determine whether the system converges to a stable steady state."
-        intuition="Debt grows at rate (r-g) and is paid down by surpluses s. The fiscal rule says the government raises surpluses when debt exceeds its target b*. If phi > 0 (passive fiscal policy), the system spirals toward the steady state. If phi = 0, debt follows an explosive path unless r < g. The phase portrait reveals whether fiscal policy is stabilizing or not."
+        intuition="Debt grows at rate (r-g) and is paid down by surpluses s. The fiscal rule says the government raises surpluses when debt exceeds its target b*. The Jacobian has trace r-g and determinant phi, so with phi > 0 (passive fiscal policy) the system spirals toward the steady state only when r < g; when r > g this purely cumulative rule overshoots and the spiral explodes. If phi = 0, debt follows an explosive path unless r < g. The phase portrait reveals whether fiscal policy is stabilizing or not."
         notation="b_dot — time derivative of debt-to-GDP ratio; r — real interest rate; g — output growth rate; s — primary surplus-to-GDP ratio; phi — fiscal rule responsiveness; b* — debt target"
       />
     </section>

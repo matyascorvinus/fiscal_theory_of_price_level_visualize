@@ -21,20 +21,26 @@ interface Episode {
   active: boolean
 }
 
-// Synthetic historically-calibrated monthly price indices
-// Each array = monthly price level index starting at 1.0
+// Monthly price level indices starting at 1.0. Only Germany is calibrated to data
+// (Sargent 1982, the 1920s episode Cochrane covers); the other paths are
+// ILLUSTRATIVE magnitudes, not data.
 function generateGermany1923(): number[] {
-  // ~60 months, peak ~1 trillion by Nov 1923
+  // 36 months, Jan 1921 – Dec 1923. Wholesale prices (1913 = 1, Sargent 1982,
+  // as in Cochrane Fig. 14.2): ≈14 (Jan 1921) → ≈35 (Dec 1921) → ≈1,475 (Dec 1922)
+  // → ≈1.26×10^12 (Nov/Dec 1923), i.e. ≈10^11 relative to the start; flat after
+  // the November 1923 stabilization.
   const n = 36
+  const g1 = Math.log(2.4) / 12, g2 = Math.log(42) / 12, g3 = Math.log(8.5e8) / 11
   return Array.from({ length: n }, (_, i) => {
-    if (i < 12) return Math.exp(i * 0.15)
-    if (i < 24) return Math.exp(12 * 0.15 + (i - 12) * 0.6)
-    return Math.exp(12 * 0.15 + 12 * 0.6 + (i - 24) * 3.5)
+    if (i < 12) return Math.exp(i * g1)
+    if (i < 24) return Math.exp(12 * g1 + (i - 12) * g2)
+    return Math.exp(12 * g1 + 12 * g2 + Math.min(i - 24, 11) * g3)
   })
 }
 
 function generateHungary1946(): number[] {
-  // ~18 months, peak July 1946 ~10^27
+  // ~18 months to July 1946. Illustrative only: the plotted path ends at
+  // e^47 ≈ 10^20 (the actual episode was larger still).
   return Array.from({ length: 18 }, (_, i) => {
     if (i < 10) return Math.exp(i * 0.5)
     return Math.exp(10 * 0.5 + (i - 10) * 6.0)
@@ -42,7 +48,7 @@ function generateHungary1946(): number[] {
 }
 
 function generateZimbabwe2008(): number[] {
-  // ~24 months, peak Nov 2008
+  // ~24 months to Nov 2008. Illustrative only: plotted path ends at e^29.4 ≈ 10^13.
   return Array.from({ length: 24 }, (_, i) => {
     if (i < 14) return Math.exp(i * 0.3)
     return Math.exp(14 * 0.3 + (i - 14) * 2.8)
@@ -50,7 +56,7 @@ function generateZimbabwe2008(): number[] {
 }
 
 function generateVenezuela2018(): number[] {
-  // ~30 months
+  // ~30 months. Illustrative only: plotted path ends at e^17.7 ≈ 10^8.
   return Array.from({ length: 30 }, (_, i) => {
     if (i < 12) return Math.exp(i * 0.2)
     return Math.exp(12 * 0.2 + (i - 12) * 0.9)
@@ -58,12 +64,15 @@ function generateVenezuela2018(): number[] {
 }
 
 function generateArgentina(): number[] {
-  // Ongoing, more moderate
-  return Array.from({ length: 36 }, (_, i) => Math.exp(i * 0.22))
+  // 36 months, 2022–2024. CPI Dec/Dec ≈ 95% (2022), 211% (2023), 118% (2024):
+  // 1.95 × 3.11 × 2.18 ≈ 13.2× cumulative, reached at the last month (i = 35).
+  const g = Math.log(13.2) / 35
+  return Array.from({ length: 36 }, (_, i) => Math.exp(i * g))
 }
 
 function generateYugoslavia1994(): number[] {
-  // ~15 months, second worst ever
+  // ~15 months, second worst ever. Illustrative only: plotted path ends at
+  // e^27.2 ≈ 10^12 (the actual episode was far larger).
   return Array.from({ length: 15 }, (_, i) => {
     if (i < 8) return Math.exp(i * 0.4)
     return Math.exp(8 * 0.4 + (i - 8) * 4.0)
@@ -326,12 +335,12 @@ onMounted(drawWar)
       <p class="chapter-subtitle">
         Historical episodes of hyperinflation and war finance provide the most dramatic
         illustrations of fiscal theory. Price levels collapsed when fiscal backing was
-        restored — not when monetary policy tightened alone. The patterns across Germany,
-        Hungary, Zimbabwe, and wartime US all fit the fiscal narrative.
+        restored — not when monetary policy tightened alone. The 1920s episodes and wartime US fit the fiscal
+        narrative; Zimbabwe ended only when its currency was abandoned.
       </p>
       <ChapterKeyIntuitions :items="[
         'Historical pattern: price level stabilizations follow fiscal consolidations, not merely monetary tightenings — credible future surpluses, not money supply cuts, end hyperinflations.',
-        'German (1923), Hungarian (1946), and Zimbabwe (2008) hyperinflations all ended when fiscal backing was credibly restored — printing stopped because governments could tax again.',
+        'German (1923) and Hungarian (1946) hyperinflations ended when fiscal backing was credibly restored — printing stopped because governments could tax again. Zimbabwe’s ended differently: in 2009 the Zimbabwe dollar was abandoned for a multi-currency (dollarized) system, alongside a cash-budget fiscal rule.',
         'U.S. war finance (Civil War, WWI, WWII): greenbacks and bonds depreciated when fiscal backing was uncertain and recovered when credible surplus paths were established.',
         'FTPL retrodiction: across all historical episodes, price level stabilizations coincide precisely with regime changes in fiscal policy, not with changes in monetary aggregates.',
       ]" />
@@ -345,7 +354,13 @@ onMounted(drawWar)
           Each line shows the price index (log scale) for a historical hyperinflation episode,
           indexed to 1 at the start. Toggle episodes on and off. Note the exponential (linear
           in log scale) character of all episodes — consistent with unanchored fiscal deficits.
-          Resolution in each case came through credible fiscal stabilization, not just monetary contraction.
+          The 1920s stabilizations came through credible fiscal reform, not just monetary contraction; Zimbabwe ended by abandoning its currency.
+        </p>
+        <p>
+          Only the Germany path (a 1920s episode the book covers) is calibrated to data (Sargent's wholesale prices,
+          roughly a 10<sup>11</sup> rise from January 1921 to November 1923), and Argentina is scaled to
+          its roughly 13&times; CPI rise over 2022&ndash;2024. The Hungary, Zimbabwe, Venezuela, and
+          Yugoslavia paths are illustrative magnitudes, not data.
         </p>
       </div>
       <VizEquation :latex="'P_t = \\dfrac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}} \\uparrow \\infty \\text{ when } \\mathbb{E}[s] \\to 0'" label="Hyperinflation Condition" />

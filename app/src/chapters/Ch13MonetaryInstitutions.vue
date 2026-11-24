@@ -18,7 +18,10 @@ const currentStep = ref(0)
 const isPlaying = ref(false)
 let stepInterval: ReturnType<typeof setInterval> | null = null
 
-const MAX_ROUNDS = 12
+// Relative error after N rounds is exactly (1 − rr)^N. With rr_min = 0.01,
+// 0.99^200 ≈ 0.134 < CONV_TOL, so every slider value reaches "converged".
+const MAX_ROUNDS = 200
+const CONV_TOL = 0.15
 
 // Each round: deposit = initial * (1 - rr)^round
 const initialDeposit = 1.0
@@ -42,10 +45,10 @@ const visibleRounds = computed(() => rounds.value.slice(0, Math.max(1, currentSt
 
 const convError = computed(() => {
   const actual = visibleRounds.value.reduce((s, r) => s + r.deposit, 0)
-  return Math.abs(actual - multiplier.value)
+  return Math.abs(actual - multiplier.value) / multiplier.value // relative error
 })
 
-const converged = computed(() => convError.value < 0.05)
+const converged = computed(() => convError.value < CONV_TOL)
 
 function stepForward() {
   if (currentStep.value < MAX_ROUNDS - 1) currentStep.value++
@@ -60,7 +63,7 @@ function startPlay() {
   if (isPlaying.value) return
   isPlaying.value = true
   stepInterval = setInterval(() => {
-    if (currentStep.value >= MAX_ROUNDS - 1) {
+    if (currentStep.value >= MAX_ROUNDS - 1 || converged.value) {
       stopPlay()
     } else {
       currentStep.value++
@@ -240,7 +243,7 @@ onMounted(drawFriedman)
           converges to 1/rr — the money multiplier.
         </p>
       </div>
-      <VizEquation :latex="'M = m \\cdot \\text{MB}, \\quad m = \\dfrac{1}{\\text{rr} + \\text{er}}'" label="Money Multiplier" />
+      <VizEquation :latex="'M = m \\cdot \\text{MB}, \\quad m = \\dfrac{1}{\\text{rr}}'" label="Money Multiplier" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="reserveRatio" :min="0.01" :max="0.50" :step="0.01" label="Reserve ratio (rr)" unit="" />
@@ -259,7 +262,7 @@ onMounted(drawFriedman)
           <ConvergenceMonitor
             :iterations="currentStep"
             :error="convError"
-            :threshold="0.05"
+            :threshold="CONV_TOL"
             :converged="converged"
           />
         </div>
@@ -315,10 +318,12 @@ onMounted(drawFriedman)
         </div>
 
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin-top:12px;font-size:0.85rem;color:var(--text-secondary);line-height:1.6;">
-          <strong style="color:var(--text-primary);">Fiscal Theory caveat:</strong> The Friedman
-          rule requires deflation equal to the real rate. But deflation raises the real value of
-          government debt, requiring higher future surpluses. There is a fiscal cost to the Friedman
-          rule — its optimality must be evaluated jointly with fiscal constraints.
+          <strong style="color:var(--text-primary);">Fiscal Theory view (Cochrane §13.3):</strong> In classic
+          doctrine, at i = 0 (or when money pays the same interest as bonds) money and bonds are perfect
+          substitutes, MV = Py no longer determines P, so the Friedman optimum cannot be had. In the fiscal
+          theory the price level is still pinned down by (B<sub>t</sub> + M<sub>t</sub>)/P<sub>t</sub> =
+          E<sub>t</sub>Σβ<sup>j</sup>s<sub>t+j</sub>, so we can have the Friedman-optimal quantity of money
+          and liquidity satiation.
         </div>
       </div>
     </div>
@@ -348,7 +353,7 @@ onMounted(drawFriedman)
         tag="OPT"
         description="Friedman Rule: set inflation equal to minus the real interest rate so nominal rate equals zero. Satiate economy with money."
         purpose="States the optimal monetary policy prescription that eliminates the opportunity cost of holding money."
-        intuition="From the Fisher equation i = r + pi, setting i = 0 requires deflation at the real interest rate. This satiates the economy with liquidity — money and bonds become perfect substitutes. The fiscal theory caveat: deflation raises the real value of government debt, requiring higher future surpluses, so the Friedman rule has a fiscal cost that must be evaluated jointly with fiscal constraints."
+        intuition="From the Fisher equation i = r + pi, setting i = 0 requires deflation at the real interest rate. This satiates the economy with liquidity — money and bonds become perfect substitutes. That breaks MV = Py price determination, but not the fiscal theory: (B + M)/P = E Σ β^j s still determines the price level, so the Friedman optimum is attainable (Cochrane §13.3)."
         notation="i* — optimal nominal interest rate; pi* — optimal inflation rate; r — real interest rate"
       />
     </div>

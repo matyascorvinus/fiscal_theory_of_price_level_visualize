@@ -21,7 +21,7 @@ const TW = 560, TH = 360
 const tm = { top: 30, right: 30, bottom: 60, left: 65 }
 
 function taylorRate(pi: number, x = 0): number {
-  return rStar.value + phiPi.value * (pi - piStar.value) + phiX.value * x
+  return rStar.value + piStar.value + phiPi.value * (pi - piStar.value) + phiX.value * x
 }
 
 function drawTaylor() {
@@ -68,12 +68,10 @@ function drawTaylor() {
     .attr('fill', 'none').attr('stroke', ruleColor).attr('stroke-width', 2.5)
 
   // Stability region shading
+  // Determinacy is a property of the rule's slope, not a region of the (pi, i) plane
   if (phiPi.value > 1) {
-    // Shade above Taylor rule (determinate region)
-    g.append('text').attr('x', xSc(0.06)).attr('y', ySc(0.13))
-      .attr('fill', '#4caf50').attr('font-size', 10).attr('font-weight', '700').text('DETERMINATE')
-    g.append('text').attr('x', xSc(-0.01)).attr('y', ySc(0.01))
-      .attr('fill', '#e57373').attr('font-size', 10).attr('font-weight', '700').text('INDETERMINATE')
+    g.append('text').attr('x', xSc(0.03)).attr('y', ySc(0.13))
+      .attr('fill', '#4caf50').attr('font-size', 10).attr('font-weight', '700').text('ACTIVE RULE — φ_π > 1')
   } else {
     g.append('text').attr('x', xSc(0.03)).attr('y', ySc(0.05))
       .attr('fill', '#e57373').attr('font-size', 10).attr('font-weight', '700').text('PASSIVE RULE — φ_π < 1')
@@ -107,29 +105,27 @@ const T = 20
 
 function computeIRFs() {
   const iBar = pegLevel.value
-  const rho = surplusPersist.value
-  const piInit = 0.05  // initial shock
+  const rhoS = surplusPersist.value
+  const beta = 0.97, kappa = 0.15, sigma = 1.0
+  const rNat = 1 / beta - 1      // steady-state real rate
+  const eps = 0.01               // surplus shortfall at t = 0 (share of debt value)
+
+  // NK model in deviations with i_t fixed at the peg:
+  //   x_t = E_t x_{t+1} + sigma E_t pi_{t+1},  pi_t = beta E_t pi_{t+1} + kappa x_t
+  // Bounded solution decays at the stable root of beta*l^2 - (1+beta+kappa*sigma)*l + 1 = 0.
+  const a = 1 + beta + kappa * sigma
+  const lambda = (a - Math.sqrt(a * a - 4 * beta)) / (2 * beta)
+  // Unexpected inflation from the linearized valuation equation with i fixed:
+  //   pi_0 = -sum beta^j s_j - sum_{j>=1} beta^j pi_j  =>  pi_0 = (1 - beta*lambda) * eps / (1 - beta*rhoS)
+  const pi0 = (1 - beta * lambda) * eps / (1 - beta * rhoS)
 
   const pi: number[] = [], y: number[] = [], rate: number[] = [], s: number[] = []
-  let piT = piInit, yT = 0, sT = 0.01
-  const beta = 0.97, kappa = 0.15, sigma = 1.0
-
   for (let t = 0; t < T; t++) {
-    const surplusShock = sT
-    // Under peg: i fixed at iBar
-    // IS: y_t = E[y_{t+1}] - sigma*(i - E[pi_{t+1}])
-    const EpiNext = piT * rho
-    const EyNext = yT * 0.8
-    const yNew = EyNext - sigma * (iBar - EpiNext)
-    // PC: pi_t = beta*E[pi_{t+1}] + kappa*y_t
-    const piNew = beta * EpiNext + kappa * yT - surplusShock * 0.3
-    sT *= rho
-    pi.push(piT)
-    y.push(yT)
+    const piDev = pi0 * Math.pow(lambda, t)
+    pi.push(iBar - rNat + piDev)                     // Fisher: inflation settles at i - r
+    y.push(sigma * lambda / (1 - lambda) * piDev)    // output gap
     rate.push(iBar)
-    s.push(surplusShock)
-    piT = piNew
-    yT = yNew
+    s.push(-eps * Math.pow(rhoS, t))                 // surplus deviation (shortfall)
   }
   return { pi, y, rate, s }
 }
@@ -151,7 +147,7 @@ function drawIRF() {
     { data: pi, label: 'Inflation π', color: '#C15F3C' },
     { data: y, label: 'Output gap y', color: '#26c6da' },
     { data: rate, label: 'Nominal rate i', color: '#4caf50' },
-    { data: s, label: 'Surplus s', color: '#f3df31' },
+    { data: s, label: 'Surplus s (deviation)', color: '#f3df31' },
   ]
 
   const panelW = (IW - im2.left - im2.right) / 2 - 10
@@ -221,14 +217,14 @@ onMounted(drawIRF)
       <h2>Taylor Rule Explorer: Active vs. Passive Policy</h2>
       <div class="prose">
         <p>
-          The Taylor rule sets the nominal rate as i<sub>t</sub> = r* + φ<sub>π</sub>(π<sub>t</sub> − π*)
-          + φ<sub>x</sub> x<sub>t</sub>. When φ<sub>π</sub> &gt; 1 (active monetary policy),
-          the rule crosses the Fisher line from below — each point has a unique stable equilibrium.
+          The Taylor rule sets the nominal rate as i<sub>t</sub> = r* + π* + φ<sub>π</sub>(π<sub>t</sub> − π*)
+          + φ<sub>x</sub> x<sub>t</sub>, crossing the Fisher line at π = π*. When φ<sub>π</sub> &gt; 1 (active monetary policy),
+          the rule is steeper than the Fisher line — the new-Keynesian model has a unique locally bounded equilibrium, and all other paths explode.
           When φ<sub>π</sub> &lt; 1 (passive), multiple equilibria exist and fiscal policy must
           pin down the price level.
         </p>
       </div>
-      <VizEquation :latex="'i_t = r^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_y x_t \\quad (\\phi_\\pi > 1 \\Rightarrow \\text{determinacy})'" label="Taylor Rule" />
+      <VizEquation :latex="'i_t = r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_x x_t \\quad (\\phi_\\pi > 1 \\Rightarrow \\text{determinacy})'" label="Taylor Rule" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="phiPi" :min="0.00" :max="3.00" :step="0.05" label="φ_π — inflation coefficient" unit="" />
@@ -263,7 +259,9 @@ onMounted(drawIRF)
           Under a fixed nominal interest rate (i<sub>t</sub> = ī), the Taylor principle is
           absent. Here, the fiscal theory provides equilibrium selection: a surprise in fiscal
           surplus commitment shifts the price level. The four panels show the dynamic responses
-          of inflation, output, the nominal rate, and the surplus to an initial shock.
+          of inflation, output, the nominal rate, and the surplus to a 1% surplus shortfall at t = 0.
+          Unexpected inflation decays at a rate set by price stickiness, and inflation settles at
+          ī − r (Fisher) — a peg at zero simply yields slight deflation (§12.1).
         </p>
       </div>
       <VizEquation :latex="'i_t = \\bar{\\imath} \\implies \\pi_t \\text{ indeterminate (NK) or } P_t = B_{t-1}/\\mathbb{E}\\sum \\beta^j s_{t+j} \\text{ (FTPL)}'" label="Interest Rate Peg" />
@@ -282,7 +280,7 @@ onMounted(drawIRF)
     <div class="key-equations">
       <h3>Key Equations — Chapter 12</h3>
       <EquationCard
-        :latex="'i_t = r^* + \\phi_\\pi (\\pi_t - \\pi^*) + \\phi_x x_t'"
+        :latex="'i_t = r^* + \\pi^* + \\phi_\\pi (\\pi_t - \\pi^*) + \\phi_x x_t'"
         tag="TR"
         description="Taylor rule. φ_π > 1 is the Taylor principle — monetary policy must respond more than one-for-one with inflation."
         :highlighted="true"

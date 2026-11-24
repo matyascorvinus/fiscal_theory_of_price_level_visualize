@@ -57,9 +57,9 @@ function bondPrice(j: number, y: number) {
 
 // Duration: Σ t·CF_t·v^t / Σ CF_t·v^t for a coupon bond with coupon = yield
 function macaulayDuration(j: number, y: number) {
-  if (j <= 0 || y <= 0) return 0
+  if (j <= 0 || y <= -1) return 0
   const v = 1 / (1 + y)
-  const c = y  // coupon rate = yield (priced at par)
+  const c = Math.max(y, 0)  // par coupon = yield; floored at 0 (zero yield → zero-coupon, D = j)
   let num = 0, den = 0
   for (let t = 1; t <= j; t++) {
     const cashflow = t < j ? c : 1 + c
@@ -168,7 +168,7 @@ function drawYieldChart() {
         .attr('r', 4).attr('fill', accentColor).attr('opacity', 0.8)
       g.append('text').attr('x', xScale(d.j)).attr('y', yYield(d.yield) - 10)
         .attr('text-anchor', 'middle').attr('fill', accentColor).attr('font-size', '9px')
-        .text(`D=${dur.toFixed(1)}`)
+        .text(`D_par=${dur.toFixed(1)}`)
     }
   })
 
@@ -218,6 +218,8 @@ function drawYieldChart() {
   leg.append('text').attr('x', 26).attr('y', 12).attr('fill', '#e8e6e3').attr('font-size', '10px').text('Yield curve')
   leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 26).attr('y2', 26).attr('stroke', '#26c6da').attr('stroke-width', 2).attr('stroke-dasharray', '6,3')
   leg.append('text').attr('x', 26).attr('y', 30).attr('fill', '#e8e6e3').attr('font-size', '10px').text('Bond price')
+  leg.append('circle').attr('cx', 10).attr('cy', 44).attr('r', 4).attr('fill', accentColor).attr('opacity', 0.8)
+  leg.append('text').attr('x', 26).attr('y', 48).attr('fill', '#e8e6e3').attr('font-size', '10px').text('D_par: par-bond duration')
 }
 
 // ─── Viz 2: QE Balance Sheet Animation ───────────────────────────────────────
@@ -295,17 +297,21 @@ function drawQE() {
       .attr('stroke', '#2a2d3e').attr('stroke-width', 1)
   })
 
-  // CB Assets: Bonds (step=0: 0, step=1: qe)
-  const cbBonds = step === 0 ? 0 : qe
-  const cbReserves = 0.2  // always has some
+  // qe is a fraction of the private sector's bond holdings (slider label); bought at market value
+  const PRIV_BONDS0 = 0.8
+  const bought = qe * PRIV_BONDS0
 
-  // CB Liabilities: Currency + Reserves (step=1: reserves increase by qe)
+  // CB Assets: Bonds (step=0: 0, step=1: bought) + other assets
+  const cbBonds = step === 0 ? 0 : bought
+  const cbOther = 0.4  // so assets = liabilities (currency 0.3 + reserves 0.1) before QE
+
+  // CB Liabilities: Currency + Reserves (step=1: reserves increase by the purchase)
   const cbCurrency = 0.3
-  const cbReserveLiab = step === 0 ? 0.1 : 0.1 + qe
+  const cbReserveLiab = step === 0 ? 0.1 : 0.1 + bought
 
-  // Private Assets: Bonds (step=0: 0.8, step=1: 0.8-qe), Reserves (step=1: +qe)
-  const privBonds = step === 0 ? 0.8 : 0.8 - qe
-  const privReserves = step === 0 ? 0.05 : 0.05 + qe
+  // Private Assets: Bonds fall by the purchase, Reserves rise by the same amount
+  const privBonds = step === 0 ? PRIV_BONDS0 : PRIV_BONDS0 - bought
+  const privReserves = step === 0 ? 0.05 : 0.05 + bought
 
   // Private Liabilities: Equity (constant)
   const privEquity = 0.85
@@ -339,7 +345,7 @@ function drawQE() {
   // CB Assets
   drawBar(panels[0], 'asset', [
     { label: 'Bonds', val: cbBonds, color: accentColor },
-    { label: 'Other', val: cbReserves, color: '#4a4d5e' },
+    { label: 'Other', val: cbOther, color: '#4a4d5e' },
   ])
   // CB Liabilities
   drawBar(panels[0], 'liab', [
@@ -423,7 +429,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
       <ChapterKeyIntuitions :items="[
         'Bond price Q^(n) is more sensitive to discount rate changes for longer maturities — the duration effect applies directly to government debt valuation under FTPL.',
         'A central bank targeting long-term bond prices pins the fiscal discount rate and thereby anchors inflation — bond price targeting is an alternative to interest-rate targeting.',
-        'QE (buying long bonds, issuing reserves) changes debt maturity but not consolidated fiscal net worth — it is neutral under FTPL unless it changes fiscal expectations.',
+        'QE (buying long bonds, issuing reserves) leaves surpluses unchanged, yet with outstanding long-term debt it can raise the price level now and lower long rates — it shifts inflation over time rather than being neutral (Cochrane §7.3.2, §7.6).',
         'Forward guidance in FTPL: long-term yields reflect all expected future surpluses, giving bond markets a direct information role about fiscal sustainability.',
       ]" />
     </header>
@@ -434,18 +440,20 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
           Nelson-Siegel yield curve with adjustable shape parameters. Bond prices Q(j) = (1+y(j))^{−j}
-          fall with maturity. Colour bands show the portfolio maturity composition. Duration annotations
-          show how long-maturity bonds amplify price sensitivity to yield changes.
+          fall with maturity. Colour bands show the portfolio maturity composition. Par-bond duration
+          annotations (Macaulay duration of a bond whose coupon equals its yield) show how
+          long-maturity bonds amplify price sensitivity to yield changes. A zero-coupon bond
+          (the book's case, priced by Q(j)) has duration exactly j.
         </span>
       </p>
-      <VizEquation :latex="'\\sum_{n} \\dfrac{Q_t^{(n)} B_t^{(n)}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Long-Term Valuation" />
+      <VizEquation :latex="'\\sum_{j=0}^{\\infty} \\dfrac{Q_t^{(t+j)} B_{t-1}^{(t+j)}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Long-Term Valuation" />
 
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="r1" :min="0" :max="0.12" :step="0.005"
-            label="Short rate r(1yr)" unit="" style="flex:1; min-width:150px;" />
+            label="Instantaneous short rate y(0) = β₀+β₁" unit="" style="flex:1; min-width:150px;" />
           <SliderControl v-model="r30" :min="0" :max="0.15" :step="0.005"
-            label="Long rate r(30yr)" unit="" style="flex:1; min-width:150px;" />
+            label="Long-run level y(∞) = β₀" unit="" style="flex:1; min-width:150px;" />
           <SliderControl v-model="tau_ns" :min="0.5" :max="8" :step="0.1"
             label="τ (decay speed)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="curvature" :min="-0.05" :max="0.05" :step="0.005"
@@ -466,7 +474,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
             <div style="color:var(--accent); font-weight:700; font-size:1.1rem;">{{ portfolioStats.avgMaturity.toFixed(1) }}y</div>
           </div>
           <div style="background:var(--bg); border-radius:6px; padding:10px; text-align:center;">
-            <div style="color:var(--text-tertiary); font-size:0.75rem;">Avg. Duration</div>
+            <div style="color:var(--text-tertiary); font-size:0.75rem;">Avg. Par-Bond Duration</div>
             <div style="color:#26c6da; font-weight:700; font-size:1.1rem;">{{ portfolioStats.avgDuration.toFixed(1) }}y</div>
           </div>
           <div style="background:var(--bg); border-radius:6px; padding:10px; text-align:center;">
@@ -483,12 +491,13 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
           Quantitative easing (QE) is a portfolio swap: the central bank exchanges reserves for
-          government bonds. Under FTPL, QE alone cannot change inflation if it doesn't alter
-          the present value of surpluses — it merely changes the maturity composition of outside
-          money.
+          government bonds. With surpluses unchanged, the real value of all government debt still
+          equals the present value of surpluses. But when long-term debt is outstanding, buying it
+          back is the mirror image of a dilutive long-term bond sale: a time-0 purchase raises the price level
+          P<sub>0</sub> and lowers long-term rates, shifting inflation over time (Cochrane §7.3.2, §7.6).
         </span>
       </p>
-      <VizEquation :latex="'\\Delta M = -\\Delta B^{(n)} \\implies \\dfrac{M + \\sum_n Q^{(n)}B^{(n)}}{P} = \\text{const}'" label="QE Neutrality" />
+      <VizEquation :latex="'\\Delta M = -Q^{(n)} \\Delta B^{(n)}, \\qquad \\dfrac{M + \\sum_n Q^{(n)}B^{(n)}}{P} = \\mathbb{E} \\sum_{j} \\beta^j s_{j} \\ \\text{(unchanged)}'" label="QE and the Valuation Equation" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -513,8 +522,10 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
         </div>
 
         <div style="margin-top:16px; padding:12px; background:var(--bg); border-radius:8px; font-size:0.82rem; color:var(--text-secondary); line-height:1.6;">
-          <strong style="color:var(--text-primary);">FTPL insight:</strong> QE swaps bonds (interest-bearing) for reserves (also interest-bearing at the policy rate).
-          The consolidated government balance sheet is unchanged. Inflation is determined by fiscal policy, not the CB's asset composition.
+          <strong style="color:var(--text-primary);">FTPL insight:</strong> QE swaps bonds (interest-bearing) for reserves (also interest-bearing at the policy rate)
+          and leaves surpluses unchanged. Given the price-level path, the maturity structure is irrelevant — only the total market value of debt matters.
+          But the maturity structure outstanding when QE happens matters for the price-level jump: with outstanding long-term debt, a QE purchase
+          stimulates inflation at time 0 and lowers long-term rates, at the cost of lower future inflation. If QE also changed expected surpluses, its effect would be larger.
         </div>
       </div>
     </section>
@@ -523,9 +534,8 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
     <section class="key-equations">
       <h3>Key Equations</h3>
       <EquationCard
-        :latex="'Q^{(j)}_t = E_t \\prod_{k=1}^{j} \\frac{1}{1 + i_{t+k}}'"
-        tag="7.1"
-        description="Zero-coupon bond price Q(j) equals the expectation of the product of discount factors over j periods."
+        :latex="'Q^{(j)}_t = E_t \\prod_{k=0}^{j-1} \\frac{1}{1 + i_{t+k}}'"
+        description="Zero-coupon bond price Q(j) equals the expectation of the product of one-period discount factors i_t, …, i_{t+j-1} (risk-neutral / expectations-hypothesis form; generally Q_t^{(t+j)} = E_t[β^j P_t/P_{t+j}])."
         :highlighted="true"
         purpose="Prices a j-period zero-coupon government bond as the expected product of one-period nominal discount factors, connecting the term structure of interest rates to the FTPL."
         intuition="A long-term bond is a chain of one-period bets on future short rates. Its price today reflects the market's expectations of all future short rates between now and maturity. Under FTPL, these bond prices matter directly: the market value of the government's entire bond portfolio -- not the face value -- enters the debt valuation equation. Changes in expected fiscal policy thus ripple through the entire yield curve."
@@ -533,18 +543,15 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
       />
       <EquationCard
         :latex="'y(j) = \\beta_0 + \\beta_1 \\frac{1-e^{-j/\\tau}}{j/\\tau} + \\beta_2 \\left(\\frac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right)'"
-        tag="7.2"
         description="Nelson-Siegel yield curve: β₀ is the long-run level, β₁ captures slope, β₂ captures hump shape, τ controls decay."
       />
       <EquationCard
         :latex="'D = \\frac{\\sum_{t=1}^{T} t \\cdot C_t \\cdot v^t}{\\sum_{t=1}^{T} C_t \\cdot v^t}, \\quad v = \\frac{1}{1+y}'"
-        tag="7.3"
         description="Macaulay duration: cash-flow-weighted average maturity. A 1pp yield rise reduces bond price by approximately D/(1+y) percent."
       />
       <EquationCard
-        :latex="'\\frac{B_{t-1}^{(\\text{long})}}{P_t} = \\frac{B_{t-1}^{(\\text{long})}}{P_{t-1}} \\cdot \\frac{P_{t-1}}{P_t} + \\Delta Q_t \\cdot N_t'"
-        tag="7.4"
-        description="Long-term debt revaluation: unexpected inflation erodes the real value, but capital gains/losses on bond prices also enter. The maturity structure determines the split."
+        :latex="'\\rho\\, v_{t+1} = v_t + r^n_{t+1} - \\pi_{t+1} - \\tilde{s}_{t+1}, \\qquad r^n_{t+1} = \\omega q_{t+1} - q_t'"
+        description="Linearized flow condition with geometric maturity ω (Cochrane eqs. 5.22, 5.25): the real value of debt v falls with inflation π and with bond-price losses (q falls) in the nominal return r^n. The maturity structure ω determines the split between them."
       />
     </section>
 

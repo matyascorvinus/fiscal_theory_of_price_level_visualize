@@ -217,11 +217,13 @@ function drawChart2() {
   const n = normalized.value
 
   // For each period, decompose into 3 components based on shares
-  // Component signs: -Δs + Δr - Δg → surplus news reduces inflation, discount raises it, growth reduces it
+  // π ≈ (−Δs) + (+Δr) + (−Δg): each bar is that term's CONTRIBUTION to unexpected inflation,
+  // so the three bars sum to the net. (The underlying news has the opposite sign for s and g:
+  // e.g. a +4.5pp inflation with 50% surplus share means surplus news Δs = −2.25.)
   const decomposed = baseInflation.map(total => ({
-    surplus: -total * n.s,    // surplus news contribution (positive surplus → lower inflation)
-    discount: total * n.r,    // discount rate news (higher r → higher inflation: more discounting)
-    growth: -total * n.g,     // growth news (higher g → lower inflation)
+    surplus: total * n.s,     // −Δs contribution (bad surplus news → higher inflation)
+    discount: total * n.r,    // +Δr contribution (higher discount rates → higher inflation)
+    growth: total * n.g,      // −Δg contribution (lower growth → higher inflation)
     net: total,
   }))
 
@@ -337,7 +339,7 @@ onUnmounted(() => resizeObs?.disconnect())
       </p>
       <ChapterKeyIntuitions :items="[
         'Campbell-Shiller for government: surprise inflation = unexpected news about future surpluses + real discount rates + growth — identical structure to stock return decomposition.',
-        'U.S. data (1947–2023): primary surplus variation is low, implying that discount rate and growth news — not surplus news — dominate observed inflation movements.',
+        'U.S. data: in response to an inflation shock, surplus-to-GDP responses are s-shaped and sum to nearly zero, so discount-rate news (~1%) and growth news (~0.5%) — not surplus news — account for the decline in the present value of surpluses.',
         'R vs G debate: when the real interest rate exceeds economic growth, debt dynamics require sustained primary surpluses to avoid an explosive path.',
         'Fiscal present value accounting: implicit liabilities (pensions, healthcare) matter for price stability — credible long-run fiscal adjustment is necessary, not just current surpluses.',
       ]" />
@@ -348,7 +350,8 @@ onUnmounted(() => resizeObs?.disconnect())
       <h2>U.S. Debt &amp; Surplus History (1947–2023)</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          The orange line tracks the federal debt-to-GDP ratio; bars show the primary surplus (green)
+          Stylized synthetic series (hand-built to mimic broad U.S. patterns, with random noise — not actual data).
+          The orange line tracks the federal debt-to-GDP ratio; bars show the surplus (green)
           or deficit (red). Post-WWII debt reduction, the Reagan-era rise, the 1990s surpluses, and
           the post-2008 and COVID-era surges are all visible.
         </span>
@@ -386,8 +389,9 @@ onUnmounted(() => resizeObs?.disconnect())
       <h2>Inflation Decomposition</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          Unexpected inflation can be decomposed: π<sub>t</sub> ≈ −Σ<sub>j</sub>β<sup>j</sup>Δs<sub>t+j</sub>
-          + Σβ<sup>j</sup>Δr<sub>t+j</sub> − Σβ<sup>j</sup>Δg<sub>t+j</sub>.
+          Unexpected inflation can be decomposed: π<sub>t</sub> ≈ −Σ<sub>j</sub>ρ<sup>j</sup>Δs̃<sub>t+j</sub>
+          + Σρ<sup>j</sup>Δr<sub>t+j</sub> − Σρ<sup>j</sup>Δg<sub>t+j</sub>.
+          Each bar is that term's contribution to unexpected inflation, so the bars sum to the dashed total.
           Adjust the relative weights of each news component to see how different shocks
           drive inflation across historical episodes.
         </span>
@@ -419,25 +423,22 @@ onUnmounted(() => resizeObs?.disconnect())
     <section class="key-equations">
       <h3>Key Equations</h3>
       <EquationCard
-        :latex="'\\frac{B_{t-1}}{P_t} = \\sum_{j=0}^{\\infty} \\beta^j \\, s_{t+j}'"
-        tag="4.1"
-        description="Real value of outstanding nominal debt equals the present value of future real primary surpluses. This is the central FTPL government budget constraint."
+        :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j \\, s_{t+j}'"
+        description="Real value of outstanding nominal debt equals the present value of future real primary surpluses — the government debt valuation equation (an equilibrium condition, not a budget constraint; Sec. 1.8)."
         purpose="Restates the core FTPL valuation identity in the context of debt and deficit analysis, serving as the departure point for decomposing inflation into its fiscal sources."
-        intuition="This equation is the government's intertemporal budget constraint read as a price-level determination equation. Whatever the path of debt and deficits, the price level must always adjust to make this equation hold. Large accumulated debt (high B) relative to expected surpluses must be resolved by a higher price level -- there is no free lunch from deficit spending."
+        intuition="This equation is the debt valuation (equilibrium) condition read as a price-level determination equation -- Cochrane stresses it is not a budget constraint that holds at any price level. Whatever the path of debt and deficits, the price level must always adjust to make this equation hold. Large accumulated debt (high B) relative to expected surpluses must be resolved by a higher price level -- there is no free lunch from deficit spending."
         notation="B_{t-1} — nominal government debt; P_t — price level; beta — discount factor; s_{t+j} — real primary surplus at t+j"
       />
       <EquationCard
-        :latex="'\\pi_t^u \\approx -\\sum_{j=1}^{\\infty} \\beta^j \\Delta^e s_{t+j} + \\sum_{j=1}^{\\infty} \\beta^j \\Delta^e r_{t+j} - \\sum_{j=1}^{\\infty} \\beta^j \\Delta^e g_{t+j}'"
-        tag="4.2"
+        :latex="'\\pi_t^u \\approx -\\sum_{j=0}^{\\infty} \\rho^j \\Delta^e \\tilde{s}_{t+j} + \\sum_{j=1}^{\\infty} \\rho^j \\Delta^e r_{t+j} - \\sum_{j=0}^{\\infty} \\rho^j \\Delta^e g_{t+j}'"
         description="Unexpected inflation is driven by news about future surpluses (negative), real discount rates (positive), and output growth (negative) — identical in structure to stock price revisions."
         :highlighted="true"
         purpose="Decomposes unexpected inflation into three orthogonal news components -- surplus news, discount rate news, and growth news -- providing a structural variance decomposition for empirical analysis."
         intuition="Just as unexpected stock returns can be decomposed into cashflow news and discount rate news (Campbell-Shiller), unexpected inflation decomposes into fiscal news. Bad news about future surpluses raises inflation. Higher expected discount rates raise inflation by reducing the present value of future surpluses. Higher expected growth lowers inflation by expanding the tax base. This decomposition maps directly to the data."
-        notation="pi_t^u — unexpected inflation; Delta^e s_{t+j} — revision in expected future surplus; Delta^e r_{t+j} — revision in expected real discount rate; Delta^e g_{t+j} — revision in expected output growth; beta — discount factor"
+        notation="pi_t^u — unexpected inflation; Delta^e s_tilde_{t+j} — revision in expected (scaled) surplus; Delta^e r_{t+j} — revision in expected real discount rate; Delta^e g_{t+j} — revision in expected output growth; rho — constant of linearization (one-period debt, cf. eq. 3.22)"
       />
       <EquationCard
         :latex="'b_t = E_t \\sum_{j=0}^{\\infty} \\left(\\prod_{k=1}^{j} \\frac{1+g_{t+k}}{1+r_{t+k}}\\right) s_{t+j}'"
-        tag="4.3"
         description="Debt-to-GDP ratio equals present value of surplus-to-GDP ratios, with growth-adjusted discount factors."
         purpose="Expresses the valuation identity in ratio-to-GDP form with growth-adjusted discount factors, making it directly comparable to observed debt-to-GDP and surplus-to-GDP data."
         intuition="When the economy grows, the same surplus becomes a smaller fraction of GDP. The effective discount factor is (1+g)/(1+r) rather than just 1/(1+r). When g > r, even modest surpluses can support large debt ratios because growth dilutes debt faster than interest accumulates. This is why the r vs g comparison is central to fiscal sustainability debates."

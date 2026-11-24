@@ -22,12 +22,13 @@ const MONTHS = (() => {
     d.setMonth(start.getMonth() + i)
     const t = i  // 0-59
 
-    // Fiscal transfers: spikes at CARES (Mar 2020=15), Dec 2020=22, ARP (Mar 2021=26)
+    // Fiscal transfers: spikes at CARES (Mar 2020 = t 14), Dec 2020 (t 23), ARP (Mar 2021 = t 26)
+    // (t = 0 is Jan 2019, so month index = 12*(year-2019) + month0)
     let monthlyTransfer = 0
-    if (t === 15) monthlyTransfer = 2.2   // CARES Act
-    else if (t === 16) monthlyTransfer = 0.3
-    else if (t === 17 || t === 18) monthlyTransfer = 0.15
-    else if (t === 22) monthlyTransfer = 1.1   // Dec 2020 stimulus
+    if (t === 14) monthlyTransfer = 2.2   // CARES Act
+    else if (t === 15) monthlyTransfer = 0.3
+    else if (t === 16 || t === 17) monthlyTransfer = 0.15
+    else if (t === 23) monthlyTransfer = 0.9   // Dec 2020 stimulus ($900B, matches annotation)
     else if (t === 26) monthlyTransfer = 1.9   // ARP
     else if (t >= 13 && t <= 30) monthlyTransfer = 0.12
     else monthlyTransfer = 0.02
@@ -38,7 +39,9 @@ const MONTHS = (() => {
     let m2GrowthRate = 6  // pre-COVID baseline
     if (t >= 15 && t <= 25) m2GrowthRate = 18 + Math.max(0, 10 - (t - 15) * 1.5)
     else if (t > 25 && t <= 35) m2GrowthRate = 12 - (t - 25) * 1.0
-    else if (t > 35) m2GrowthRate = 5 - (t - 35) * 0.3
+    // 2022–23 contraction: M2 YoY turned negative, bottoming near −4% in early 2023
+    else if (t > 35 && t <= 51) m2GrowthRate = 5 - (t - 35) * 0.5625   // → −4% at Apr 2023
+    else if (t > 51) m2GrowthRate = -4 + (t - 51) * 0.25               // → −2% by Dec 2023
 
     // CPI (YoY %, scaled for realism)
     let yoyCpi = 2.0
@@ -46,7 +49,7 @@ const MONTHS = (() => {
     else if (t > 40 && t <= 50) yoyCpi = 8.5 - (t - 40) * 0.55
     else if (t > 50) yoyCpi = 3.5 - (t - 50) * 0.3
 
-    arr.push({ date: d, transfers: cumTransfers, m2Growth: Math.max(1, m2GrowthRate), cpi: Math.max(0, yoyCpi) })
+    arr.push({ date: d, transfers: cumTransfers, m2Growth: m2GrowthRate, cpi: Math.max(0, yoyCpi) })
   }
   return arr
 })()
@@ -77,7 +80,9 @@ function drawTimeline() {
 
   const xSc  = d3.scaleTime().domain(d3.extent(MONTHS, d => d.date) as [Date, Date]).range([0, iW])
   const ySc1 = d3.scaleLinear().domain([0, d3.max(MONTHS, d => d.transfers)! * 1.1]).range([iH, 0])
-  const ySc2 = d3.scaleLinear().domain([0, d3.max(MONTHS, d => d.m2Growth)! * 1.15]).range([iH, 0])
+  const ySc2 = d3.scaleLinear()
+    .domain([Math.min(0, d3.min(MONTHS, d => d.m2Growth)! * 1.15), d3.max(MONTHS, d => d.m2Growth)! * 1.15])
+    .range([iH, 0])
 
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
 
@@ -125,7 +130,7 @@ function drawTimeline() {
   leg.append('text').attr('x', 22).attr('y', 8).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('Cumul. transfers (left)')
   leg.append('line').attr('x1', 150).attr('x2', 168).attr('y1', 4).attr('y2', 4)
     .attr('stroke', '#26c6da').attr('stroke-width', 2).attr('stroke-dasharray', '5,3')
-  leg.append('text').attr('x', 172).attr('y', 8).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('M2 growth YoY (right)')
+  leg.append('text').attr('x', 172).attr('y', 8).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('M2 growth, ann. (right)')
 }
 
 // ── Viz 2: Inflation Decomposition ──────────────────────────────────────────
@@ -134,13 +139,13 @@ const fiscalWeight   = ref(0.55)
 const monetaryWeight = ref(0.25)
 const supplyWeight   = ref(0.20)
 
-// CPI data (quarterly averages for clarity)
+// U.S. CPI-U YoY % — quarterly averages of monthly YoY rates
 const CPI_QUARTERLY = [
-  { q: 'Q1\'19', cpi: 1.6 }, { q: 'Q2\'19', cpi: 1.8 }, { q: 'Q3\'19', cpi: 1.9 }, { q: 'Q4\'19', cpi: 2.1 },
-  { q: 'Q1\'20', cpi: 2.1 }, { q: 'Q2\'20', cpi: 0.4 }, { q: 'Q3\'20', cpi: 1.3 }, { q: 'Q4\'20', cpi: 1.3 },
-  { q: 'Q1\'21', cpi: 1.9 }, { q: 'Q2\'21', cpi: 4.7 }, { q: 'Q3\'21', cpi: 5.4 }, { q: 'Q4\'21', cpi: 6.7 },
-  { q: 'Q1\'22', cpi: 7.9 }, { q: 'Q2\'22', cpi: 8.5 }, { q: 'Q3\'22', cpi: 8.0 }, { q: 'Q4\'22', cpi: 6.5 },
-  { q: 'Q1\'23', cpi: 4.9 }, { q: 'Q2\'23', cpi: 3.7 }, { q: 'Q3\'23', cpi: 3.4 }, { q: 'Q4\'23', cpi: 3.0 },
+  { q: 'Q1\'19', cpi: 1.6 }, { q: 'Q2\'19', cpi: 1.8 }, { q: 'Q3\'19', cpi: 1.8 }, { q: 'Q4\'19', cpi: 2.0 },
+  { q: 'Q1\'20', cpi: 2.1 }, { q: 'Q2\'20', cpi: 0.3 }, { q: 'Q3\'20', cpi: 1.2 }, { q: 'Q4\'20', cpi: 1.2 },
+  { q: 'Q1\'21', cpi: 1.9 }, { q: 'Q2\'21', cpi: 4.8 }, { q: 'Q3\'21', cpi: 5.4 }, { q: 'Q4\'21', cpi: 6.7 },
+  { q: 'Q1\'22', cpi: 8.0 }, { q: 'Q2\'22', cpi: 8.6 }, { q: 'Q3\'22', cpi: 8.3 }, { q: 'Q4\'22', cpi: 7.1 },
+  { q: 'Q1\'23', cpi: 5.8 }, { q: 'Q2\'23', cpi: 4.0 }, { q: 'Q3\'23', cpi: 3.5 }, { q: 'Q4\'23', cpi: 3.2 },
 ]
 
 function drawDecomposition() {
@@ -234,7 +239,7 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
         'COVID fiscal shock (2020): approximately $5T in transfers created a massive, immediate surge in household net worth — a textbook active-fiscal shock in the FTPL framework.',
         'FTPL prediction: the price level must rise to devalue the real stock of outstanding debt and absorb the excess purchasing power created by unfunded fiscal transfers.',
         'Inflation decomposition 2021–2023: fiscal impulse was primary; supply chain disruptions and monetary accommodation were amplifiers, not the root cause.',
-        '2023 disinflation: the credible wind-down of pandemic-era transfer programs reduced inflation without a deep recession — consistent with FTPL, inconsistent with purely monetary stories.',
+        '2023 disinflation: inflation fell as pandemic-era transfer programs wound down, without a deep recession; how to apportion that disinflation between fiscal and monetary explanations remains an open question.',
       ]" />
     </header>
 
@@ -245,7 +250,7 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
         Key policy events — CARES Act, December 2020 stimulus, American Rescue Plan — annotated.
         The fiscal shock preceded and drove the M2 surge under FTPL logic.
       </p>
-      <VizEquation :latex="'\\Delta \\ln P_t \\approx \\Delta \\ln B_t - \\Delta \\ln \\!\\left(\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\right)'" label="COVID Fiscal Shock" />
+      <VizEquation :latex="'\\Delta \\ln P_t \\approx \\Delta \\ln B_{t-1} - \\Delta \\ln \\!\\left(\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\right)'" label="COVID Fiscal Shock" />
       <div class="viz-chart wide">
         <svg ref="timelineSvgRef" style="width:100%; height:auto;"></svg>
       </div>
@@ -287,12 +292,12 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
         notation="B_{t-1} — pre-COVID nominal government debt; P_t — price level (rose to revalue debt); s_{t+j} — expected future real primary surpluses (fell due to transfers); beta — discount factor"
       />
       <EquationCard
-        :latex="'\\Delta \\ln P_t \\approx -\\mathbb{E}_t \\Delta \\ln\\!\\left(\\sum \\beta^j s_{t+j}\\right)'"
+        :latex="'\\Delta E_t \\ln P_t \\approx -\\Delta E_t \\ln\\!\\left(\\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\right), \\quad \\Delta E_t \\equiv E_t - E_{t-1}'"
         tag="21.2"
-        description="Inflation equals the surprise decrease in expected future surpluses — fiscal news channel."
+        description="Unexpected inflation equals the surprise decrease in expected future surpluses — fiscal news channel."
         purpose="Expresses inflation as the log-change in the price level driven by fiscal news -- surprises to expected future surpluses."
-        intuition="Taking logs and first-differencing the valuation equation shows that inflation is driven by bad fiscal news: a downward revision in expected surpluses. Each COVID stimulus announcement was a negative surplus shock. The cumulative surprise across CARES, December 2020, and ARP explains the bulk of the 2021-2022 inflation surge under FTPL, with the timing matching when households received and spent the transfers."
-        notation="Delta ln P_t — inflation (log price level change); E_t Delta — revision in expectations (fiscal news); s_{t+j} — future real primary surpluses; beta — discount factor"
+        intuition="Taking logs and the expectation revision of the valuation equation (B_{t-1} is predetermined) shows that unexpected inflation is driven by bad fiscal news: a downward revision in expected surpluses. Each COVID stimulus announcement was a negative surplus shock. The cumulative surprise across CARES, December 2020, and ARP explains the bulk of the 2021-2022 inflation surge under FTPL, with the timing matching when households received and spent the transfers."
+        notation="Delta E_t ln P_t — unexpected inflation (surprise log price level change); Delta E_t — revision in expectations E_t - E_{t-1} (fiscal news); s_{t+j} — future real primary surpluses; beta — discount factor"
       />
       <EquationCard
         :latex="'\\pi \\approx \\pi^{fiscal} + \\pi^{monetary} + \\pi^{supply}'"

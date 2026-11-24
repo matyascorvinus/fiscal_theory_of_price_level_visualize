@@ -15,6 +15,7 @@ const gamma = ref(0.30)        // fiscal response to debt
 const bStar = ref(0.60)        // debt target
 const rho = ref(0.70)          // shock persistence
 const T = 40
+const R_REAL = 0.03            // real interest rate on debt
 
 function simFiscalRule() {
   const g = gamma.value
@@ -35,8 +36,8 @@ function simFiscalRule() {
     const sT = sBar + g * (b - bT)
     // Inflation: via fiscal valuation, surprise in surplus → price jump
     // pi_t = r*b - s_t (simplified)
-    const r_real = 0.03
-    piT = r_real * b - sT + shock * (t === 0 ? 1 : 0)
+    const r_real = R_REAL
+    piT = r_real * b - sT + shock // shock decays at rate rho each period
     b = (1 + r_real) * b - sT
     shock *= r
     pi.push(Math.max(-0.1, Math.min(0.3, piT)))
@@ -64,7 +65,7 @@ function drawInflationChart() {
   const periods = Array.from({ length: T }, (_, i) => i)
   const xSc = d3.scaleLinear().domain([0, T - 1]).range([0, w])
 
-  const allVals = [...sim.value.pi, ...sim.value.surplus, ...sim.value.debt.map(d => d * 0.1)]
+  const allVals = [...sim.value.pi, ...sim.value.surplus, ...sim.value.debt.map(d => d * 0.05)]
   const yMin = d3.min(allVals)!
   const yMax = d3.max(allVals)!
   const ySc = d3.scaleLinear().domain([yMin * 1.1, yMax * 1.1]).range([h, 0])
@@ -187,7 +188,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
         departures of debt from a target, and spread-targeting rules that anchor bond markets.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Good fiscal rule: surplus responds to deviations of debt-to-GDP from a target — makes fiscal policy \'passive\' (Ricardian) and lets monetary policy control inflation.',
+        'Cochrane\'s inflation-target rule (§9.2): s_t = s_0,t + α V*_t, where V*_t = B_t/P*_t is debt valued at the target price level. Surpluses repay past deficits but ignore off-target inflation — so the rule is not passive/Ricardian, and fiscal theory still pins P_t = P*_t.',
         'Spread-targeting rule: government adjusts debt issuance to target bond spreads, giving markets a direct mechanism to signal fiscal sustainability concerns.',
         'Optimal FTPL fiscal rules are analogous to Taylor rules in monetary policy — both provide stabilizing feedback that prevents explosive dynamics.',
         'Without a credible fiscal rule, the price level is indeterminate even with a perfect Taylor rule — monetary and fiscal rules are complements, not substitutes.',
@@ -196,20 +197,25 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
 
     <!-- Section 1: Inflation Target Feedback -->
     <div class="viz-section">
-      <h2>Inflation Target Feedback Simulator</h2>
+      <h2>Inflation Target Feedback Simulator (stylized)</h2>
       <div class="prose">
         <p>
           The surplus rule <strong>s<sub>t</sub> = s̄ + γ(b<sub>t</sub> − b*)</strong> acts as
-          a fiscal Taylor rule. When γ &gt; 0 and sufficiently large, debt is mean-reverting and
-          inflation stabilizes. When γ ≤ 0, surpluses do not respond to debt growth and the
+          a fiscal Taylor rule. When γ &gt; r (the real rate), debt is mean-reverting and
+          inflation stabilizes. When γ ≤ r, surpluses do not cover the interest on extra debt and the
           fiscal theory implies sustained inflation.
         </p>
         <p>
-          Adjust γ below: positive values stabilize debt and anchor inflation; negative values
+          This chart is a stylized debt-feedback illustration, not Cochrane's model. In Cochrane's
+          §9.2 rule, surpluses respond to debt valued at the target price level, so the price level
+          equals its target exactly.
+        </p>
+        <p>
+          Adjust γ below: values above r stabilize debt and anchor inflation; values at or below r
           de-stabilize. The shock persistence ρ controls how long the initial impulse lingers.
         </p>
       </div>
-      <VizEquation :latex="'s_t = \\bar{s} + \\phi_b(b_t - \\bar{b})'" label="Fiscal Feedback Rule" />
+      <VizEquation :latex="'s_t = \\bar{s} + \\gamma(b_t - b^*)'" label="Fiscal Feedback Rule" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -219,16 +225,16 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
         </div>
 
         <div
-          v-if="gamma <= 0"
+          v-if="gamma <= R_REAL"
           style="background:#3a1a1a;border:1px solid #e57373;border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;color:#e57373;"
         >
-          Warning: γ ≤ 0 — surplus does not respond to rising debt. Inflation is unanchored under fiscal theory.
+          Warning: γ ≤ r = {{ R_REAL }} — surplus does not cover interest on rising debt. Debt explodes and inflation is unanchored.
         </div>
         <div
           v-else
           style="background:#1a2e1a;border:1px solid #4caf50;border-radius:6px;padding:10px 14px;margin-bottom:12px;font-size:0.85rem;color:#4caf50;"
         >
-          γ = {{ gamma.toFixed(2) }} &gt; 0 — active fiscal rule. Debt is mean-reverting and inflation stabilizes.
+          γ = {{ gamma.toFixed(2) }} &gt; r = {{ R_REAL }} — surpluses repay debt. Debt is mean-reverting and inflation stabilizes.
         </div>
 
         <div class="viz-chart">
@@ -239,7 +245,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
 
     <!-- Section 2: Spread-Targeting -->
     <div class="viz-section">
-      <h2>Spread-Targeting Rule Explorer</h2>
+      <h2>Default-Spread Illustration</h2>
       <div class="prose">
         <p>
           Government bond spreads summarize market beliefs about fiscal sustainability. A
@@ -247,8 +253,12 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
           return to a desired level — functionally similar to an exchange-rate peg but in bond space.
           The chart shows how spreads vary with debt/GDP at different surplus commitment levels.
         </p>
+        <p>
+          This is a stylized sovereign default-spread illustration. Cochrane's spread target (§9.4) is
+          instead the nominal-minus-indexed yield spread, i<sub>t</sub> − r<sub>t</sub> = expected inflation.
+        </p>
       </div>
-      <VizEquation :latex="'i_t^{\\text{spread}} = \\alpha - \\gamma(b_t - \\bar{b})'" label="Spread-Targeting Rule" />
+      <VizEquation :latex="'\\text{spread}_t = \\alpha(b_t - b_{\\text{safe}}) - \\beta s_t'" label="Default-Spread Illustration" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -290,7 +300,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
       <EquationCard
         :latex="'\\pi_t = r b_t - s_t \\quad \\Rightarrow \\quad \\pi_t = (r - \\gamma) b_t + \\gamma b^* - \\bar{s}'"
         tag="PI"
-        description="Substituting the surplus rule: inflation falls when debt rises if γ > r (active rule). Debt is mean-reverting."
+        description="Stylized (not Cochrane's model): substituting the surplus rule, inflation falls when debt rises if γ > r. Debt is mean-reverting."
         purpose="Reveals how the surplus rule transforms the relationship between debt and inflation, and identifies the critical condition for fiscal stabilization."
         intuition="By substituting the surplus rule into the flow budget identity, we see that inflation depends on (r - gamma) times debt. When gamma exceeds the real interest rate r, the coefficient on debt is negative: higher debt triggers enough surplus response to actually reduce inflation pressure. When gamma < r, surpluses respond too weakly, debt grows explosively, and inflation follows."
         notation="pi_t — inflation rate; r — real interest rate; b_t — debt-to-GDP ratio; s_t — surplus (substituted from the rule); gamma — fiscal response; b* — debt target; s-bar — baseline surplus"
@@ -298,7 +308,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
       <EquationCard
         :latex="'\\text{spread}_t = \\alpha(b_t - b_{\\text{safe}}) - \\beta s_t'"
         tag="SPR"
-        description="Bond spread is increasing in debt and decreasing in committed surplus. Spread-targeting pins down a combination of both."
+        description="Stylized default-spread illustration (not Cochrane's §9.4 nominal-minus-indexed spread target): bond spread is increasing in debt and decreasing in committed surplus."
         purpose="Models the government bond spread as a function of fiscal fundamentals, providing the basis for a spread-targeting policy rule."
         intuition="Bond spreads reflect the market's assessment of fiscal risk. Debt above a safe threshold pushes spreads up because default or inflation risk rises. Committed surpluses push spreads down because they signal the government's ability to service debt. A spread-targeting rule works like a currency peg for bond markets: the government commits to adjusting surpluses until spreads reach a target, anchoring fiscal credibility."
         notation="spread_t — yield spread over risk-free rate; alpha — sensitivity of spread to debt; b_t — current debt-to-GDP; b_safe — debt threshold below which spread is zero; beta — sensitivity of spread to surplus; s_t — committed surplus"

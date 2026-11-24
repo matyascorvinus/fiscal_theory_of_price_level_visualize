@@ -121,7 +121,7 @@ const policyNullclines = computed(() => [
 const policyRegime = computed(() => {
   const fa = fiscalActive.value > 0.5
   const ma = monetaryActive.value > 0.5
-  if (fa && ma) return { label: 'Active Fiscal / Active Monetary', color: '#e57373', desc: 'Indeterminate: both policies compete — no unique equilibrium.' }
+  if (fa && ma) return { label: 'Active Fiscal / Active Monetary', color: '#e57373', desc: 'Overdetermined: both policies try to pin the price level — in general no equilibrium exists.' }
   if (fa && !ma) return { label: 'Active Fiscal / Passive Monetary', color: '#C15F3C', desc: 'FTPL region: price level determined by fiscal surplus. Monetary policy accommodates.' }
   if (!fa && ma) return { label: 'Passive Fiscal / Active Monetary', color: '#26c6da', desc: 'Standard New Keynesian: Taylor rule determines inflation. Ricardian equivalence holds.' }
   return { label: 'Passive Fiscal / Passive Monetary', color: '#aaa', desc: 'Indeterminate: neither policy pins the price level uniquely.' }
@@ -145,10 +145,10 @@ watch([debtB0, surplusS1], drawEq1)
         determined by the ratio of nominal debt to the primary surplus.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Simplest FTPL case: P = B₀/s₁. The price level equals nominal debt divided by the primary surplus — like a stock price equals earnings divided by the discount rate.',
+        'Simplest FTPL case: P = B₀/s₁. The price level equals nominal debt divided by the primary surplus — just as a stock price adjusts so that the value of a given number of shares equals the present value of dividends.',
         'Causality runs from fiscal expectations to prices: a credible promise of higher future surplus lowers the price level today, not tomorrow.',
         '\'Active\' fiscal policy means surpluses do not adjust to validate any price level. This non-Ricardian behavior — not money supply — uniquely pins the equilibrium P.',
-        'Higher debt → higher prices; higher surplus → lower prices. The government budget constraint is the \'exchange rate\' between paper claims and real goods.',
+        'Higher debt → higher prices; higher surplus → lower prices. The debt valuation equation (an equilibrium condition, not a budget constraint) is the \'exchange rate\' between paper claims and real goods.',
       ]" />
     </header>
 
@@ -156,8 +156,9 @@ watch([debtB0, surplusS1], drawEq1)
     <section class="viz-section">
       <h2 class="viz-title">Price Level Determination: P = B₀ / s₁</h2>
       <p class="prose">
-        The government budget constraint in the final period requires that the real value of
-        outstanding debt equals the primary surplus. Shift the sliders to move the hyperbolic
+        The equilibrium (debt valuation) condition in the final period requires that the real value of
+        outstanding debt equals the primary surplus. Cochrane stresses this is not a government budget
+        constraint: it holds only at the equilibrium price level (Sec. 1.8). Shift the sliders to move the hyperbolic
         debt curve and the horizontal surplus line; their intersection pins the equilibrium price.
       </p>
       <VizEquation :latex="'P_1 = \\dfrac{B_0}{s_1}'" label="Price Level" />
@@ -213,9 +214,9 @@ watch([debtB0, surplusS1], drawEq1)
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="fiscalActive"   :min="0" :max="1" :step="0.01"
-            label="Fiscal Activeness (surplus response to debt)" />
+            label="Fiscal Activeness (normalized; > 0.5 = surpluses do not validate arbitrary P)" />
           <SliderControl v-model="monetaryActive" :min="0" :max="1" :step="0.01"
-            label="Monetary Activeness (Taylor coefficient)" />
+            label="Monetary Activeness (normalized; > 0.5 = Taylor principle φ > 1)" />
 
           <div class="regime-card" :style="{ borderColor: policyRegime.color }">
             <div class="regime-badge" :style="{ background: policyRegime.color }">
@@ -235,7 +236,7 @@ watch([debtB0, surplusS1], drawEq1)
             </div>
             <div class="quad-item" style="border-color:#e57373;">
               <span class="quad-dot" style="background:#e57373;"></span>
-              <span>AF/AM — Indeterminate</span>
+              <span>AF/AM — No equilibrium</span>
             </div>
             <div class="quad-item" style="border-color:#aaa;">
               <span class="quad-dot" style="background:#aaa;"></span>
@@ -249,7 +250,7 @@ watch([debtB0, surplusS1], drawEq1)
           <div class="phase-overlay">
             <div class="quadrant-labels">
               <div class="ql top-left" style="color:#26c6da;">NK Standard<br><small>PF / AM</small></div>
-              <div class="ql top-right" style="color:#e57373;">Indeterminate<br><small>AF / AM</small></div>
+              <div class="ql top-right" style="color:#e57373;">Overdetermined<br><small>AF / AM</small></div>
               <div class="ql bot-left" style="color:#aaa;">Indeterminate<br><small>PF / PM</small></div>
               <div class="ql bot-right" style="color:#C15F3C;">FTPL<br><small>AF / PM</small></div>
             </div>
@@ -274,10 +275,10 @@ watch([debtB0, surplusS1], drawEq1)
       <EquationCard
         :latex="'\\frac{B_0}{P_1} = s_1'"
         tag="1.1"
-        description="The two-period government budget constraint: real value of debt equals the surplus."
+        description="The last-day debt valuation equation: real value of debt equals the surplus. An equilibrium condition, not a budget constraint (Sec. 1.8)."
         :highlighted="true"
         purpose="Determines the price level in a one-period economy: P adjusts so the real value of nominal debt equals the government surplus."
-        intuition="The government must repay its debt B_0 in real terms. Since it can only repay with the surplus s_1, the price level P_1 must adjust to make B_0/P_1 = s_1. More debt or less surplus means higher prices."
+        intuition="Debt B_0 is predetermined and promises dollars; people do not want to hold money after the last day, so the money printed to redeem B_0 must be soaked up by real surpluses s_1. The price level P_1 adjusts to make B_0/P_1 = s_1. More debt or less surplus means higher prices."
         notation="B_0 — nominal government debt; P_1 — price level; s_1 — real primary surplus"
       />
       <EquationCard

@@ -17,40 +17,46 @@ const policyAgg   = ref(1.5)
 
 function simulateIRF(rho: number, phi: number) {
   const T = 24
-  // Monetary policy shock: i raised by 1% at t=0
+  // Monetary policy disturbance (Cochrane §17.4.3): i_t = φπ_t + u_t,
+  // u_t = ρ u_{t-1} + ε_t, with a 1% innovation ε_0 = 0.01. All series are
+  // deviations from steady state (no zero-bound clamp on deviations).
   const shock = 0.01
+  const sigma = 1, kappa = 0.15, beta = 0.99
+  const sk = sigma * kappa
+  const u = Array.from({ length: T }, (_, t) => shock * Math.pow(rho, t))
 
-  // Old-Keynesian (backward-looking): adaptive expectations
-  const oldPi: number[]    = new Array(T).fill(0)
-  const oldX: number[]     = new Array(T).fill(0)
-  const oldI: number[]     = new Array(T).fill(0)
-  const oldP: number[]     = new Array(T).fill(0)
-  oldI[0] = shock
-  for (let t = 1; t < T; t++) {
-    // Backward-looking IS: x_t = rho*x_{t-1} - (1/sigma)*(i_{t-1} - pi_{t-1})
-    oldX[t] = rho * oldX[t - 1] - 0.8 * (oldI[t - 1] - oldPi[t - 1])
-    // Backward-looking Phillips: pi_t = rho*pi_{t-1} + kappa*x_t
-    oldPi[t] = rho * oldPi[t - 1] + 0.15 * oldX[t]
-    oldI[t]  = Math.max(0, phi * oldPi[t] + 0.5 * oldX[t]) * 0.6 // policy feedback fades
-    oldP[t]  = oldP[t - 1] + oldPi[t]
+  // Old-Keynesian (Cochrane 17.3–17.4 with adaptive π^e_t = π_{t-1}):
+  //   x_t = -σ(i_t - π_{t-1}),  π_t = π_{t-1} + κ x_t,  i_t = φπ_t + u_t
+  //   ⇒ π_t = [(1+σκ)π_{t-1} - σκ u_t] / (1+σκφ)   (stable iff φ > 1)
+  const oldPi: number[] = new Array(T).fill(0)
+  const oldX: number[]  = new Array(T).fill(0)
+  const oldI: number[]  = new Array(T).fill(0)
+  const oldP: number[]  = new Array(T).fill(0)
+  for (let t = 0; t < T; t++) {
+    const piLag = t === 0 ? 0 : oldPi[t - 1]
+    oldPi[t] = ((1 + sk) * piLag - sk * u[t]) / (1 + sk * phi)
+    oldX[t]  = (oldPi[t] - piLag) / kappa
+    oldI[t]  = phi * oldPi[t] + u[t]
+    oldP[t]  = (t === 0 ? 0 : oldP[t - 1]) + oldPi[t]
   }
 
-  // New-Keynesian (forward-looking): model-consistent expectations
-  const newPi: number[]  = new Array(T).fill(0)
-  const newX: number[]   = new Array(T).fill(0)
-  const newI: number[]   = new Array(T).fill(0)
-  const newP: number[]   = new Array(T).fill(0)
-  // Shock: unexpected tightening — forward-looking agents immediately revise expectations
-  newI[0] = shock
-  // In NK, a surprise rate hike leads to immediate disinflationary impact but
-  // initial "price puzzle" resolved by forward expectations
-  const dampFwd = phi > 1 ? 0.65 : 0.75
+  // New-Keynesian (Cochrane 17.15–17.17): x_t = E_t x_{t+1} - σ(i_t - E_tπ_{t+1}),
+  // π_t = βE_tπ_{t+1} + κx_t, i_t = φπ_t + u_t. Bounded (MSV) solution π_t = a u_t,
+  // x_t = b u_t:  a = -1 / [φ - ρ + (1-βρ)(1-ρ)/(σκ)],  b = a(1-βρ)/κ.
+  // Inflation responds most on impact; i_t = (φa + 1)u_t can fall (Cochrane eq. A1.87).
+  let D = phi - rho + (1 - beta * rho) * (1 - rho) / sk
+  if (Math.abs(D) < 1e-6) D = D < 0 ? -1e-6 : 1e-6
+  const a = -1 / D
+  const b = a * (1 - beta * rho) / kappa
+  const newPi: number[] = new Array(T).fill(0)
+  const newX: number[]  = new Array(T).fill(0)
+  const newI: number[]  = new Array(T).fill(0)
+  const newP: number[]  = new Array(T).fill(0)
   for (let t = 0; t < T; t++) {
-    const w = Math.pow(dampFwd, t)
-    newX[t]  = -shock * w * 0.9
-    newPi[t] = -shock * w * 0.5 * (t === 0 ? 0.2 : 1.0) // small on impact, deeper later
-    newI[t]  = t === 0 ? shock : Math.max(0, phi * newPi[t])
-    newP[t]  = t === 0 ? 0 : newP[t - 1] + newPi[t]
+    newPi[t] = a * u[t]
+    newX[t]  = b * u[t]
+    newI[t]  = phi * newPi[t] + u[t]
+    newP[t]  = (t === 0 ? 0 : newP[t - 1]) + newPi[t]
   }
 
   return { oldPi, oldX, oldI, oldP, newPi, newX, newI, newP }
@@ -92,7 +98,11 @@ function drawIRF() {
 
     const g = svg.append('g').attr('transform', `translate(${ox},${oy})`)
 
-    const all  = [...panel.old, ...panel.nw]
+    // Clamp the y-axis at ±5× the 1% shock: for φ < ρ the MSV denominator
+    // φ − ρ + (1−βρ)(1−ρ)/(σκ) nears zero and π_0 can reach tens of times the shock.
+    const Y_CAP = 0.05
+    const cap  = (v: number) => Math.max(-Y_CAP, Math.min(Y_CAP, v))
+    const all  = [...panel.old, ...panel.nw].map(cap)
     const yExt = d3.extent(all) as [number, number]
     const pad  = Math.max(Math.abs(yExt[1] - yExt[0]) * 0.15, 0.002)
 
@@ -104,7 +114,7 @@ function drawIRF() {
     g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
       .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
 
-    const line = d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(d))
+    const line = d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(cap(d)))
 
     // Old-K (dashed orange)
     g.append('path').datum(panel.old).attr('d', line)
@@ -149,9 +159,9 @@ function drawDeterminacy() {
   const beta  = betaParam.value
   const kappa = kappaParam.value
 
-  // Determinacy condition from NK model eigenvalues:
-  // (1-β*phi_pi)/kappa + phi_x*(1-β)/kappa < 1  (simplified Woodford condition)
-  // Boundary: phi_pi > 1 + (1-β)/kappa * phi_x  (roughly)
+  // Determinacy of x_t = E_t x_{t+1} - σ(i_t - E_tπ_{t+1}), π_t = βE_tπ_{t+1} + κx_t,
+  // i_t = φ_π π_t + φ_x x_t (Woodford 2003 Prop. 4.3; Bullard–Mitra 2002), φ's ≥ 0:
+  //   κ(φ_π - 1) + (1-β)φ_x > 0   ⇔   φ_π > 1 - ((1-β)/κ) φ_x    (independent of σ)
   const phiPiRange = d3.range(0, 3.05, 0.05)
   const phiXRange  = d3.range(0, 2.05, 0.05)
 
@@ -166,9 +176,7 @@ function drawDeterminacy() {
 
   phiPiRange.forEach((phi_pi) => {
     phiXRange.forEach((phi_x) => {
-      // Taylor principle extended: 1-beta + kappa*phi_x/sigma + beta*phi_pi > 1
-      // i.e., beta*(phi_pi - 1) + kappa*phi_x > 0  →  simplified: phi_pi + kappa/beta * phi_x > 1
-      const determinate = (phi_pi - 1) + (kappa / beta) * phi_x > 0 && phi_pi > 0
+      const determinate = kappa * (phi_pi - 1) + (1 - beta) * phi_x > 0
       if (determinate) {
         g.append('rect')
           .attr('x', xSc(phi_pi) - cellW / 2)
@@ -180,9 +188,9 @@ function drawDeterminacy() {
     })
   })
 
-  // Boundary line: phi_pi = 1 - kappa/beta * phi_x
+  // Boundary line: phi_pi = 1 - ((1-beta)/kappa) * phi_x
   const boundaryData: [number, number][] = phiXRange
-    .map((fx): [number, number] => [Math.max(0, 1 - (kappa / beta) * fx), fx])
+    .map((fx): [number, number] => [Math.max(0, 1 - ((1 - beta) / kappa) * fx), fx])
     .filter(([pi]) => pi >= 0 && pi <= 3)
 
   g.append('path')
@@ -241,14 +249,18 @@ watch([betaParam, kappaParam], drawDeterminacy)
     <section class="viz-section">
       <h2 class="viz-title">Old vs. New Keynesian IRF Comparison</h2>
       <p class="prose">
-        A surprise monetary tightening (i raised 1%) produces starkly different impulse responses
-        depending on whether expectations are backward-looking (Old-K) or forward-looking (New-K).
-        New-K resolves the price puzzle: inflation falls immediately in anticipation.
+        A 1% monetary-policy disturbance u<sub>t</sub> in i<sub>t</sub> = φπ<sub>t</sub> + u<sub>t</sub> produces starkly
+        different impulse responses depending on whether expectations are backward-looking (Old-K) or
+        forward-looking (New-K). In New-K, inflation falls immediately; with persistent ρ the equilibrium
+        rate i<sub>t</sub> may barely move or even fall (Cochrane §17.4.3). With φ &lt; 1 Old-K explodes, and
+        New-K is indeterminate (the bounded MSV solution is shown). The vertical axes are clipped
+        at ±5× the shock (±0.05): for φ near or below ρ the MSV solution is near-singular and its
+        responses grow without bound, so paths that leave the range are drawn flat at the edge.
       </p>
-      <VizEquation :latex="'\\underbrace{\\pi_t = \\gamma\\pi_{t-1} + \\kappa x_t}_{\\text{Old Keynesian (adaptive)}} \\qquad \\text{vs} \\qquad \\underbrace{\\pi_t = \\beta\\,\\mathbb{E}_t\\pi_{t+1} + \\kappa x_t}_{\\text{New Keynesian (rational)}}'" label="Phillips Curve Comparison" />
+      <VizEquation :latex="'\\underbrace{\\pi_t = \\pi_{t-1} + \\kappa x_t}_{\\text{Old Keynesian (adaptive)}} \\qquad \\text{vs} \\qquad \\underbrace{\\pi_t = \\beta\\,\\mathbb{E}_t\\pi_{t+1} + \\kappa x_t}_{\\text{New Keynesian (rational)}} \\qquad i_t = \\phi\\pi_t + u_t,\\; u_t = \\rho\\, u_{t-1} + \\varepsilon_t'" label="Phillips Curve Comparison" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="persistence" :min="0.1" :max="0.99" :step="0.01" label="Persistence ρ" />
+          <SliderControl v-model="persistence" :min="0.1" :max="0.99" :step="0.01" label="Shock persistence ρ" />
           <SliderControl v-model="policyAgg"   :min="0.5" :max="3.0"  :step="0.05" label="Policy aggressiveness φ" />
           <div class="info-box">
             <strong>Old-K (dashed):</strong> Backward-looking IS and Phillips curves. Inflation responds sluggishly.<br><br>
@@ -274,9 +286,10 @@ watch([betaParam, kappaParam], drawDeterminacy)
           <SliderControl v-model="betaParam"  :min="0.90" :max="0.999" :step="0.005" label="Discount factor β" />
           <SliderControl v-model="kappaParam" :min="0.01" :max="0.50"  :step="0.01"  label="Slope κ (Phillips)" />
           <div class="info-box">
-            The Taylor principle (φ<sub>π</sub> &gt; 1) is necessary but not sufficient for determinacy.
-            A sufficiently large φ<sub>x</sub> also ensures uniqueness.
-            Steeper Phillips curve (larger κ) widens the determinate region.
+            With φ<sub>x</sub> ≥ 0 the Taylor principle (φ<sub>π</sub> &gt; 1) is sufficient but not necessary:
+            a positive φ<sub>x</sub> admits some φ<sub>π</sub> &lt; 1, since the condition is
+            κ(φ<sub>π</sub> − 1) + (1 − β)φ<sub>x</sub> &gt; 0. Because 1 − β is small the effect is small;
+            a steeper Phillips curve (larger κ) or larger β shrinks it further.
           </div>
         </div>
         <div class="viz-chart">
@@ -297,17 +310,17 @@ watch([betaParam, kappaParam], drawDeterminacy)
         notation="pi_t — inflation; beta — discount factor; E_t[pi_{t+1}] — expected future inflation; kappa — Phillips curve slope; x_t — output gap"
       />
       <EquationCard
-        :latex="'\\pi_t = \\rho\\,\\pi_{t-1} + \\kappa x_t \\quad \\text{(Old-K)}'"
+        :latex="'\\pi_t = \\pi_{t-1} + \\kappa x_t \\quad \\text{(Old-K)}'"
         tag="17.2"
         description="Backward-looking Phillips curve: inflation depends on lagged inflation (adaptive expectations)."
         purpose="Captures the Old-Keynesian view where inflation has intrinsic inertia due to backward-looking expectations."
         intuition="Under adaptive expectations, agents extrapolate from past inflation rather than forming model-consistent forecasts. This makes inflation sluggish: a monetary tightening reduces output first, and inflation falls only gradually as past inflation fades. The resulting IRFs show the classic pattern where output leads inflation, producing the 'price puzzle' in VARs."
-        notation="pi_t — current inflation; rho — persistence parameter (weight on lagged inflation); pi_{t-1} — last period's inflation; kappa — slope of Phillips curve; x_t — output gap"
+        notation="pi_t — current inflation; pi_{t-1} — last period's inflation (adaptive expectation pi^e_t = pi_{t-1}, Cochrane 17.1); kappa — slope of Phillips curve; x_t — output gap"
       />
       <EquationCard
-        :latex="'\\text{Determinacy: } \\beta(\\phi_\\pi - 1) + \\kappa\\,\\phi_x > 0'"
+        :latex="'\\text{Determinacy: } \\kappa(\\phi_\\pi - 1) + (1-\\beta)\\,\\phi_x > 0'"
         tag="17.3"
-        description="Necessary condition for a unique rational-expectations equilibrium (Woodford, 2003)."
+        description="Necessary and sufficient condition (for φ_π, φ_x ≥ 0) for a locally unique bounded equilibrium (Woodford, 2003; Bullard and Mitra, 2002)."
         purpose="Defines the boundary in policy-coefficient space that separates determinate from indeterminate NK equilibria."
         intuition="For the Taylor rule to pin down a unique equilibrium, the central bank must raise the real interest rate when inflation rises. The generalized Taylor principle requires phi_pi > 1 (respond more than one-for-one to inflation), but a sufficiently aggressive output gap response phi_x can compensate for a weaker inflation response. The boundary tilts with structural parameters beta and kappa."
         notation="beta — discount factor; phi_pi — Taylor rule inflation coefficient; phi_x — Taylor rule output gap coefficient; kappa — Phillips curve slope"
