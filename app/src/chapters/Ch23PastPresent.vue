@@ -128,7 +128,7 @@ function drawTimeline() {
   const laneRight = LANES.map(() => -Infinity)
   const laneOf = MILESTONES.map((ms, idx) => {
     const cx = xSc(ms.year)
-    const half = Math.max(ms.author.length * 5.4 + 8, 30) / 2
+    const half = Math.max(ms.author.length * 6 + 10, 32) / 2
     const order = idx % 2 === 0 ? [0, 1, 2, 3, 4, 5] : [1, 0, 3, 2, 5, 4]
     let lane = order.find(k => cx - half > laneRight[k] + 4)
     if (lane === undefined) lane = order.reduce((a, k) => laneRight[k] < laneRight[a] ? k : a, order[0])
@@ -174,10 +174,11 @@ function drawTimeline() {
     { label: 'Critique', color: '#f3df31' },
     { label: 'Pre-FTPL', color: '#888' },
   ]
+  const step = Math.min(130, (W - m.left - 60) / types.length)
   const leg = svg.append('g').attr('transform', `translate(${m.left},12)`)
   types.forEach((t, i) => {
-    leg.append('circle').attr('cx', i * 130).attr('cy', 7).attr('r', 5).attr('fill', t.color).attr('opacity', 0.8)
-    leg.append('text').attr('x', i * 130 + 9).attr('y', 11).attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text(t.label)
+    leg.append('circle').attr('cx', i * step).attr('cy', 7).attr('r', 5).attr('fill', t.color).attr('opacity', 0.8)
+    leg.append('text').attr('x', i * step + 9).attr('y', 11).attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text(t.label)
   })
 }
 

@@ -410,5 +410,8 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
 .key-equations { margin: 40px 0 24px; }
 .key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
 .prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
-@media (max-width: 800px) { .viz-container-3col { grid-template-columns: 1fr; } .viz-container { grid-template-columns: 1fr; } }
+/* The app sidebar takes ~300px, so the content column is much narrower than the viewport:
+   stack controls above the charts well before the viewport itself gets small. */
+@media (max-width: 1100px) { .viz-container-3col { grid-template-columns: 1fr 1fr; } .viz-container-3col > .viz-controls { grid-column: 1 / -1; } }
+@media (max-width: 900px) { .viz-container-3col { grid-template-columns: 1fr; } .viz-container { grid-template-columns: 1fr; } }
 </style>

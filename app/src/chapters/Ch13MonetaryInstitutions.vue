@@ -85,7 +85,7 @@ watch(reserveRatio, () => { resetSim() })
 
 const multSvgRef = ref<SVGSVGElement>()
 const MW = 560, MH = 300
-const mm = { top: 20, right: 30, bottom: 50, left: 65 }
+const mm = { top: 34, right: 30, bottom: 50, left: 65 }
 
 function drawMultiplier() {
   if (!multSvgRef.value) return
@@ -97,12 +97,14 @@ function drawMultiplier() {
   const g = svg.append('g').attr('transform', `translate(${mm.left},${mm.top})`)
 
   const vis = visibleRounds.value
-  const xSc = d3.scaleBand().domain(vis.map(r => String(r.round))).range([0, w]).padding(0.3)
+  // Reserve at least 16 slots so the first rounds are not drawn as one huge bar
+  const nSlots = Math.max(16, vis.length)
+  const xSc = d3.scaleBand().domain(d3.range(nSlots).map(String)).range([0, w]).padding(0.3)
   const ySc = d3.scaleLinear().domain([0, initialDeposit * 1.05]).range([h, 0])
 
   // With up to 200 rounds on screen, label only ~12 evenly spaced rounds so labels don't collide
-  const every = Math.max(1, Math.ceil(vis.length / 12))
-  const tickRounds = vis.filter(r => r.round % every === 0).map(r => String(r.round))
+  const every = Math.max(1, Math.ceil(nSlots / 12))
+  const tickRounds = d3.range(nSlots).filter(r => r % every === 0).map(String)
   g.append('g').attr('transform', `translate(0,${h})`)
     .call(d3.axisBottom(xSc).tickValues(tickRounds).tickFormat(d => `R${+d}`))
     .append('text').attr('x', w / 2).attr('y', 38).attr('fill', 'var(--text-primary)')
@@ -132,7 +134,7 @@ function drawMultiplier() {
 
   // Theoretical multiplier line
   const cumSoFar = vis.reduce((s, r) => s + r.deposit, 0)
-  g.append('text').attr('x', w - 4).attr('y', 14).attr('fill', '#f3df31').attr('font-size', 11)
+  g.append('text').attr('x', w - 4).attr('y', -14).attr('fill', '#f3df31').attr('font-size', 11)
     .attr('text-anchor', 'end').attr('font-weight', '700')
     .text(`Cumulative deposits: ${cumSoFar.toFixed(2)} → limit 1/rr = ${multiplier.value.toFixed(2)}`)
 }
@@ -189,7 +191,7 @@ function drawFriedman() {
   // Friedman optimum at i=0
   g.append('circle').attr('cx', xSc(0)).attr('cy', ySc(0)).attr('r', 8)
     .attr('fill', '#4caf50').attr('stroke', '#fff').attr('stroke-width', 2)
-  g.append('text').attr('x', xSc(0) + 12).attr('y', ySc(0) + 4)
+  g.append('text').attr('x', xSc(0) + 6).attr('y', ySc(0) - 44)
     .attr('fill', '#4caf50').attr('font-size', 11).attr('font-weight', '700').text('Friedman Rule: i = 0')
 
   // Current policy marker (e.g., i = 4%)
@@ -208,8 +210,9 @@ function drawFriedman() {
     .attr('points', triData.map(d => `${xSc(d.i)},${ySc(d.w)}`).join(' '))
     .attr('fill', '#e57373').attr('opacity', 0.20)
 
-  g.append('text').attr('x', xSc(iPol / 2)).attr('y', ySc(wPol / 2))
-    .attr('fill', '#e57373').attr('font-size', 10).attr('text-anchor', 'middle').text('DWL')
+  // the triangle is only a few pixels tall at small η, so label the loss above the marker
+  g.append('text').attr('x', xSc(iPol)).attr('y', ySc(wPol) - 12)
+    .attr('fill', '#e57373').attr('font-size', 10).attr('text-anchor', 'middle').text('DWL at i = 4%')
 
   // Annotation
   g.append('text').attr('x', w).attr('y', 14).attr('text-anchor', 'end')

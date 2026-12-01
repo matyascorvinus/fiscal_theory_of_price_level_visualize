@@ -385,5 +385,7 @@ watch([stimulusSize], drawFiscalResolution)
 .key-equations { margin: 40px 0 24px; }
 .key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
 .prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
-@media (max-width: 700px) { .viz-controls-row { grid-template-columns: 1fr; } .dual-chart { grid-template-columns: 1fr; } .viz-container { grid-template-columns: 1fr; } }
+/* content column is ~300px narrower than the viewport (sidebar) */
+@media (max-width: 900px) { .viz-container { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .viz-controls-row { grid-template-columns: 1fr; } .dual-chart { grid-template-columns: 1fr; } }
 </style>

@@ -102,19 +102,21 @@ function drawTaylor() {
   const eqI = taylorRate(eqPi)
   g.append('circle').attr('cx', xSc(eqPi)).attr('cy', ySc(eqI)).attr('r', 7)
     .attr('fill', ruleColor).attr('stroke', '#fff').attr('stroke-width', 2)
-  g.append('text').attr('x', xSc(eqPi) + 10).attr('y', ySc(eqI) - 4)
+  // label up-left of the dot: both lines rise to the right, so that corner is clear
+  g.append('text').attr('x', xSc(eqPi) - 10).attr('y', ySc(eqI) - 10).attr('text-anchor', 'end')
     .attr('fill', ruleColor).attr('font-size', 11).attr('font-weight', '700')
     .text(`(π*=${(piStar.value*100).toFixed(1)}%, i=${(eqI*100).toFixed(1)}%)`)
 
-  // Legend
-  g.append('line').attr('x1', w - 160).attr('x2', w - 144).attr('y1', 8).attr('y2', 8)
+  // Legend (bottom-right, below the lines)
+  const ly = h - 34
+  g.append('line').attr('x1', w - 160).attr('x2', w - 144).attr('y1', ly + 8).attr('y2', ly + 8)
     .attr('stroke', ruleColor).attr('stroke-width', 2.5)
-  g.append('text').attr('x', w - 140).attr('y', 12).attr('fill', 'var(--text-secondary)').attr('font-size', 10)
+  g.append('text').attr('x', w - 140).attr('y', ly + 12).attr('fill', 'var(--text-secondary)').attr('font-size', 10)
     .text(`Taylor rule (φ_π=${phiPi.value.toFixed(2)})`)
   if (phiX.value > 0) {
-    g.append('line').attr('x1', w - 160).attr('x2', w - 144).attr('y1', 24).attr('y2', 24)
+    g.append('line').attr('x1', w - 160).attr('x2', w - 144).attr('y1', ly + 24).attr('y2', ly + 24)
       .attr('stroke', ruleColor).attr('stroke-width', 1.5).attr('stroke-dasharray', '3,3')
-    g.append('text').attr('x', w - 140).attr('y', 28).attr('fill', 'var(--text-secondary)').attr('font-size', 10)
+    g.append('text').attr('x', w - 140).attr('y', ly + 28).attr('fill', 'var(--text-secondary)').attr('font-size', 10)
       .text('same rule, output gap −2%')
   }
 }
@@ -158,8 +160,9 @@ function computeIRFs() {
 
 const irfs = computed(() => computeIRFs())
 const irfSvgRef = ref<SVGSVGElement>()
-const IW = 560, IH = 360
-const im2 = { top: 20, right: 20, bottom: 40, left: 55 }
+const IW = 560, IH = 400
+const im2 = { top: 26, right: 20, bottom: 40, left: 55 }
+const colGap = 60, rowGap = 46   // room for the right column's y labels / next row's title
 
 function drawIRF() {
   if (!irfSvgRef.value) return
@@ -175,13 +178,13 @@ function drawIRF() {
     { data: s, label: 'Surplus s (deviation)', color: '#f3df31' },
   ]
 
-  const panelW = (IW - im2.left - im2.right) / 2 - 10
-  const panelH = (IH - im2.top - im2.bottom) / 2 - 10
+  const panelW = (IW - im2.left - im2.right - colGap) / 2
+  const panelH = (IH - im2.top - im2.bottom - rowGap) / 2
 
   panels.forEach((panel, idx) => {
     const col = idx % 2, row = Math.floor(idx / 2)
-    const px = im2.left + col * (panelW + 20)
-    const py = im2.top + row * (panelH + 30)
+    const px = im2.left + col * (panelW + colGap)
+    const py = im2.top + row * (panelH + rowGap)
     const g = svg.append('g').attr('transform', `translate(${px},${py})`)
 
     const xSc = d3.scaleLinear().domain([0, T - 1]).range([0, panelW])
