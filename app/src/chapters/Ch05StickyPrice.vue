@@ -9,6 +9,7 @@ import { useAnimation } from '../composables/useAnimation'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const accentColor = getPartColor(5)
 
@@ -85,7 +86,9 @@ function drawIRFs() {
   if (!el) return
 
   const irfData = irfs.value
-  const COLS = 3, ROWS = 2
+  // Three panels per row on wide screens; two on narrow ones so tick labels stay legible
+  const narrow = (el.parentElement?.clientWidth ?? 800) < 640
+  const COLS = narrow ? 2 : 3, ROWS = narrow ? 3 : 2
   const PW = 200, PH = 130
   const PM = { top: 28, right: 16, bottom: 32, left: 40 }
   const GAP = 20
@@ -118,9 +121,15 @@ function drawIRFs() {
     const innerG = g.append('g').attr('transform', `translate(${PM.left},${PM.top})`)
 
     const xScale = d3.scaleLinear().domain([0, PERIODS - 1]).range([0, iW])
-    const yExt = d3.extent(vals) as [number, number]
-    const yPad = Math.abs(yExt[1] - yExt[0]) * 0.15 || 0.1
-    const yScale = d3.scaleLinear().domain([yExt[0] - yPad, yExt[1] + yPad]).range([iH, 0])
+    // Impulse responses are read against zero, so the domain always includes 0
+    // (this also keeps the shaded area, filled to y = 0, inside the panel).
+    const lo = Math.min(0, d3.min(vals) ?? 0)
+    const hi = Math.max(0, d3.max(vals) ?? 0)
+    const span = hi - lo
+    const yPad = span > 1e-9 ? span * 0.12 : 0.1
+    const yScale = d3.scaleLinear().domain([lo - (lo < 0 ? yPad : 0), hi + (hi > 0 ? yPad : 0)])
+      .range([iH, 0]).nice(3)
+    const [yLo, yHi] = yScale.domain()
 
     // Grid
     innerG.append('g')
@@ -129,7 +138,7 @@ function drawIRFs() {
     innerG.select('.domain').remove()
 
     // Zero line
-    if (yExt[0] < 0 && yExt[1] > 0) {
+    if (yLo < 0 && yHi > 0) {
       innerG.append('line').attr('x1', 0).attr('x2', iW)
         .attr('y1', yScale(0)).attr('y2', yScale(0))
         .attr('stroke', '#4a4d5e').attr('stroke-width', 1)
@@ -168,7 +177,8 @@ function drawIRFs() {
       .selectAll('text').attr('fill', '#6b6774').attr('font-size', '9px')
 
     innerG.append('g')
-      .call(d3.axisLeft(yScale).ticks(3).tickFormat(d => d3.format('.1f')(d)))
+      // Precision follows the tick step (a fixed '.1f' printed 0.1 / 0.1 / 0.1 on small ranges)
+      .call(d3.axisLeft(yScale).ticks(3).tickFormat(yScale.tickFormat(3)))
       .selectAll('text').attr('fill', '#6b6774').attr('font-size', '9px')
 
     // Panel title
@@ -208,26 +218,26 @@ const STEPS = computed<PropagationStep[]>(() => {
     },
     {
       title: '2. Fiscal Revaluation: Prices Fall',
-      desc: 'The present value of surpluses rises while nominal debt B_{t−1} is given, so the real value B_{t−1}/P_t must rise: the price level falls. With sticky prices only part of the adjustment comes on impact; the rest comes from deflation spread over time and from higher real returns on the debt.',
-      equation: '\\frac{B_{t-1}}{P_t} = E_t \\sum_{j \\geq 0} \\beta^j s_{t+j} \\uparrow \;\\Rightarrow\; P_t \\downarrow,\\ \\pi_0 < 0',
+      desc: 'The present value of surpluses rises while nominal debt B_{t−1} is given, so the real value B_{t−1}/P_t must rise: the price level falls. With sticky prices only part of the adjustment comes on impact\; the rest comes from deflation spread over time and from higher real returns on the debt.',
+      equation: '\\frac{B_{t-1}}{P_t} = E_t \\sum_{j \\geq 0} \\beta^j s_{t+j} \\uparrow \\;\\Rightarrow\\; P_t \\downarrow,\\ \\pi_0 < 0',
       values: { pi: d.pi[0], x: 0, i: 0, s: d.s[0], b: d.b[0] },
     },
     {
       title: '3. Phillips Curve: Output Falls',
       desc: 'Inflation is below expected future inflation (deflation is dying out), and the forward-looking Phillips curve then requires a negative output gap.',
-      equation: '\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t \;\\Rightarrow\; x_t = \\frac{1-\\beta\\lambda}{\\kappa}\\,\\pi_t < 0',
+      equation: '\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t \\;\\Rightarrow\\; x_t = \\frac{1-\\beta\\lambda}{\\kappa}\\,\\pi_t < 0',
       values: { pi: d.pi[0], x: d.x[0], i: 0, s: d.s[0], b: d.b[0] },
     },
     {
       title: '4. Monetary Policy Reaction',
       desc: 'The central bank follows a passive rule (φ_π < 1): lower inflation means a lower nominal rate, by less than one-for-one.',
-      equation: 'i_t = \\phi_\\pi \\pi_t \;\\Rightarrow\; i_t \\downarrow',
+      equation: 'i_t = \\phi_\\pi \\pi_t \\;\\Rightarrow\\; i_t \\downarrow',
       values: { pi: d.pi[0], x: d.x[0], i: d.i[0], s: d.s[0], b: d.b[0] },
     },
     {
       title: '5. Gradual Return',
-      desc: `Inflation, output and the interest rate decay at the stable root λ = ${lamTxt}; the surplus decays at ρ. The shock is transitory, so all variables, including the real value of debt, return to steady state. Bars show t = ${T}.`,
-      equation: '\\pi_t = \\pi_0 \\lambda^t \\to 0, \; x_t \\to 0, \; v_t \\to 0',
+      desc: `Inflation, output and the interest rate decay at the stable root λ = ${lamTxt}\; the surplus decays at ρ. The shock is transitory, so all variables, including the real value of debt, return to steady state. Bars show t = ${T}.`,
+      equation: '\\pi_t = \\pi_0 \\lambda^t \\to 0, \\; x_t \\to 0, \\; v_t \\to 0',
       values: { pi: d.pi[T], x: d.x[T], i: d.i[T], s: d.s[T], b: d.b[T] },
     },
   ]
@@ -269,7 +279,8 @@ function drawPropagation() {
   const el = svg2Ref.value
   if (!el) return
 
-  const W = 680, H = 260
+  // Match the viewBox to the container (within limits) so text is not shrunk on narrow screens
+  const W = Math.max(420, Math.min(680, el.parentElement?.clientWidth ?? 680)), H = 260
   const M = { top: 20, right: 20, bottom: 40, left: 50 }
   const iW = W - M.left - M.right
   const iH = H - M.top - M.bottom
@@ -288,7 +299,7 @@ function drawPropagation() {
   for (const st of STEPS.value) {
     for (const v of vars) maxAbs = Math.max(maxAbs, Math.abs(st.values[v]))
   }
-  const yScale = d3.scaleLinear().domain([-1.2 * maxAbs, 1.2 * maxAbs]).range([iH, 0])
+  const yScale = d3.scaleLinear().domain([-1.3 * maxAbs, 1.3 * maxAbs]).range([iH, 0])
 
   // Zero line
   g.append('line').attr('x1', 0).attr('x2', iW)
@@ -311,7 +322,8 @@ function drawPropagation() {
       .attr('filter', val !== 0 ? 'url(#glow)' : '')
 
     g.append('text')
-      .attr('x', bx + bw / 2).attr('y', val >= 0 ? yScale(val) - 5 : yScale(val) + Math.max(bh, 1) + 14)
+      // label just above a positive bar, just below the bottom of a negative bar
+      .attr('x', bx + bw / 2).attr('y', val >= 0 ? yScale(val) - 5 : yScale(val) + 14)
       .attr('text-anchor', 'middle').attr('fill', varColors[v])
       .attr('font-size', '11px').attr('font-weight', '600')
       .text(val.toFixed(2))
@@ -331,8 +343,13 @@ function drawPropagation() {
     .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
 
   g.append('g')
-    .call(d3.axisLeft(yScale).ticks(5).tickFormat(d3.format('.1f')))
+    .call(d3.axisLeft(yScale).ticks(5).tickFormat(yScale.tickFormat(5)))
     .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
+
+  g.append('text')
+    .attr('transform', `translate(${-38},${iH / 2}) rotate(-90)`)
+    .attr('text-anchor', 'middle').attr('fill', '#6b6774').attr('font-size', '10px')
+    .text('deviation from steady state')
 }
 
 watch([kappa, sigma, beta, phiPi, rho], () => { drawIRFs(); drawPropagation() })
@@ -394,6 +411,13 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
           <SliderControl v-model="rho" :min="0" :max="0.99" :step="0.01"
             label="ρ (shock persistence)" style="flex:1; min-width:150px;" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\kappa', name: 'Phillips-curve slope', text: 'How strongly inflation responds to the output gap. Higher κ means more flexible prices: the stable root λ falls toward φ_π, so the deflation is larger on impact but dies out faster, and output moves less per unit of inflation.' },
+          { sym: '\\sigma', name: 'IS elasticity', text: 'How much demand responds to the real interest rate. In this model σ and κ enter only as the product σκ, so raising σ works like raising κ: a sharper, shorter disinflation.' },
+          { sym: '\\beta', name: 'Discount factor', text: 'Weight on expected inflation in the Phillips curve and the discount factor in the debt valuation equation. Higher β raises the present value 1/(1 − βρ) of the surplus shock but also slows the decay; over this narrow range the panels change only slightly.' },
+          { sym: '\\phi_\\pi', name: 'Taylor coefficient (passive)', text: 'How much the nominal rate moves with inflation, i = φ_π π, so the nominal-rate panel is φ_π times the inflation panel. Higher φ_π makes the disinflation both deeper and more persistent (λ rises toward 1). At φ_π ≥ 1 there is no bounded fiscal-theory equilibrium here, so the slider stops at 0.95.' },
+          { sym: '\\rho', name: 'Surplus persistence', text: 'How slowly the surplus shock decays, s̃_t = ρ^t. Higher ρ raises the present value of the extra surpluses, so inflation, output and the interest rates scale up in proportion; they decay at λ, not ρ, so their shapes stay the same.' },
+        ]" />
         <div class="viz-chart">
           <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
         </div>

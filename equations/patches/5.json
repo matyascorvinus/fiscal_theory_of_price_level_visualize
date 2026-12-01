@@ -1,0 +1,1132 @@
+{
+ "0": {
+  "orig": "x_t = -\\sigma E_t \\sum_{j",
+  "explanation": "Integrated IS equation (5.3): solving (5.1) forward, today's output gap is minus σ times the sum of current and expected future real interest rates i − π, so persistently high real rates mean low output now.",
+  "tag": "5.3"
+ },
+ "1": {
+  "orig": "\\pi_t = \\beta E_t \\pi_{t+",
+  "explanation": "New-Keynesian Phillips curve (5.2): inflation equals discounted expected next-period inflation β E_t π_{t+1} plus κ times the output gap x_t, so output is high when inflation is high relative to expected future inflation.",
+  "tag": "5.2"
+ },
+ "2": {
+  "orig": "1 = E_t \\left[ \\beta \\lef",
+  "explanation": "Consumer Euler equation for a nominal bond: one dollar saved at rate i_t, deflated by P_t/P_{t+1} and valued with marginal utility growth (C_{t+1}/C_t)^{−γ} and discount factor β, is worth one dollar today. This is the starting point for deriving the IS equation (5.1).",
+  "tag": ""
+ },
+ "3": {
+  "orig": "E_t (c_{t+1} - c_t) = -\\s",
+  "explanation": "Log-linearized Euler equation: expected consumption growth equals σ = 1/γ times the real interest rate i_t − E_t π_{t+1} minus the time-preference rate δ = −log β. Setting consumption equal to output and dropping constants gives (5.1)."
+ },
+ "4": {
+  "orig": "E_t(c_{t+1} - c_t) = -\\si",
+  "hide": true
+ },
+ "5": {
+  "orig": "x_t = E_t x_{t+1} - \\sigm",
+  "explanation": "IS (intertemporal substitution) equation (5.1): the output gap x_t equals the expected future gap minus σ times the real interest rate i_t − E_t π_{t+1}. Higher real rates make households save and consume less today than tomorrow.",
+  "tag": "5.1"
+ },
+ "6": {
+  "orig": "x_t = E_t x_{t+1} - \\sigm",
+  "hide": true
+ },
+ "7": {
+  "orig": "\\pi_t = \\beta E_t \\pi_{t+",
+  "explanation": "The new-Keynesian Phillips curve again: inflation π_t is discounted expected inflation plus κ times the output gap. It is the supply side of every sticky-price model in this chapter."
+ },
+ "8": {
+  "orig": "\\pi_t = \\kappa E_t \\sum_{",
+  "explanation": "Integrated Phillips curve (5.4): solving (5.2) forward, inflation is κ times the discounted sum of current and expected future output gaps. As κ → ∞ output barely moves for any inflation path, the flexible-price limit.",
+  "tag": "5.4"
+ },
+ "9": {
+  "orig": "\\pi_{t+1} = \\frac{\\sigma ",
+  "explanation": "Analytical solution (5.5): eliminating output from (5.1)–(5.2), inflation is a two-sided moving average of past interest rates (weights λ_1^{−j}) and expected future rates (weights λ_2^j), plus decaying past expectational shocks δ. The fiscal theory has to pin down δ."
+ },
+ "10": {
+  "orig": "\\pi_{t+1} = \\frac{\\sigma\\",
+  "hide": true
+ },
+ "11": {
+  "orig": "\\lambda_{1,2} = \\frac{(1 ",
+  "explanation": "Roots of the sticky-price system (5.6): λ_1 > 1 and λ_2 < 1 solve λ² − (1+β+σκ)λ + β = 0. They set how fast past and expected future interest rates fade out of inflation in (5.5).",
+  "tag": "5.6"
+ },
+ "12": {
+  "orig": "i_t = E_t \\pi_{t+1},",
+  "explanation": "Flexible-price Fisher equation (5.10), from the frictionless IS equation: the nominal rate equals expected inflation. Equation (5.5) is this relation with moving averages added by sticky prices.",
+  "tag": "5.10"
+ },
+ "13": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "explanation": "Fiscal theory pin-down (5.11) in the frictionless model: unexpected inflation equals minus the shock ε_Σ to the present value of surpluses. A deficit shock (lower present value) produces an inflation surprise that devalues outstanding nominal debt.",
+  "tag": "5.11"
+ },
+ "14": {
+  "orig": "\\pi_{t+1} = i_t - \\vareps",
+  "explanation": "Combining i_t = E_t π_{t+1} with (5.11): realized inflation equals last period's interest rate minus the present-value surplus shock. Expected inflation follows the interest rate; unexpected inflation comes from fiscal news."
+ },
+ "15": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "explanation": "Inflation innovation (5.7), from taking innovations of (5.5): unexpected inflation depends on news about future interest rates, weighted by λ_2^j, plus the expectational shock δ_{t+1}. It generalizes ΔE_{t+1}π_{t+1} = δ_{t+1} of the flexible-price model.",
+  "tag": "5.7"
+ },
+ "16": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "hide": true
+ },
+ "17": {
+  "orig": "\\Delta \\tilde{E}_{t+1} \\p",
+  "explanation": "Unexpected-inflation identity with a discount-rate term (5.13): with one-period debt, inflation surprises equal minus the surplus shock ε_Σ plus news about future real returns i − π discounted at ρ. Higher expected real rates lower the value of surpluses and push inflation up.",
+  "tag": "5.13",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} = \\Delta E_{t+1} \\sum_{j=1}^{\\infty} \\rho^j \\left( i_{t+j} - \\pi_{t+1+j} \\right) - \\varepsilon_{\\Sigma,t+1}."
+ },
+ "18": {
+  "orig": "x_t = E_t x_{t+1} - \\sigm",
+  "explanation": "IS equation (5.14), first equation of the one-period-debt fiscal-theory model of Section 5.1.2: output falls when the real interest rate rises.",
+  "tag": "5.14"
+ },
+ "19": {
+  "orig": "x_t = E_t x_{t+1} - \\sigm",
+  "explanation": "Phillips curve (5.15), second equation of the Section 5.1.2 model: inflation is discounted expected inflation plus κ times the output gap. (Decoded as a repeat of the IS equation; the text says the model is (5.1)–(5.2) plus the debt flow.)",
+  "tag": "5.15",
+  "latex": "\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t"
+ },
+ "20": {
+  "orig": "\\rho v_{t+1} = v_t + i_t ",
+  "explanation": "Linearized debt flow (5.16): next period's real debt value ρv_{t+1} equals today's v_t plus the real return i_t − π_{t+1} minus the primary surplus s̃_{t+1}. Because ρ ≤ 1 this equation has the forward-looking root that pins down the expectational error, the fiscal theory's job.",
+  "tag": "5.16"
+ },
+ "21": {
+  "orig": "x = \\frac{1 - \\beta}{\\kap",
+  "explanation": "Long-run Phillips-curve tradeoff: in a steady state of (5.2), a permanent inflation rise π comes with a permanent output gap (1 − β)π/κ. It vanishes when β = 1."
+ },
+ "22": {
+  "orig": "x = \\frac{1-\\beta}{\\kappa",
+  "hide": true
+ },
+ "23": {
+  "orig": "\\lambda_{1,2} = \\frac{(1+",
+  "hide": true
+ },
+ "24": {
+  "orig": "\\frac{\\sigma \\kappa}{\\lam",
+  "hide": true
+ },
+ "25": {
+  "orig": "\\frac{\\sigma\\kappa}{\\lamb",
+  "explanation": "Sum of coefficients (5.8): the weights on interest rates in (5.5) add up to one, so a permanent 1% rise in the interest rate eventually raises inflation by 1%. (The decoded right-hand side '^{-1}' is the book's '= 1'.)",
+  "tag": "5.8",
+  "latex": "\\frac{\\sigma\\kappa}{\\lambda_1 - \\lambda_2} \\left( 1 + \\frac{\\lambda_1^{-1}}{1 - \\lambda_1^{-1}} + \\frac{\\lambda_2}{1 - \\lambda_2} \\right) = 1.",
+  "page": 118,
+  "section": "5.1.1: An Analytical Solution"
+ },
+ "26": {
+  "orig": "\\pi_{t+1} = i_t + \\delta_",
+  "explanation": "Frictionless model (5.9): realized inflation equals the previous period's interest rate plus an expectational shock δ_{t+1}. Equation (5.5) generalizes it with moving averages.",
+  "tag": "5.9",
+  "page": 118,
+  "section": "5.1.1: An Analytical Solution"
+ },
+ "27": {
+  "orig": "\\varepsilon_{\\Sigma,t+1} ",
+  "explanation": "Surplus shock definition (5.12): ε_Σ is the news at t+1 about the discounted (rate ρ) sum of current and future primary surpluses s̃. It is the fiscal shock that moves unexpected inflation.",
+  "tag": "5.12",
+  "page": 118,
+  "section": "5.1.1: An Analytical Solution"
+ },
+ "28": {
+  "orig": "x_t = E_t x_{t+1} - \\sigm",
+  "explanation": "IS equation (5.17) of the long-term-debt model of Section 5.2: output is low when the real interest rate is high.",
+  "tag": "5.17"
+ },
+ "29": {
+  "orig": "x_t = E_t x_{t+1} - \\sigm",
+  "hide": true
+ },
+ "30": {
+  "orig": "B^{(j+1)}_{t+1} = \\omega^",
+  "explanation": "Geometric maturity structure: outstanding debt maturing j periods ahead is ω^j times total debt, so ω sets the average maturity (ω = 0 one-period debt, ω → 1 long perpetuity-like debt).",
+  "latex": "B^{(t+j)}_{t-1} = \\omega^j B_{t-1}"
+ },
+ "31": {
+  "orig": "\\kappa x_{t+1} = \\frac{\\s",
+  "hide": true,
+  "section": "5.4: A Surplus Process"
+ },
+ "32": {
+  "orig": "\\left. + \\left( 1 - \\beta",
+  "hide": true,
+  "section": "5.4: A Surplus Process"
+ },
+ "33": {
+  "orig": "\\rho v_{t+1} = v_t + i_t ",
+  "hide": true,
+  "section": "5.4: A Surplus Process"
+ },
+ "34": {
+  "orig": "\\pi_t = \\beta E_t \\pi_{t+",
+  "explanation": "Phillips curve (5.18) of the long-term-debt model: inflation equals discounted expected inflation plus κ times the output gap.",
+  "tag": "5.18",
+  "page": 126,
+  "section": "5.2: Long-Term Debt"
+ },
+ "35": {
+  "orig": "\\kappa x_{t+1} = \\frac{\\s",
+  "explanation": "Output solution: combining the Phillips curve with (5.5), output is also a two-sided moving average of past and expected future interest rates plus past expectational shocks, each scaled by (1 − βλ_2^{−1}).",
+  "page": 119,
+  "section": "5.1.1: An Analytical Solution"
+ },
+ "36": {
+  "orig": "\\pi_t = \\beta E_t \\pi_{t+",
+  "hide": true,
+  "section": "5.4: A Surplus Process"
+ },
+ "37": {
+  "orig": "\\rho v_{t+1} = v_t + r^n_",
+  "explanation": "Debt flow with long-term debt (5.19): the real value of debt grows with the ex post nominal portfolio return r^n_{t+1} minus inflation and falls with the primary surplus. Bond-price changes now move the value of debt.",
+  "tag": "5.19",
+  "page": 126,
+  "section": "5.2: Long-Term Debt"
+ },
+ "38": {
+  "orig": "E_t r^n_{t+1} = i_t",
+  "explanation": "Expectations hypothesis (5.20): the expected nominal return on the government bond portfolio equals the one-period interest rate i_t.",
+  "tag": "5.20",
+  "page": 126,
+  "section": "5.2: Long-Term Debt"
+ },
+ "39": {
+  "orig": "r^n_{t+2} = \\omega q_{t+1",
+  "hide": true,
+  "section": "5.4: A Surplus Process"
+ },
+ "40": {
+  "orig": "E_t r^n_{t+2} = i_t",
+  "hide": true,
+  "section": "5.4: A Surplus Process"
+ },
+ "41": {
+  "orig": "r^n_{t+1} = \\omega q_{t+1",
+  "explanation": "Bond pricing (5.21): the nominal return on the geometric-maturity portfolio equals ω times the next-period log bond price q_{t+1} minus today's q_t. A rise in expected rates lowers q and produces a negative return on long-term debt.",
+  "tag": "5.21",
+  "page": 126,
+  "section": "5.2: Long-Term Debt"
+ },
+ "42": {
+  "orig": "r^n_{t+1} = i_t + \\delta_",
+  "explanation": "Equation (5.20) rewritten: the realized portfolio return is the interest rate plus an expectational error δ_{r,t+1} with zero mean, the unexpected bond return.",
+  "tag": "",
+  "latex": "r^n_{t+1} = i_t + \\delta_{r,t+1}",
+  "page": 126,
+  "section": "5.2: Long-Term Debt"
+ },
+ "43": {
+  "orig": "\\rho v_{t+1} = v_t + i_t ",
+  "explanation": "Debt flow after substituting the return (5.20) into (5.19): the unexpected bond return δ_{r,t+1} revalues debt alongside the real interest rate and the surplus.",
+  "latex": "\\rho v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde{s}_{t+1} + \\delta_{r,t+1}.",
+  "page": 126,
+  "section": "5.2: Long-Term Debt"
+ },
+ "44": {
+  "orig": "\\omega q_{t+1} = q_t + i_",
+  "explanation": "Bond pricing (5.21) after substituting (5.20): the bond price evolves with the interest rate and the same return shock δ_{r,t+1}. Solved forward, it supplies the extra unstable root that determines δ_r.",
+  "latex": "\\omega q_{t+1} = q_t + i_t + \\delta_{r,t+1}.",
+  "page": 126,
+  "section": "5.2: Long-Term Debt"
+ },
+ "45": {
+  "orig": "\\Delta E_t \\pi_1 - \\Delta",
+  "hide": true,
+  "section": "5.4: A Surplus Process"
+ },
+ "46": {
+  "orig": "\\Delta E_1 \\pi_1 - \\Delta",
+  "explanation": "Inflation identity after an interest-rate rise with no surplus change: time-1 inflation minus the (negative) bond return equals the discounted sum of future real returns. Higher real rates discount surpluses more, an inflationary force offsetting the bond-price drop.",
+  "latex": "\\Delta E_1 \\pi_1 - \\Delta E_1 r^n_1 = \\sum_{j=1}^{\\infty} \\rho^j \\Delta E_1 \\left( r^n_{1+j} - \\pi_{1+j} \\right).",
+  "page": 127,
+  "section": "5.2: Long-Term Debt"
+ },
+ "47": {
+  "orig": "\\tilde{s}_{t+1} = \\alpha ",
+  "explanation": "Surplus rule (5.22): the surplus responds with coefficient α to a latent state v*_t plus a disturbance u_s. v* tracks debt built up by past deficits but not revaluations from arbitrary unexpected inflation.",
+  "tag": "5.22",
+  "latex": "\\tilde{s}_{t+1} = \\alpha v_{t}^{*} + u_{s,t+1}",
+  "section": "5.4: A Surplus Process"
+ },
+ "48": {
+  "orig": "\\rho v_{t+1}^{s} = v_{t}^",
+  "explanation": "Latent-state law of motion (5.23): v* accumulates like debt, rising with deficits (−s̃) and with the inflation-target term β_s ε_s. In equilibrium v* equals the value of debt.",
+  "tag": "5.23",
+  "latex": "\\rho v_{t+1}^{*} = v_{t}^{*} + \\beta_{s} \\varepsilon_{s,t+1} - \\tilde{s}_{t+1}",
+  "section": "5.4: A Surplus Process"
+ },
+ "49": {
+  "orig": "\\tilde{s}_{t+1} = a(L) \\v",
+  "explanation": "Surplus moving average (5.26): s̃ is a lag polynomial a(L) of surplus shocks. The (1 − ρ^{−1}L) factor builds in later repayment, and β_s controls how much of the shock is not repaid (inflated away).",
+  "tag": "5.26",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "50": {
+  "orig": "i_{t} = E_{t} \\pi_{t+1}",
+  "explanation": "Frictionless one-period-debt model used to illustrate the surplus process: the interest rate equals expected inflation.",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "51": {
+  "orig": "a(\\rho) = \\beta_{s}",
+  "explanation": "Cumulative surplus response: a(ρ), the ρ-discounted sum of the surplus moving average, equals β_s. With β_s = 0 deficits are fully repaid and there is no unexpected inflation.",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "52": {
+  "orig": "a_{u}(L) = \\frac{1}{1 - \\",
+  "explanation": "The surplus disturbance's own moving average: an AR(1) with persistence η_s, a_u(L) = 1/(1 − η_s L).",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "53": {
+  "orig": "\\tilde{s}_{t+1} = a(L) \\v",
+  "explanation": "Surplus written as a moving average of its shocks, s̃_{t+1} = a(L) ε_{s,t+1}.",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "54": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "explanation": "Unexpected inflation in the frictionless model: the inflation surprise equals minus the discounted cumulative surplus response a(ρ) times the shock, here −β_s ε_s.",
+  "tag": "",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "55": {
+  "orig": "1 - \\frac{\\alpha \\rho^{-1",
+  "explanation": "Expanding the repayment term of (5.25) as a geometric series: an initial unit movement followed by small offsetting moves of size α that decay at rate (1 − α)/ρ. This is the s-shape, deficits slowly repaid by later surpluses.",
+  "tag": "",
+  "latex": "1 - \\frac{\\alpha \\rho^{-1} L}{1 - (1-\\alpha)\\,\\rho^{-1} L} = 1 - \\alpha\\rho^{-1} \\left[ L + (1-\\alpha)\\rho^{-1} L^{2} + \\left( (1-\\alpha)\\rho^{-1} \\right)^{2} L^{3} + \\cdots \\right]",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "56": {
+  "orig": "\\rho v_{t+1} = v_{t} + i_",
+  "explanation": "Debt flow with one-period debt: the value of debt grows with the real return i_t − π_{t+1} and falls with surpluses.",
+  "tag": "",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "57": {
+  "orig": "\\rho v_{t+1}^{s} = v_{t}^",
+  "explanation": "Latent-state equation (5.23) restated to compare with the debt identity: v* moves like debt but with β_s ε_s in place of actual unexpected inflation.",
+  "latex": "\\rho v_{t+1}^{*} = v_{t}^{*} + \\beta_{s} \\varepsilon_{s,t+1} - \\tilde{s}_{t+1}",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "58": {
+  "orig": "\\rho\\left(v_{t+1} - v_{t+",
+  "explanation": "Difference of the debt identity and the latent-state equation: the gap v − v* grows at rate 1/ρ unless unexpected inflation equals −β_s ε_s. Ruling out explosive debt forces v = v* and pins down unexpected inflation.",
+  "latex": "\\rho\\left(v_{t+1} - v_{t+1}^{*}\\right) = \\left(v_{t} - v_{t}^{*}\\right) - \\left(\\Delta E_{t+1} \\pi_{t+1} + \\beta_{s} \\varepsilon_{s,t+1}\\right),",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "59": {
+  "orig": "u_{s,t+1} = \\eta_{s} u_{s",
+  "explanation": "AR(1) surplus disturbance: u_s has persistence η_s and innovations ε_s.",
+  "tag": "",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "60": {
+  "orig": "\\tilde{s}_{t+1} = \\left[ ",
+  "explanation": "Surplus moving average (5.25): s̃ is the disturbance u_s passed through a repayment filter plus a small β_s term. The first term sums to zero in present value; the second is the part met by unexpected inflation.",
+  "tag": "5.25",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "61": {
+  "orig": "i_{t} = E_{t} \\pi_{t+1}",
+  "explanation": "Fisher equation (5.29) of the flexible-price debt-target model: the interest-rate target sets expected inflation.",
+  "tag": "5.29",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "62": {
+  "orig": "\\tilde{s}_{t+1} = \\alpha ",
+  "explanation": "Surplus rule (5.30): surpluses respond to the latent debt measure v*_t with coefficient α, plus a disturbance.",
+  "tag": "5.30",
+  "latex": "\\tilde{s}_{t+1} = \\alpha v_{t}^{*} + u_{s,t+1}",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "63": {
+  "orig": "\\rho v_{t+1}^{s} = v_{t}^",
+  "explanation": "Latent debt target (5.31): v* evolves like debt but with the unexpected inflation target ΔE π* in place of actual unexpected inflation. Surpluses repay deficits but ignore revaluations from other inflation paths.",
+  "tag": "5.31",
+  "latex": "\\rho v_{t+1}^{*} = v_{t}^{*} - \\Delta E_{t+1} \\pi_{t+1}^{*} - \\tilde{s}_{t+1}",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "64": {
+  "orig": "\\tilde{s}_{t+1} = \\gamma\\",
+  "explanation": "Alternative passive rule: surpluses respond directly to the actual value of debt with coefficient γ. Any unexpected inflation then changes debt and future surpluses validate it, so fiscal policy is passive.",
+  "tag": "",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "65": {
+  "orig": "\\rho v_{t+1} = v_{t} - \\D",
+  "explanation": "Debt evolution with one-period debt and i_t = E_t π_{t+1}: debt rises with deficits and falls with unexpected inflation.",
+  "tag": "",
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "66": {
+  "orig": "u_{s,t+1} = \\eta_{s} u_{s",
+  "explanation": "AR(1) surplus disturbance: shocks ε_s to the surplus persist with coefficient η_s, so one deficit shock means a stream of deficits whose present value can be partly repaid or inflated away."
+ },
+ "67": {
+  "orig": "\\tilde{s}_{t+1} = \\alpha ",
+  "explanation": "General surplus rule (5.38): surpluses respond with α to the latent v* and with γ to the gap between actual debt and v*. Fiscal policy is active when γ = 0, even if α > 0.",
+  "tag": "5.38",
+  "latex": "\\tilde{s}_{t+1} = \\alpha v_{t}^{*} + \\gamma\\left(v_{t} - v_{t}^{*}\\right) + u_{s,t+1}."
+ },
+ "68": {
+  "orig": "i_{t} = E_{t} \\pi_{t+1}",
+  "explanation": "Fisher equation (5.39) of the equilibrium system: the interest-rate target sets expected inflation.",
+  "tag": "5.39"
+ },
+ "69": {
+  "orig": "\\Delta E_{t} \\pi_{t+1} = ",
+  "explanation": "Unexpected inflation (5.40): in equilibrium the inflation surprise is −β_s times the surplus shock, the target ΔE π* selected by the fiscal rule.",
+  "tag": "5.40",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\beta_{s} \\varepsilon_{s,t+1}."
+ },
+ "70": {
+  "orig": "\\tilde{s}_{t+1} = \\alpha ",
+  "explanation": "Equilibrium surplus rule (5.41): since v = v* in equilibrium, observed surpluses respond to debt with coefficient α even though fiscal policy is active.",
+  "tag": "5.41"
+ },
+ "71": {
+  "orig": "\\frac{db_{t}}{dt} = rb_{t",
+  "explanation": "Real debt in continuous time (5.43): the value of real debt b grows at the interest rate r and falls with primary surpluses s̃."
+ },
+ "72": {
+  "orig": "b_{t} = \\int_{\\tau=0}^{\\i",
+  "explanation": "Integrating (5.43) forward over T periods: today's debt equals the discounted surpluses up to T plus the discounted terminal debt.",
+  "latex": "b_{t} = \\int_{\\tau=0}^{T} e^{-r\\tau}\\, \\tilde{s}_{t+\\tau}\\, d\\tau + e^{-rT} b_{t+T}."
+ },
+ "73": {
+  "orig": "\\tilde{s}_{t} = s_{0,t} +",
+  "explanation": "Debt-responsive surplus rule (5.45): the surplus is an exogenous part s_0 plus γ times the debt. With γ > 0 debt grows more slowly than r, so the transversality condition holds for any debt level.",
+  "tag": "5.45"
+ },
+ "74": {
+  "orig": "\\lim_{T \\to \\infty} e^{-r",
+  "explanation": "Transversality condition: discounted real debt must vanish in the far future."
+ },
+ "75": {
+  "orig": "b_{t+T} = e^{rT} \\left[ b",
+  "explanation": "Turning the forward-integrated flow around: unless debt equals the present value of surpluses, debt grows at the interest rate r and violates transversality."
+ },
+ "76": {
+  "orig": "\\frac{B_{t}}{P_{t}} = \\in",
+  "explanation": "Nominal-debt version integrated to horizon T: the real value B/P equals discounted surpluses up to T plus discounted terminal real debt.",
+  "tag": ""
+ },
+ "77": {
+  "orig": "\\frac{B_{t}}{P_{t}} = \\in",
+  "explanation": "Valuation equation (5.47): the real value of nominal debt equals the present value of surpluses. With nominal debt fixed, the price level P_t adjusts to make it hold.",
+  "tag": "5.47"
+ },
+ "78": {
+  "orig": "\\tilde{s}_{t} - rb_{t},",
+  "explanation": "The total surplus, primary surplus minus interest on debt (s̃ − rb). A total surplus that at least covers interest keeps debt bounded.",
+  "tag": ""
+ },
+ "79": {
+  "orig": "\\frac{db_{t}}{dt} = (r - ",
+  "explanation": "Substituting the rule (5.45) into (5.43): debt grows at r − γ less the exogenous surplus, so γ > 0 slows debt growth."
+ },
+ "80": {
+  "orig": "b_{t+T} = e^{(r-\\gamma)T}",
+  "explanation": "Solution of the previous equation: with γ > 0 and bounded s_0, debt grows more slowly than r and transversality holds."
+ },
+ "81": {
+  "orig": "\\tilde{s}_{t} = s_{0,t} +",
+  "explanation": "Active rule that still responds to debt: surpluses respond to a latent V*_t defined with a price-level target P*_t rather than to the actual real value of debt.",
+  "latex": "\\tilde{s}_{t} = s_{0,t} + \\alpha V_{t}^{*}"
+ },
+ "82": {
+  "orig": "\\frac{dV_{t}^{s}}{dt} = r",
+  "explanation": "Latent state (5.49): V* grows at the interest rate and falls with surpluses, like debt valued at the target price level.",
+  "tag": "5.49",
+  "latex": "\\frac{dV_{t}^{*}}{dt} = rV_{t}^{*} - \\tilde{s}_{t}"
+ },
+ "83": {
+  "orig": "\\frac{d}{dt}\\left(\\frac{B",
+  "explanation": "Flow condition with nominal debt (5.46): the real value B/P grows at the real rate r and falls with primary surpluses.",
+  "tag": "5.46"
+ },
+ "84": {
+  "orig": "\\tilde{s}_{t} = s_{0,t} +",
+  "explanation": "Passive nominal rule (5.48): surpluses respond to the actual real value of nominal debt. Then the valuation equation holds for any price level, so this policy is passive.",
+  "tag": "5.48"
+ },
+ "85": {
+  "orig": "\\frac{d}{dt}\\left(\\frac{B",
+  "explanation": "Substituting (5.48) into (5.46): real debt grows at r − γ less the exogenous surplus, so with γ > 0 any initial price level is consistent with transversality. (Sign of s_0 corrected; the decode had +s_0.)",
+  "latex": "\\frac{d}{dt}\\left(\\frac{B_{t}}{P_{t}}\\right) = (r - \\gamma) \\frac{B_{t}}{P_{t}} - s_{0,t}."
+ },
+ "86": {
+  "orig": "\\frac{B_{t+T}}{P_{t+T}} =",
+  "explanation": "Integrating forward: with γ > 0 real debt grows more slowly than the interest rate for any P_t, the passive-policy result."
+ },
+ "87": {
+  "orig": "V_{0}^{s} = \\frac{B_{0}}{",
+  "explanation": "Initial condition: the latent state starts at nominal debt valued at the target price level, V*_0 = B_0/P*_0.",
+  "latex": "V_{0}^{*} = \\frac{B_{0}}{P_{0}^{*}}"
+ },
+ "88": {
+  "orig": "V_{t}^{s} = \\int_{0}^{\\in",
+  "explanation": "Integrating (5.49) forward: V* equals the present value of surpluses.",
+  "tag": "",
+  "latex": "V_{t}^{*} = \\int_{0}^{\\infty} e^{-r\\tau}\\, \\tilde{s}_{t+\\tau}\\, d\\tau + \\lim_{T \\to \\infty} e^{-rT} V^{*}_{t+T} = \\int_{0}^{\\infty} e^{-r\\tau}\\, \\tilde{s}_{t+\\tau}\\, d\\tau."
+ },
+ "89": {
+  "orig": "\\frac{d}{dt}\\left(\\frac{B",
+  "explanation": "Difference between real debt and V*: it grows at the interest rate r, so it must be zero to satisfy transversality.",
+  "tag": "",
+  "latex": "\\frac{d}{dt}\\left(\\frac{B_{t}}{P_{t}} - V_{t}^{*}\\right) = r\\left(\\frac{B_{t}}{P_{t}} - V_{t}^{*}\\right)"
+ },
+ "90": {
+  "orig": "\\frac{B_{t}}{P_{t}} = V_{",
+  "explanation": "Equilibrium: real debt must equal V*, so only P_t = P*_t is consistent with transversality. Fiscal policy is active though surpluses respond to debt.",
+  "tag": "",
+  "latex": "\\frac{B_{t}}{P_{t}} = V_{t}^{*}."
+ },
+ "91": {
+  "orig": "\\rho v_{t+1}^{s} = (1 - \\",
+  "explanation": "Substituting the surplus rule (5.22) into (5.23): v* decays at (1 − α)/ρ and is driven by β_s ε_s minus the disturbance u_s.",
+  "latex": "\\rho v_{t+1}^{*} = (1 - \\alpha) v_{t}^{*} + \\beta_{s} \\varepsilon_{s,t+1} - u_{s,t+1}",
+  "page": 134,
+  "section": "5.4: A Surplus Process"
+ },
+ "92": {
+  "orig": "i_{t} = \\theta_{i\\pi}\\, \\",
+  "explanation": "Monetary policy rule: the interest rate responds to inflation (θ_iπ) and the output gap (θ_ix) plus a disturbance u_i."
+ },
+ "93": {
+  "orig": "\\tilde{s}_{t+1} = \\theta_",
+  "explanation": "Fiscal policy rule: surpluses respond to inflation (θ_sπ), output (θ_sx) and the latent debt v* (α), plus a disturbance u_s.",
+  "latex": "\\tilde{s}_{t+1} = \\theta_{s\\pi}\\, \\pi_{t+1} + \\theta_{sx}\\, x_{t+1} + \\alpha v_{t}^{*} + u_{s,t+1},"
+ },
+ "94": {
+  "orig": "v_{t+1}^{s} = \\frac{\\rho^",
+  "explanation": "Moving-average solution for v*: a geometrically decaying sum of past β_s ε_s − u_s terms.",
+  "latex": "v_{t+1}^{*} = \\frac{\\rho^{-1}}{1 - (1-\\alpha)\\,\\rho^{-1} L} \\left( \\beta_{s} \\varepsilon_{s,t+1} - u_{s,t+1} \\right).",
+  "page": 134,
+  "section": "5.4: A Surplus Process"
+ },
+ "95": {
+  "orig": "\\rho v_{t+1} = v_{t} - \\D",
+  "explanation": "Debt evolution with one-period debt and i_t = E_t π_{t+1}: deficits raise debt and unexpected inflation lowers it."
+ },
+ "96": {
+  "orig": "\\rho v_{t+1} = v_{t} - \\D",
+  "hide": true
+ },
+ "97": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1}^",
+  "explanation": "Unexpected inflation target (5.33): the target's surprise is −β_s times the surplus shock. β_s is a reduced-form parameter that sets how much of a deficit is inflated away.",
+  "tag": "5.33",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1}^{*} = -\\beta_{s} \\varepsilon_{s,t+1}",
+  "page": 137,
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "98": {
+  "orig": "u_{s,t+1} = \\eta_{s} u_{s",
+  "explanation": "AR(1) surplus disturbance with persistence η_s: the exogenous part of fiscal policy that the repayment term (α v*) later offsets."
+ },
+ "99": {
+  "orig": "x_{t} = E_{t} x_{t+1} - \\",
+  "explanation": "IS equation (5.51) of the full Section 5.5 model with policy rules and long-term debt.",
+  "tag": "5.51"
+ },
+ "100": {
+  "orig": "\\pi_{t} = \\beta E_{t} \\pi",
+  "explanation": "Phillips curve (5.52) of the Section 5.5 model.",
+  "tag": "5.52"
+ },
+ "101": {
+  "orig": "i_{t} = \\theta_{i\\pi}\\, \\",
+  "explanation": "Monetary policy rule (5.53): the Fed raises the interest rate with inflation (θ_iπ) and the output gap (θ_ix), plus a persistent disturbance u_i.",
+  "tag": "5.53"
+ },
+ "102": {
+  "orig": "\\tilde{s}_{t+1} = \\theta_",
+  "explanation": "Fiscal policy rule (5.54): surpluses rise with inflation and output (automatic stabilizers, tax receipts) and with the latent debt v* (repayment), plus a disturbance u_s.",
+  "tag": "5.54",
+  "latex": "\\tilde{s}_{t+1} = \\theta_{s\\pi}\\, \\pi_{t+1} + \\theta_{sx}\\, x_{t+1} + \\alpha v_{t}^{*} + u_{s,t+1}"
+ },
+ "103": {
+  "orig": "\\rho v_{t+1}^{s} = v_{t}^",
+  "explanation": "Latent debt (5.55): v* accumulates the bond return relative to the target inflation π* minus surpluses. Surpluses repay debt from deficits and real-return changes, not from arbitrary inflation.",
+  "tag": "5.55",
+  "latex": "\\rho v_{t+1}^{*} = v_{t}^{*} + r_{t+1}^{n} - \\pi_{t+1}^{*} - \\tilde{s}_{t+1}"
+ },
+ "104": {
+  "orig": "\\rho\\left(v_{t+1}^{s} - v",
+  "explanation": "Difference of debt and latent debt (5.63): the gap has a forward-looking root (ρ ≤ 1), so the only stationary equilibrium has v = v* and π = π*.",
+  "tag": "5.63",
+  "latex": "\\rho\\left(v_{t+1}^{*} - v_{t+1}\\right) = \\left(v_{t}^{*} - v_{t}\\right) - \\left(\\pi_{t+1}^{*} - \\pi_{t+1}\\right)."
+ },
+ "105": {
+  "orig": "x_{t} = E_{t} x_{t+1} - \\",
+  "explanation": "IS equation (5.64), first of the reduced equilibrium system after eliminating the starred variables: output falls when the real rate rises.",
+  "tag": "5.64"
+ },
+ "106": {
+  "orig": "\\pi_{t} = \\beta E_{t} \\pi",
+  "explanation": "Phillips curve (5.65) of the reduced system: inflation is discounted expected inflation plus κ times the output gap.",
+  "tag": "5.65"
+ },
+ "107": {
+  "orig": "i_{t} = \\theta_{i\\pi}\\, \\",
+  "explanation": "Monetary policy rule (5.66) of the reduced system: the rate reacts to inflation and output plus the disturbance u_i.",
+  "tag": "5.66"
+ },
+ "108": {
+  "orig": "u_{i,t+1} = \\eta_{i} u_{i",
+  "explanation": "AR(1) monetary policy disturbance (5.67) with persistence η_i.",
+  "tag": "5.67"
+ },
+ "109": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "explanation": "Unexpected inflation (5.68): set by the fiscal and monetary policy shocks with loadings β_s and β_i. (The decode wrote β_i as β_s′.)",
+  "tag": "5.68",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\beta_{s} \\varepsilon_{s,t+1} - \\beta_{i} \\varepsilon_{i,t+1}"
+ },
+ "110": {
+  "orig": "\\tilde{s}_{t+1} = \\theta_",
+  "explanation": "Equilibrium fiscal rule (5.69): surpluses respond to inflation, output and the actual value of debt (v = v* in equilibrium).",
+  "tag": "5.69"
+ },
+ "111": {
+  "orig": "u_{s,t+1} = \\eta_{s} u_{s",
+  "explanation": "AR(1) surplus disturbance (5.70) with persistence η_s: the exogenous fiscal shock whose cumulative size 1/(1 − ρη_s) drives the inflation response.",
+  "tag": "5.70"
+ },
+ "112": {
+  "orig": "\\rho v_{t+1} = v_{t} + r_",
+  "explanation": "Debt flow (5.71): debt grows with the ex post bond return minus inflation and falls with surpluses.",
+  "tag": "5.71"
+ },
+ "113": {
+  "orig": "E_{t} r_{t+1}^{n} = i_{t}",
+  "explanation": "Expectations hypothesis (5.72): the expected bond portfolio return equals the short rate.",
+  "tag": "5.72"
+ },
+ "114": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1}^",
+  "explanation": "Alternative inflation target (5.74): unexpected inflation is a fraction β̂_s of the actual surplus surprise, not of the disturbance shock, so β̂_s is how much of an unexpected deficit is inflated away.",
+  "tag": "5.74",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1}^{*} = -\\tilde{\\beta}_{s} \\Delta E_{t+1} \\tilde{s}_{t+1}"
+ },
+ "115": {
+  "orig": "\\left(v_{t+1} - v_{t+1}^{",
+  "explanation": "The v − v* gap grows at rate 1/ρ unless unexpected inflation equals its target, so non-explosive debt forces v = v* and π = π*.",
+  "tag": "",
+  "latex": "\\left(v_{t+1} - v_{t+1}^{*}\\right) = \\rho^{-1}\\left(v_{t} - v_{t}^{*}\\right) - \\rho^{-1}\\left(\\Delta E_{t+1} \\pi_{t+1} - \\Delta E_{t+1} \\pi_{t+1}^{*}\\right)."
+ },
+ "116": {
+  "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+  "explanation": "Calibration of β_s (5.75): ω-weighted cumulative unexpected inflation is 40% of the cumulative fiscal disturbance, a 40% inflationary default on the fiscal shock. (Index of u corrected from t+1 to t+j.)",
+  "tag": "5.75",
+  "latex": "\\frac{\\sum_{j=0}^{\\infty} \\omega^{j} \\Delta E_{t} \\pi_{t+j}}{\\sum_{j=0}^{\\infty} \\rho^{j} \\Delta E_{t} u_{s,t+j}} = 0.4."
+ },
+ "117": {
+  "orig": "\\Delta E_{t+1} \\tilde{s}_",
+  "explanation": "Surplus surprise under the rule with θ_sx = 0: it equals θ_sπ times unexpected inflation plus the shock."
+ },
+ "118": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "explanation": "Plugging the surplus surprise into (5.74): unexpected inflation depends on itself through θ_sπ, which can be solved."
+ },
+ "119": {
+  "orig": "\\sum_{j=1}^{\\infty} \\rho^",
+  "explanation": "Cumulative surplus disturbance: an AR(1) with η_s = 0.7 and ρ = 0.99 has a ρ-discounted cumulative response of −1/(1 − ρη_s) ≈ −3.33 to a unit deficit shock.",
+  "page": 137,
+  "section": "5.4: A Surplus Process"
+ },
+ "120": {
+  "orig": "\\hat{\\imath}_{t+1} = 0.25",
+  "explanation": "Calibrated fiscal rule for Figure 5.7: surpluses respond to inflation (0.25) and output (1.0) and to latent debt v* (α = 0.2). (Decoded as an interest-rate rule; corrected to the surplus rule (5.54) with the text's α = 0.2 and θ_sx = 1.0.)",
+  "latex": "\\tilde{s}_{t+1} = 0.25\\,\\pi_{t+1} + 1.0\\,x_{t+1} + 0.2\\,v_t^{*} + u_{s,t+1}"
+ },
+ "121": {
+  "orig": "u_{i,t+1} = 0.7\\,u_{it} +",
+  "explanation": "Calibrated monetary disturbance for the policy-rule example: AR(1) with persistence η_i = 0.7."
+ },
+ "122": {
+  "orig": "u_{s,t+1} = 0.5\\,u_{s,t} ",
+  "explanation": "Calibrated surplus disturbance for the policy-rule example: AR(1) with persistence η_s = 0.5."
+ },
+ "123": {
+  "orig": "\\beta_1 = 0.14.",
+  "explanation": "With policy rules the fiscal-shock loading falls to β_s = 0.14, chosen to keep the same 0.4 ratio of weighted inflation to the fiscal shock as (5.75).",
+  "latex": "\\beta_s = 0.14."
+ },
+ "124": {
+  "orig": "\\rho v_{t+1}^{s} = (1-\\al",
+  "explanation": "Substituting the surplus rule into the latent-state equation: v* decays at (1 − α)/ρ and is driven by the inflation target surprise and the surplus disturbance.",
+  "latex": "\\rho v_{t+1}^{*} = (1-\\alpha) v_{t}^{*} - \\Delta E_{t+1} \\pi_{t+1}^{*} - u_{s,t+1}",
+  "page": 137,
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "125": {
+  "orig": "\\sum_{j=0}^{\\infty} \\omeg",
+  "explanation": "Calibration of β_i (5.81): a monetary shock leaves ω-weighted cumulative inflation unchanged, so monetary policy only shifts inflation over time and causes no inflationary default.",
+  "tag": "5.81"
+ },
+ "126": {
+  "orig": "\\rho v_{t+1} = (1 - \\gamm",
+  "explanation": "Passive counterexample: with surpluses responding to actual debt (γ), debt decays at (1 − γ)/ρ for any unexpected inflation, so inflation is not pinned down.",
+  "page": 138,
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "127": {
+  "orig": "i_{t} = \\bar{i} + \\phi\\le",
+  "explanation": "Active-money alternative: the interest rate reacts more than one-for-one (φ > 1) to deviations of inflation from the target π*. New-Keynesian models select equilibria this way instead of with fiscal policy.",
+  "page": 139,
+  "section": "5.4.1: A Debt Target, and Active versus Passive Fiscal Policy"
+ },
+ "128": {
+  "orig": "\\rho v_{t+1} = v_{t} - \\b",
+  "explanation": "Debt evolution in the two-component surplus model with one-period debt and flexible prices."
+ },
+ "129": {
+  "orig": "i_t = E_t \\pi_{t+1}",
+  "explanation": "Fisher equation with flexible prices: the interest rate sets expected inflation, so fiscal policy only determines unexpected inflation."
+ },
+ "130": {
+  "orig": "u_{s,t+1} = \\eta_{s} u_{s",
+  "explanation": "AR(1) disturbance for the unbacked surplus component, persistence η_s: its shocks are not repaid, so they produce unexpected inflation."
+ },
+ "131": {
+  "orig": "\\frac{d}{dt}\\left(\\frac{B",
+  "explanation": "Nominal flow condition (5.50): real debt B/P grows at r and falls with surpluses. With V* from (5.49) it gives the active-policy result.",
+  "tag": "5.50",
+  "page": 142,
+  "section": "5.4.2: Active and Passive Policy in a Nonlinear Model"
+ },
+ "132": {
+  "orig": "\\lim_{T \\to \\infty} e^{-r",
+  "explanation": "Transversality condition for nominal debt: discounted real debt must go to zero.",
+  "tag": "",
+  "page": 141,
+  "section": "5.4.2: Active and Passive Policy in a Nonlinear Model"
+ },
+ "133": {
+  "orig": "\\left(\\frac{B_{t+T}}{P_{t",
+  "explanation": "Nominal debt integrated forward: unless B/P equals the present value of surpluses, real debt grows at the interest rate.",
+  "page": 141,
+  "section": "5.4.2: Active and Passive Policy in a Nonlinear Model"
+ },
+ "134": {
+  "orig": "\\frac{d}{dt} V_{t}^{s} = ",
+  "explanation": "Substituting the rule s̃ = s_0 + αV* into (5.49): V* grows at r − α, so it is bounded if α > r.",
+  "latex": "\\frac{d}{dt} V_{t}^{*} = (r - \\alpha)\\, V_{t}^{*} - s_{0,t}",
+  "page": 142,
+  "section": "5.4.2: Active and Passive Policy in a Nonlinear Model"
+ },
+ "135": {
+  "orig": "V_{t+T}^{s} = e^{(r-\\alph",
+  "explanation": "Solution for V*: with α > 0 it grows more slowly than the interest rate.",
+  "latex": "V_{t+T}^{*} = e^{(r-\\alpha)T} \\left[ V_{t}^{*} - \\int_{\\tau=0}^{T} e^{-(r-\\alpha)\\tau}\\, s_{0,t+\\tau}\\, d\\tau \\right].",
+  "page": 142,
+  "section": "5.4.2: Active and Passive Policy in a Nonlinear Model"
+ },
+ "136": {
+  "orig": "\\rho v_{t+1} = v_t - \\Del",
+  "explanation": "Value of debt with one-period debt: deficits raise it and unexpected inflation lowers it."
+ },
+ "137": {
+  "orig": "\\tilde{s}_{t+1} = av_t^c ",
+  "explanation": "Backed surplus component: s* responds to its own latent debt v* with coefficient α, so it is fully repaid.",
+  "latex": "\\tilde{s}_{t+1} = \\alpha v_t^{*} + u_{\\varepsilon,t+1}"
+ },
+ "138": {
+  "orig": "\\rho v_{t+1}^c = v_t^c - ",
+  "explanation": "Latent debt of the backed component: v* cumulates only backed surpluses, so those deficits create no unexpected inflation.",
+  "latex": "\\rho v_{t+1}^{*} = v_t^{*} - \\tilde{s}_{t+1}"
+ },
+ "139": {
+  "orig": "\\tilde{s}_{t+1} = a \\left",
+  "explanation": "Interest-cost surplus rule: surpluses respond to the expected real interest cost of the debt, (E_t r^n − π)V, plus reactions to inflation and output. Rising real rates would then force fiscal tightening.",
+  "latex": "\\tilde{s}_{t+1} = \\alpha \\left[ E_t \\left( r_{t+1}^n - \\pi_{t+1} \\right) v_t \\right] + \\theta_{s\\pi} \\pi_{t+1} + \\theta_{sx} x_{t+1} + \\cdots + u_{s,t+1}.",
+  "page": 161,
+  "section": "5.6: Alternative Surplus Processes"
+ },
+ "140": {
+  "orig": "dx_t = \\sigma\\,(i_t - \\pi",
+  "explanation": "Continuous-time IS equation (5.85): the output gap grows with σ times the real rate i − π, plus an expectational shock dδ_x.",
+  "tag": "5.85"
+ },
+ "141": {
+  "orig": "d\\pi_t = (\\rho\\,\\pi_t - \\",
+  "explanation": "Continuous-time Phillips curve (5.86): inflation drifts by ρπ − κx, plus an expectational shock dδ_π. ρ is the discount rate here.",
+  "tag": "5.86"
+ },
+ "142": {
+  "orig": "dp_t = \\pi_t\\,dt",
+  "explanation": "Price-level smoothness (5.87): the log price level is differentiable, dp = π dt, so it cannot jump. Inflation can jump; the price level cannot.",
+  "tag": "5.87"
+ },
+ "143": {
+  "orig": "dv_t = (rv_t + i_t - \\pi_",
+  "explanation": "Real debt evolution (5.88): debt grows with the real interest rate (and steady-state rate r) and falls with primary surpluses.",
+  "tag": "5.88"
+ },
+ "144": {
+  "orig": "dx_t = \\sigma\\,(i_t - \\pi",
+  "hide": true
+ },
+ "145": {
+  "orig": "d\\pi_t = (\\rho\\,\\pi_t - \\",
+  "hide": true
+ },
+ "146": {
+  "orig": "dp_t = \\pi_t\\,dt",
+  "hide": true
+ },
+ "147": {
+  "orig": "dv_t = (rv_t + i_t - \\pi_",
+  "hide": true
+ },
+ "148": {
+  "orig": "\\rho v_{t+1} = v_{t} + r_",
+  "explanation": "Discrete-time debt flow with long-term debt, recalled for comparison: debt grows with the ex post bond return minus inflation and falls with surpluses."
+ },
+ "149": {
+  "orig": "E_{t} r_{t+1}^{n} = E_{t}",
+  "explanation": "Expected bond return equal to expected inflation: with a constant real rate (flexible prices), the nominal return compensates only for expected inflation."
+ },
+ "150": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "explanation": "Unexpected inflation in terms of the fiscal and monetary shocks, with loadings β_s and β_i, recalled from (5.68). (The decode wrote β_i as β_s′.)",
+  "tag": "",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\beta_{s} \\varepsilon_{s,t+1} - \\beta_{i} \\varepsilon_{i,t+1}"
+ },
+ "151": {
+  "orig": "\\frac{dx_t}{dt} = \\sigma\\",
+  "explanation": "Perfect-foresight IS equation (5.91): output growth equals σ times the real rate.",
+  "tag": "5.91"
+ },
+ "152": {
+  "orig": "\\frac{d\\pi_t}{dt} = \\rho\\",
+  "explanation": "Perfect-foresight Phillips curve (5.92): inflation drift ρπ − κx.",
+  "tag": "5.92"
+ },
+ "153": {
+  "orig": "\\frac{dv_t}{dt} = i_t - \\",
+  "explanation": "Debt evolution (5.93): debt grows with the real rate and r, and falls with surpluses."
+ },
+ "154": {
+  "orig": "\\pi_t = C_0 e^{-\\lambda_2",
+  "explanation": "Solution (5.94): inflation is a two-sided weighted average of past and future interest rates (decay rates λ_2 backward and λ_1 forward) plus a transient C_0 e^{−λ_2 t}. The fiscal valuation equation picks C_0. (Exponents corrected to t − τ and τ − t.)",
+  "tag": "5.94",
+  "latex": "\\pi_t = C_0 e^{-\\lambda_2 t} + \\left(\\frac{1}{\\lambda_1} + \\frac{1}{\\lambda_2}\\right)^{-1} \\left[\\int_{\\tau=0}^{t} e^{-\\lambda_2 (t-\\tau)} i_\\tau\\,d\\tau + \\int_{\\tau=t}^{\\infty} e^{-\\lambda_1 (\\tau-t)} i_\\tau\\,d\\tau \\right]"
+ },
+ "155": {
+  "orig": "\\pi_t = (r + \\lambda_2)\\l",
+  "explanation": "Unique inflation path (5.96): a fiscal shock adds (r + λ_2)(v_0 − s̃_0/r) decaying at λ_2, and a permanent rate rise i_0 is passed one-for-one into inflation.",
+  "tag": "5.96"
+ },
+ "156": {
+  "orig": "\\pi_t = (\\pi_0 - i_0)\\,e^",
+  "explanation": "Family of solutions for a permanent rate i_0: inflation starts at π_0 and converges to i_0 at rate λ_2."
+ },
+ "157": {
+  "orig": "v_0 = \\frac{\\tilde{s}_0}{",
+  "explanation": "Valuation equation for this path: predetermined debt v_0 equals the perpetuity value of surpluses s̃_0/r plus the discount-rate effect of the initial gap π_0 − i_0."
+ },
+ "158": {
+  "orig": "v_t - \\frac{\\tilde{s}_0}{",
+  "explanation": "Value of debt after a fiscal shock: it starts unchanged and erodes gradually to the new steady state s̃_0/r as low real returns devalue it."
+ },
+ "159": {
+  "orig": "\\int_{t=0}^{\\infty} \\pi_t",
+  "explanation": "Cumulative inflation: total inflation after the fiscal shock equals (r/λ_2 + 1)(v_0 − s̃_0/r).",
+  "tag": ""
+ },
+ "160": {
+  "orig": "\\lim_{\\kappa \\to \\infty} ",
+  "explanation": "Frictionless limit: as κ → ∞, cumulative inflation equals the price-level jump of the flexible-price model, so sticky prices smoothly approach it."
+ },
+ "161": {
+  "orig": "\\tilde{s}_t = \\left[\\frac",
+  "explanation": "Continuous-time s-shaped surplus (5.100) in operator form (D = d/dt): a fast-decaying AR(1) at rate η minus a smaller, slower one at rate α − r that repays debt.",
+  "tag": "5.100",
+  "latex": "\\tilde{s}_t = \\left[\\frac{\\eta + r}{\\eta + r - \\alpha}\\frac{1}{\\eta + D} - \\frac{\\alpha}{\\eta + r - \\alpha} \\frac{1}{(\\alpha - r) + D} \\right] D\\varepsilon_{s,t}"
+ },
+ "162": {
+  "orig": "\\tilde{s}_t = \\frac{\\eta ",
+  "explanation": "Explicit form (5.101): the surplus is the difference of two exponentially weighted sums of past shocks, the initial deficit followed by longer-lasting repayment surpluses.",
+  "tag": "5.101",
+  "latex": "\\tilde{s}_t = \\frac{\\eta + r}{\\eta + r - \\alpha} \\int_{\\tau=0}^{\\infty} e^{-\\eta\\tau}\\,d\\varepsilon_{s,t-\\tau} - \\left(\\frac{\\alpha}{\\eta + r - \\alpha} - \\alpha\\beta_s\\right) \\int_{\\tau=0}^{\\infty} e^{-(\\alpha-r)\\tau}\\,d\\varepsilon_{s,t-\\tau}"
+ },
+ "163": {
+  "orig": "\\tilde{s}_t = av_t^c + u_",
+  "explanation": "Continuous-time surplus rule (5.97): the surplus responds to the latent debt state v* with coefficient α plus a disturbance u_s.",
+  "tag": "5.97",
+  "latex": "\\tilde{s}_t = \\alpha v_t^{*} + u_{s,t}"
+ },
+ "164": {
+  "orig": "dv_t^c = (rv_t^c + \\beta_",
+  "explanation": "Latent state (5.98): v* grows at r and with the inflation-target term β_s dε_s, and falls with surpluses.",
+  "tag": "5.98",
+  "latex": "dv_t^{*} = (rv_t^{*} + \\beta_s d\\varepsilon_{s,t} - \\tilde{s}_t)\\,dt"
+ },
+ "165": {
+  "orig": "du_{s,t} = \\eta\\,u_{s,t}\\",
+  "explanation": "AR(1) disturbance in continuous time (5.99): u_s mean-reverts at rate η and is driven by shocks dε_s. (Sign corrected; the decode had +η.)",
+  "tag": "5.99",
+  "latex": "du_{s,t} = -\\eta\\,u_{s,t}\\,dt + d\\varepsilon_{s,t}."
+ },
+ "166": {
+  "orig": "u_{s,t} = \\int_{\\tau=0}^{",
+  "explanation": "Solution of (5.99): the disturbance is an exponentially weighted sum of past shocks.",
+  "tag": ""
+ },
+ "167": {
+  "orig": "\\tilde{s}_t = av_t^c + u_",
+  "explanation": "Operator-form surplus rule (5.102).",
+  "tag": "5.102",
+  "latex": "\\tilde{s}_t = \\alpha v_t^{*} + u_t"
+ },
+ "168": {
+  "orig": "u_t = \\frac{1}{\\eta + D} ",
+  "explanation": "Operator-form disturbance (5.103): u = D/(η + D) applied to the shock, an AR(1).",
+  "tag": "5.103"
+ },
+ "169": {
+  "orig": "Dv_t^c = rv_t^c + \\beta_1",
+  "explanation": "Operator-form latent state (5.104): Dv* = rv* + β_s Dε − s̃.",
+  "tag": "5.104",
+  "latex": "Dv_t^{*} = rv_t^{*} + \\beta_s D\\varepsilon_{s,t} - \\tilde{s}_t"
+ },
+ "170": {
+  "orig": "\\frac{\\Delta_t(1/P_t)}{1/",
+  "explanation": "Price-level innovation: the jump or diffusion in 1/P equals −L(r) dε_s = β_s dε_s, the continuous-time analogue of ΔE π = −a(ρ)ε. With β_s = 0 deficits are fully repaid and there is no jump.",
+  "latex": "\\frac{\\Delta_t(1/P_t)}{1/P_t} = \\left[\\frac{d(1/P_t)}{1/P_t} - \\frac{E_t d(1/P_t)}{1/P_t}\\right] = -\\mathcal{L}(r)\\,d\\varepsilon_{s,t} = \\beta_s d\\varepsilon_{s,t}."
+ },
+ "171": {
+  "orig": "Dv_t^c = -(a - r)v_t^c + ",
+  "explanation": "Eliminating s̃ from (5.104): v* mean-reverts at α − r, driven by β_s Dε − u.",
+  "tag": "",
+  "latex": "Dv_t^{*} = -(\\alpha - r)v_t^{*} + \\beta_s D\\varepsilon_{s,t} - u_t"
+ },
+ "172": {
+  "orig": "dq_t = \\left[(r + \\omega)",
+  "explanation": "Long-term bond pricing (5.105): the log bond price q moves with (r + ω)q and the interest rate, plus a bond-price shock dδ_q.",
+  "tag": "5.105"
+ },
+ "173": {
+  "orig": "dv_t = (rv_t + i_t - \\pi_",
+  "explanation": "Debt evolution with long-term debt (5.106): real debt grows with the real rate and falls with surpluses; the bond-price shock dδ_q revalues it.",
+  "tag": "5.106"
+ },
+ "174": {
+  "orig": "di_t = -\\zeta_i \\left[i_t",
+  "explanation": "Monetary rule with partial adjustment (5.107): the interest rate moves at speed ζ_i toward θ_iπ π + θ_ix x + u_i, plus a direct jump from the policy shock.",
+  "tag": "5.107"
+ },
+ "175": {
+  "orig": "\\tilde{s}_t = \\theta_{s\\p",
+  "explanation": "Fiscal rule (5.108): surpluses respond to inflation, output and latent debt v*.",
+  "tag": "5.108",
+  "latex": "\\tilde{s}_t = \\theta_{s\\pi}\\,\\pi_t + \\theta_{sx}\\,x_t + \\alpha v_t^{*} + u_{s,t}"
+ },
+ "176": {
+  "orig": "dv_t^c = (rv_t^c + i_t - ",
+  "explanation": "Latent debt (5.109): v* evolves like debt using the inflation target π* and bond-price revaluation.",
+  "tag": "5.109",
+  "latex": "dv_t^{*} = (rv_t^{*} + i_t - \\pi_t^{*} - \\tilde{s}_t)\\,dt + (r + \\omega)\\,d\\delta_{q,t}"
+ },
+ "177": {
+  "orig": "E_t\\,d\\pi_t^e = E_t\\,d\\pi",
+  "explanation": "Expected inflation target (5.110): its expected change must equal the expected change in inflation; the target is a candidate equilibrium.",
+  "tag": "5.110",
+  "latex": "E_t\\,d\\pi_t^{*} = E_t\\,d\\pi_t"
+ },
+ "178": {
+  "orig": "d\\pi_t^e - E_t d\\pi_t^e =",
+  "explanation": "Inflation-target innovation (5.111): the target jumps by −β_s and −β_i times the fiscal and monetary shocks.",
+  "tag": "5.111",
+  "latex": "d\\pi_t^{*} - E_t d\\pi_t^{*} = -\\beta_s d\\varepsilon_{s,t} - \\beta_i d\\varepsilon_{i,t}"
+ },
+ "179": {
+  "orig": "i_t = (1 - \\zeta_i) i_{t-",
+  "explanation": "Discrete-time version of the partial-adjustment rule: the rate is a weighted average of last period's rate and the Taylor-rule target, plus a shock."
+ },
+ "180": {
+  "orig": "i_t = (1 - \\zeta_i) i_{t-",
+  "hide": true
+ },
+ "181": {
+  "orig": "i_t - i_{t-1} = -\\zeta_i ",
+  "explanation": "Rule in difference form: the change in the rate closes a fraction ζ_i of the gap to the rule, plus a shock."
+ },
+ "182": {
+  "orig": "u_{i,t+1} - u_{i,t} = -\\e",
+  "explanation": "AR(1) monetary disturbance in difference form."
+ },
+ "183": {
+  "orig": "u_{i,t+1} = (1 - \\eta_i) ",
+  "explanation": "AR(1) monetary disturbance: u_i persists with coefficient 1 − η_i."
+ },
+ "184": {
+  "orig": "di_t = -\\zeta_i \\left[ i_",
+  "explanation": "Continuous-time partial-adjustment rule without a separate disturbance process."
+ },
+ "185": {
+  "orig": "di_t = -\\psi_i (i_t - \\th",
+  "explanation": "Partial adjustment to an inflation rule: with i_t = π_t it gives dynamics like discrete time's E_t π_{t+1} = θ_π π_t."
+ },
+ "186": {
+  "orig": "d\\left(v_t^* - v_t\\right)",
+  "explanation": "Gap between latent and actual debt: it grows at rate r unless inflation equals its target, so transversality forces v = v*, π = π*."
+ },
+ "187": {
+  "orig": "\\tilde{s}_t = \\theta_{s\\p",
+  "explanation": "Equilibrium fiscal rule after eliminating starred variables: surpluses respond to inflation, output and the value of debt.",
+  "latex": "\\tilde{s}_t = \\theta_{s\\pi} \\pi_t + \\theta_{sx} x_t + \\alpha v_{t} + u_{s,t}"
+ },
+ "188": {
+  "orig": "d\\delta_{v,t} = -\\beta_f ",
+  "explanation": "Expectational error tied to the structural policy shocks via the β loadings (coefficients garbled in the decode)."
+ },
+ "189": {
+  "orig": "dx_t = Ax_t dt + Bd\\varep",
+  "explanation": "Model in standard form for numerical solution: state vector x, structural shocks dε and expectational errors dδ. Unstable roots are solved forward to find dδ."
+ },
+ "190": {
+  "orig": "d \\left( v_t^* - v_t \\rig",
+  "hide": true
+ },
+ "191": {
+  "orig": "dx_t = Ax_t \\, dt + B d\\v",
+  "hide": true
+ },
+ "192": {
+  "orig": "E_{t} r_{t+1}^{n} = i_{t}",
+  "explanation": "Expectations hypothesis: expected bond return equals the short rate."
+ },
+ "193": {
+  "orig": "V_t = \\frac{Q_t^{(\\infty)",
+  "explanation": "Valuation equation (5.116) with long-term debt: the market value of debt equals surpluses discounted at the path of real returns.",
+  "tag": "5.116"
+ },
+ "194": {
+  "orig": "r_{t+1}^{n} = \\omega q_{t",
+  "explanation": "Return on the geometric-maturity bond portfolio in terms of log bond prices.",
+  "tag": ""
+ },
+ "195": {
+  "orig": "u_{i,t+1} = \\eta_{i} u_{i",
+  "explanation": "AR(1) monetary policy disturbance: a deviation from the interest-rate rule persists with coefficient η_i.",
+  "tag": ""
+ },
+ "196": {
+  "orig": "u_{s,t+1} = \\eta_{s} u_{s",
+  "explanation": "AR(1) surplus disturbance: a fiscal shock persists with coefficient η_s."
+ },
+ "197": {
+  "orig": "r_{t+1}^{n} = \\omega q_{t",
+  "hide": true
+ },
+ "198": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "explanation": "Solving for unexpected inflation: −β̂_s/(1 + β̂_s θ_sπ) times the shock, so the effective β_s depends on θ_sπ.",
+  "page": 150,
+  "section": "5.5.1: The Unexpected Inflation Parameters"
+ },
+ "199": {
+  "orig": "\\tilde{s}_t = \\tilde{s}_t",
+  "explanation": "Two-component surplus: total surplus is a backed part s* (fully repaid) plus an unbacked part ŝ.",
+  "latex": "\\tilde{s}_t = s_t^{*} + \\hat{s}_t",
+  "page": 160,
+  "section": "5.6: Alternative Surplus Processes"
+ },
+ "200": {
+  "orig": "\\tilde{s}_t = u_{\\varepsi",
+  "explanation": "Unbacked component: an exogenous disturbance not repaid by later surpluses.",
+  "tag": "",
+  "page": 160,
+  "section": "5.6: Alternative Surplus Processes"
+ },
+ "201": {
+  "orig": "\\tilde{s}_{t+1} = \\frac{(",
+  "explanation": "Moving average of the two-component surplus: the backed part has zero present value a(ρ) = 0; the unbacked AR(1) part has a(ρ) = 1/(1 − ρη).",
+  "tag": "",
+  "latex": "\\tilde{s}_{t+1} = \\frac{(1-\\rho^{-1}L)}{\\left[1-(1-\\alpha)\\,\\rho^{-1}L\\right]} \\frac{1}{(1-\\eta_\\varepsilon L)} \\varepsilon_{\\varepsilon,t+1} + \\frac{1}{(1-\\eta_\\varepsilon L)} \\varepsilon_{\\varepsilon,t+1}",
+  "page": 160,
+  "section": "5.6: Alternative Surplus Processes"
+ },
+ "202": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "explanation": "Unexpected inflation in the two-component model: only the unbacked shock matters, scaled by 1/(1 − ρη).",
+  "tag": "",
+  "page": 160,
+  "section": "5.6: Alternative Surplus Processes"
+ },
+ "203": {
+  "orig": "\\int_{t=0}^{\\infty} e^{-(",
+  "explanation": "Weighted inflation identity (5.117): ω-discounted inflation equals minus discounted surpluses plus a real-return term weighted by e^{−rτ} − e^{−(r+ω)τ}.",
+  "tag": "5.117"
+ },
+ "204": {
+  "orig": "v_{t+1}^c = -\\frac{\\rho^{",
+  "explanation": "Latent debt of the backed component as a moving average of shocks, equal to a present value of surpluses.",
+  "latex": "v_{t+1}^{*} = -\\frac{\\rho^{-1}}{\\left[1-(1-\\alpha)\\,\\rho^{-1}L\\right](1-\\eta_\\varepsilon L)} \\varepsilon_{\\varepsilon,t+1} = E_{t+1} \\sum_{j=0}^{\\infty} \\mu^j \\tilde{s}_{t+1+j}",
+  "page": 160,
+  "section": "5.6: Alternative Surplus Processes"
+ },
+ "205": {
+  "orig": "di_t = -\\zeta_i (i_t - \\t",
+  "explanation": "Sims-model monetary policy rule (5.118): partial adjustment toward a Taylor rule, plus shocks.",
+  "tag": "5.118",
+  "page": 179,
+  "section": "5.7.6: Sims's Model"
+ },
+ "206": {
+  "orig": "d\\pi_t = (\\sigma \\pi_t - ",
+  "explanation": "Sims-model Phillips curve (5.119) in continuous time.",
+  "tag": "5.119",
+  "page": 179,
+  "section": "5.7.6: Sims's Model"
+ },
+ "207": {
+  "orig": "dq_t = (r q_t + v_t) \\, d",
+  "explanation": "Perpetuity price (5.120) under the expectations hypothesis.",
+  "tag": "5.120",
+  "page": 179,
+  "section": "5.7.6: Sims's Model"
+ },
+ "208": {
+  "orig": "d\\tilde{s}_t = \\theta_{sx",
+  "explanation": "Sims-model surplus rule: surpluses respond to the output gap, plus fiscal shocks.",
+  "page": 179,
+  "section": "5.7.6: Sims's Model"
+ },
+ "209": {
+  "orig": "v_{t+1} = \\frac{\\eta_\\var",
+  "explanation": "Value of debt in the two-component model as moving averages of the unbacked and backed shocks.",
+  "latex": "v_{t+1} = \\frac{\\eta_\\varepsilon}{(1-\\rho\\eta_\\varepsilon)} \\frac{1}{(1-\\eta_\\varepsilon L)} \\varepsilon_{\\tilde{s},t+1} + \\frac{\\rho^{-1}}{\\left[1-(1-\\alpha)\\,\\rho^{-1}L\\right](1-\\eta_\\varepsilon L)} \\varepsilon_{\\varepsilon,t+1}",
+  "page": 161,
+  "section": "5.6: Alternative Surplus Processes"
+ },
+ "210": {
+  "orig": "v_{t+1} = E_{t+1} \\sum_{j",
+  "explanation": "Value of debt as the present value of both surplus components.",
+  "page": 161,
+  "section": "5.6: Alternative Surplus Processes"
+ },
+ "211": {
+  "orig": "di_t = d\\varepsilon_{i,t}",
+  "explanation": "Monetary shock (5.89): the interest rate jumps with the exogenous policy shock dε_i.",
+  "tag": "5.89",
+  "page": 162,
+  "section": "5.7: Continuous Time"
+ },
+ "212": {
+  "orig": "d\\tilde{s}_t = d\\varepsil",
+  "explanation": "Fiscal shock (5.90): the surplus jumps with the exogenous shock dε_s.",
+  "tag": "5.90",
+  "page": 162,
+  "section": "5.7: Continuous Time"
+ }
+}
