@@ -288,7 +288,7 @@ const pegNullclines = computed(() => {
             :nullclines="pegNullclines"
             :steadyStates="[{ x: attackThreshold, y: 1.0, stable: fiscalSurplus > PEG_DELTA }]"
             :xDomain="[0, 0.55]"
-            :yDomain="[0.8, 3.2]"
+            :yDomain="[Math.max(0, Math.min(0.8, pegNullclines[0][0].y - 0.1)), 3.2]"
           />
         </div>
 

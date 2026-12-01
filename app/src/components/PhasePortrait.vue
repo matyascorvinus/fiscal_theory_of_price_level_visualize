@@ -24,6 +24,7 @@ const props = withDefaults(defineProps<{
 
 const svgRef = ref<SVGSVGElement>()
 const margin = { top: 20, right: 20, bottom: 50, left: 60 }
+const clipId = `pp-clip-${Math.random().toString(36).slice(2, 9)}`
 
 function draw() {
   if (!svgRef.value) return
@@ -52,9 +53,14 @@ function draw() {
 
   const line = d3.line<{ x: number; y: number }>().x(d => x(d.x)).y(d => y(d.y))
 
+  // Keep lines inside the plot area
+  svg.append('defs').append('clipPath').attr('id', clipId)
+    .append('rect').attr('width', w).attr('height', h)
+  const plot = g.append('g').attr('clip-path', `url(#${clipId})`)
+
   // Nullclines
   props.nullclines.forEach((nc, i) => {
-    g.append('path').datum(nc).attr('d', line)
+    plot.append('path').datum(nc).attr('d', line)
       .attr('fill', 'none').attr('stroke', i === 0 ? '#e57373' : '#64b5f6')
       .attr('stroke-width', 2).attr('stroke-dasharray', '6,4')
   })
@@ -62,7 +68,7 @@ function draw() {
   // Trajectories
   const colors = ['var(--accent)', '#4caf50', '#ab47bc', '#26c6da']
   props.trajectories.forEach((traj, i) => {
-    g.append('path').datum(traj).attr('d', line)
+    plot.append('path').datum(traj).attr('d', line)
       .attr('fill', 'none').attr('stroke', colors[i % colors.length])
       .attr('stroke-width', 1.5).attr('opacity', 0.8)
   })
@@ -79,9 +85,22 @@ watch(() => [props.trajectories, props.nullclines, props.steadyStates, props.xDo
 </script>
 
 <template>
-  <svg ref="svgRef" :width="width" :height="height" class="phase-portrait"></svg>
+  <!-- Scales with its container (viewBox) up to its natural width. Anything passed in the default
+       slot is laid over the plot area (inside the margins), so overlays scale with the chart. -->
+  <div class="phase-wrap" :style="{ maxWidth: width + 'px' }">
+    <svg ref="svgRef" :viewBox="`0 0 ${width} ${height}`" preserveAspectRatio="xMidYMid meet"
+      class="phase-portrait"></svg>
+    <div v-if="$slots.default" class="phase-plot-area" :style="{
+      left: (margin.left / width * 100) + '%', right: (margin.right / width * 100) + '%',
+      top: (margin.top / height * 100) + '%', bottom: (margin.bottom / height * 100) + '%',
+    }">
+      <slot />
+    </div>
+  </div>
 </template>
 
 <style scoped>
-.phase-portrait { max-width: 100%; height: auto; }
+.phase-wrap { position: relative; width: 100%; margin: 0 auto; }
+.phase-portrait { display: block; width: 100%; height: auto; }
+.phase-plot-area { position: absolute; pointer-events: none; }
 </style>

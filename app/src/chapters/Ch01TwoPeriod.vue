@@ -265,15 +265,6 @@ watch([debtB0, surplusS1], drawEq1)
         </div>
 
         <div class="viz-chart phase-chart">
-          <!-- Quadrant background labels -->
-          <div class="phase-overlay">
-            <div class="quadrant-labels">
-              <div class="ql top-left" style="color:#26c6da;">NK Standard<br><small>PF / AM</small></div>
-              <div class="ql top-right" style="color:#e57373;">Overdetermined<br><small>AF / AM</small></div>
-              <div class="ql bot-left" style="color:#aaa;">Indeterminate<br><small>PF / PM</small></div>
-              <div class="ql bot-right" style="color:#C15F3C;">FTPL<br><small>AF / PM</small></div>
-            </div>
-          </div>
           <PhasePortrait
             :width="460" :height="380"
             xLabel="Fiscal Activeness"
@@ -283,7 +274,15 @@ watch([debtB0, surplusS1], drawEq1)
             :steady-states="[{ x: fiscalActive, y: monetaryActive, stable: policyRegime.color === '#C15F3C' }]"
             :xDomain="[0, 1]"
             :yDomain="[0, 1]"
-          />
+          >
+            <!-- Quadrant labels, laid over the plot area by PhasePortrait's slot -->
+            <div class="quadrant-labels">
+              <div class="ql top-left" style="color:#26c6da;">NK Standard<br><small>PF / AM</small></div>
+              <div class="ql top-right" style="color:#e57373;">Overdetermined<br><small>AF / AM</small></div>
+              <div class="ql bot-left" style="color:#aaa;">Indeterminate<br><small>PF / PM</small></div>
+              <div class="ql bot-right" style="color:#C15F3C;">FTPL<br><small>AF / PM</small></div>
+            </div>
+          </PhasePortrait>
         </div>
       </div>
     </section>
@@ -349,9 +348,7 @@ watch([debtB0, surplusS1], drawEq1)
 .quad-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 
 .phase-chart { position: relative; }
-/* Overlay sits exactly on the PhasePortrait plot area (460×380 drawing at the top-left of the svg, margins 20/20/50/60) */
-.phase-overlay { position: absolute; top: 13px; left: 13px; width: 460px; height: 380px; pointer-events: none; }
-.quadrant-labels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; padding: 20px 20px 50px 60px; box-sizing: border-box; }
+.quadrant-labels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; }
 .ql { font-size: 0.72rem; font-weight: 600; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; opacity: 0.7; }
 .top-left { grid-column: 1; grid-row: 1; }
 .top-right { grid-column: 2; grid-row: 1; }
@@ -365,7 +362,7 @@ watch([debtB0, surplusS1], drawEq1)
 @media (max-width: 1000px) {
   .viz-container { grid-template-columns: 1fr; }
 }
-@media (max-width: 760px) {
-  .phase-overlay { display: none; }
+@media (max-width: 520px) {
+  .quadrant-labels { display: none; }
 }
 </style>
