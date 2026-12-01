@@ -211,7 +211,8 @@ onMounted(drawTimeline)
       </p>
       <VizEquation :latex="'\\underbrace{MV = PY}_{\\text{Fisher 1911}} \\;\\longrightarrow\\; \\underbrace{\\text{IS-LM}}_{\\text{Hicks 1937}} \\;\\longrightarrow\\; \\underbrace{\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t\\!\\sum \\beta^j s_{t+j}}_{\\text{FTPL 1991}}'" label="Intellectual Lineage" />
       <div class="viz-chart timeline-chart">
-        <svg ref="timelineSvgRef" style="width:100%; height:auto;"></svg>
+        <!-- min-width keeps the 1981–2003 cluster legible on narrow screens; the card scrolls horizontally -->
+        <svg ref="timelineSvgRef" style="width:100%; min-width:720px; height:auto;"></svg>
       </div>
 
       <!-- Detail panel -->
@@ -320,7 +321,7 @@ onMounted(drawTimeline)
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
 .viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
-.timeline-chart { overflow-x: auto; }
+.timeline-chart { overflow-x: auto; justify-content: flex-start; }
 .detail-panel { margin-top: 16px; }
 .detail-content { border-left: 4px solid; border-radius: 0 8px 8px 0; padding: 16px 20px; background: var(--surface); }
 .detail-header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; flex-wrap: wrap; }
