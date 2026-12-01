@@ -69,10 +69,18 @@ and fail the GitHub Pages deploy), then builds. Pushing to `main` deploys to Git
 - `cd app && node scripts/build_equations.mjs --check` validates patches and prints per-chapter status.
 - Each row gets `status` ok/partial/broken at build time; the drawer flags non-ok rows.
 
-## Parameter cards
+## Charts: show the model you simulate
 
-Every slider group is followed by `<ParamHints :items="[{ sym, name, text }]" />`
-(`components/ParamHints.vue`): one plain-English card per slider, `sym` as inline LaTeX.
+- Every interactive chart displays (usually in a `VizEquation` with an `aligned` system right above it) **every
+  equation its code solves**, in the form the code uses, each labelled with its role and book number. Stylized or
+  illustrative calculations say so in the label or caption.
+- Every slider's symbol appears in that displayed system. Display-only sliders (time window, periods) say so.
+- Every slider group is followed by `<ParamHints :items="[{ sym, name, eq, text }]" />`
+  (`components/ParamHints.vue`): one card per slider; `eq` is the displayed equation the parameter enters
+  (shown as "ENTERS …"); `text` uses `$...$` for inline math.
+- Slider labels accept inline math: `label="$\kappa$ (Phillips slope)"` (static attribute: single backslash).
+- Use the book's notation (e.g. θ_{iπ} for the interest-rate-rule coefficient), one symbol per parameter
+  across chart, cards, sliders and prose.
 
 ## Textbook Structure
 
