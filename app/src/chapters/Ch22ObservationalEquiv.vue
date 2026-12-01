@@ -61,7 +61,7 @@ function drawIRF() {
   const panels = [
     { label: 'Inflation π', data: pi },
     { label: 'Primary Surplus s', data: surp },
-    { label: 'Debt B/Y', data: debt },
+    { label: 'Debt b', data: debt },
     { label: 'Nominal Rate i', data: nom },
   ]
 
@@ -72,7 +72,7 @@ function drawIRF() {
 
   const captions = {
     AF: ['Fiscal shock → inflation', 'Surplus falls, then recovers', 'Debt temporarily rises', 'CB accommodates: rate follows'],
-    PF: ['MP shock → inflation', 'Later surpluses repay debt', 'Debt rises, then is repaid', 'CB raises rate vs. inflation'],
+    PF: ['CB lets its target π* rise', 'Fiscal adjusts passively', 'Debt rises, then is repaid', 'Rate = i*; φ > 1 acts only off-path'],
   }
 
   const T = pi.length
@@ -126,7 +126,7 @@ function drawIRF() {
 
   svg.append('text').attr('x', W / 2).attr('y', H - 4)
     .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', 'var(--text-tertiary)')
-    .text('Same IRF shapes, different structural interpretations.')
+    .text('Identical (stylized) paths in both regimes: only the interpretation changes.')
 }
 
 // ── Viz 2: Regime Test (Bohn Test) ──────────────────────────────────────────
@@ -247,11 +247,14 @@ watch([dataLength, noiseLevel], drawBohnTest)
     <section class="viz-section">
       <h2 class="viz-title">Active / Passive Regime Toggle</h2>
       <p class="prose">
-        These four panels show the same impulse-response shapes — but the structural interpretation
-        changes completely depending on the regime. Toggle below to see how the same IRFs are read
-        as evidence for opposite causal mechanisms.
+        These four panels show one set of equilibrium paths after a deficit shock. Toggle the regime:
+        the paths do not change, only the story told about them. In Cochrane's description of policy
+        (22.1) each authority has an equilibrium plan (starred values) and a reaction to departures
+        from it. In equilibrium π<sub>t</sub> = π*<sub>t</sub> and v<sub>t</sub> = v*<sub>t</sub>, so
+        the reaction coefficients φ and γ, which define the regime, never show up in the data.
+        The paths are stylized formulas, not solved from the rules.
       </p>
-      <VizEquation :latex="'\\underbrace{s_{t+1} = u_{s,t+1}\\;(\\gamma = 0),\\; i_t = \\phi \\pi_t + u_{it},\\, \\phi < 1}_{\\text{Active Fiscal / Passive Monetary}} \\quad \\xleftrightarrow{\\text{same data}} \\quad \\underbrace{s_{t+1} = \\gamma v_t + u_{s,t+1},\\,\\gamma > 0,\\; i_t = \\phi \\pi_t + u_{it},\\, \\phi > 1}_{\\text{Passive Fiscal / Active Monetary}}'" label="Observational Equivalence" />
+      <VizEquation label="Policy description (22.1) and the stylized paths plotted below" :latex="'\\begin{aligned} i_t &= i^*_t + \\phi\\,(\\pi_t - \\pi^*_t) + u_{it} && \\text{monetary policy (22.1)} \\\\ \\tilde s_{t+1} &= \\alpha\\, v^*_t + \\gamma\\,(v_t - v^*_t) + u_{s,t+1} && \\text{fiscal policy (22.1)} \\\\ \\text{AF/PM: } \\phi &< 1,\; \\gamma = 0 \\qquad \\text{PF/AM: } \\phi > 1,\; \\gamma > 0 && \\text{regimes differ only off equilibrium} \\\\ \\pi_t &= \\pi^*_t = 1.5\\%\\, e^{-0.25 t}, \\quad i_t = i^*_t = 0.8\\%\\, e^{-0.25 t} && \\text{stylized equilibrium paths} \\\\ s_t &= -1\\%\\, e^{-0.3 t} + 0.5\\%\\,(1 - e^{-0.3 t})\\, e^{-0.07 t} && \\text{s-shaped surplus: deficit, then repayment} \\\\ b_t &= 1.01\\, b_{t-1} - s_{t-1}, \;\; b_0 = 0 && \\text{debt (stylized flow, } r = 1\\%) \\end{aligned}'" />
       <div class="regime-toggle">
         <button :class="['regime-btn', regime === 'AF' ? 'active' : '']" @click="regime = 'AF'">
           Active Fiscal / Passive Monetary
@@ -269,9 +272,11 @@ watch([dataLength, noiseLevel], drawBohnTest)
         </template>
         <template v-else>
           <strong style="color:#26c6da">Passive Fiscal / Active Monetary:</strong>
-          The central bank raises rates to fight inflation. The fiscal authority adjusts surpluses
-          endogenously to stabilize debt. Monetary policy is the primitive cause. The same IRFs
-          emerge because agents' optimization links all variables.
+          The central bank chose the higher inflation path π* and would raise rates more than
+          one-for-one (φ &gt; 1) if inflation strayed from it; on the equilibrium path the rate is just
+          i*. The fiscal authority passively supplies the surpluses that path needs. The paths are the
+          same as under the other regime because φ and γ only describe reactions to departures from
+          equilibrium, which the data never contain.
         </template>
       </div>
       <div class="viz-chart" style="margin-top:16px;">
@@ -288,10 +293,11 @@ watch([dataLength, noiseLevel], drawBohnTest)
         (Cochrane §22.3). Noise and short samples make the estimate imprecise, but even a precise slope
         does not identify the regime.
       </p>
+      <VizEquation label="Simulated data and regression (stylized)" :latex="'\\begin{aligned} s_t &= -0.005 + 0.03\\, b_{t-1} + \\sigma\\, e_t, \\;\\; e_t \\sim U(-1, 1) && \\text{surplus responds to debt (plays the role of } \\alpha) \\\\ b_t &= \\max\\big(0,\\; 1.02\\, b_{t-1} - s_t + 0.02\\, e^{b}_t\\big), \\;\\; b_0 = 0.4 && \\text{debt / GDP} \\\\ s_t &= a + \\hat\\alpha\\, b_{t-1} + \\text{error}, \\;\\; t = 1, \\dots, T && \\text{Bohn regression (OLS line); } \\gamma \\text{ never enters} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="dataLength" :min="10" :max="150" :step="5" label="Sample length T" />
-          <SliderControl v-model="noiseLevel" :min="0.001" :max="0.08" :step="0.002" label="Noise level σ" />
+          <SliderControl v-model="dataLength" :min="10" :max="150" :step="5" label="$T$ (sample length)" />
+          <SliderControl v-model="noiseLevel" :min="0.001" :max="0.08" :step="0.002" label="$\sigma$ (surplus noise)" />
           <div class="info-box">
             Blue regression line: OLS estimate of the surplus-debt relationship.
             High noise or short samples blur the slope estimate; more fundamentally, the regime parameter γ is not identified from equilibrium data at any sample size.
@@ -302,29 +308,31 @@ watch([dataLength, noiseLevel], drawBohnTest)
         </div>
       </div>
       <ParamHints :items="[
-        { sym: 'T', name: 'Sample length', text: 'Number of simulated years of surplus and debt data. Longer samples pin the OLS slope down near the true response of 0.03, but the slope still says nothing about the regime parameter γ.' },
-        { sym: '\\sigma', name: 'Noise level', text: 'Size of the yearly surplus shock (uniform on ±σ). More noise scatters the points vertically and makes the estimated slope jump around, especially in short samples.' },
+        { sym: 'T', name: 'Sample length', eq: 's_t = a + \\hat\\alpha\\, b_{t-1} + \\text{error},\\; t = 1, \\dots, T',
+          text: 'Number of simulated years of surplus and debt data. Longer samples pin the OLS slope $\\hat\\alpha$ down near the true response of 0.03, but the slope still says nothing about the regime parameter $\\gamma$.' },
+        { sym: '\\sigma', name: 'Surplus noise', eq: 's_t = -0.005 + 0.03\\, b_{t-1} + \\sigma\\, e_t',
+          text: 'Size of the yearly surplus shock (uniform on $\\pm\\sigma$). More noise scatters the points vertically and makes the estimated slope jump around, especially in short samples.' },
       ]" />
     </section>
 
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        :latex="'\\text{AF/PM: } \\phi_\\pi < 1,\\quad \\rho_s = 0 \\text{ (active fiscal)}'"
+        :latex="'\\begin{aligned} i_t &= i^*_t + \\phi\\,(\\pi_t - \\pi^*_t) + u_{it} \\\\ \\tilde s_{t+1} &= \\alpha\\, v^*_t + \\gamma\\,(v_t - v^*_t) + u_{s,t+1} \\end{aligned}'"
         tag="22.1"
-        description="Active Fiscal regime: surplus is exogenous, monetary policy is accommodating (passive)."
+        description="Policy described as an equilibrium plan (starred values) plus reactions phi and gamma to departures from it. Active fiscal / passive money: phi < 1, gamma = 0. Active money / passive fiscal: phi > 1, gamma > 0."
         :highlighted="true"
-        purpose="Defines the Active Fiscal / Passive Monetary regime where fiscal policy drives the price level."
-        intuition="When the central bank responds less than one-for-one to inflation (phi < 1), it accommodates fiscal shocks rather than fighting them. The surplus process is exogenous — the government does not adjust spending or taxes to stabilize debt. Instead, the price level adjusts via the valuation equation to make the real value of debt equal the present value of surpluses."
-        notation="phi_pi — Taylor rule inflation coefficient (< 1 means passive monetary); rho_s — surplus response to debt (= 0 means active fiscal, surplus ignores debt)"
+        purpose="States the observational-equivalence result in the simplest frictionless model: the parameters that separate regimes multiply terms that are zero in equilibrium."
+        intuition="In equilibrium inflation equals its planned value and debt equals its planned value, so the terms multiplied by phi and gamma vanish. Any time series generated by one regime can be generated by the other; phi and gamma are not identified without further assumptions. The regimes differ only in how the authorities would behave away from equilibrium."
+        notation="i_t — nominal rate; i*_t, pi*_t, v*_t — equilibrium (planned) values; phi — reaction of the rate to inflation off equilibrium; tilde s — scaled primary surplus; alpha — on-equilibrium surplus response to debt; gamma — off-equilibrium response (regime parameter); u — policy disturbances"
       />
       <EquationCard
-        :latex="'\\text{PF/AM: } \\phi_\\pi > 1,\\quad s_t = \\mu + \\gamma b_{t-1} + \\varepsilon_t,\\;\\gamma > 0'"
+        :latex="'\\rho\\, v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde s_{t+1}'"
         tag="22.2"
-        description="Passive Fiscal regime: surplus responds positively to debt, monetary policy is active."
-        purpose="Defines the Passive Fiscal / Active Monetary regime where monetary policy controls inflation and fiscal policy stabilizes debt."
-        intuition="When the central bank follows the Taylor principle (phi > 1), it raises rates more than one-for-one with inflation, actively stabilizing prices. Fiscal policy is passive: surpluses rise when debt increases (gamma > 0), ensuring government solvency. The price level is pinned down by monetary policy, not fiscal fundamentals."
-        notation="phi_pi — Taylor rule coefficient (> 1 means active monetary); gamma — surplus response to debt (> 0 means passive/stabilizing fiscal); s_t — primary surplus; b_{t-1} — lagged debt-to-GDP; varepsilon_t — fiscal shock"
+        description="Linearized debt flow. Iterated forward with the transversality condition it gives the government debt valuation equation."
+        purpose="Closes the frictionless model together with the Fisher equation i_t = E_t pi_{t+1} and the policy rules (22.1)."
+        intuition="The real value of debt grows with the real return and falls with surpluses. Under an active-fiscal regime (gamma = 0) a departure of inflation from equilibrium would make debt explode, which rules it out; under passive fiscal policy (gamma > 0) surpluses would pay for any such departure, and the phi > 1 rule rules it out instead."
+        notation="v_t — log real value of debt; rho — linearization constant; i_t — nominal rate; pi_{t+1} — inflation; tilde s_{t+1} — scaled primary surplus"
       />
       <EquationCard
         :latex="'s_{t+1} = \\alpha\\, v_t^* + \\gamma\\,(v_t - v_t^*) + u_{s,t+1} \\;\\Rightarrow\\; \\hat{\\gamma}_{OLS} \\xrightarrow{T\\to\\infty} \\alpha, \\text{ not } \\gamma'"
