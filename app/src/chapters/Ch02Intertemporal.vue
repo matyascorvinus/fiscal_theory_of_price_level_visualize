@@ -138,7 +138,7 @@ const shockSize = ref(0.5) // size of surprise surplus revision
 const ANIM_STEPS = 4
 const stepLabels = computed(() => [
   'Step 1: Initial State — stable debt B and baseline surplus path s',
-  `Step 2: Surprise fiscal news — surpluses from period j=${shockT.value} onward revised up by Δs`,
+  `Step 2: Surprise fiscal news — surpluses from period k = ${shockT.value} onward revised up by Δs`,
   'Step 3: Present value recalculated — PV(s) jumps up',
   'Step 4: Price level jumps down — P = B / PV(s) falls immediately',
 ])
@@ -295,23 +295,26 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
       <h2 class="viz-title">Present-Value Surplus Identity</h2>
       <p class="prose">
         Adjust the discount factor β and horizon T. Each bar is one period's discounted surplus
-        β<sup>j</sup>·s<sub>j</sub>. The cyan line shows the cumulative present value.
-        <strong>Click any bar to toggle that period's surplus</strong> — watch the price level
-        update instantaneously.
+        β<sup>j</sup>·s<sub>t+j</sub>. The cyan line shows the cumulative present value.
+        <strong>Click any bar to raise that period's surplus by 0.3</strong> (above 0.75 it cycles
+        back to 0.2) — watch the price level update instantaneously.
         The chart truncates the infinite sum at T periods; the omitted tail is
         β<sup>T</sup>·s/(1−β) for a constant surplus, small when β<sup>T</sup> is small.
       </p>
-      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Valuation Identity" />
+      <VizEquation label="Model computed below" :latex="'\\begin{aligned} \\frac{B_{t-1}}{P_t} &= E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} && \\text{valuation equation (2.7)} \\\\ P_t &= \\frac{B_{t-1}}{\\sum_{j=0}^{T-1} \\beta^j s_{t+j}} && \\text{as computed: sum truncated at } T,\\; s_{t+j} \\text{ set by clicking bars} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="debtB"   :min="0.5" :max="8"    :step="0.1"   label="Nominal Debt B" />
-          <SliderControl v-model="beta"    :min="0.9" :max="0.999" :step="0.005" label="Discount Factor β" />
-          <SliderControl v-model="periods" :min="5"   :max="50"   :step="1"     label="Periods T" :decimals="0" />
+          <SliderControl v-model="debtB"   :min="0.5" :max="8"    :step="0.1"   label="$B_{t-1}$ (nominal debt)" />
+          <SliderControl v-model="beta"    :min="0.9" :max="0.999" :step="0.005" label="$\beta$ (discount factor)" />
+          <SliderControl v-model="periods" :min="5"   :max="50"   :step="1"     label="$T$ (periods summed)" :decimals="0" />
           <ParamHints :items="[
-            { sym: 'B_{t-1}', name: 'Nominal debt', text: 'Dollars of maturing government debt. The surplus bars are real, so they do not move; the price level P = B / PV rises in proportion to B.' },
-            { sym: '\\beta', name: 'Discount factor', text: 'Equal to 1/R, the inverse gross real interest rate. A higher β shrinks discounting, lifts the later bars and the cumulative PV, and lowers P. A higher real rate (lower β) devalues the surplus stream and raises P.' },
-            { sym: 'T', name: 'Horizon shown', text: 'Number of periods summed in the chart. The model sums to infinity; a short T leaves out the tail and overstates P, especially when β is near one.' },
+            { sym: 'B_{t-1}', name: 'Nominal debt', eq: '\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}',
+              text: 'Dollars of maturing government debt. The surplus bars are real, so they do not move; the price level $P_t = B_{t-1}/\\mathrm{PV}$ rises in proportion to $B_{t-1}$.' },
+            { sym: '\\beta', name: 'Discount factor', eq: '\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}',
+              text: 'Equal to $1/R$, the inverse gross real interest rate (2.3). A higher $\\beta$ shrinks discounting, lifts the later bars and the cumulative PV, and lowers $P_t$. A higher real rate (lower $\\beta$) devalues the surplus stream and raises $P_t$.' },
+            { sym: 'T', name: 'Horizon shown (display control)', eq: 'P_t = \\frac{B_{t-1}}{\\sum_{j=0}^{T-1} \\beta^j s_{t+j}}',
+              text: 'Not a model parameter: the number of terms the chart sums. The model sums to infinity; a short $T$ leaves out the tail and overstates $P_t$, especially when $\\beta$ is near one.' },
           ]" />
 
           <div class="result-card">
@@ -343,19 +346,23 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
         The animation uses a fixed 20-period horizon, truncating the infinite sum; the omitted
         tail is β<sup>20</sup>·s/(1−β) for a constant surplus, small when β<sup>20</sup> is small.
       </p>
-      <VizEquation :latex="'P_t^{\\text{new}} = \\dfrac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}^{\\text{new}}}'" label="Price Level Update" />
+      <VizEquation label="Model computed below" :latex="'\\begin{aligned} s_{t+j} &= \\bar s = 0.5 && \\text{expected surplus path before the news} \\\\ s^{\\text{new}}_{t+j} &= \\bar s + \\Delta s \\cdot \\mathbf{1}\\{ j \\ge k \\} && \\text{news at } t\\text{: surpluses from period } k \\text{ on revised up} \\\\ P_t &= \\frac{B_{t-1}}{\\sum_{j=0}^{19} \\beta^j s_{t+j}} \\;\\to\\; P_t^{\\text{new}} = \\frac{B_{t-1}}{\\sum_{j=0}^{19} \\beta^j s^{\\text{new}}_{t+j}} && \\text{valuation equation (2.7), 20 terms} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="shockT"    :min="1"   :max="15"  :step="1"    label="Revision starts at period j" :decimals="0" />
-          <SliderControl v-model="shockSize" :min="0.1" :max="1.5"  :step="0.1"  label="Shock Size Δs" :decimals="1" />
-          <SliderControl v-model="debtB"     :min="0.5" :max="8"   :step="0.1"  label="Nominal Debt B" />
-          <SliderControl v-model="beta"      :min="0.9" :max="0.999" :step="0.005" label="Discount Factor β" />
+          <SliderControl v-model="shockT"    :min="1"   :max="15"  :step="1"    label="$k$ (first revised period)" :decimals="0" />
+          <SliderControl v-model="shockSize" :min="0.1" :max="1.5"  :step="0.1"  label="$\Delta s$ (size of the revision)" :decimals="1" />
+          <SliderControl v-model="debtB"     :min="0.5" :max="8"   :step="0.1"  label="$B_{t-1}$ (nominal debt)" />
+          <SliderControl v-model="beta"      :min="0.9" :max="0.999" :step="0.005" label="$\beta$ (discount factor)" />
           <ParamHints :items="[
-            { sym: 'j', name: 'Revision start', text: 'First period whose surplus is revised up. News about distant surpluses is discounted by β^j, so a later start moves the price level less, but it still moves P today, not when the surpluses arrive.' },
-            { sym: '\\Delta s', name: 'Size of the news', text: 'How much each surplus from period j on is raised. A bigger revision raises PV(s) more and makes the price level jump down further at the moment of the announcement.' },
-            { sym: 'B_{t-1}', name: 'Nominal debt', text: 'Maturing debt; it scales both the old and the new price level, P = B / PV(s), leaving the percentage jump unchanged.' },
-            { sym: '\\beta', name: 'Discount factor', text: 'Sets how much the future revision is worth today. With β near one, news about far-off surpluses moves P almost as much as news about the near term.' },
+            { sym: 'k', name: 'Revision start', eq: 's^{\\text{new}}_{t+j} = \\bar s + \\Delta s \\cdot \\mathbf{1}\\{ j \\ge k \\}',
+              text: 'First period whose surplus is revised up. News about distant surpluses is discounted by $\\beta^j$, so a later start moves the price level less, but it still moves $P_t$ today, not when the surpluses arrive.' },
+            { sym: '\\Delta s', name: 'Size of the news', eq: 's^{\\text{new}}_{t+j} = \\bar s + \\Delta s \\cdot \\mathbf{1}\\{ j \\ge k \\}',
+              text: 'How much each surplus from period $k$ on is raised. A bigger revision raises the present value more and makes the price level jump down further at the moment of the announcement.' },
+            { sym: 'B_{t-1}', name: 'Nominal debt', eq: 'P_t = \\frac{B_{t-1}}{\\sum_{j=0}^{19} \\beta^j s_{t+j}}',
+              text: 'Maturing debt; it scales both the old and the new price level, leaving the percentage jump $P_t^{\\text{new}}/P_t - 1$ unchanged.' },
+            { sym: '\\beta', name: 'Discount factor', eq: 'P_t = \\frac{B_{t-1}}{\\sum_{j=0}^{19} \\beta^j s_{t+j}}',
+              text: 'Sets how much the future revision is worth today. With $\\beta$ near one, news about far-off surpluses moves $P_t$ almost as much as news about the near term.' },
           ]" />
 
           <div class="step-label-box">

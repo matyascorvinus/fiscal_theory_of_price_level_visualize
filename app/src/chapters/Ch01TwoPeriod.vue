@@ -133,9 +133,9 @@ const policyRegime = computed(() => {
   const fa = fiscalActive.value > 0.5
   const ma = monetaryActive.value > 0.5
   if (fa && ma) return { label: 'Active Fiscal / Active Monetary', color: '#e57373', desc: 'Overdetermined: both policies try to pin the price level — in general no equilibrium exists.' }
-  if (fa && !ma) return { label: 'Active Fiscal / Passive Monetary', color: '#C15F3C', desc: 'FTPL region: price level determined by fiscal surplus. Monetary policy accommodates.' }
-  if (!fa && ma) return { label: 'Passive Fiscal / Active Monetary', color: '#26c6da', desc: 'Standard New Keynesian: Taylor rule determines inflation. Ricardian equivalence holds.' }
-  return { label: 'Passive Fiscal / Passive Monetary', color: '#aaa', desc: 'Indeterminate: neither policy pins the price level uniquely.' }
+  if (fa && !ma) return { label: 'Active Fiscal / Passive Monetary', color: '#C15F3C', desc: 'FTPL region: the valuation equation determines the price level. Monetary policy still sets the interest-rate target and hence expected inflation.' }
+  if (!fa && ma) return { label: 'Passive Fiscal / Active Monetary', color: '#26c6da', desc: 'Standard New Keynesian: the φ > 1 rule selects the equilibrium, and surpluses adjust (γ > 0) to whatever price level results.' }
+  return { label: 'Passive Fiscal / Passive Monetary', color: '#aaa', desc: 'Indeterminate: neither policy pins the price level (or unexpected inflation) uniquely.' }
 })
 
 onMounted(() => {
@@ -158,7 +158,7 @@ watch([debtB0, surplusS1], drawEq1)
       <ChapterKeyIntuitions :items="[
         'Simplest FTPL case: P = B₀/s₁. The price level equals nominal debt divided by the primary surplus — just as a stock price adjusts so that the value of a given number of shares equals the present value of dividends.',
         'Causality runs from fiscal expectations to prices: a credible promise of higher future surplus lowers the price level today, not tomorrow.',
-        '\'Active\' fiscal policy means surpluses do not adjust to validate any price level. This non-Ricardian behavior — not money supply — uniquely pins the equilibrium P.',
+        '\'Active\' fiscal policy means surpluses do not adjust to validate any price level. That choice — not the money supply — uniquely pins the equilibrium P. (\'Passive\' fiscal policy, s₁ = B₀/P₁ for any P₁, is also a choice, not a budget constraint; Sec. 1.8.)',
         'Higher debt → higher prices; higher surplus → lower prices. The debt valuation equation (an equilibrium condition, not a budget constraint) is the \'exchange rate\' between paper claims and real goods.',
       ]" />
     </header>
@@ -172,15 +172,17 @@ watch([debtB0, surplusS1], drawEq1)
         constraint: it holds only at the equilibrium price level (Sec. 1.8). Shift the sliders to move the hyperbolic
         debt curve and the horizontal surplus line; their intersection pins the equilibrium price.
       </p>
-      <VizEquation :latex="'P_1 = \\dfrac{B_0}{s_1}'" label="Price Level" />
+      <VizEquation label="Model computed below" :latex="'\\begin{aligned} \\frac{B_0}{P_1} &= s_1 && \\text{valuation equation (1.1)} \\\\ \\Longrightarrow\\;\\; P_1 &= \\frac{B_0}{s_1} && \\text{equilibrium price level (intersection)} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="debtB0"    :min="0.5" :max="5"  :step="0.1"  label="Nominal Debt B₀" />
-          <SliderControl v-model="surplusS1" :min="0.1" :max="3"  :step="0.05" label="Primary Surplus s₁" />
+          <SliderControl v-model="debtB0"    :min="0.5" :max="5"  :step="0.1"  label="$B_0$ (nominal debt)" />
+          <SliderControl v-model="surplusS1" :min="0.1" :max="3"  :step="0.05" label="$s_1$ (real primary surplus)" />
           <ParamHints :items="[
-            { sym: 'B_0', name: 'Nominal debt', text: 'Dollars of one-period bonds coming due on the last day. The government must print B₀ dollars to pay them, so more debt with the same surplus raises P₁ one for one.' },
-            { sym: 's_1', name: 'Real primary surplus', text: 'Taxes net of transfers, in goods, that soak up the dollars. A higher s₁ moves the dashed line up and slides the intersection left: the price level falls.' },
+            { sym: 'B_0', name: 'Nominal debt', eq: '\\frac{B_0}{P_1} = s_1',
+              text: 'Dollars of one-period bonds coming due on the last day. The government prints $B_0$ dollars to pay them, so more debt with the same surplus raises $P_1$ in proportion: the hyperbola $B_0/P_1$ stretches out.' },
+            { sym: 's_1', name: 'Real primary surplus', eq: '\\frac{B_0}{P_1} = s_1',
+              text: 'Taxes net of transfers, in goods, that soak up the dollars. A higher $s_1$ moves the dashed line up and slides the intersection left: the price level $P_1 = B_0/s_1$ falls.' },
           ]" />
 
           <div class="result-card">
@@ -220,21 +222,26 @@ watch([debtB0, surplusS1], drawEq1)
     <section class="viz-section">
       <h2 class="viz-title">Active vs. Passive Policy Phase Diagram</h2>
       <p class="prose">
-        The four-quadrant policy space. Drag the sliders to move the policy point across regimes.
-        The vertical line divides active/passive fiscal policy; the horizontal line divides
-        active/passive monetary policy.
+        The four-quadrant policy space (Leeper's labels, Sec. 1.9). This is a conceptual map, not a
+        simulation: the two sliders are stylized 0–1 indexes, and each side of 0.5 stands for one
+        case of the policy rules below. Fiscal policy is passive when surpluses validate
+        any change in the real value of debt, including one caused by an arbitrary price level
+        (<em>γ</em> = 1 here); it is active when they ignore that part (<em>γ</em> = 0). Monetary policy
+        is active when the interest-rate rule satisfies the Taylor principle (<em>φ</em> &gt; 1).
       </p>
-      <VizEquation :latex="'\\underbrace{s_t = \\bar{s}}_{\\text{active fiscal}} \\quad \\text{vs} \\quad \\underbrace{s_t = \\phi_b b_t}_{\\text{passive fiscal (Ricardian)}}'" label="Regime Condition" />
+      <VizEquation label="Policy rules mapped" :latex="'\\begin{aligned} s_1 &= \\alpha\\,\\frac{B_0}{P_1^*} + \\gamma \\left( \\frac{B_0}{P_1} - \\frac{B_0}{P_1^*} \\right) && \\text{fiscal rule (Sec. 1.9): } \\gamma = 0 \\text{ active (1.13), } \\gamma = 1 \\text{ passive (1.16)} \\\\ i_t &= i_t^* + \\phi\\,(\\pi_t - \\pi_t^*) && \\text{interest-rate rule (Ch. 5, 16): } \\phi > 1 \\text{ active, } \\phi < 1 \\text{ passive} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="fiscalActive"   :min="0" :max="1" :step="0.01"
-            label="Fiscal Activeness (normalized; > 0.5 = surpluses do not validate arbitrary P)" />
+            label="Fiscal activeness index (stylized; > 0.5 ⇔ $\gamma = 0$)" />
           <SliderControl v-model="monetaryActive" :min="0" :max="1" :step="0.01"
-            label="Monetary Activeness (normalized; > 0.5 = Taylor principle φ > 1)" />
+            label="Monetary activeness index (stylized; > 0.5 ⇔ $\phi > 1$)" />
           <ParamHints :items="[
-            { sym: 'x', name: 'Fiscal activeness', text: 'A stylized 0-1 index, not a model parameter. Above 0.5 surpluses do not adjust to validate any price level (active); below 0.5 they rise one for one with the real value of debt, s₁ = B₀/P₁ (passive).' },
-            { sym: 'y', name: 'Monetary activeness', text: 'A stylized 0-1 index. Above 0.5 the central bank follows the Taylor principle, raising rates more than one for one with inflation; below 0.5 it pegs or moves rates less than one for one.' },
+            { sym: '\\gamma', name: 'Fiscal activeness (stylized index)', eq: 's_1 = \\alpha\\,\\frac{B_0}{P_1^*} + \\gamma \\left( \\frac{B_0}{P_1} - \\frac{B_0}{P_1^*} \\right)',
+              text: 'A 0–1 position on the map, not a value of $\\gamma$. Above 0.5 means $\\gamma = 0$ (active): surpluses repay debt $B_0$ but ignore value changes from an arbitrary price level, so $B_0/P_1 = s_1$ has one solution. Below 0.5 means passive: $\\gamma = 1$ here, $s_1 = B_0/P_1$ for any $P_1$ (any $\\gamma > 0$ in the intertemporal model of Ch. 5), which leaves $P_1$ undetermined.' },
+            { sym: '\\phi', name: 'Monetary activeness (stylized index)', eq: 'i_t = i_t^* + \\phi\\,(\\pi_t - \\pi_t^*)',
+              text: 'A 0–1 position on the map, not a value of $\\phi$. Above 0.5 stands for $\\phi > 1$ (Taylor principle: rates move more than one for one with inflation off the target, an active rule); below 0.5 stands for $\\phi < 1$, including an interest-rate peg (passive).' },
           ]" />
 
           <div class="regime-card" :style="{ borderColor: policyRegime.color }">
@@ -267,8 +274,8 @@ watch([debtB0, surplusS1], drawEq1)
         <div class="viz-chart phase-chart">
           <PhasePortrait
             :width="460" :height="380"
-            xLabel="Fiscal Activeness"
-            yLabel="Monetary Activeness"
+            xLabel="Fiscal activeness index (active: γ = 0 →)"
+            yLabel="Monetary activeness index (active: φ > 1 ↑)"
             :nullclines="policyNullclines"
             :trajectories="[policyPoint]"
             :steady-states="[{ x: fiscalActive, y: monetaryActive, stable: policyRegime.color === '#C15F3C' }]"

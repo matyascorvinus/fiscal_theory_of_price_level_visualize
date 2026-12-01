@@ -59,15 +59,8 @@ function drawMap() {
     .attr('orient', 'auto')
     .append('path').attr('d', 'M0,-3L8,0L0,3').attr('fill', '#6a6158')
 
-  // Edges (chapter prerequisites)
-  const edges: [number, number][] = [
-    [0,1],[1,2],[2,3],[3,4],[3,5],[3,6],[3,7],
-    [5,16],[16,17],[17,18],
-    [7,8],[8,9],[8,10],
-    [10,11],[11,12],[11,13],[11,14],[14,15],
-    [3,19],[16,20],[19,20],[4,21],[20,21],
-    [16,22],[22,24],[4,24],[23,24],
-  ]
+  // Edges: the suggested prerequisites in theme/anthropic.ts (one source for map and metadata)
+  const edges: [number, number][] = chapters.flatMap(ch => ch.prereqs.map(p => [p, ch.id] as [number, number]))
 
   type NodeDatum = d3.SimulationNodeDatum & { id: number; part: string }
   const rng = useSeededRNG(7)   // same layout on every visit
@@ -253,7 +246,7 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
         'The price level is set by the valuation of government debt, not by the central bank\'s money supply alone — nominal debt is like equity, a claim on future fiscal surpluses. The valuation equation is an equilibrium condition, not a budget constraint.',
         'FTPL core identity: B_{t−1}/P_t = E_t Σ β^j s_{t+j}. The real value of government debt equals the present value of all future primary surpluses.',
         'Two regimes: active fiscal / passive monetary (FTPL determines P) vs. passive fiscal / active monetary (Taylor rule determines P). Which regime holds is a policy choice.',
-        'The book\'s architecture: Part I builds the core theory from two-period to continuous-time; Parts II–V apply it to policy, history, models, and empirical evidence.',
+        'The book\'s architecture: Part I builds the core theory, from the two-period model through sticky prices, fiscal constraints and long-term debt; Parts II–V apply it to assets and rules, monetary doctrines and history, new-Keynesian models, and evidence.',
       ]" />
     </header>
 
@@ -262,7 +255,8 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
       <h2>Book Map — Chapter Dependencies</h2>
       <p class="prose">
         Each node is a chapter colored by part. Drag nodes to rearrange, scroll to zoom.
-        Arrows show prerequisite relationships through the textbook.
+        Arrows show suggested prerequisite chapters — this companion's reading guide, not a map
+        printed in the book.
       </p>
       <div class="map-wrap">
         <svg ref="mapSvgRef"></svg>
@@ -274,16 +268,17 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
       <h2>FTPL Core Identity Explorer</h2>
       <p class="prose">
         The central equation: the real value of government debt equals the present value
-        of future primary surpluses. Adjust parameters to see how <em>P</em> is determined.
+        of future primary surpluses. The explorer holds the surplus constant at <em>s</em> every
+        period and sums the first <em>T</em> terms, then solves for the price level.
       </p>
-      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Core Identity" />
+      <VizEquation label="Model computed below" :latex="'\\begin{aligned} \\frac{B_{t-1}}{P_t} &= E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} && \\text{valuation equation (2.7)} \\\\ s_{t+j} &= s \\;\\; \\text{for all } j && \\text{constant surplus (illustration)} \\\\ P_t &= \\frac{B_{t-1}}{\\sum_{j=0}^{T-1} \\beta^j s} = \\frac{B_{t-1}\\,(1-\\beta)}{s\\,(1-\\beta^T)} && \\text{as computed: sum truncated at } T \\end{aligned}'" />
 
       <div class="identity-layout">
         <div class="param-box">
-          <SliderControl v-model="debtB"    :min="0.5"  :max="10"   :step="0.1"   label="Nominal Debt B" :decimals="1" />
-          <SliderControl v-model="surplusS" :min="0.05" :max="2"    :step="0.05"  label="Constant Surplus s (every period)" />
-          <SliderControl v-model="betaDisc" :min="0.80" :max="0.999" :step="0.005" label="Discount Factor β" />
-          <SliderControl v-model="periodsT" :min="5"    :max="60"   :step="1"     label="Periods T" :decimals="0" />
+          <SliderControl v-model="debtB"    :min="0.5"  :max="10"   :step="0.1"   label="$B_{t-1}$ (nominal debt)" :decimals="1" />
+          <SliderControl v-model="surplusS" :min="0.05" :max="2"    :step="0.05"  label="$s$ (constant surplus, every period)" />
+          <SliderControl v-model="betaDisc" :min="0.80" :max="0.999" :step="0.005" label="$\beta$ (discount factor)" />
+          <SliderControl v-model="periodsT" :min="5"    :max="60"   :step="1"     label="$T$ (periods summed)" :decimals="0" />
 
           <div class="readout">
             <div class="readout-row">
@@ -312,10 +307,14 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
         </div>
       </div>
       <ParamHints :items="[
-        { sym: 'B', name: 'Nominal debt', text: 'Dollars of government debt coming due. Surpluses are real, so doubling B with the same surplus stream doubles the price level P; the bars do not move.' },
-        { sym: 's', name: 'Surplus per period', text: 'The real primary surplus, held constant every period. A higher s raises every bar and the present value, so P = B / PV falls in proportion.' },
-        { sym: '\\beta', name: 'Discount factor', text: 'How much a unit of surplus next period is worth today. A higher β makes later bars taller and raises the present value, lowering P; a lower β (higher real rate) is inflationary.' },
-        { sym: 'T', name: 'Horizon shown', text: 'Number of periods summed. The theory uses the infinite sum; a short T leaves out the tail and overstates P, while near β = 1 many periods are needed to approach the full value.' },
+        { sym: 'B_{t-1}', name: 'Nominal debt', eq: '\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}',
+          text: 'Dollars of government debt coming due at $t$. Surpluses are real, so doubling $B_{t-1}$ with the same surplus stream doubles the price level $P_t$; the bars do not move.' },
+        { sym: 's', name: 'Surplus per period', eq: 's_{t+j} = s',
+          text: 'The real primary surplus, held constant every period (a simplification for the illustration). A higher $s$ raises every bar and the present value, so $P_t = B_{t-1}/\\mathrm{PV}$ falls in proportion.' },
+        { sym: '\\beta', name: 'Discount factor', eq: '\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}',
+          text: 'How much a unit of surplus next period is worth today ($\\beta = 1/R$). A higher $\\beta$ makes later bars taller and raises the present value, lowering $P_t$; a lower $\\beta$ (higher real rate) is inflationary.' },
+        { sym: 'T', name: 'Horizon shown (display control)', eq: 'P_t = \\frac{B_{t-1}}{\\sum_{j=0}^{T-1} \\beta^j s}',
+          text: 'Not a model parameter: the number of terms the chart sums. The theory uses the infinite sum; a short $T$ leaves out the tail $\\beta^T s/(1-\\beta)$ and overstates $P_t$, and near $\\beta = 1$ many periods are needed to approach the full value.' },
       ]" />
     </section>
 

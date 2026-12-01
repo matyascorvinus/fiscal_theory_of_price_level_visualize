@@ -36,7 +36,7 @@ function drawSankey() {
     { id: 'money', label: 'Money Pool', x: 80, y: 10, w: 100, h: 80, color: '#C15F3C', value: mc },
     { id: 'bonds', label: 'Bond Pool', x: 80, y: 160, w: 100, h: 80, color: '#26c6da', value: bi },
     { id: 'fiscal', label: 'Fiscal Backing', x: 390, y: 85, w: 110, h: 90, color: '#4caf50', value: tr },
-    { id: 'govt', label: 'Gov. Spending', x: 230, y: 85, w: 110, h: 80, color: '#f3df31', value: total },
+    { id: 'govt', label: 'Outlays G + iB', x: 230, y: 85, w: 110, h: 80, color: '#f3df31', value: total },
   ]
 
   const g = svg.append('g').attr('transform', `translate(${sm.left},${sm.top})`)
@@ -230,17 +230,25 @@ onMounted(drawTAccount)
           nominal claims: only their total real value is pinned down by the surplus backing.
         </p>
       </div>
-      <VizEquation :latex="'\\dfrac{M_{t-1} + B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Consolidated Balance Sheet" />
+      <p class="prose" style="font-size:0.85rem;color:var(--text-tertiary);">
+        The diagram is a stylized picture of the flow identity below, in arbitrary units: the
+        middle node is the sum of the three slider flows (spending plus interest on the debt), and
+        the green node is the tax revenue. It does not solve for the price level.
+      </p>
+      <VizEquation label="Identities illustrated below (stylized units)" :latex="'\\begin{aligned} \\Delta M_t + \\Delta B_t + T_t &= G_t + i_{t-1} B_{t-1} && \\text{flow identity (nominal): middle node} \\\\ \\frac{M_{t-1} + B_{t-1}}{P_t} &= E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}, \\quad s_t = \\frac{T_t - G_t}{P_t} && \\text{consolidated valuation (money + bonds)} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="moneyCreation" :min="0.00" :max="0.80" :step="0.05" label="Money creation rate" unit="" />
-          <SliderControl v-model="bondIssuance" :min="0.00" :max="1.00" :step="0.05" label="Bond issuance" unit="" />
-          <SliderControl v-model="taxRevenue" :min="0.10" :max="0.80" :step="0.05" label="Tax revenue" unit="" />
+          <SliderControl v-model="moneyCreation" :min="0.00" :max="0.80" :step="0.05" label="$\Delta M$ (money creation)" unit="" />
+          <SliderControl v-model="bondIssuance" :min="0.00" :max="1.00" :step="0.05" label="$\Delta B$ (bond issuance)" unit="" />
+          <SliderControl v-model="taxRevenue" :min="0.10" :max="0.80" :step="0.05" label="$T$ (tax revenue)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: '\\Delta M', name: 'Money creation rate', text: 'Seigniorage: spending financed by issuing new money. Widens the orange flow into spending; in fiscal theory it is just another nominal liability that must ultimately be backed by surpluses.' },
-          { sym: '\\Delta B', name: 'Bond issuance', text: 'Spending financed by selling new government bonds. Widens the blue flow; bonds and money together are the nominal debt whose real value the surplus backs.' },
-          { sym: 's', name: 'Tax revenue', text: 'Primary surpluses that back all nominal liabilities. Widens the green fiscal-backing flow; higher surpluses support a higher real value of money plus bonds, i.e. a lower price level.' },
+          { sym: '\\Delta M', name: 'Money creation', eq: '\\Delta M_t + \\Delta B_t + T_t = G_t + i_{t-1}B_{t-1}',
+            text: 'Outlays financed by issuing new money (seigniorage), in stylized units. Widens the orange flow and the middle node. In fiscal theory new money is just another nominal liability: it enters the valuation equation as part of $M + B$, backed by the same surpluses.' },
+          { sym: '\\Delta B', name: 'Bond issuance', eq: '\\Delta M_t + \\Delta B_t + T_t = G_t + i_{t-1}B_{t-1}',
+            text: 'Outlays financed by selling new government bonds, in stylized units. Widens the blue flow; bonds and money together are the nominal debt $M + B$ whose real value the surpluses back.' },
+          { sym: 'T', name: 'Tax revenue', eq: 's_t = (T_t - G_t)/P_t',
+            text: 'Taxes collected, in stylized units. Widens the green flow and the fiscal-backing node. Taxes net of spending are the primary surplus $s_t$; a higher expected surplus stream supports a higher real value of $M + B$, i.e. a lower price level.' },
         ]" />
         <div class="viz-chart">
           <svg ref="sankeySvgRef" style="width:100%; height:auto;"></svg>
@@ -255,25 +263,30 @@ onMounted(drawTAccount)
         <p>
           The central bank holds government bonds, foreign reserves, and loans on the asset side.
           Its liabilities are currency in circulation and bank reserve deposits. The residual is
-          equity (net worth). Open market operations move items between assets and liabilities
-          without changing net wealth — a key insight for understanding QE and monetary neutrality.
+          equity (net worth). An open market purchase adds the same amount to both sides (bonds bought,
+          reserves issued), so it does not change net worth — a key insight for understanding QE and monetary neutrality.
         </p>
       </div>
-      <VizEquation :latex="'\\underbrace{\\text{Bonds} + \\text{FX} + \\text{Loans}}_{\\text{Assets}_{\\text{CB}}} = \\underbrace{\\text{Currency} + \\text{Reserves}}_{\\text{Liabilities}_{\\text{CB}}} + \\text{Equity}'" label="CB T-Account Identity" />
+      <VizEquation label="Balance-sheet identity drawn below (stylized units)" :latex="'\\underbrace{B^{CB} + R^* + L}_{\\text{assets}} = \\underbrace{M + \\text{Res}}_{\\text{monetary liabilities}} + \\underbrace{E^{CB}}_{\\text{equity (residual)}}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="govBonds" :min="0.00" :max="0.80" :step="0.02" label="Gov. bonds (asset)" unit="" />
-          <SliderControl v-model="foreignRes" :min="0.00" :max="0.50" :step="0.02" label="Foreign reserves (asset)" unit="" />
-          <SliderControl v-model="loans" :min="0.00" :max="0.40" :step="0.02" label="Loans to banks (asset)" unit="" />
-          <SliderControl v-model="currency" :min="0.05" :max="0.60" :step="0.02" label="Currency in circulation (liab.)" unit="" />
-          <SliderControl v-model="reserveDeposits" :min="0.00" :max="0.60" :step="0.02" label="Reserve deposits (liab.)" unit="" />
+          <SliderControl v-model="govBonds" :min="0.00" :max="0.80" :step="0.02" label="$B^{CB}$ (gov. bonds, asset)" unit="" />
+          <SliderControl v-model="foreignRes" :min="0.00" :max="0.50" :step="0.02" label="$R^*$ (foreign reserves, asset)" unit="" />
+          <SliderControl v-model="loans" :min="0.00" :max="0.40" :step="0.02" label="$L$ (loans to banks, asset)" unit="" />
+          <SliderControl v-model="currency" :min="0.05" :max="0.60" :step="0.02" label="$M$ (currency, liability)" unit="" />
+          <SliderControl v-model="reserveDeposits" :min="0.00" :max="0.60" :step="0.02" label="$\text{Res}$ (reserves, liability)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: 'B^{CB}', name: 'Government bonds held', text: 'Treasury securities on the central bank asset side. Raising it (QE) adds to assets and, with liabilities fixed, to equity.' },
-          { sym: 'R^*', name: 'Foreign reserves', text: 'Foreign-currency assets. Real assets like these are the kind of backing that can pin down the value of central bank money on their own.' },
-          { sym: 'L', name: 'Loans to banks', text: 'Lending to commercial banks (discount window, repo). Adds to assets; a riskier asset whose losses would hit equity.' },
-          { sym: 'M', name: 'Currency in circulation', text: 'Notes held by the public, a central bank liability. Raising it with assets unchanged lowers equity.' },
-          { sym: '\\text{Res}', name: 'Reserve deposits', text: 'Bank deposits at the central bank, the other monetary liability. When liabilities exceed assets, equity turns negative (red) and the bank would need a fiscal recapitalization.' },
+          { sym: 'B^{CB}', name: 'Government bonds held', eq: 'B^{CB} + R^* + L = M + \\text{Res} + E^{CB}',
+            text: 'Treasury securities on the asset side. Raising this slider alone adds to assets and so to equity $E^{CB}$; in an actual purchase (QE) the bank pays with new reserves, so $\\text{Res}$ rises by the same amount and equity is unchanged.' },
+          { sym: 'R^*', name: 'Foreign reserves', eq: 'B^{CB} + R^* + L = M + \\text{Res} + E^{CB}',
+            text: 'Foreign-currency assets. Real assets like these are the kind of backing that can support the value of central bank money (the pots of assets of §10.1).' },
+          { sym: 'L', name: 'Loans to banks', eq: 'B^{CB} + R^* + L = M + \\text{Res} + E^{CB}',
+            text: 'Lending to commercial banks (discount window, repo). Adds to assets; a riskier asset whose losses would come out of equity.' },
+          { sym: 'M', name: 'Currency in circulation', eq: 'B^{CB} + R^* + L = M + \\text{Res} + E^{CB}',
+            text: 'Notes held by the public, a central bank liability. Raising it with assets unchanged lowers equity $E^{CB}$.' },
+          { sym: '\\text{Res}', name: 'Reserve deposits', eq: 'B^{CB} + R^* + L = M + \\text{Res} + E^{CB}',
+            text: 'Bank deposits at the central bank, the other monetary liability. When liabilities exceed assets, $E^{CB} \\lt 0$ (red) and the bank would need a recapitalization from the Treasury, a fiscal transfer.' },
         ]" />
 
         <div
@@ -299,7 +312,6 @@ onMounted(drawTAccount)
       <h3>Key Equations — Chapter 10</h3>
       <EquationCard
         :latex="'A_{CB} = L_{CB} + E_{CB} \\quad \\Leftrightarrow \\quad B^{gov} + R^* + Loans = M + Res + Eq'"
-        tag="BS"
         description="Central bank balance sheet identity. Assets (bonds, reserves, loans) equal liabilities (money, bank reserves) plus equity."
         purpose="Defines the central bank's balance sheet identity, showing how its asset holdings are financed by monetary liabilities and residual equity."
         intuition="The central bank holds government bonds, foreign reserves, and loans on its asset side, financed by issuing currency and accepting bank reserve deposits. Equity is the residual. When the central bank buys bonds via QE, both assets and liabilities expand equally -- but the composition of government liabilities held by the public shifts from bonds to money, which matters for liquidity but not for the consolidated fiscal position."
@@ -307,7 +319,6 @@ onMounted(drawTAccount)
       />
       <EquationCard
         :latex="'\\frac{M_{t-1} + B_{t-1}}{P_t} = E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}'"
-        tag="FV"
         description="Consolidated government: total nominal liabilities (money + bonds) deflated by price level equals PV of surpluses."
         :highlighted="true"
         purpose="Extends the fiscal valuation equation to the consolidated government, showing that all nominal liabilities -- money and bonds together -- are backed by the same stream of fiscal surpluses."
@@ -316,7 +327,6 @@ onMounted(drawTAccount)
       />
       <EquationCard
         :latex="'\\Delta B^{CB} = \\Delta M = -\\Delta B^{\\text{public}} \\quad (\\text{OMO: swap bonds for money})'"
-        tag="OMO"
         description="Open market operation: CB buys bonds, issues money. Total net wealth unchanged. See Ch. 11 for neutrality."
         purpose="Shows that an open market operation merely swaps one government liability (bonds) for another (money), leaving the consolidated government's net position unchanged."
         intuition="When the central bank buys government bonds and pays with newly created reserves, the public holds less bonds but more money. From the consolidated government's perspective, nothing fundamental has changed -- total nominal liabilities are the same, and the fiscal backing behind them is unchanged. This is why open market operations are neutral in fiscal theory: they reshuffle the composition of government debt but do not alter the surplus stream that ultimately determines the price level."

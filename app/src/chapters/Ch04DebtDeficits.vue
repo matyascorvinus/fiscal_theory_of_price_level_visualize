@@ -371,10 +371,13 @@ onUnmounted(() => resizeObs?.disconnect())
           Stylized synthetic series (hand-built to mimic broad U.S. patterns, with small fixed noise — not actual data).
           The orange line tracks the federal debt-to-GDP ratio; bars show the total surplus (green)
           or deficit (red), including interest costs. Post-WWII debt reduction, the Reagan-era rise, the 1990s surpluses, and
-          the post-2008 and COVID-era surges are all visible.
+          the post-2008 and COVID-era surges are all visible. The accounting below says how the two
+          series are linked in real data; the stylized series are drawn by hand, not generated from it.
+          The book's valuation equation wants the <em>primary</em> surplus s<sub>t</sub>, before interest
+          (Sec. 4.1).
         </span>
       </p>
-      <VizEquation :latex="'\\dfrac{B_t}{P_t Y_t} = \\dfrac{1+r}{1+g}\\cdot\\dfrac{B_{t-1}}{P_{t-1}Y_{t-1}} - \\dfrac{S_t}{Y_t}'" label="Debt-to-GDP Dynamics" />
+      <VizEquation label="Accounting (series are stylized)" :latex="'\\begin{aligned} b_t &= \\frac{1+i_{t-1}}{(1+\\pi_t)(1+g_t)}\\, b_{t-1} - s_t, \\;\\; b_t = \\frac{B_t}{P_t Y_t} && \\text{debt-to-GDP flow, one-period debt; } s_t = \\text{primary surplus/GDP} \\\\ \\text{surplus}_t &= s_t - \\frac{i_{t-1}\\, b_{t-1}}{(1+\\pi_t)(1+g_t)} && \\text{bars: total surplus, after interest} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls" style="flex-direction:column; gap:8px;">
@@ -396,8 +399,8 @@ onUnmounted(() => resizeObs?.disconnect())
             </div>
           </div>
           <ParamHints :items="[
-            { sym: 't_0', name: 'Window start', text: 'First year plotted. Starting after 1975 hides the long postwar paydown of WWII debt, which steady primary surpluses helped achieve.' },
-            { sym: 't_1', name: 'Window end', text: 'Last year plotted. Narrow windows zoom in on single episodes, such as the 1990s surpluses that pushed debt down or the 2008 and 2020 deficits that pushed it up.' },
+            { sym: 't_0', name: 'Window start (display control)', text: 'Not a model parameter: the first year plotted. Starting after 1975 hides the long postwar paydown of WWII debt, which steady primary surpluses (with inflation and growth, the $\\pi_t$ and $g_t$ terms) helped achieve.' },
+            { sym: 't_1', name: 'Window end (display control)', text: 'Not a model parameter: the last year plotted. Narrow windows zoom in on single episodes, such as the 1990s surpluses that pushed $b_t$ down or the 2008 and 2020 deficits that pushed it up.' },
           ]" />
         </div>
         <div class="viz-chart">
@@ -411,35 +414,38 @@ onUnmounted(() => resizeObs?.disconnect())
       <h2>Inflation Decomposition</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          Unexpected inflation can be decomposed: π<sub>t</sub> ≈ −Σ<sub>j</sub>ρ<sup>j</sup>Δs̃<sub>t+j</sub>
-          + Σρ<sup>j</sup>Δr<sub>t+j</sub> − Σρ<sup>j</sup>Δg<sub>t+j</sub>.
+          Unexpected inflation equals news about future surplus-to-GDP ratios, GDP growth and real
+          discount rates — identity (4.14), shown here with one-period debt (ω = 0).
           Each bar is that term's contribution to unexpected inflation, so the bars sum to the dashed total.
-          The episode totals are illustrative numbers, not estimates; the sliders only split each
-          total among the three sources. Cochrane's VAR (Table 4.2) finds that a 1% inflation shock
+          The episode totals Π<sub>e</sub> are illustrative numbers, not estimates; the sliders only
+          set the weights w that split each total among the three sources. Cochrane's VAR (Table 4.2) finds that a 1% inflation shock
           comes with roughly 1% discount-rate news and 0.5% growth news, and almost no news about
           the surplus-to-GDP ratio.
         </span>
       </p>
-      <VizEquation :latex="'-\\hat{\\pi}_t = \\underbrace{\\Delta \\tilde{s}_t}_{\\text{surplus news}} - \\underbrace{\\Delta r_t}_{\\text{discount rate}} + \\underbrace{\\Delta g_t}_{\\text{growth}}'" label="Decomposition" />
+      <VizEquation label="Identity and illustrative split" :latex="'\\begin{aligned} \\Delta E_t \\pi_t &= \\underbrace{-\\sum_{j=0}^{\\infty} \\Delta E_t \\tilde s_{t+j}}_{\\text{surplus news}} \\; \\underbrace{- \\sum_{j=0}^{\\infty} \\Delta E_t g_{t+j}}_{\\text{growth news}} \\; + \\underbrace{\\sum_{j=1}^{\\infty} \\Delta E_t r_{t+j}}_{\\text{discount-rate news}} && \\text{(4.14) with } \\omega = 0 \\\\ \\text{bar}_x &= \\frac{w_x}{w_{\\tilde s} + w_g + w_r}\\, \\Pi_e, \\quad x \\in \\{\\tilde s, g, r\\} && \\text{illustrative: episode total } \\Pi_e \\text{ split by normalized weights} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="surplusShare" :min="0" :max="1" :step="0.05"
-            label="Surplus news weight (−Δs)" style="flex:1; min-width:180px;" />
+            label="$w_{\tilde s}$ (surplus-news weight)" style="flex:1; min-width:180px;" />
           <SliderControl v-model="discountShare" :min="0" :max="1" :step="0.05"
-            label="Discount rate news weight (+Δr)" style="flex:1; min-width:180px;" />
+            label="$w_r$ (discount-rate-news weight)" style="flex:1; min-width:180px;" />
           <SliderControl v-model="growthShare" :min="0" :max="1" :step="0.05"
-            label="Growth news weight (−Δg)" style="flex:1; min-width:180px;" />
+            label="$w_g$ (growth-news weight)" style="flex:1; min-width:180px;" />
           <ParamHints :items="[
-            { sym: '\\tilde s', name: 'Surplus news', text: 'Relative weight on revisions to future surplus-to-GDP ratios. Lower expected surpluses lower the present value backing the debt and raise inflation (cyan bars).' },
-            { sym: 'r', name: 'Discount-rate news', text: 'Relative weight on revisions to expected real returns on government debt. A higher discount rate lowers the value of the same surpluses, an inflationary force (red bars).' },
-            { sym: 'g', name: 'Growth news', text: 'Relative weight on revisions to output growth. Lower growth shrinks future surpluses for a given surplus-to-GDP ratio and raises inflation (yellow bars). The three weights are normalized to sum to one.' },
+            { sym: 'w_{\\tilde s}', name: 'Surplus-news weight (illustrative)', eq: '\\text{bar}_{\\tilde s} = \\frac{w_{\\tilde s}}{w_{\\tilde s} + w_g + w_r}\\, \\Pi_e',
+              text: 'Share of each episode total assigned to the term $-\\sum_j \\Delta E_t \\tilde s_{t+j}$: news of lower future surplus-to-GDP ratios lowers the present value backing the debt and raises inflation (cyan bars).' },
+            { sym: 'w_r', name: 'Discount-rate-news weight (illustrative)', eq: '\\text{bar}_r = \\frac{w_r}{w_{\\tilde s} + w_g + w_r}\\, \\Pi_e',
+              text: 'Share assigned to $\\sum_{j \\ge 1} \\Delta E_t r_{t+j}$: news of higher expected real returns on government debt lowers the value of the same surpluses, an inflationary force (red bars). In Cochrane\'s VAR this term does most of the work.' },
+            { sym: 'w_g', name: 'Growth-news weight (illustrative)', eq: '\\text{bar}_g = \\frac{w_g}{w_{\\tilde s} + w_g + w_r}\\, \\Pi_e',
+              text: 'Share assigned to $-\\sum_j \\Delta E_t g_{t+j}$: lower growth shrinks future surpluses for a given surplus-to-GDP ratio $\\tilde s$ and raises inflation (yellow bars). The three weights are normalized to sum to one.' },
           ]" />
         </div>
         <div style="font-size:0.8rem; color:var(--text-tertiary); padding:0 16px 12px;">
-          Normalized shares: Δs={{ (normalized.s * 100).toFixed(0) }}%,
-          Δr={{ (normalized.r * 100).toFixed(0) }}%,
-          Δg={{ (normalized.g * 100).toFixed(0) }}%.
+          Normalized weights: surplus {{ (normalized.s * 100).toFixed(0) }}%,
+          discount rate {{ (normalized.r * 100).toFixed(0) }}%,
+          growth {{ (normalized.g * 100).toFixed(0) }}%.
           Dashed line = total unexpected inflation.
         </div>
         <div class="viz-chart">

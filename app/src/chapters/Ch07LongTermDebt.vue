@@ -30,11 +30,9 @@ const midWeight = ref(0.4)     // 5-15y weight
 const MATURITIES = d3.range(1, 31)  // 1 to 30 years
 
 /**
- * Nelson-Siegel yield curve:
- * y(j) = β₀ + β₁·(1-e^{-j/τ})/(j/τ) + β₂·[(1-e^{-j/τ})/(j/τ) - e^{-j/τ}]
- *
- * We infer β₀ and β₁ from long rate and short rate:
- * y(∞) = β₀ = r30, y(0) = β₀ + β₁ = r1 → β₁ = r1 - r30
+ * Nelson-Siegel yield curve (illustrative finance tool, not in the book), written on the page as
+ *   y(j) = y_∞ + (y_0 − y_∞)·(1−e^{−j/τ})/(j/τ) + h·[(1−e^{−j/τ})/(j/τ) − e^{−j/τ}]
+ * i.e. the usual β₀ = y_∞ (r30), β₁ = y_0 − y_∞ (r1 − r30), β₂ = h (curvature).
  */
 const nsParams = computed(() => ({
   beta0: r30.value,
@@ -447,37 +445,45 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
       <h2>Maturity Structure &amp; Bond Price Explorer</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          Nelson-Siegel yield curve with adjustable shape parameters. Bond prices Q(j) = (1+y(j))^{−j}
-          fall with maturity. Colour bands show the portfolio maturity composition. Par-bond duration
+          An illustrative Nelson–Siegel yield curve (a standard curve-fitting form, not a model from
+          the book) with adjustable shape. Zero-coupon bond prices Q<sup>(j)</sup> = (1+y(j))<sup>−j</sup>
+          fall with maturity j; these are the prices that value each maturity's debt in the valuation
+          equation (3.3). Colour bands show the portfolio maturity weights. Par-bond duration
           annotations (Macaulay duration of a bond whose coupon equals its yield) show how
           long-maturity bonds amplify price sensitivity to yield changes. A zero-coupon bond
-          (the book's case, priced by Q(j)) has duration exactly j.
+          (the book's case, priced by Q<sup>(j)</sup>) has duration exactly j.
         </span>
       </p>
-      <VizEquation :latex="'\\sum_{j=0}^{\\infty} \\dfrac{Q_t^{(t+j)} B_{t-1}^{(t+j)}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'" label="Long-Term Valuation" />
+      <VizEquation label="Curves plotted below (illustrative)" :latex="'\\begin{aligned} y(j) &= y_\\infty + (y_0 - y_\\infty)\\,\\frac{1-e^{-j/\\tau}}{j/\\tau} + h\\left(\\frac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right) && \\text{Nelson--Siegel yield curve, } j = 1,\\dots,30 \\\\ Q^{(j)} &= (1+y(j))^{-j} && \\text{zero-coupon bond price} \\\\ D_{\\text{par}}(j) &= \\frac{\\sum_{k=1}^{j} k\\, C_k\\,(1+y(j))^{-k}}{\\sum_{k=1}^{j} C_k\\,(1+y(j))^{-k}},\\;\\; C_{k<j} = c,\\ C_j = 1 + c,\\ c = \\max(y(j), 0) && \\text{par-bond (Macaulay) duration} \\\\ w_j &\\propto \\tfrac{w_S}{5}\\ (j \\le 5),\\;\\; \\tfrac{w_M}{10}\\ (5 < j \\le 15),\\;\\; \\tfrac{1-w_S-w_M}{15}\\ (j > 15) && \\text{maturity weights, normalized to } \\textstyle\\sum_j w_j = 1 \\\\ \\bar M &= \\textstyle\\sum_j w_j\\, j,\\quad \\bar D = \\sum_j w_j D_{\\text{par}}(j),\\quad \\bar y = \\sum_j w_j\\, y(j) && \\text{portfolio averages (tiles below)} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="r1" :min="0" :max="0.12" :step="0.005"
-            label="Instantaneous short rate y(0) = β₀+β₁" unit="" style="flex:1; min-width:150px;" />
+            label="$y_0$ (short-end yield)" unit="" style="flex:1; min-width:150px;" />
           <SliderControl v-model="r30" :min="0" :max="0.15" :step="0.005"
-            label="Long-run level y(∞) = β₀" unit="" style="flex:1; min-width:150px;" />
+            label="$y_\infty$ (long-run yield)" unit="" style="flex:1; min-width:150px;" />
           <SliderControl v-model="tau_ns" :min="0.5" :max="8" :step="0.1"
-            label="τ (decay speed)" style="flex:1; min-width:150px;" />
+            label="$\tau$ (decay scale, years)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="curvature" :min="-0.05" :max="0.05" :step="0.005"
-            label="Hump/Curvature β₂" style="flex:1; min-width:150px;" />
+            label="$h$ (hump / curvature)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="shortWeight" :min="0" :max="0.8" :step="0.05"
-            label="Short-end weight (1-5y)" style="flex:1; min-width:150px;" />
+            label="$w_S$ (weight on 1–5y)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="midWeight" :min="0" :max="0.8" :step="0.05"
-            label="Mid-end weight (5-15y)" style="flex:1; min-width:150px;" />
+            label="$w_M$ (weight on 6–15y)" style="flex:1; min-width:150px;" />
         </div>
         <ParamHints :items="[
-          { sym: 'y(0)', name: 'Short rate', text: 'Yield at the very short end, β₀ + β₁. Raising it lifts the short end of the curve and, above the long rate, inverts it; short bond prices Q(j) fall slightly, long ones barely move.' },
-          { sym: 'y(\\infty)', name: 'Long-run level', text: 'Yield that long maturities approach, β₀. Raising it lifts the long end and pushes 20–30 year bond prices down sharply: the duration effect that makes long debt a fiscal buffer.' },
-          { sym: '\\tau', name: 'Decay speed', text: 'Maturity scale over which the curve moves from the short rate to the long rate. Small τ means the curve reaches its long level within a few years; large τ makes the transition slow.' },
-          { sym: '\\beta_2', name: 'Hump / curvature', text: 'Adds a hump (positive) or a dip (negative) at medium maturities around τ, without changing the two ends.' },
-          { sym: 'w_S', name: 'Short-end weight', text: 'Share of the debt portfolio maturing in 1–5 years. More short debt lowers average maturity and duration: more rollover, more exposure to runs (§7.2.2).' },
-          { sym: 'w_M', name: 'Mid-end weight', text: 'Share maturing in 5–15 years; the long share (15–30 years) is whatever is left. Shifting weight to the long end raises average maturity and the buffer against surplus shocks.' },
+          { sym: 'y_0', name: 'Short-end yield', eq: 'y(j) = y_\\infty + (y_0 - y_\\infty)\\,\\tfrac{1-e^{-j/\\tau}}{j/\\tau} + \\dots',
+            text: 'Yield the curve starts from at the very short end. Raising $y_0$ lifts short yields, and above $y_\\infty$ inverts the curve; the effect fades with maturity on the scale $\\tau$, so long yields move little.' },
+          { sym: 'y_\\infty', name: 'Long-run yield', eq: 'y(j) = y_\\infty + (y_0 - y_\\infty)\\,\\tfrac{1-e^{-j/\\tau}}{j/\\tau} + \\dots',
+            text: 'Yield that long maturities approach. Raising it lifts the long end and pushes 20–30 year prices $Q^{(j)} = (1+y(j))^{-j}$ down sharply: the duration effect that makes long debt a fiscal buffer.' },
+          { sym: '\\tau', name: 'Decay scale', eq: 'y(j) = y_\\infty + (y_0 - y_\\infty)\\,\\tfrac{1-e^{-j/\\tau}}{j/\\tau} + \\dots',
+            text: 'Maturity scale (years) over which the curve moves from $y_0$ to $y_\\infty$. Small $\\tau$: the curve reaches its long level within a few years; large $\\tau$: the transition is slow.' },
+          { sym: 'h', name: 'Hump / curvature', eq: 'y(j) = \\dots + h\\left(\\tfrac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right)',
+            text: 'Adds a hump ($h > 0$) or a dip ($h < 0$) peaking near $j \\approx 1.8\\,\\tau$, while leaving the two ends of the curve in place.' },
+          { sym: 'w_S', name: 'Short-end weight', eq: 'w_j \\propto w_S/5 \\;\\; (j \\le 5)',
+            text: 'Share of the debt portfolio maturing in 1–5 years, spread evenly over those maturities. More short debt lowers average maturity $\\bar M$ and duration $\\bar D$: more rollover, more exposure to runs (§7.2.2).' },
+          { sym: 'w_M', name: 'Mid-end weight', eq: 'w_j \\propto w_M/10 \\;\\; (5 < j \\le 15)',
+            text: 'Share maturing in 6–15 years; the long share $1 - w_S - w_M$ (16–30 years) is whatever is left. If $w_S + w_M > 1$ the long share is zero and the two are rescaled to sum to one. More weight at the long end raises $\\bar M$, $\\bar D$ and the buffer against surplus shocks.' },
         ]" />
 
         <div class="viz-chart">
@@ -511,17 +517,20 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
           equals the present value of surpluses. But when long-term debt is outstanding, buying it
           back is the mirror image of a dilutive long-term bond sale: a time-0 purchase raises the price level
           P<sub>0</sub> and lowers long-term rates, shifting inflation over time (Cochrane §7.3.2, §7.6).
+          The animation below shows only the balance-sheet accounting of the swap at given prices, with
+          illustrative sizes; it does not compute that price-level response.
         </span>
       </p>
-      <VizEquation :latex="'\\Delta M = -Q^{(n)} \\Delta B^{(n)}, \\qquad \\dfrac{M + \\sum_n Q^{(n)}B^{(n)}}{P} = \\mathbb{E} \\sum_{j} \\beta^j s_{j} \\ \\text{(unchanged)}'" label="QE and the Valuation Equation" />
+      <VizEquation label="Accounting shown below" :latex="'\\begin{aligned} -\\textstyle\\sum_j Q^{(j)} \\tilde B^{(j)} &= \\phi \\textstyle\\sum_j Q^{(j)} B^{(j)} && \\text{central bank buys share } \\phi \\text{ of private bonds (}\\tilde B < 0\\text{), at market value} \\\\ \\Delta M &= -\\textstyle\\sum_j Q^{(j)} \\tilde B^{(j)} && \\text{paid for with newly created reserves} \\\\ \\dfrac{M + \\sum_j Q^{(j)} \\big(B^{(j)} + \\tilde B^{(j)}\\big)}{P} &= E \\textstyle\\sum_{j} \\beta^j s_{j} && \\text{valuation: numerator and surpluses unchanged at given prices} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="qeAmount" :min="0" :max="0.8" :step="0.05"
-            label="QE Amount (fraction of bonds)" style="flex:1; min-width:220px;" />
+            label="$\phi$ (share of private bonds bought)" style="flex:1; min-width:220px;" />
         </div>
         <ParamHints :items="[
-          { sym: '\\Delta B', name: 'QE amount', text: 'Fraction of privately held bonds the central bank buys, paying with newly created reserves. Raising it grows the central bank\'s bond and reserve bars by the same amount and swaps bonds for reserves in the private sector; surpluses, and so total debt value, are unchanged.' },
+          { sym: '\\phi', name: 'QE amount', eq: '-\\textstyle\\sum_j Q^{(j)} \\tilde B^{(j)} = \\phi \\textstyle\\sum_j Q^{(j)} B^{(j)} = \\Delta M',
+            text: 'Fraction of privately held bonds the central bank buys, paying with newly created reserves $M$ (stylized sizes: private bonds start at 80). Raising $\\phi$ grows the central bank\'s bond and reserve bars by the same amount and swaps bonds for reserves in the private sector; surpluses, and so the total value of government debt, are unchanged.' },
         ]" />
 
         <div class="viz-chart" style="margin-top:8px;">
@@ -561,8 +570,8 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
         notation="Q^{(j)}_t — price of a j-period zero-coupon bond at time t; i_{t+k} — nominal short rate at time t+k; E_t — expectations operator"
       />
       <EquationCard
-        :latex="'y(j) = \\beta_0 + \\beta_1 \\frac{1-e^{-j/\\tau}}{j/\\tau} + \\beta_2 \\left(\\frac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right)'"
-        description="Nelson-Siegel yield curve: β₀ is the long-run level, β₁ captures slope, β₂ captures hump shape, τ controls decay."
+        :latex="'y(j) = y_\\infty + (y_0 - y_\\infty) \\frac{1-e^{-j/\\tau}}{j/\\tau} + h \\left(\\frac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right)'"
+        description="Nelson–Siegel yield curve (the curve-fitting form used in the chart above, not from the book): y∞ is the long-run level, y0 − y∞ the slope, h the hump, τ the decay scale. Often written with β₀ = y∞, β₁ = y0 − y∞, β₂ = h."
       />
       <EquationCard
         :latex="'D = \\frac{\\sum_{t=1}^{T} t \\cdot C_t \\cdot v^t}{\\sum_{t=1}^{T} C_t \\cdot v^t}, \\quad v = \\frac{1}{1+y}'"
@@ -570,7 +579,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
       />
       <EquationCard
         :latex="'\\rho\\, v_{t+1} = v_t + r^n_{t+1} - \\pi_{t+1} - \\tilde{s}_{t+1}, \\qquad r^n_{t+1} = \\omega q_{t+1} - q_t'"
-        description="Linearized flow condition with geometric maturity ω (Cochrane eqs. 5.22, 5.25): the real value of debt v falls with inflation π and with bond-price losses (q falls) in the nominal return r^n. The maturity structure ω determines the split between them."
+        description="Linearized flow condition with geometric maturity ω (Cochrane eqs. 5.19, 5.21): the real value of debt v falls with inflation π and with bond-price losses (q falls) in the nominal return r^n. The maturity structure ω determines the split between them."
       />
     </section>
 

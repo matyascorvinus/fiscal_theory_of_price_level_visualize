@@ -21,9 +21,9 @@ const G = ref(1.0)          // government spending
 const currentDebt = ref(8)  // current debt level (shown as horizontal line)
 
 /**
- * Laffer curve: revenue = τ · Y(τ), where Y(τ) = Y₀ · (1-τ)^ε
- * Net surplus = τ · Y(τ) − G
- * PV of surplus stream = s / (1 − β) if s > 0 (perpetuity approximation)
+ * Stylized static Laffer curve scaled to present value (not the book's growth-based PV Laffer curve):
+ *   y(τ) = y₀ (1−τ)^ε,  s(τ) = τ y(τ) − G,  PV(τ) = Σ_{j≥0} β^j s(τ) = s(τ)/(1−β)
+ * The surplus is held constant forever, so argmax PV = argmax revenue = τ* = 1/(1+ε).
  */
 function laffCurveData(eps: number, beta: number, y0: number, g: number) {
   const taus = d3.range(0, 1.001, 0.005)
@@ -31,8 +31,8 @@ function laffCurveData(eps: number, beta: number, y0: number, g: number) {
     const Y = y0 * Math.pow(Math.max(1 - tau, 0), eps)
     const revenue = tau * Y
     const surplus = revenue - g
-    // PV as growing perpetuity: PV = max(s,0) / (1-β)
-    const pv = surplus > 0 ? surplus / (1 - beta) : surplus / (1 - beta)
+    // PV of a constant surplus forever (deficits too): PV = s / (1 − β)
+    const pv = surplus / (1 - beta)
     return { tau, revenue, surplus, pv, Y }
   })
 }
@@ -167,7 +167,7 @@ function drawLaffer() {
   leg.append('text').attr('x', 26).attr('y', 12).attr('fill', '#e8e6e3').attr('font-size', '10px').text('PV Surplus')
   leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 26).attr('y2', 26)
     .attr('stroke', '#26c6da').attr('stroke-width', 1.5).attr('stroke-dasharray', '5,3')
-  leg.append('text').attr('x', 26).attr('y', 30).attr('fill', '#e8e6e3').attr('font-size', '10px').text('Revenue τ·Y(τ)')
+  leg.append('text').attr('x', 26).attr('y', 30).attr('fill', '#e8e6e3').attr('font-size', '10px').text('Revenue τ·y(τ)')
   leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 44).attr('y2', 44)
     .attr('stroke', '#e05252').attr('stroke-width', 2).attr('stroke-dasharray', '6,3')
   leg.append('text').attr('x', 26).attr('y', 48).attr('fill', '#e8e6e3').attr('font-size', '10px').text('Current debt')
@@ -351,7 +351,7 @@ onUnmounted(() => ro?.disconnect())
         'The present-value Laffer curve: B/P ≤ E_t Σ β^j s_max defines the maximum sustainable debt. Beyond this ceiling, only default or hyperinflation can restore equilibrium.',
         'R < G makes debt dynamics locally self-correcting — a perpetually growing economy dilutes the real debt burden even without running primary surpluses.',
         '\'Fiscal crash\': when expected surpluses collapse suddenly, the price level must jump discretely upward to re-equate the real value of debt to fiscal capacity.',
-        'Policy implication: credible, long-run fiscal commitments are necessary and sufficient for price stability under FTPL — no amount of monetary tightening substitutes.',
+        'Crashes and breakouts (§6.3): below the fiscal limit, deficits are repaid and higher interest rates lower inflation; once surpluses hit their maximum, deficits flow straight into inflation and rate hikes only raise future inflation.',
       ]" />
     </header>
 
@@ -360,36 +360,41 @@ onUnmounted(() => ro?.disconnect())
       <h2>Static Laffer Curve, Scaled to Present Value</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          Revenue is τ·Y(τ) where output responds to taxation: Y(τ) = Y₀(1−τ)<sup>ε</sup>.
-          The chart takes this static (one-period) Laffer curve and scales the surplus to present
-          value as a constant perpetuity, PV = s/(1−β), so its peak sits exactly at the static
-          τ*. The red line is current
+          Revenue is τ·y(τ) where output responds to taxation: y(τ) = y<sub>0</sub>(1−τ)<sup>ε</sup>.
+          The chart takes this static (one-period) Laffer curve, subtracts spending G, and values the
+          surplus as a constant perpetuity, PV = s/(1−β), so its peak sits exactly at the static
+          τ* = 1/(1+ε). This is a stylized illustration, not a model from the book. The red line is current
           debt — if it lies above the peak, debt is <em style="color:#e05252">unsustainable</em>
           at any tax rate. Cochrane's point is that taxes also lower growth, so the true
           present-value Laffer limit binds at lower tax rates than this static peak.
         </span>
       </p>
-      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} \\leq \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}^{\\max}'" label="Fiscal Limit" />
+      <VizEquation label="Model plotted below (stylized)" :latex="'\\begin{aligned} y(\\tau) &= y_0\\,(1-\\tau)^{\\varepsilon} && \\text{output shrinks with the tax rate} \\\\ s(\\tau) &= \\tau\\, y(\\tau) - G && \\text{primary surplus = revenue} - \\text{spending} \\\\ PV(\\tau) &= \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s(\\tau) = \\dfrac{s(\\tau)}{1-\\beta} && \\text{same surplus every period, valued as a perpetuity} \\\\ \\dfrac{B_{t-1}}{P_t} &\\le \\max_{\\tau} PV(\\tau) = PV(\\tau^*),\\;\\; \\tau^* = \\dfrac{1}{1+\\varepsilon} && \\text{fiscal limit: debt the surpluses can back} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="epsilon" :min="0.1" :max="2" :step="0.05"
-            label="ε (output-tax elasticity)" style="flex:1; min-width:160px;" />
+            label="$\varepsilon$ (output-tax elasticity)" style="flex:1; min-width:160px;" />
           <SliderControl v-model="betaL" :min="0.9" :max="0.99" :step="0.005"
-            label="β (discount factor)" style="flex:1; min-width:160px;" />
+            label="$\beta$ (discount factor)" style="flex:1; min-width:160px;" />
           <SliderControl v-model="Y0" :min="1" :max="10" :step="0.5"
-            label="Y₀ (baseline output)" style="flex:1; min-width:160px;" />
+            label="$y_0$ (untaxed output)" style="flex:1; min-width:160px;" />
           <SliderControl v-model="G" :min="0.1" :max="3" :step="0.1"
-            label="G (government spending)" style="flex:1; min-width:160px;" />
+            label="$G$ (government spending)" style="flex:1; min-width:160px;" />
           <SliderControl v-model="currentDebt" :min="0" :max="30" :step="0.5"
-            label="Current debt level" style="flex:1; min-width:160px;" />
+            label="$B_{t-1}/P_t$ (real debt to back)" style="flex:1; min-width:160px;" />
         </div>
         <ParamHints :items="[
-          { sym: '\\varepsilon', name: 'Output-tax elasticity', text: 'How fast output shrinks as the tax rate rises, Y = Y₀(1−τ)^ε. Higher ε moves the revenue peak τ* = 1/(1+ε) to the left and lowers the whole PV curve, so less debt is sustainable.' },
-          { sym: '\\beta', name: 'Discount factor', text: 'Converts the per-period surplus into a present value, PV = s/(1−β). Raising β toward 0.99 stretches the PV curve up (and deficits down), so the same tax system can back far more debt.' },
-          { sym: 'Y_0', name: 'Baseline output', text: 'Size of the tax base before any tax distortion. Revenue scales one for one with Y₀, so the curve rises but its peak τ* does not move.' },
-          { sym: 'G', name: 'Government spending', text: 'Spending subtracted from revenue to get the primary surplus. More spending shifts the PV curve down and shrinks the green sustainable zone.' },
-          { sym: 'B/P', name: 'Current debt level', text: 'Real debt to be backed (red dashed line). If it sits above the peak of the PV curve, no tax rate can repay it and the chart reports UNSUSTAINABLE.' },
+          { sym: '\\varepsilon', name: 'Output-tax elasticity', eq: 'y(\\tau) = y_0\\,(1-\\tau)^{\\varepsilon}',
+            text: 'How fast output shrinks as the tax rate rises. Higher $\\varepsilon$ moves the revenue peak $\\tau^* = 1/(1+\\varepsilon)$ to the left and lowers the whole PV curve, so less debt is sustainable.' },
+          { sym: '\\beta', name: 'Discount factor', eq: 'PV(\\tau) = s(\\tau)/(1-\\beta)',
+            text: 'Converts the per-period surplus into a present value. Raising $\\beta$ toward 0.99 stretches the PV curve up (and deficits down), so the same tax system can back far more debt; $\\tau^*$ does not move.' },
+          { sym: 'y_0', name: 'Untaxed output', eq: 'y(\\tau) = y_0\\,(1-\\tau)^{\\varepsilon}',
+            text: 'Size of the tax base before any tax distortion. Revenue $\\tau\\, y(\\tau)$ scales one for one with $y_0$, so the curves rise but the peak $\\tau^*$ does not move.' },
+          { sym: 'G', name: 'Government spending', eq: 's(\\tau) = \\tau\\, y(\\tau) - G',
+            text: 'Spending subtracted from revenue to get the primary surplus $s$. More spending shifts the PV curve down by $G/(1-\\beta)$ and shrinks the green sustainable zone; the dashed revenue curve does not move.' },
+          { sym: 'B_{t-1}/P_t', name: 'Real debt to back', eq: 'B_{t-1}/P_t \\le \\max_{\\tau} PV(\\tau)',
+            text: 'Real value of debt the surpluses must back (red dashed line). If it sits above the peak of the PV curve, no tax rate can repay it and the chart reports UNSUSTAINABLE.' },
         ]" />
         <div class="viz-chart">
           <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
@@ -406,33 +411,40 @@ onUnmounted(() => ro?.disconnect())
       <h2>r vs g Debt Sustainability Explorer</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          The debt accumulation equation b<sub>t+1</sub> = (1+r)/(1+g)·b<sub>t</sub> − s shows
+          The debt-to-GDP accumulation equation b<sub>t+1</sub> = (1+r)/(1+g)·b<sub>t</sub> − s (a discrete-time
+          version of the book's (6.4), with b the debt/GDP ratio and s the surplus/GDP ratio) shows
           that when r &lt; g, even a government running small deficits can achieve a stable debt ratio.
-          Three scenarios overlay the baseline, a favourable lower-(r − g) scenario, and an adverse higher-(r − g) scenario.
+          Three paths start from the same b<sub>0</sub> with the same s: the baseline, a favourable lower-(r − g)
+          path and an adverse higher-(r − g) path. This is perfect-foresight arithmetic; §6.4 explains why
+          measured r &lt; g need not make debt a free lunch.
         </span>
       </p>
-      <VizEquation :latex="'b_{t+1} = \\dfrac{1+r}{1+g}\\, b_t - s_t'" label="Debt Dynamics" />
+      <VizEquation label="Model plotted below" :latex="'\\begin{aligned} b_{t+1} &= \\dfrac{1+r}{1+g}\\, b_t - s, \\quad b_0 \\text{ given} && \\text{debt/GDP flow (discrete analog of 6.4); } b = \\text{debt/GDP},\\ s = \\text{surplus/GDP} \\\\ (r, g) &\\to (\\max(0,\\, r - 0.015),\\ g + 0.01) && \\text{lower } r-g \\text{ path (green dashed)} \\\\ (r, g) &\\to (r + 0.02,\\ \\max(0,\\, g - 0.01)) && \\text{higher } r-g \\text{ path (red dotted)} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="b0" :min="0.1" :max="2" :step="0.05"
-            label="Initial debt/GDP (b₀)" unit="" style="flex:1; min-width:160px;" />
+            label="$b_0$ (initial debt/GDP)" unit="" style="flex:1; min-width:160px;" />
           <SliderControl v-model="rRate" :min="0" :max="0.08" :step="0.005"
-            label="Real interest rate r" unit="" style="flex:1; min-width:160px;" />
+            label="$r$ (real interest rate)" unit="" style="flex:1; min-width:160px;" />
           <SliderControl v-model="gRate" :min="0" :max="0.06" :step="0.005"
-            label="Growth rate g" unit="" style="flex:1; min-width:160px;" />
+            label="$g$ (growth rate)" unit="" style="flex:1; min-width:160px;" />
           <SliderControl v-model="surplus" :min="-0.05" :max="0.05" :step="0.005"
-            label="Primary surplus/GDP s" unit="" style="flex:1; min-width:160px;" />
+            label="$s$ (primary surplus/GDP)" unit="" style="flex:1; min-width:160px;" />
         </div>
         <ParamHints :items="[
-          { sym: 'b_0', name: 'Initial debt/GDP', text: 'Starting debt ratio for all three paths (0.9 = 90% of GDP). A larger b₀ magnifies the effect of r − g, which acts on the stock of debt.' },
-          { sym: 'r', name: 'Real interest rate', text: 'Real rate paid on debt in the baseline path. Raising r above g makes the debt ratio snowball unless the surplus covers (r − g)·b.' },
-          { sym: 'g', name: 'Growth rate', text: 'Real GDP growth in the baseline path. Raising g above r makes the ratio shrink on its own, the r < g case of Section 6.4.' },
-          { sym: 's', name: 'Primary surplus/GDP', text: 'Constant primary surplus as a share of GDP; negative values are deficits. A surplus pulls every path down; a deficit pushes them up, even when r < g.' },
+          { sym: 'b_0', name: 'Initial debt/GDP', eq: 'b_{t+1} = \\tfrac{1+r}{1+g}\\, b_t - s',
+            text: 'Starting debt ratio for all three paths (0.9 = 90% of GDP). A larger $b_0$ magnifies the effect of $r - g$, which acts on the stock of debt.' },
+          { sym: 'r', name: 'Real interest rate', eq: 'b_{t+1} = \\tfrac{1+r}{1+g}\\, b_t - s',
+            text: 'Real rate paid on debt in the baseline path (the other two paths shift it by $-1.5$ and $+2$ points). With $r > g$ the debt ratio snowballs unless the surplus covers $\\tfrac{r-g}{1+g}\\, b_t$.' },
+          { sym: 'g', name: 'Growth rate', eq: 'b_{t+1} = \\tfrac{1+r}{1+g}\\, b_t - s',
+            text: 'Real GDP growth in the baseline path (the other two paths shift it by $+1$ and $-1$ point). With $g > r$ the ratio converges on its own, the $r < g$ case of §6.4.' },
+          { sym: 's', name: 'Primary surplus/GDP', eq: 'b_{t+1} = \\tfrac{1+r}{1+g}\\, b_t - s',
+            text: 'Constant primary surplus as a share of GDP, the same in all three paths; negative values are deficits. A surplus pulls every path down; a deficit pushes them up, even when $r < g$ (the ratio then settles at $-s(1+g)/(g-r)$).' },
         ]" />
         <div style="padding:4px 4px 12px; font-size:0.82rem; font-weight:600;"
           :style="{ color: rRate < gRate ? '#4caf50' : '#e05252' }">
-          Current regime: {{ rRate < gRate ? 'r < g (stabilising)' : rRate === gRate ? 'r = g (neutral)' : 'r > g (explosive)' }}
+          Current regime: {{ rRate < gRate ? 'r < g (self-stabilising)' : rRate === gRate ? 'r = g (neutral)' : 'r > g (unstable unless surpluses cover interest net of growth)' }}
           &nbsp;|&nbsp; r − g = {{ ((rRate - gRate) * 100).toFixed(2) }}pp
         </div>
         <div class="viz-chart">

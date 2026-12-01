@@ -153,7 +153,7 @@ function computeIRFs() {
     pi.push(iBar - rNat + piDev)                     // Fisher: inflation settles at i - r
     y.push(sigma * lambda / (1 - lambda) * piDev)    // output gap
     rate.push(iBar)
-    s.push(-eps * Math.pow(rhoS, t))                 // surplus deviation (shortfall)
+    s.push(-eps * Math.pow(rhoS, t))                 // surplus deviation (shortfall), persistence eta_s
   }
   return { pi, y, rate, s }
 }
@@ -173,9 +173,9 @@ function drawIRF() {
   const { pi, y, rate, s } = irfs.value
   const panels = [
     { data: pi, label: 'Inflation π', color: '#C15F3C' },
-    { data: y, label: 'Output gap y', color: '#26c6da' },
+    { data: y, label: 'Output gap x', color: '#26c6da' },
     { data: rate, label: 'Nominal rate i', color: '#4caf50' },
-    { data: s, label: 'Surplus s (deviation)', color: '#f3df31' },
+    { data: s, label: 'Surplus s̃ (deviation)', color: '#f3df31' },
   ]
 
   const panelW = (IW - im2.left - im2.right - colGap) / 2
@@ -233,10 +233,10 @@ onMounted(drawIRF)
         level can be determined if fiscal policy is "active" (non-Ricardian).
       </p>
       <ChapterKeyIntuitions :items="[
-        'Taylor principle (φ_π > 1): aggressive response to inflation stabilizes prices in NK models — but requires passive (Ricardian) fiscal policy to work as the sole anchor.',
+        'Taylor principle (φ_π > 1): in NK models it selects a unique locally bounded equilibrium by making all other paths explode — and it works as the sole anchor only with passive (Ricardian) fiscal policy.',
         'Interest rate pegs cause NK indeterminacy in standard models — FTPL provides unique price-level determination via the fiscal valuation equation without requiring φ_π > 1.',
         'Two determinate regimes: active monetary / passive fiscal (Taylor principle selects equilibrium) vs. passive monetary / active fiscal (FTPL selects equilibrium). Both work.',
-        'Neo-Fisherian result: higher permanent nominal rates eventually raise inflation (the Fisher equation i = r + π holds in the long run, regardless of short-run dynamics).',
+        'Fisherian result: in rational-expectations models a permanently higher nominal rate eventually raises inflation (i = r + π in the long run). That stability comes from the rational-expectations part of the model, not from fiscal theory per se (§12.1).',
       ]" />
     </div>
 
@@ -245,26 +245,34 @@ onMounted(drawIRF)
       <h2>Taylor Rule Explorer: Active vs. Passive Policy</h2>
       <div class="prose">
         <p>
-          The Taylor rule sets the nominal rate as i<sub>t</sub> = r* + π* + φ<sub>π</sub>(π<sub>t</sub> − π*)
-          + φ<sub>x</sub> x<sub>t</sub>, crossing the Fisher line at π = π*. When φ<sub>π</sub> &gt; 1 (active monetary policy),
-          the rule is steeper than the Fisher line — the new-Keynesian model has a unique locally bounded equilibrium, and all other paths explode.
-          When φ<sub>π</sub> &lt; 1 (passive), multiple equilibria exist and fiscal policy must
-          pin down the price level.
+          The rule sets the nominal rate as i<sub>t</sub> = r* + π* + φ<sub>π</sub>(π<sub>t</sub> − π*)
+          + φ<sub>x</sub> x<sub>t</sub> (the book's simplest model writes i<sub>t</sub> = φπ<sub>t</sub>; Chapter 18 writes
+          φ<sub>π</sub>, φ<sub>x</sub>). In a steady state the Fisher relation i = r* + π must also hold, so the rule
+          crosses the Fisher line at π = π*. When φ<sub>π</sub> &gt; 1 (active) the rule is steeper than the Fisher
+          line: with passive fiscal policy and a rule against explosive paths, the new-Keynesian model has a unique
+          locally bounded equilibrium. When φ<sub>π</sub> &lt; 1 (passive) that model is stable but indeterminate,
+          and an active fiscal policy can pin down the price level (§12.2). With an output-gap response the exact
+          new-Keynesian cutoff is κ(φ<sub>π</sub> − 1) + (1 − β)φ<sub>x</sub> &gt; 0 (Chapter 17), a little below
+          φ<sub>π</sub> = 1. The chart only draws the two lines; it does not solve a model.
         </p>
       </div>
-      <VizEquation :latex="'i_t = r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_x x_t \\quad (\\phi_\\pi > 1 \\Rightarrow \\text{determinacy})'" label="Taylor Rule" />
+      <VizEquation label="Lines drawn below" :latex="'\\begin{aligned} i_t &= r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_x x_t && \\text{Taylor-type rule: solid } x_t = 0,\\ \\text{dashed } x_t = -2\\% \\\\ i &= r^* + \\pi && \\text{steady-state Fisher relation (grey dashed)} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="phiPi" :min="0.00" :max="3.00" :step="0.05" label="φ_π — inflation coefficient" unit="" />
-          <SliderControl v-model="phiX"  :min="0.00" :max="1.50" :step="0.05" label="φ_x — output gap coefficient" unit="" />
-          <SliderControl v-model="rStar" :min="0.00" :max="0.06" :step="0.005" label="r* — natural rate" unit="" />
-          <SliderControl v-model="piStar" :min="0.00" :max="0.05" :step="0.005" label="π* — inflation target" unit="" />
+          <SliderControl v-model="phiPi" :min="0.00" :max="3.00" :step="0.05" label="$\phi_\pi$ (inflation coefficient)" unit="" />
+          <SliderControl v-model="phiX"  :min="0.00" :max="1.50" :step="0.05" label="$\phi_x$ (output-gap coefficient)" unit="" />
+          <SliderControl v-model="rStar" :min="0.00" :max="0.06" :step="0.005" label="$r^*$ (natural real rate)" unit="" />
+          <SliderControl v-model="piStar" :min="0.00" :max="0.05" :step="0.005" label="$\pi^*$ (inflation target)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: '\\phi_\\pi', name: 'Inflation coefficient', text: 'Slope of the rule: how many points the rate rises per point of inflation. Above 1 the line is steeper than the Fisher line (green, active, determinate in the new-Keynesian model); below 1 it is flatter (red, passive) and fiscal policy must select the price level.' },
-          { sym: '\\phi_x', name: 'Output-gap coefficient', text: 'How much the rate responds to the output gap. The solid line holds the gap at zero; the dashed line shows the same rule in a recession (gap −2%), shifted down by 2φ_x points.' },
-          { sym: 'r^*', name: 'Natural real rate', text: 'Real rate consistent with a zero output gap. Raising it shifts both the Fisher line and the rule up one for one, so the crossing stays at π = π*.' },
-          { sym: '\\pi^*', name: 'Inflation target', text: 'Inflation at which the rule crosses the Fisher line (the dot). Moving it slides the equilibrium point along the Fisher line.' },
+          { sym: '\\phi_\\pi', name: 'Inflation coefficient', eq: 'i_t = r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_x x_t',
+            text: 'Slope of the rule: how many points the rate rises per point of inflation. Above 1 the line is steeper than the Fisher line (green, active: determinate in the new-Keynesian model with passive fiscal policy); below 1 it is flatter (red, passive) and an active fiscal policy can select the price level.' },
+          { sym: '\\phi_x', name: 'Output-gap coefficient', eq: 'i_t = r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_x x_t',
+            text: 'How much the rate responds to the output gap $x_t$. The solid line holds $x_t = 0$; the dashed line shows the same rule in a recession ($x_t = -2\\%$), shifted down by $2\\phi_x$ points.' },
+          { sym: 'r^*', name: 'Natural real rate', eq: 'i = r^* + \\pi',
+            text: 'Real rate consistent with a zero output gap. It enters both lines, so raising it shifts the Fisher line and the rule up one for one, and the crossing stays at $\\pi = \\pi^*$.' },
+          { sym: '\\pi^*', name: 'Inflation target', eq: 'i_t = r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_x x_t',
+            text: 'Inflation at which the rule crosses the Fisher line (the dot). Moving it slides the crossing point along the Fisher line.' },
         ]" />
 
         <div
@@ -276,7 +284,7 @@ onMounted(drawIRF)
           }"
         >
           φ_π = {{ phiPi.toFixed(2) }} →
-          {{ isActive ? 'ACTIVE (Taylor principle satisfied): unique equilibrium. Monetary policy determines inflation.' : 'PASSIVE (Taylor principle violated): indeterminate. Fiscal theory must determine price level.' }}
+          {{ isActive ? 'ACTIVE (Taylor principle satisfied): with passive fiscal policy and explosive paths ruled out, the new-Keynesian model has a unique locally bounded equilibrium.' : 'PASSIVE (Taylor principle violated): the new-Keynesian model alone is indeterminate; with active fiscal policy the fiscal theory determines inflation.' }}
         </div>
 
         <div class="viz-chart">
@@ -298,15 +306,17 @@ onMounted(drawIRF)
           ī − r (Fisher) — a peg at zero simply yields slight deflation (§12.1).
         </p>
       </div>
-      <VizEquation :latex="'i_t = \\bar{\\imath} \\implies \\pi_t \\text{ indeterminate (NK) or } P_t = B_{t-1}/\\mathbb{E}\\sum \\beta^j s_{t+j} \\text{ (FTPL)}'" label="Interest Rate Peg" />
+      <VizEquation label="Model simulated below (β = 0.97, κ = 0.15, σ = 1)" :latex="'\\begin{aligned} i_t &= \\bar\\imath && \\text{interest-rate peg} \\\\ x_t &= E_t x_{t+1} - \\sigma\\,(i_t - E_t \\pi_{t+1} - r) && \\text{IS curve (5.1), } r = 1/\\beta - 1 \\\\ \\pi_t - \\bar\\pi &= \\beta\\, E_t (\\pi_{t+1} - \\bar\\pi) + \\kappa\\, x_t, \\quad \\bar\\pi = \\bar\\imath - r && \\text{Phillips curve (5.2), around the Fisher level} \\\\ \\tilde s_t &= \\eta_s\\, \\tilde s_{t-1},\\;\\; \\tilde s_0 = -1\\% && \\text{surplus shortfall} \\\\ \\textstyle\\sum_{j \\ge 0} \\beta^j (\\pi_j - \\bar\\pi) &= -\\textstyle\\sum_{j \\ge 0} \\beta^j \\tilde s_j && \\text{linearized debt valuation with } i \\text{ pegged: selects } \\pi_0 \\\\ \\pi_t - \\bar\\pi &= \\pi_0\\lambda^t,\\;\\; \\pi_0 = \\frac{1-\\beta\\lambda}{1-\\beta\\eta_s}\\,1\\%,\\;\\; x_t = \\frac{\\sigma\\lambda}{1-\\lambda}(\\pi_t - \\bar\\pi) && \\text{solution: } \\beta\\lambda^2 - (1+\\beta+\\sigma\\kappa)\\lambda + 1 = 0,\\ \\lambda \\lt 1 \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="pegLevel" :min="0.00" :max="0.10" :step="0.005" label="Peg level ī" unit="" />
-          <SliderControl v-model="surplusPersist" :min="0.10" :max="0.99" :step="0.05" label="Surplus persistence ρ" unit="" />
+          <SliderControl v-model="pegLevel" :min="0.00" :max="0.10" :step="0.005" label="$\bar\imath$ (peg level)" unit="" />
+          <SliderControl v-model="surplusPersist" :min="0.10" :max="0.99" :step="0.05" label="$\eta_s$ (surplus persistence)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: '\\bar{\\imath}', name: 'Interest-rate peg', text: 'Fixed nominal rate. Inflation settles at ī minus the real rate (about 3%) — the Fisher relation — so a higher peg means higher long-run inflation, not lower.' },
-          { sym: '\\rho', name: 'Surplus persistence', text: 'How slowly the 1% surplus shortfall dies out. A more persistent shortfall lowers the present value of surpluses by more, so the inflation jump at t = 0 is larger.' },
+          { sym: '\\bar\\imath', name: 'Interest-rate peg', eq: 'i_t = \\bar\\imath,\\quad \\bar\\pi = \\bar\\imath - r',
+            text: 'Fixed nominal rate. Inflation settles at $\\bar\\imath - r$, the peg minus the real rate $r = 1/\\beta - 1 \\approx 3.1\\%$ (the Fisher relation), so a higher peg means higher long-run inflation, not lower. The peg only shifts the level; the shape of the response does not depend on it.' },
+          { sym: '\\eta_s', name: 'Surplus persistence', eq: '\\tilde s_t = \\eta_s\\,\\tilde s_{t-1}',
+            text: 'How slowly the 1% surplus shortfall dies out (Cochrane writes $\\eta$ for an AR(1) surplus). A more persistent shortfall lowers the present value of surpluses by more, $1/(1-\\beta\\eta_s)$, so the inflation jump $\\pi_0$ and the output boom are larger; they still decay at $\\lambda$.' },
         ]" />
         <div class="viz-chart">
           <svg ref="irfSvgRef" style="width:100%; height:auto;"></svg>
@@ -319,16 +329,14 @@ onMounted(drawIRF)
       <h3>Key Equations — Chapter 12</h3>
       <EquationCard
         :latex="'i_t = r^* + \\pi^* + \\phi_\\pi (\\pi_t - \\pi^*) + \\phi_x x_t'"
-        tag="TR"
         description="Taylor rule. φ_π > 1 is the Taylor principle — monetary policy must respond more than one-for-one with inflation."
         :highlighted="true"
         purpose="Prescribes how the central bank should set the nominal interest rate in response to inflation and the output gap."
-        intuition="When inflation rises above target, the central bank raises the nominal rate more than one-for-one (phi_pi > 1), increasing the real interest rate and restraining demand. If it responds less than one-for-one, the real rate falls with inflation, creating a destabilizing feedback loop that requires fiscal theory to pin down the price level."
+        intuition="In old-Keynesian, adaptive-expectations thinking, a more than one-for-one response (phi_pi > 1) raises the real rate when inflation rises and restrains demand, while a weaker response lets inflation spiral. In new-Keynesian rational-expectations models the issue is determinacy instead: phi_pi > 1 makes all but one path explode, and with phi_pi < 1 inflation is stable but indeterminate. The fiscal theory says a passive rule, even a peg, can leave inflation stable and determinate when fiscal policy is active (§12.1–12.2)."
         notation="i_t — nominal interest rate; r* — natural (equilibrium) real rate; phi_pi — inflation response coefficient; pi_t — current inflation; pi* — inflation target; phi_x — output gap response coefficient; x_t — output gap"
       />
       <EquationCard
-        :latex="'\\phi_\\pi > 1 \\iff \\text{determinate (AM/PF)} \\quad ; \\quad \\phi_\\pi < 1 \\iff \\text{fiscal theory determines } P_t'"
-        tag="TP"
+        :latex="'\\phi_\\pi > 1 \\text{ + passive fiscal} \\Rightarrow \\text{determinate (AM/PF)} \\quad ; \\quad \\phi_\\pi < 1 \\text{ + active fiscal} \\Rightarrow \\text{fiscal theory determines } P_t'"
         description="Taylor principle divides active monetary / passive fiscal (AMPF) from passive monetary / active fiscal (PMAF) regimes."
         purpose="Classifies monetary-fiscal regime coordination by the inflation response coefficient."
         intuition="Active monetary policy (phi_pi > 1) pins down inflation only if fiscal policy passively adjusts surpluses to satisfy the government budget constraint at any price level. If fiscal policy is active — surpluses do not adjust — then monetary policy must be passive (phi_pi < 1), and the fiscal valuation equation determines the price level instead."
@@ -336,7 +344,6 @@ onMounted(drawIRF)
       />
       <EquationCard
         :latex="'i_t = \\bar{\\imath} \\implies P_t = \\frac{B_{t-1}}{E_t \\sum_{j} \\beta^j s_{t+j}}'"
-        tag="PEG"
         description="Under a peg, fiscal theory uniquely determines the price level from government debt and expected surpluses."
         purpose="Demonstrates that an interest rate peg is stable and determinate under fiscal theory."
         intuition="Classic monetarist doctrine holds that pegging the interest rate leads to unstable or indeterminate inflation. Fiscal theory overturns this: even with a fixed nominal rate, the price level is uniquely determined by the ratio of inherited government debt to the present value of expected surpluses. The Fisher equation pins expected inflation; fiscal policy pins the level."

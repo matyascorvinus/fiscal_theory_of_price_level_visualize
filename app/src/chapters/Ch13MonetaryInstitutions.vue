@@ -237,9 +237,9 @@ onMounted(drawFriedman)
       </p>
       <ChapterKeyIntuitions :items="[
         'Inside money (bank deposits) is backed by private credit; outside money (reserves/cash) is backed by government fiscal capacity — two distinct backing mechanisms.',
-        'The money multiplier: commercial banks create deposits through lending, amplifying the monetary base — they transmit fiscal capacity into broad money, they do not originate it.',
-        'Friedman rule: zero nominal interest rate is optimal — it eliminates the shoe-leather cost of holding money by saturating money demand at the socially costless level.',
-        'Financial innovation (e-money, stablecoins) changes the velocity of outside money but not its fiscal backing — FTPL applies to the monetary base, not to its substitutes.',
+        'Inside money (§13.1): classic doctrine needs reserve requirements to cap the multiplier, or the price level is indeterminate. In fiscal theory the price level is determinate with arbitrary inside money, since surpluses back only government liabilities; reserve requirements remain useful for financial stability, not price control.',
+        'Friedman rule (§13.3): a zero nominal rate (or money paying the bond rate) is optimal — it satiates money demand at no social cost. That breaks MV = Py price determination but not the fiscal theory, so the Friedman optimum becomes attainable.',
+        'Financial innovation (§13.2): new payment technologies raise and destabilize velocity, which undermines MV = Py. The fiscal theory values all nominal government debt, money and bonds, by surpluses, so the price level stays determined whatever the transactions technology.',
       ]" />
     </div>
 
@@ -251,16 +251,19 @@ onMounted(drawFriedman)
           Starting with $1 of base money deposited in a bank, each round the bank lends out
           a fraction (1 − rr) and retains rr as required reserves. That loan becomes a deposit
           at another bank, which again lends (1 − rr) of it. The total deposit creation
-          converges to 1/rr — the money multiplier.
+          converges to 1/rr — the money multiplier. This is the classic-doctrine mechanism that reserve
+          requirements were meant to cap (§13.1); in the fiscal theory the price level is determined
+          however much inside money banks create, so the cap is not needed for price control.
         </p>
       </div>
-      <VizEquation :latex="'M = m \\cdot \\text{MB}, \\quad m = \\dfrac{1}{\\text{rr}}'" label="Money Multiplier" />
+      <VizEquation label="Textbook multiplier simulated below (illustrative, not a model in the book)" :latex="'\\begin{aligned} D_n &= (1 - \\text{rr})^n\\, \\Delta H, \\quad \\Delta H = 1 && \\text{deposit created in round } n \\text{ (bars)} \\\\ R_n &= \\text{rr}\\, D_n, \\quad D_{n+1} = (1 - \\text{rr})\\, D_n && \\text{reserve kept (blue); the rest is lent and redeposited} \\\\ \\sum_{n=0}^{N} D_n &\\to \\frac{\\Delta H}{\\text{rr}} && \\text{money multiplier } 1/\\text{rr} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="reserveRatio" :min="0.01" :max="0.50" :step="0.01" label="Reserve ratio (rr)" unit="" />
+          <SliderControl v-model="reserveRatio" :min="0.01" :max="0.50" :step="0.01" label="$\text{rr}$ (reserve ratio)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: '\\text{rr}', name: 'Reserve ratio', text: 'Share of each deposit a bank keeps as reserves (blue); the rest is lent and redeposited. A lower ratio means slower-shrinking rounds and a larger multiplier 1/rr, so it takes more rounds to converge. In fiscal theory this inside-money creation need not be controlled to pin down the price level.' },
+          { sym: '\\text{rr}', name: 'Reserve ratio', eq: 'D_n = (1 - \\text{rr})^n \\Delta H \\;\\Rightarrow\\; \\textstyle\\sum_n D_n \\to \\Delta H/\\text{rr}',
+            text: 'Share of each deposit a bank keeps as reserves (blue); the rest is lent and redeposited. A lower ratio means slower-shrinking rounds and a larger multiplier $1/\\text{rr}$, so it takes more rounds to converge (the gap after $N$ rounds is $(1-\\text{rr})^{N+1}$ of the limit). In fiscal theory this inside-money creation need not be controlled to pin down the price level.' },
         ]" />
 
         <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
@@ -322,13 +325,14 @@ onMounted(drawFriedman)
           money demand. The Friedman rule (i = 0) eliminates this deadweight triangle.
         </p>
       </div>
-      <VizEquation :latex="'i_n^* = 0 \\iff r = -\\pi \\quad (\\text{satiate real money demand})'" label="Friedman Rule" />
+      <VizEquation label="Curve drawn below (stylized quadratic loss)" :latex="'\\begin{aligned} W(i) &= \\tfrac{1}{2}\\, \\eta\\, i^2 && \\text{shoe-leather loss; triangle and dot at } i = 4\\% \\\\ i &= r + \\pi = 0 \\iff \\pi = -r && \\text{Friedman rule (Fisher relation): green dot} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="moneyElasticity" :min="0.10" :max="2.00" :step="0.05" label="Money demand elasticity η" unit="" />
+          <SliderControl v-model="moneyElasticity" :min="0.10" :max="2.00" :step="0.05" label="$\eta$ (money-demand elasticity)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: '\\eta', name: 'Interest elasticity of money demand', text: 'How strongly people economize on money when the interest rate rises. The loss ½ηi² grows with η, so a larger η steepens the curve and enlarges the triangle at i = 4%; i = 0 is optimal for every η.' },
+          { sym: '\\eta', name: 'Interest elasticity of money demand', eq: 'W(i) = \\tfrac{1}{2}\\eta\\, i^2',
+            text: 'How strongly people economize on money when the interest rate rises. The loss $\\tfrac12 \\eta i^2$ grows with $\\eta$, so a larger $\\eta$ steepens the curve and enlarges the triangle at $i = 4\\%$; $i = 0$ is optimal for every $\\eta$.' },
         ]" />
         <div class="viz-chart">
           <svg ref="friedSvgRef" style="width:100%; height:auto;"></svg>
@@ -350,7 +354,6 @@ onMounted(drawFriedman)
       <h3>Key Equations — Chapter 13</h3>
       <EquationCard
         :latex="'\\frac{1}{rr} \\quad ; \\quad \\Delta D = \\frac{1}{rr} \\cdot \\Delta H'"
-        tag="MM"
         description="Money multiplier: total deposit expansion from $1 of base money (H) equals 1/rr where rr is the reserve ratio."
         :highlighted="true"
         purpose="Quantifies the total inside money created from a given injection of base money through the banking system."
@@ -359,7 +362,6 @@ onMounted(drawFriedman)
       />
       <EquationCard
         :latex="'W(i) = \\frac{1}{2} \\eta \\cdot i^2 + O(i^3)'"
-        tag="FR"
         description="Welfare (shoe-leather) loss as a function of the nominal rate i. Minimized at i = 0 (Friedman Rule)."
         purpose="Measures the deadweight welfare loss from holding non-interest-bearing money at a positive nominal rate."
         intuition="A positive nominal interest rate creates a wedge between the private opportunity cost of holding money (the forgone interest i) and the social cost of producing it (essentially zero). This wedge generates a Harberger triangle of deadweight loss proportional to i squared. The Friedman rule eliminates this loss by setting i = 0, satiating the economy with liquidity."
@@ -367,7 +369,6 @@ onMounted(drawFriedman)
       />
       <EquationCard
         :latex="'i^* = 0 \\iff \\pi^* = -r \\quad (\\text{deflation at real rate})'"
-        tag="OPT"
         description="Friedman Rule: set inflation equal to minus the real interest rate so nominal rate equals zero. Satiate economy with money."
         purpose="States the optimal monetary policy prescription that eliminates the opportunity cost of holding money."
         intuition="From the Fisher equation i = r + pi, setting i = 0 requires deflation at the real interest rate. This satiates the economy with liquidity — money and bonds become perfect substitutes. That breaks MV = Py price determination, but not the fiscal theory: (B + M)/P = E Σ β^j s still determines the price level, so the Friedman optimum is attainable (Cochrane §13.3)."

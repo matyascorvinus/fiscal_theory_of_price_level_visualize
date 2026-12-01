@@ -10,11 +10,12 @@ import VizEquation from '../components/VizEquation.vue'
 
 // ── Viz 1: Long-Term Debt Valuation Surface ──────────────────────────────────
 const heatSvgRef = ref<SVGSVGElement>()
-const yieldLevel = ref(0.04)   // base yield curve level r
-const termSlope  = ref(0.002)  // term premium per year of maturity
+const yieldLevel = ref(0.04)   // yield-curve level ȳ
+const termSlope  = ref(0.002)  // yield-curve slope ξ (extra yield per year of maturity)
 const contourOn  = ref(true)
 
-// Bond price: Q(j) = (1 + r + slope*j)^(-j)
+// Stylized (illustrative) yield curve y(j) = ȳ + ξ·j and zero-coupon price Q(j) = (1 + y(j))^(-j).
+// With ξ = 0 this is the book's constant-rate case of (3.1): Q(j) = (β/(1+π))^j, 1 + ȳ = (1+π)/β.
 function bondPrice(j: number, r: number, slope: number): number {
   const effectiveR = Math.max(0, r + slope * j)
   return Math.pow(1 + effectiveR, -j)
@@ -59,7 +60,7 @@ function drawHeatmap() {
     .attr('width', x.bandwidth())
     .attr('height', y.bandwidth())
     .attr('fill', d => colorScale(d.q))
-    .append('title').text(d => `Maturity ${d.j} yr, yield ${(d.r * 100).toFixed(1)}%: Q = ${d.q.toFixed(3)}`)
+    .append('title').text(d => `Maturity ${d.j} yr, level ȳ = ${(d.r * 100).toFixed(1)}%: Q = ${d.q.toFixed(3)}`)
 
   // Highlight the current yield level (slider moves on the same 0.5% grid)
   const closestY = yields.reduce((a, b) => Math.abs(b - yieldLevel.value) < Math.abs(a - yieldLevel.value) ? b : a)
@@ -68,7 +69,7 @@ function drawHeatmap() {
     .attr('width', iW).attr('height', y.bandwidth())
     .attr('fill', 'none').attr('stroke', '#f3df31').attr('stroke-width', 2)
 
-  // Iso-price contours: solve q = (1 + r + κj)^(-j) for r at each maturity
+  // Iso-price contours: solve q = (1 + ȳ + ξj)^(-j) for ȳ at each maturity
   if (contourOn.value) {
     const rMax = yields[yields.length - 1]
     ;[0.9, 0.7, 0.5, 0.3, 0.1].forEach(qTarget => {
@@ -103,7 +104,7 @@ function drawHeatmap() {
   g.append('text').attr('x', iW / 2).attr('y', iH + 40)
     .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Maturity j (years)')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -46)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Short-end yield r')
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Yield-curve level ȳ')
 
   // Colour legend
   const legendW = 12
@@ -122,24 +123,25 @@ function drawHeatmap() {
 
   g.append('text').attr('x', iW / 2).attr('y', -12)
     .attr('text-anchor', 'middle').attr('font-size', 11).attr('font-weight', '700').attr('fill', '#f3df31')
-    .text(`r = ${(yieldLevel.value * 100).toFixed(1)}%  ·  term slope κ = ${(termSlope.value * 100).toFixed(2)} pp per year`)
+    .text(`ȳ = ${(yieldLevel.value * 100).toFixed(1)}%  ·  slope ξ = ${(termSlope.value * 100).toFixed(2)} pp per year of maturity`)
 }
 
 // ── Viz 2: Continuous-Time FTPL Phase Portrait ───────────────────────────────
 const phaseSvgRef = ref<SVGSVGElement>()
 const rRate   = ref(0.04)   // real interest rate
 const gRate   = ref(0.02)   // growth rate
-const phi     = ref(0.3)    // fiscal rule: ṡ = φ(b - b*)
+const thetaSb     = ref(0.3)    // surplus-adjustment rule ṡ = θ_sb (b − b*) (illustrative)
 const bStar   = ref(2.0)    // debt target b*
 
-// ODE: ḃ = (r-g)b - s,   ṡ = φ(b - b*)  (surpluses rise when debt exceeds target)
+// ODE: ḃ = (r-g)b - s  (book (5.43) db/dt = r b − s̃, with GDP growth g),
+//      ṡ = θ_sb (b - b*)  (illustrative integral rule: surpluses keep rising while debt exceeds target)
 // Nullclines:
 //   ḃ=0: s = (r-g)b  → line through the origin in the (b,s) plane
 //   ṡ=0: b = b*       → vertical line at b*
 // Steady state: b=b*, s=(r-g)*b*
-// Jacobian [[r-g, -1], [φ, 0]]: trace = r-g, det = φ.
-// Asymptotically stable iff trace < 0 and det > 0, i.e. φ > 0 and r < g.
-const isStable = computed(() => phi.value > 0 && rRate.value - gRate.value < 0)
+// Jacobian [[r-g, -1], [θ_sb, 0]]: trace = r-g, det = θ_sb.
+// Asymptotically stable iff trace < 0 and det > 0, i.e. θ_sb > 0 and r < g.
+const isStable = computed(() => thetaSb.value > 0 && rRate.value - gRate.value < 0)
 
 const X_DOM: [number, number] = [0, 5]
 const TRAJ_COLORS = ['#e8925c', '#4caf50', '#ab47bc', '#26c6da']
@@ -151,7 +153,7 @@ const STARTS = [
 // Horizon: up to 150 years, but at most 3 cycles so fast spirals stay legible.
 const trajectories = computed(() => {
   const rg = rRate.value - gRate.value
-  const f = phi.value
+  const f = thetaSb.value
   const bs = bStar.value
   const disc = f - (rg * rg) / 4
   const T = disc > 0 ? Math.min(150, 3 * (2 * Math.PI) / Math.sqrt(disc)) : 150
@@ -199,7 +201,7 @@ function drawPhase() {
   })
 
   const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
-  // Surplus axis adapts to the orbits (which scale with √φ), within [-1.5, 1.5]
+  // Surplus axis adapts to the orbits (which scale with √θ_sb), within [-1.5, 1.5]
   const visible = trajectories.value.flat().filter(p => p.x >= X_DOM[0] && p.x <= X_DOM[1])
   const sLo = Math.max(-1.5, Math.min(-0.2, d3.min(visible, p => p.y) ?? 0))
   const sHi = Math.min(1.5, Math.max(0.6, d3.max(visible, p => p.y) ?? 0))
@@ -263,8 +265,8 @@ function drawPhase() {
   }
 
   // Regime note
-  const note = phi.value === 0
-    ? 'φ = 0: surpluses never respond, debt drifts along ḃ = (r−g)b − s'
+  const note = thetaSb.value === 0
+    ? 'No surplus response: s stays put, debt drifts along ḃ = (r−g)b − s'
     : isStable.value
       ? 'Stable: paths spiral into (b*, s*)'
       : Math.abs(rg) < 1e-9
@@ -288,7 +290,7 @@ onMounted(() => {
 onBeforeUnmount(() => resizeObs?.disconnect())
 
 watch([yieldLevel, termSlope, contourOn], drawHeatmap)
-watch([rRate, gRate, phi, bStar], drawPhase)
+watch([rRate, gRate, thetaSb, bStar], drawPhase)
 </script>
 
 <template>
@@ -297,32 +299,34 @@ watch([rRate, gRate, phi, bStar], drawPhase)
       <span class="chapter-number">Chapter 3</span>
       <h1 class="chapter-title">A Bit of Generality</h1>
       <p class="chapter-subtitle">
-        Extending the basic framework to long-term debt, multiple maturities, and continuous-time
-        dynamics. Bond prices encode fiscal sustainability; phase portraits reveal stability regimes.
+        Extending the basic framework to long-term debt, ratios to GDP, risk and discounting, money,
+        linearized identities, and continuous time. With long-term debt, bond prices can absorb fiscal news,
+        so inflation can be drawn out rather than a one-time price-level jump.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Long-term bonds introduce maturity-specific bond prices Q(j): a fiscal shock first moves bond prices, then gradually passes through to inflation — speed depends on debt maturity.',
-        'Linearized valuation identity: unexpected inflation = news about future surpluses + discount rates + growth, paralleling the Campbell-Shiller decomposition for stocks.',
-        'Continuous-time dynamics enable phase portrait analysis — stable manifolds correspond to sustainable fiscal paths, unstable ones to hyperinflation or default.',
-        'The FTPL framework works for any debt maturity structure; maturity only shapes the speed and path of fiscal-to-inflation transmission, not the long-run result.',
+        'With long-term debt the real market value of debt, with bond prices set by expected future inflation (3.1), equals the present value of surpluses (3.3): a fiscal shock can be met by lower bond prices, i.e. expected future inflation, instead of a jump in the current price level.',
+        'Linearized valuation identity (3.19)–(3.20): unexpected inflation reflects news about future surpluses, GDP growth and real discount rates (returns on government debt), paralleling the Campbell–Shiller decomposition for stocks.',
+        'The theory works for any maturity structure; maturity shapes the timing of inflation. With geometric maturity ω, a surplus shock pins down a maturity-weighted sum of current and future inflation (3.23), not just inflation today.',
+        'Continuous time (§3.6) gives the same valuation and flow identities (e.g. the debt flow (3.39)) and shifts attention from instantaneous price jumps to drawn-out inflation.',
       ]" />
     </header>
 
     <!-- Visualization 1: Long-Term Debt Valuation Surface -->
     <section class="viz-section">
-      <h2 class="viz-title">Long-Term Debt Valuation Surface — Q(j, r)</h2>
+      <h2 class="viz-title">Long-Term Debt Valuation Surface — Q(j, ȳ)</h2>
       <p class="prose">
-        The heatmap shows the price of a zero-coupon bond paying $1 in j years,
-        Q(j) = (1 + r + κj)<sup>−j</sup>, across maturities j (x-axis) and short-end yield levels r
-        (y-axis), where κ is the term-premium slope (with κ = 0 this is (1 + r)<sup>−j</sup>).
-        Dashed contour lines trace iso-price curves. The yellow band marks the current yield level.
+        The heatmap shows the price Q<sup>(j)</sup> of a zero-coupon bond paying $1 in j years, across
+        maturities j (x-axis) and yield-curve levels ȳ (y-axis), on an illustrative straight-line yield curve
+        y<sup>(j)</sup> = ȳ + ξj with slope ξ. With ξ = 0 the curve is flat, which is the book's
+        constant-rate case of (3.1). These are the prices that mark long-term debt to market in the valuation
+        equation (3.3). Dashed lines are iso-price contours; the yellow band marks the current level ȳ.
       </p>
-      <VizEquation :latex="'Q^{(j)} = \\dfrac{1}{(1+r+\\kappa j)^{j}}'" label="Bond Price" />
+      <VizEquation label="Stylized bond prices computed below (illustrative yield curve)" :latex="'\\begin{aligned} Q^{(j)} &= \\big(1 + y^{(j)}\\big)^{-j} && \\text{zero-coupon bond, pays \\$1 at } j \\\\ y^{(j)} &= \\bar y + \\xi\\, j && \\text{stylized yield curve} \\\\ \\xi = 0:\\;\\; Q^{(j)} &= \\Big(\\tfrac{\\beta}{1+\\pi}\\Big)^{j} && \\text{flat: book (3.1), } 1 + \\bar y = \\tfrac{1+\\pi}{\\beta} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="yieldLevel" :min="0" :max="0.12"  :step="0.005" label="Yield Level r" />
-          <SliderControl v-model="termSlope"  :min="0" :max="0.015" :step="0.001" label="Term Premium Slope κ" unit="/yr" />
+          <SliderControl v-model="yieldLevel" :min="0" :max="0.12"  :step="0.005" label="$\bar y$ (yield-curve level)" />
+          <SliderControl v-model="termSlope"  :min="0" :max="0.015" :step="0.001" label="$\xi$ (yield-curve slope)" unit="/yr" />
 
           <label class="toggle-row">
             <input type="checkbox" v-model="contourOn" />
@@ -330,7 +334,7 @@ watch([rRate, gRate, phi, bStar], drawPhase)
           </label>
 
           <div class="bond-table">
-            <div class="bt-header">Bond Prices at r = {{ (yieldLevel * 100).toFixed(1) }}%</div>
+            <div class="bt-header">Bond Prices at <span style="text-transform:none">ȳ</span> = {{ (yieldLevel * 100).toFixed(1) }}%</div>
             <div v-for="j in [1, 5, 10, 20, 30]" :key="j" class="bt-row">
               <span class="bt-mat">{{ j }}-yr</span>
               <span class="bt-price">{{ bondPrice(j, yieldLevel, termSlope).toFixed(4) }}</span>
@@ -340,8 +344,8 @@ watch([rRate, gRate, phi, bStar], drawPhase)
 
           <div class="intuition-box">
             <strong>Key insight:</strong> Long-term bonds are more price-sensitive to yield changes.
-            Under FTPL, the <em>market value</em> of the entire bond portfolio constrains the price level —
-            not just the face value.
+            In the valuation equation (3.3) the <em>market value</em> Σ<sub>j</sub> Q<sup>(t+j)</sup>B<sup>(t+j)</sup>
+            of the whole bond portfolio, not its face value, is set against the present value of surpluses.
           </div>
         </div>
 
@@ -349,8 +353,10 @@ watch([rRate, gRate, phi, bStar], drawPhase)
           <svg ref="heatSvgRef" style="width:100%; height:auto;"></svg>
         </div>
         <ParamHints class="hints-span" :items="[
-          { sym: 'r', name: 'Short-end yield', text: 'The discount rate applied to every maturity before the term premium. Raising r moves the yellow band up and lowers every bond price; long maturities fall most because the rate compounds j times.' },
-          { sym: '\\kappa', name: 'Term-premium slope', text: 'Extra yield per year of maturity, so a j-year bond is discounted at r + κj. A steeper slope makes long bonds much cheaper while 1-year bonds barely move, shifting the iso-price contours toward shorter maturities.' },
+          { sym: '\\bar y', name: 'Yield-curve level', eq: 'y^{(j)} = \\bar y + \\xi\\, j',
+            text: 'The yield common to every maturity before the slope is added (a nominal yield; in the flat case $1+\\bar y = (1+\\pi)/\\beta$). Raising $\\bar y$ moves the yellow band up and lowers every bond price; long maturities fall most in percentage terms, because the yield compounds $j$ times in $Q^{(j)} = (1+y^{(j)})^{-j}$.' },
+          { sym: '\\xi', name: 'Yield-curve slope (illustrative)', eq: 'y^{(j)} = \\bar y + \\xi\\, j',
+            text: 'Extra yield per year of maturity, so a $j$-year bond is discounted at $\\bar y + \\xi j$. A stylized index, not a book parameter. A steeper slope makes long bonds much cheaper while the 1-year bond barely moves, pulling the iso-price contours toward shorter maturities. $\\xi = 0$ is the flat curve of (3.1).' },
         ]" />
       </div>
     </section>
@@ -359,19 +365,21 @@ watch([rRate, gRate, phi, bStar], drawPhase)
     <section class="viz-section">
       <h2 class="viz-title">Continuous-Time FTPL: Phase Portrait of (b, s)</h2>
       <p class="prose">
-        The two-dimensional ODE system: real debt b evolves as ḃ = (r−g)b − s (fiscal equation),
-        and surpluses adjust via a fiscal rule ṡ = φ(b − b*) (surpluses rise when debt is above target).
-        The steady state is stable only if φ &gt; 0 and r &lt; g; with r &gt; g this rule overshoots and spirals outward.
-        Nullclines divide the plane into four quadrants; trajectories show convergence or divergence.
+        A two-dimensional ODE in the debt-to-GDP ratio b and the surplus-to-GDP ratio s. Debt follows the
+        book's continuous-time flow condition (5.43), db/dt = rb − s̃, written as a ratio to GDP growing
+        at rate g. Surpluses follow an <em>illustrative</em> integral rule (not the book's): they keep rising at
+        rate θ<sub>sb</sub>(b − b*) while debt is above the target b*. The steady state is stable only if
+        θ<sub>sb</sub> &gt; 0 and r &lt; g; with r &gt; g this rule overshoots and paths spiral outward.
+        The nullclines split the plane into four regions; trajectories show convergence or divergence.
       </p>
-      <VizEquation :latex="'\\dot{b}_t = (r - g)\\, b_t - s_t, \\quad \\dot{s}_t = \\phi\\,(b_t - b^*)'" label="Debt ODE" />
+      <VizEquation label="Model simulated below (surplus rule illustrative)" :latex="'\\begin{aligned} \\dot b_t &= (r - g)\\, b_t - s_t && \\text{debt/GDP flow: (5.43) with growth, } r \\to r - g \\\\ \\dot s_t &= \\theta_{sb}\\,(b_t - b^*) && \\text{surplus rule (illustrative, integral)} \\\\ s^* &= (r - g)\\, b^* && \\text{steady state } (b^*, s^*) \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="rRate"  :min="0.01" :max="0.10" :step="0.005" label="Real Interest Rate r" />
-          <SliderControl v-model="gRate"  :min="0.00" :max="0.05" :step="0.005" label="Growth Rate g" />
-          <SliderControl v-model="phi"    :min="0.0"  :max="1.0"  :step="0.05"  label="Fiscal Rule φ" />
-          <SliderControl v-model="bStar"  :min="0.5"  :max="4.0"  :step="0.1"   label="Debt Target b*" />
+          <SliderControl v-model="rRate"  :min="0.01" :max="0.10" :step="0.005" label="$r$ (real interest rate)" />
+          <SliderControl v-model="gRate"  :min="0.00" :max="0.05" :step="0.005" label="$g$ (GDP growth rate)" />
+          <SliderControl v-model="thetaSb" :min="0.0"  :max="1.0"  :step="0.05"  label="$\theta_{sb}$ (surplus response)" />
+          <SliderControl v-model="bStar"  :min="0.5"  :max="4.0"  :step="0.1"   label="$b^*$ (debt target)" />
 
           <div class="result-card">
             <div class="result-row">
@@ -383,7 +391,7 @@ watch([rRate, gRate, phi, bStar], drawPhase)
               <span class="rv">{{ ((rRate - gRate) * bStar).toFixed(3) }}</span>
             </div>
             <div class="result-row">
-              <span class="rl">Stability (φ &gt; 0 and r &lt; g)</span>
+              <span class="rl">Stability (θ<sub>sb</sub> &gt; 0 and r &lt; g)</span>
               <span class="rv" :style="{ color: isStable ? '#4caf50' : '#e57373' }">
                 {{ isStable ? 'Stable' : 'Unstable' }}
               </span>
@@ -409,15 +417,20 @@ watch([rRate, gRate, phi, bStar], drawPhase)
             Four paths start at the hollow dots; arrows show the direction of motion (up to 150 years,
             at most three cycles). Red dashed: ḃ = 0 nullcline. Blue dashed: ṡ = 0 nullcline.
             With only this integral rule the system is stable only if r &lt; g; when r &gt; g debt
-            explodes, which is why surpluses must respond to the level of debt strongly enough
-            (in Cochrane's terms, for the valuation equation to hold without a price-level adjustment).
+            explodes. The book's passive rule instead ties the <em>level</em> of surpluses to debt,
+            s̃<sub>t</sub> = s<sub>0,t</sub> + γb<sub>t</sub> (5.45): any γ &gt; 0 makes debt grow more slowly
+            than the discount rate, so the valuation equation holds, and γ &ge; r − g keeps the ratio bounded.
           </p>
         </div>
         <ParamHints class="hints-span" :items="[
-          { sym: 'r', name: 'Real interest rate', text: 'Rate at which existing debt compounds in ḃ = (r − g)b − s. Pushing r above g makes debt feed on itself: the steady state turns unstable and paths spiral outward.' },
-          { sym: 'g', name: 'Growth rate', text: 'GDP growth erodes the debt-to-GDP ratio. With g above r the term (r − g)b pulls debt back, and with φ > 0 paths spiral into the steady state.' },
-          { sym: '\\phi', name: 'Fiscal-rule response', text: 'How fast surpluses rise while debt is above target, ṡ = φ(b − b*). Larger φ makes the cycles faster; φ = 0 means surpluses never respond. On its own this rule cannot stabilize debt when r > g.' },
-          { sym: 'b^*', name: 'Debt target', text: 'The debt-to-GDP level the rule aims for. It shifts the vertical ṡ = 0 line and slides the steady state (b*, (r − g)b*) along the ḃ = 0 line.' },
+          { sym: 'r', name: 'Real interest rate', eq: '\\dot b_t = (r - g)\\, b_t - s_t',
+            text: 'Rate at which existing debt compounds. Pushing $r$ above $g$ makes debt feed on itself: the trace $r-g$ of the system turns positive, the steady state becomes unstable and paths spiral outward. It also raises the steady-state surplus $s^* = (r-g)b^*$.' },
+          { sym: 'g', name: 'GDP growth rate', eq: '\\dot b_t = (r - g)\\, b_t - s_t',
+            text: 'Growth erodes the debt-to-GDP ratio. With $g > r$ the term $(r-g)b_t$ pulls debt back, and with $\\theta_{sb} > 0$ paths spiral into the steady state; at $r = g$ they circle it forever.' },
+          { sym: '\\theta_{sb}', name: 'Surplus response (illustrative rule)', eq: '\\dot s_t = \\theta_{sb}\\,(b_t - b^*)',
+            text: 'How fast surpluses rise while debt is above target. Larger $\\theta_{sb}$ makes the cycles faster (period about $2\\pi/\\theta_{sb}^{1/2}$ years) and the orbits taller; $\\theta_{sb} = 0$ means surpluses never respond. On its own this integral rule cannot stabilize debt when $r > g$.' },
+          { sym: 'b^*', name: 'Debt target', eq: '\\dot s_t = \\theta_{sb}\\,(b_t - b^*)',
+            text: 'The debt-to-GDP level the rule aims for. It moves the vertical $\\dot s = 0$ line and slides the steady state $(b^*, s^*)$ along the $\\dot b = 0$ line $s = (r-g)b$.' },
         ]" />
       </div>
     </section>
@@ -443,11 +456,11 @@ watch([rRate, gRate, phi, bStar], drawPhase)
         notation="Q^{(t+j)}_t — price at time t of a nominal zero-coupon bond due at t+j; beta — discount factor; P_t — price level; E_t — expectations operator"
       />
       <EquationCard
-        :latex="'\\dot{b} = (r - g)\\,b - s, \\quad \\dot{s} = \\phi(b - b^*)'"
-        description="Continuous-time ODE system: debt accumulation and fiscal adjustment rule. Steady state at b*, s* = (r−g)b*."
+        :latex="'\\dot{b} = (r - g)\\,b - s, \\quad \\dot{s} = \\theta_{sb}(b - b^*)'"
+        description="Continuous-time ODE system used in the phase portrait: the debt-to-GDP flow (the book's (5.43) with GDP growth) and an illustrative integral surplus rule. Steady state at b*, s* = (r−g)b*."
         purpose="Characterizes the joint dynamics of debt and surpluses in continuous time, showing how fiscal rules determine whether the system converges to a stable steady state."
-        intuition="Debt grows at rate (r-g) and is paid down by surpluses s. The fiscal rule says the government raises surpluses when debt exceeds its target b*. The Jacobian has trace r-g and determinant phi, so with phi > 0 (passive fiscal policy) the system spirals toward the steady state only when r < g; when r > g this purely cumulative rule overshoots and the spiral explodes. If phi = 0, debt follows an explosive path unless r < g. The phase portrait reveals whether fiscal policy is stabilizing or not."
-        notation="b_dot — time derivative of debt-to-GDP ratio; r — real interest rate; g — output growth rate; s — primary surplus-to-GDP ratio; phi — fiscal rule responsiveness; b* — debt target"
+        intuition="Debt grows at rate (r-g) and is paid down by surpluses s. The illustrative rule says the government keeps raising surpluses while debt exceeds its target b*. The Jacobian has trace r-g and determinant theta_sb, so with theta_sb > 0 the system spirals toward the steady state only when r < g; when r > g this purely cumulative rule overshoots and the spiral explodes. If theta_sb = 0, debt follows an explosive path unless r < g. The book's passive rule (5.45) instead makes the level of surpluses respond to debt, s = s_0 + gamma b, which works for any gamma > 0."
+        notation="b_dot — time derivative of debt-to-GDP ratio; r — real interest rate; g — output growth rate; s — primary surplus-to-GDP ratio; theta_sb — speed at which surpluses respond to the debt gap (illustrative rule); b* — debt target"
       />
     </section>
 

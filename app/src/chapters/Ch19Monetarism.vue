@@ -289,15 +289,18 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
     <section class="viz-section">
       <h2 class="viz-title">MIU Money Demand & Seigniorage Laffer Curve</h2>
       <p class="prose">
-        Left: money demand m(i) falls with the nominal interest rate. Right: seigniorage revenue
-        = μ/(1+μ) · m(μ+r) has a peak — the Laffer curve of inflation finance.
-        Beyond the peak, higher money growth reduces real seigniorage.
+        Left: money demand m(i) falls with the nominal interest rate. Right: steady-state seigniorage
+        revenue μ/(1+μ)·m(r+μ), the inflation tax rate times its base. When money demand is elastic
+        enough the curve has a peak, the Laffer limit of inflation finance (Cochrane §19.7):
+        beyond it, faster money growth raises less real revenue. With the constant-elasticity form
+        and ε ≤ 1 the base never shrinks fast enough, so there is no interior peak.
+        Both curves are stylized functional forms for the book's interest-elastic money demand MV(i) = Py.
       </p>
-      <VizEquation :latex="'\\dfrac{M_t}{P_t} = L(i_t,\\, Y_t), \\quad L_i < 0,\\; L_Y > 0'" label="Money Demand (MIU)" />
+      <VizEquation label="Model plotted below (stylized money demand)" :latex="'\\begin{aligned} m(i) &= i^{-\\varepsilon} \\;\\text{ or }\\; e^{-\\varepsilon i} && \\text{money demand } \\tfrac{M}{Py} = \\tfrac{1}{V(i)} \\text{ in } MV(i) = Py \\;(19.41) \\\\ i &= r + \\mu && \\text{Fisher equation, steady state with } \\pi = \\mu \\\\ -s &= \\frac{\\mu}{1+\\mu}\\, m(r + \\mu) && \\text{seigniorage } \\tfrac{M_t - M_{t-1}}{P_t\\, y} \\text{ (right panel)} \\end{aligned}'" />
       <div class="viz-container-3col">
         <div class="viz-controls">
-          <SliderControl v-model="elasticity" :min="0.1" :max="2.0" :step="0.05" label="Money demand elasticity ε" />
-          <SliderControl v-model="realRateM"  :min="0.0" :max="0.1" :step="0.005" label="Real interest rate r" />
+          <SliderControl v-model="elasticity" :min="0.1" :max="2.0" :step="0.05" label="$\varepsilon$ (money-demand elasticity)" />
+          <SliderControl v-model="realRateM"  :min="0.0" :max="0.1" :step="0.005" label="$r$ (real interest rate)" />
           <div class="form-select">
             <label class="form-label">Functional form</label>
             <select v-model="demandForm" class="select-input">
@@ -314,31 +317,36 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         </div>
       </div>
       <ParamHints :items="[
-        { sym: '\\varepsilon', name: 'Money demand elasticity', text: 'How strongly real money holdings fall as the nominal rate rises (m = i^-ε, or e^-εi in the Cagan form). Higher ε makes the demand curve steeper and moves the seigniorage peak to lower money growth.' },
-        { sym: 'r', name: 'Real interest rate', text: 'Sets the nominal rate i = μ + r at which money growth μ is taxed. A higher r lowers money demand at every μ, shrinking seigniorage; with r near 0 and ε > 1 revenue explodes as μ → 0.' },
+        { sym: '\\varepsilon', name: 'Money-demand elasticity', eq: 'm(i) = i^{-\\varepsilon} \\text{ or } e^{-\\varepsilon i}',
+          text: 'How strongly real money holdings $m = M/(Py)$ fall as the nominal rate rises: the elasticity in the constant-elasticity form, the semi-elasticity in the Cagan form. Higher $\\varepsilon$ makes the demand curve steeper and moves the seigniorage peak to lower money growth $\\mu$. With the constant-elasticity form and $\\varepsilon \\le 1$ revenue rises all the way to $\\mu = 1$ (no interior peak).' },
+        { sym: 'r', name: 'Real interest rate', eq: 'i = r + \\mu',
+          text: 'Sets the nominal rate $i = r + \\mu$ at which money growth $\\mu$ is taxed. A higher $r$ lowers money demand at every $\\mu$, shrinking seigniorage; with $r$ near 0 and $\\varepsilon > 1$ (constant elasticity) revenue explodes as $\\mu \\to 0$ and the right panel is capped.' },
       ]" />
     </section>
 
     <section class="viz-section">
       <h2 class="viz-title">Unpleasant Monetarist Arithmetic (Sargent-Wallace)</h2>
       <p class="prose">
-        The paradox: tighter money today forces higher inflation tomorrow if the fiscal deficit
-        is not reduced. Scenario A accommodates; Scenario B fights inflation but debt accumulates
-        until forced monetization produces even higher inflation.
+        The paradox (Sargent and Wallace 1981; Cochrane §19.6): with real (indexed) debt and a deficit
+        that is not reduced, tighter money today means more inflation tomorrow. Scenario A holds money
+        growth at μ from the start; Scenario B runs tight money (0.4μ) for 20 periods while debt
+        accumulates, then must monetize the extra debt, and inflation overshoots A's.
+        The switch date and the monetization rule in B are stylized choices of this illustration.
       </p>
-      <VizEquation :latex="'T^s = \\pi \\cdot \\dfrac{M}{P}(\\pi) \\quad \\text{(peaks at moderate }\\pi\\text{, falls in hyperinflation)}'" label="Seigniorage Laffer Curve" />
+      <VizEquation label="Model simulated below (monetization rule stylized)" :latex="'\\begin{aligned} b_t &= (1+r)\\, b_{t-1} + d - T^{\\text{seig}}_t, \\;\\; b_0 = 0.5,\\; r = 3\\% && \\text{real (indexed) debt, flow form of (19.40); } d = -s \\\\ T^{\\text{seig}}_t &= \\frac{\\mu_t}{1+\\mu_t}\\, e^{-\\alpha\\,(\\mu_t + r)} && \\text{seigniorage, Cagan money demand} \\\\ \\pi_t &= \\mu_t && \\text{inflation = money growth (steady-state } MV = Py\\text{, 19.39)} \\\\ \\text{A: } \\mu_t &= \\mu && \\text{accommodate: constant money growth} \\\\ \\text{B: } \\mu_t &= \\begin{cases} 0.4\\,\\mu, & t < 20 \\\\ 0.4\\,\\mu + 0.8 \\max(0,\\, b_{t-1} - 0.5), & t \\ge 20 \\end{cases} && \\text{tight money, then forced monetization} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="initDeficit" :min="0.005" :max="0.10" :step="0.005" label="Primary deficit d" />
-          <SliderControl v-model="moneyGrowth" :min="0.01"  :max="0.2"  :step="0.01"  label="Money growth μ" />
-          <SliderControl v-model="seignElast"  :min="0.0"   :max="1.0"  :step="0.05"  label="Seigniorage elasticity" />
+          <SliderControl v-model="initDeficit" :min="0.005" :max="0.10" :step="0.005" label="$d$ (primary deficit)" />
+          <SliderControl v-model="moneyGrowth" :min="0.01"  :max="0.2"  :step="0.01"  label="$\mu$ (money growth)" />
+          <SliderControl v-model="seignElast"  :min="0.0"   :max="1.0"  :step="0.05"  label="$\alpha$ (money-demand semi-elasticity)" />
           <div class="toggle-row">
             <button :class="['scenario-btn', scenario === 'A' ? 'active' : '']" @click="scenario = 'A'">Scenario A</button>
             <button :class="['scenario-btn', scenario === 'B' ? 'active' : '']" @click="scenario = 'B'">Scenario B</button>
           </div>
           <div class="info-box">
-            <strong>A:</strong> Accommodate — monetize deficit immediately, stable but inflationary.<br>
-            <strong>B:</strong> Fight — tight money, debt grows, eventual forced monetization → worse inflation.
+            <strong>A:</strong> Accommodate: money growth μ from the start; steady, moderate inflation.<br>
+            <strong>B:</strong> Fight: 0.4μ for 20 periods, debt grows, then forced monetization pushes inflation above A's.<br>
+            Debt is floored at 0 (and capped at 5 in B).
           </div>
         </div>
         <div class="viz-chart">
@@ -346,9 +354,12 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         </div>
       </div>
       <ParamHints :items="[
-        { sym: 'd', name: 'Primary deficit', text: 'Deficit per period, as a share of GDP, that real (indexed) debt must finance at r = 3%. A larger d makes debt pile up faster, so in Scenario B forced monetization comes sooner and is bigger.' },
-        { sym: '\\mu', name: 'Money growth', text: 'Money growth and hence inflation in Scenario A; Scenario B runs at 40% of it until debt forces more. Higher μ raises seigniorage, slowing debt growth, until the Laffer peak.' },
-        { sym: '\\varepsilon_s', name: 'Seigniorage elasticity', text: 'Semi-elasticity of money demand in seigniorage = μ/(1+μ)·e^(-ε(μ+r)). Higher values shrink the money base as inflation rises, so printing raises less revenue and debt grows faster.' },
+        { sym: 'd', name: 'Primary deficit', eq: 'b_t = (1+r)\\, b_{t-1} + d - T^{\\text{seig}}_t',
+          text: 'Deficit per period ($d = -s$, share of GDP) that real (indexed) debt must finance at $r = 3\\%$. A larger $d$ makes debt pile up faster during B\'s tight-money phase, so the monetization that starts at $t = 20$ is bigger; with a small $d$ debt barely rises and B never overshoots.' },
+        { sym: '\\mu', name: 'Money growth', eq: '\\pi_t = \\mu_t,\\;\\; \\mu_t = \\mu \\text{ (A)},\\; 0.4\\mu \\text{ (B, } t<20)',
+          text: 'Money growth, and hence inflation, in Scenario A; Scenario B runs at $0.4\\mu$ until $t = 20$, then adds $0.8$ times the debt above $0.5$. Higher $\\mu$ raises seigniorage $T^{\\text{seig}}$, slowing debt growth, up to the Laffer peak.' },
+        { sym: '\\alpha', name: 'Money-demand semi-elasticity', eq: 'T^{\\text{seig}}_t = \\frac{\\mu_t}{1+\\mu_t}\\, e^{-\\alpha(\\mu_t + r)}',
+          text: 'How fast real money demand shrinks as the nominal rate $\\mu_t + r$ rises (Cagan form). Higher $\\alpha$ shrinks the base of the inflation tax, so printing raises less revenue and debt grows faster; at $\\alpha = 0$ demand is fixed and seigniorage is just $\\mu_t/(1+\\mu_t)$.' },
       ]" />
     </section>
 
@@ -356,7 +367,6 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
       <h2>Key Equations</h2>
       <EquationCard
         :latex="'m(i) = i^{-\\varepsilon} \\quad \\text{(constant elasticity)}'"
-        tag="19.1"
         description="Money demand decreasing in the nominal interest rate (opportunity cost of holding money)."
         :highlighted="true"
         purpose="Specifies how real money balances respond to the nominal interest rate under the money-in-utility framework."
@@ -365,7 +375,6 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
       />
       <EquationCard
         :latex="'T^{seig} = \\frac{\\mu}{1+\\mu} \\cdot m(\\mu + r)'"
-        tag="19.2"
         description="Seigniorage revenue as money growth times real money balances. Has a Laffer curve peak."
         purpose="Computes the government's inflation tax revenue as a function of money growth, revealing the seigniorage Laffer curve."
         intuition="Seigniorage is the inflation tax: the government prints money at rate mu, diluting existing real balances. But faster money growth raises the nominal rate (via Fisher equation), shrinking money demand m(mu+r). Revenue is the product of the tax rate and the tax base. Beyond the Laffer peak, further money growth reduces the base faster than it raises the rate, lowering total seigniorage."
@@ -373,11 +382,18 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
       />
       <EquationCard
         :latex="'b_{t+1} = (1+r)\\,b_t + d_t - T^{seig}_t'"
-        tag="19.3"
-        description="Government budget constraint: debt grows unless covered by primary surpluses or seigniorage."
+        description="Government budget constraint for real (indexed) debt: debt grows unless covered by primary surpluses or seigniorage. Iterated forward, it is the Sargent-Wallace valuation equation (19.40) below."
         purpose="Describes the evolution of government debt as a function of interest costs, primary deficits, and seigniorage revenue."
         intuition="Real (indexed) government debt, as in Sargent-Wallace, grows at the real interest rate r. It grows with the primary deficit d_t and is reduced by seigniorage from money creation. If the primary deficit plus interest exceeds seigniorage, debt accumulates, eventually forcing either fiscal adjustment or higher money growth. This is the accounting identity that drives the Sargent-Wallace unpleasant arithmetic."
         notation="b_{t+1} — next-period real (indexed) government debt; r — real interest rate; b_t — current debt; d_t — primary deficit (= -s_t); T^{seig}_t — seigniorage revenue"
+      />
+      <EquationCard
+        :latex="'b_{t-1} = \\sum_{j=0}^{\\infty} E_t \\left[ \\beta^j \\left( s_{t+j} + \\frac{M_{t+j} - M_{t+j-1}}{P_{t+j}} \\right) \\right]'"
+        tag="19.40"
+        description="Sargent-Wallace in Cochrane's notation: real (indexed) debt equals the present value of primary surpluses plus seigniorage."
+        purpose="The government debt valuation equation of unpleasant monetarist arithmetic, with real debt on the left-hand side."
+        intuition="Because the debt is real, the price level cannot revalue it. If surpluses do not change, the present value of seigniorage is fixed: less money creation today must be made up by more money creation later. That is the arithmetic behind Scenario B above. Fiscal theory replaces b with nominal debt over the price level, B/P, so a fall in surpluses can raise P even with no seigniorage at all."
+        notation="b_{t-1} — real (indexed) government debt; s_{t+j} — real primary surplus; (M_{t+j} - M_{t+j-1})/P_{t+j} — real seigniorage; beta — discount factor"
       />
       <EquationCard
         :latex="'\\mu^*_t \\uparrow \\Longleftrightarrow B_t \\text{ unsustainable under low } \\mu'"

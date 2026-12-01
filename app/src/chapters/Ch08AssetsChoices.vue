@@ -31,7 +31,7 @@ const regimes: Record<Regime, RegimeInfo> = {
     label: 'Nominal Debt',
     color: '#C15F3C',
     description: 'The price level jumps on impact so that B/P falls by the PV of the surplus shortfall. With a share α of debt indexed, the smaller nominal "equity" cushion absorbs the whole shock — more indexation means more inflation per shock (§8.3).',
-    formula: '\\Delta \\ln P_t = -\\frac{\\Delta E_t \\sum_j \\beta^j s_{t+j}}{(1-\\alpha)\\, b}',
+    formula: '\\Delta \\ln P_t = -\\frac{\\Delta E_t \\sum_j \\beta^j s_{t+j}}{(1-\\alpha)\\, v}',
   },
   indexed: {
     label: 'Indexed Debt',
@@ -189,9 +189,9 @@ const pegNullclines = computed(() => {
         foreign-currency debt truly changes the government's budget constraint.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Government corporate finance: nominal vs. indexed vs. foreign-currency debt changes who bears inflation risk, but does not change total fiscal capacity or sustainability.',
-        'Modigliani-Miller applies to government: absent frictions, the composition of debt does not affect fiscal sustainability — only total promised surpluses matter.',
-        'Currency pegs transfer price-level determination to the anchor country — domestic fiscal credibility must come from elsewhere, typically an external commitment mechanism.',
+        'Nominal debt acts like equity, indexed and foreign-currency debt like debt (§8.1): a surplus shortfall can be absorbed by a higher price level only on the nominal part; real debt must be repaid by higher surpluses or defaulted on.',
+        'Corporate finance of government debt (§8.3): like more corporate leverage, more real and less nominal debt makes inflation more volatile per fiscal shock and raises the chance of explicit default — but real debt is also a precommitment to repay.',
+        'Currency pegs and the gold standard are fiscal commitments, not alternatives to fiscal theory: the government must run the surpluses that back the conversion promise; reserves matter only to second order (§8.2).',
         'Indexed debt removes the inflation-tax escape valve: useful for commitment (governments cannot inflate away real debt), but costly when large fiscal shocks hit.',
       ]" />
     </div>
@@ -206,11 +206,12 @@ const pegNullclines = computed(() => {
           adjustment occurs depends critically on the debt regime. Nominal debt absorbs the shock
           through an immediate price-level jump; indexed and foreign-currency debt cannot be
           inflated away, so surpluses must rise later or the government defaults (§8.1).
-          The price-level jump uses a linear (log) approximation, so large shocks or high indexed
-          shares exaggerate it.
+          The chart uses the book's frictionless one-period-debt model: the whole present value of the
+          surplus cut moves the price level on impact and it stays there. The jump uses a linear (log)
+          approximation, so large shocks or high indexed shares exaggerate it.
         </p>
       </div>
-      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\quad (\\text{nominal: }P_t\\text{ adjusts; indexed: }s_t\\text{ adjusts})'" label="Regime Identity" />
+      <VizEquation label="Model plotted below" :latex="'\\begin{aligned} \\dfrac{B_{t-1}}{P_t} + b_{t-1} &= E_t \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s_{t+j} && \\text{valuation with nominal } B \\text{ and indexed } b \\text{ debt (8.3)} \\\\ \\dfrac{B_{-1}}{P_{-1}} = (1-\\alpha)\\, v, \\quad b_{-1} &= \\alpha\\, v && \\text{debt/GDP } v \\text{, indexed share } \\alpha \\\\ \\Delta E_0\\, s_j &= -\\Delta s\\, \\rho^{j}, \\quad \\rho = 0.6,\\ \\beta = 0.97 && \\text{surplus cut announced at } t = 0 \\\\ \\Delta \\ln P_0 &= \\dfrac{\\Delta s/(1-\\beta\\rho)}{(1-\\alpha)\\, v} && \\text{nominal debt: price level jumps and stays (log-linear)} \\\\ \\Delta \\ln P &= 0 && \\text{all-indexed (8.1) or foreign-currency (8.2) debt: surpluses must rise later, or default} \\end{aligned}'" />
 
       <div class="viz-container">
         <!-- Regime Toggle -->
@@ -237,14 +238,17 @@ const pegNullclines = computed(() => {
         </div>
 
         <div class="viz-controls">
-          <SliderControl v-model="shockSize" :min="0.01" :max="0.30" :step="0.01" label="Surplus shock size" unit="" />
-          <SliderControl v-model="debtLevel" :min="0.20" :max="1.50" :step="0.05" label="Debt / GDP (b)" unit="" />
-          <SliderControl v-model="indexFraction" :min="0" :max="0.6" :step="0.05" label="Indexed share of debt α (nominal case)" unit="" />
+          <SliderControl v-model="shockSize" :min="0.01" :max="0.30" :step="0.01" label="$\Delta s$ (surplus cut on impact)" unit="" />
+          <SliderControl v-model="debtLevel" :min="0.20" :max="1.50" :step="0.05" label="$v$ (total debt / GDP)" unit="" />
+          <SliderControl v-model="indexFraction" :min="0" :max="0.6" :step="0.05" label="$\alpha$ (indexed share, nominal case)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: '\\Delta s', name: 'Surplus shock size', text: 'Cut in the surplus at the shock date, decaying with persistence 0.6, so its present value is about 2.4 times the slider. A bigger cut raises the nominal-debt price jump proportionally; indexed and foreign debt stay flat at zero.' },
-          { sym: 'b', name: 'Debt / GDP', text: 'Size of outstanding debt relative to GDP. More debt means a given surplus shortfall is a smaller fraction of debt, so the price level jumps less: debt acts as a cushion.' },
-          { sym: '\\alpha', name: 'Indexed share of debt', text: 'Fraction of debt that is real (indexed). Only the nominal part 1 − α can be inflated away, so raising α shrinks the equity-like cushion and raises the nominal-case price jump as 1/(1 − α).' },
+          { sym: '\\Delta s', name: 'Surplus cut on impact', eq: '\\Delta E_0\\, s_j = -\\Delta s\\, \\rho^{j}',
+            text: 'Cut in the surplus at the shock date, decaying with persistence $\\rho = 0.6$, so its present value $\\Delta s/(1-\\beta\\rho)$ is about 2.4 times the slider. A bigger cut raises the nominal-debt price jump proportionally; indexed and foreign debt stay flat at zero.' },
+          { sym: 'v', name: 'Total debt / GDP', eq: '\\Delta \\ln P_0 = \\dfrac{\\Delta s/(1-\\beta\\rho)}{(1-\\alpha)\\, v}',
+            text: 'Size of outstanding debt relative to GDP. More debt means a given surplus shortfall is a smaller fraction of debt, so the price level jumps less: debt acts as a cushion.' },
+          { sym: '\\alpha', name: 'Indexed share of debt', eq: '\\Delta \\ln P_0 = \\dfrac{\\Delta s/(1-\\beta\\rho)}{(1-\\alpha)\\, v}',
+            text: 'Fraction of debt that is real (indexed), $b_{-1} = \\alpha v$. Only the nominal part $(1-\\alpha)v$ can be inflated away, so raising $\\alpha$ shrinks the equity-like cushion and raises the nominal-case price jump as $1/(1-\\alpha)$.' },
         ]" />
 
         <div class="viz-chart">
@@ -263,20 +267,22 @@ const pegNullclines = computed(() => {
           dashed vertical line marks the critical reserve threshold below which a speculative attack
           succeeds. High fiscal surplus keeps reserves above this threshold; weak fiscal commitment
           drains reserves until the peg collapses.
-          This reserves diagram is a toy: Cochrane argues reserves are, to first order, irrelevant —
-          the peg is backed by fiscal surpluses.
+          This reserves diagram is a toy with made-up dynamics, not a model from the book: Cochrane
+          argues reserves are, to first order, irrelevant — the peg is backed by fiscal surpluses (§8.2).
         </p>
       </div>
-      <VizEquation :latex="'e_t = \\bar{e} \\implies P_t = e_t P_t^* \\quad (\\text{price level imported from peg anchor})'" label="Currency Peg" />
+      <VizEquation label="Toy dynamics plotted below" :latex="'\\begin{aligned} \\dot R &= s - \\delta\\, e, \\quad \\delta = 0.04 && \\text{reserves: fiscal inflow minus drain; } \\dot R = 0 \\text{ on } e = s/\\delta \\text{ (red dashed)} \\\\ \\dot e &= \\lambda \\max(0,\\, R^* - R), \\quad R^* = 0.10 && \\text{exchange rate depreciates once reserves fall below } R^* \\text{ (blue dashed)} \\\\ e(0) &= 1,\\quad R(0) = R_0,\\quad \\lambda = 1.5 && \\text{full-commitment path} \\\\ s &\\to 0.3\\, s,\\quad R_0 \\to R_0/2,\\quad \\lambda = 3 && \\text{weak-commitment path} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="fiscalSurplus" :min="0.00" :max="0.10" :step="0.005" label="Fiscal surplus commitment (s)" unit="" />
-          <SliderControl v-model="reservesLevel" :min="0.05" :max="0.50" :step="0.01" label="Initial reserves (R₀)" unit="" />
+          <SliderControl v-model="fiscalSurplus" :min="0.00" :max="0.10" :step="0.005" label="$s$ (fiscal surplus backing the peg)" unit="" />
+          <SliderControl v-model="reservesLevel" :min="0.05" :max="0.50" :step="0.01" label="$R_0$ (initial reserves)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: 's', name: 'Fiscal surplus commitment', text: 'Surplus devoted to backing the peg; reserves rise by s − 0.04·e each period. Above 0.04 reserves accumulate and the peg holds; below it reserves drain toward the attack threshold. The weak path uses only 0.3·s.' },
-          { sym: 'R_0', name: 'Initial reserves', text: 'Starting stock of foreign reserves for the full-commitment path (the weak path starts with half). More reserves only delay the attack when the surplus is too small, which is the point that backing is fiscal.' },
+          { sym: 's', name: 'Fiscal surplus commitment', eq: '\\dot R = s - \\delta\\, e',
+            text: 'Surplus devoted to backing the peg. At the peg $e = 1$ reserves change by $s - \\delta$: with $s > \\delta = 0.04$ (and $R_0 > R^*$) they accumulate and the peg holds; below it they drain toward the attack threshold $R^*$. The weak path uses only $0.3\\,s$.' },
+          { sym: 'R_0', name: 'Initial reserves', eq: 'R(0) = R_0',
+            text: 'Starting stock of foreign reserves for the full-commitment path (the weak path starts with half). More reserves only delay the attack when the surplus is too small, which is the point that backing is fiscal.' },
         ]" />
 
         <div class="viz-chart">
@@ -293,9 +299,11 @@ const pegNullclines = computed(() => {
         </div>
 
         <div style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:0.82rem;color:var(--text-secondary);">
-          <span><span style="display:inline-block;width:24px;height:3px;background:#C15F3C;vertical-align:middle;margin-right:4px;"></span>Full surplus commitment s (peg holds iff s &gt; {{ PEG_DELTA }})</span>
-          <span><span style="display:inline-block;width:24px;height:3px;background:#26c6da;vertical-align:middle;margin-right:4px;"></span>Weak commitment (0.3·s, half the reserves)</span>
-          <span><span style="display:inline-block;width:24px;height:3px;background:#e57373;vertical-align:middle;margin-right:4px;border-top:2px dashed #e57373;"></span>Attack threshold (R*)</span>
+          <span><span style="display:inline-block;width:24px;height:3px;background:#C15F3C;vertical-align:middle;margin-right:4px;"></span>Full surplus commitment s (peg holds when s &gt; δ = {{ PEG_DELTA }} and R₀ &gt; R*)</span>
+          <span><span style="display:inline-block;width:24px;height:3px;background:#4caf50;vertical-align:middle;margin-right:4px;"></span>Weak commitment (0.3·s, half the reserves)</span>
+          <span><span style="display:inline-block;width:24px;height:0;vertical-align:middle;margin-right:4px;border-top:2px dashed #64b5f6;"></span>Attack threshold R* = 0.10</span>
+          <span><span style="display:inline-block;width:24px;height:0;vertical-align:middle;margin-right:4px;border-top:2px dashed #e57373;"></span>Reserves constant (Ṙ = 0): e = s/δ</span>
+          <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4caf50;vertical-align:middle;margin-right:4px;"></span>Peg at R*: green if s &gt; δ, red otherwise</span>
         </div>
       </div>
     </div>
@@ -305,7 +313,6 @@ const pegNullclines = computed(() => {
       <h3>Key Equations — Chapter 8</h3>
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
-        tag="FV"
         description="Fiscal valuation: real value of nominal debt equals expected present value of surpluses."
         purpose="Determines the price level by equating the real value of outstanding nominal government debt to the discounted stream of future primary surpluses."
         intuition="Government debt is like equity in a firm: its real value equals the present value of the 'dividends' the government will pay, namely future surpluses. If expected surpluses fall, the price level P must rise to reduce the real burden of nominal debt, just as a stock price falls when expected dividends decline."
@@ -313,7 +320,6 @@ const pegNullclines = computed(() => {
       />
       <EquationCard
         :latex="'\\Delta \\ln P_t \\approx -\\frac{\\Delta \\mathbb{E}_t[PV(s)]}{B_{t-1} / P_t}'"
-        tag="NOM"
         description="Surprise surplus shortfall raises the price level proportionally. Debt is real-value-stabilized through inflation."
         :highlighted="regime === 'nominal'"
         purpose="Shows how unexpected changes in the present value of surpluses translate into unexpected inflation when debt is nominal."
@@ -322,8 +328,8 @@ const pegNullclines = computed(() => {
       />
       <EquationCard
         :latex="'b_{t-1} = \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\implies \\Delta E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} = 0'"
-        tag="IDX"
-        description="Real debt is pre-fixed; fiscal policy must adjust. No inflation channel available."
+        tag="8.1"
+        description="Indexed debt (8.1): real debt must be paid by surpluses — fiscal policy must adjust, or the government defaults. No inflation channel available."
         :highlighted="regime === 'indexed'"
         purpose="Shows that with indexed (real) debt, fiscal shocks cannot be absorbed by inflation and must be met with explicit surplus adjustments."
         intuition="Indexed debt is denominated in real terms, so inflation cannot erode its value. When a fiscal shortfall occurs, the government has no escape valve through price-level adjustment -- it must raise taxes or cut spending to cover the gap. This eliminates the fiscal theory's automatic stabilizer but also removes the risk of surprise inflation for bondholders."
@@ -331,8 +337,7 @@ const pegNullclines = computed(() => {
       />
       <EquationCard
         :latex="'V_{\\text{govt}} = PV(\\text{taxes}) - PV(\\text{spending})'"
-        tag="MM"
-        description="Government 'Modigliani–Miller': the composition of nominal vs. indexed debt doesn't change net wealth, only who bears inflation risk."
+        description="A government balance sheet: the present value of surpluses backs all debt. The nominal/indexed split doesn't change this total, but (§8.3) it changes how shocks are absorbed: inflation on nominal debt, higher surpluses or default on real debt."
         purpose="Establishes that the government's net fiscal position depends only on the present value of surpluses, not on how debt is divided between nominal, indexed, or foreign-currency instruments."
         intuition="Just as Modigliani-Miller says a firm's value depends on its cash flows, not its capital structure, the government's real fiscal capacity is determined by the present value of taxes minus spending. Issuing nominal vs. indexed debt only changes who bears inflation risk -- bondholders or taxpayers -- not the total fiscal pie. This is the corporate finance of government borrowing."
         notation="V_govt — net fiscal value of the government; PV(taxes) — present value of future tax revenue; PV(spending) — present value of future government expenditure"
