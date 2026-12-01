@@ -228,10 +228,12 @@ html, body {
   overflow-x: auto;
 }
 
-.viz-chart svg,
-.viz-container svg,
-.chart-wrap svg,
-.map-wrap svg {
+/* Chart SVGs fill their box. KaTeX draws radicals, wide accents and long arrows with small inline
+   SVGs of its own; those must keep KaTeX's sizing, so they are excluded. */
+.viz-chart svg:not(.katex svg),
+.viz-container svg:not(.katex svg),
+.chart-wrap svg:not(.katex svg),
+.map-wrap svg:not(.katex svg) {
   display: block;
   width: 100%;
   height: auto;
