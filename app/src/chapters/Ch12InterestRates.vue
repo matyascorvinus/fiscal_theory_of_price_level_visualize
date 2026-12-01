@@ -142,7 +142,6 @@ function drawIRF() {
   svg.selectAll('*').remove()
 
   const { pi, y, rate, s } = irfs.value
-  const periods = Array.from({ length: T }, (_, i) => i)
   const panels = [
     { data: pi, label: 'Inflation π', color: '#C15F3C' },
     { data: y, label: 'Output gap y', color: '#26c6da' },

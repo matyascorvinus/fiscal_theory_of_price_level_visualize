@@ -189,7 +189,6 @@ function drawTAccount() {
   })
 
   // Balance check
-  const balanced = Math.abs(totalAssets.value - totalLiabFixed.value - Math.max(0, equity.value)) < 0.001
   g.append('text').attr('x', w).attr('y', h).attr('text-anchor', 'end')
     .attr('font-size', 10)
     .attr('fill', '#4caf50')

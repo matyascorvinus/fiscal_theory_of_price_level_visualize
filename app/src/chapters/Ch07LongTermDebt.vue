@@ -174,7 +174,6 @@ function drawYieldChart() {
 
   // Average maturity / duration lines
   const avgM = ps.avgMaturity
-  const avgMY = data.find(d => d.j === Math.round(avgM))?.yield ?? nsYield(avgM, nsParams.value)
   g.append('line').attr('x1', xScale(avgM)).attr('x2', xScale(avgM))
     .attr('y1', 0).attr('y2', iH)
     .attr('stroke', '#f3df31').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,3')

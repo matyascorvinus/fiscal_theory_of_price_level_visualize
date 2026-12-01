@@ -21,13 +21,12 @@ function simFiscalRule() {
   const g = gamma.value
   const bT = bStar.value
   const r = rho.value
-  const beta = 0.97
   const shockMag = 0.04
 
   const pi: number[] = []
   const surplus: number[] = []
   const debt: number[] = []
-  let b = bT, piT = 0.02, s = 0.01
+  let b = bT, piT = 0.02
   let shock = shockMag
 
   for (let t = 0; t < T; t++) {
@@ -62,7 +61,6 @@ function drawInflationChart() {
   const h = H1 - m1.top - m1.bottom
   const g = svg.append('g').attr('transform', `translate(${m1.left},${m1.top})`)
 
-  const periods = Array.from({ length: T }, (_, i) => i)
   const xSc = d3.scaleLinear().domain([0, T - 1]).range([0, w])
 
   const allVals = [...sim.value.pi, ...sim.value.surplus, ...sim.value.debt.map(d => d * 0.05)]

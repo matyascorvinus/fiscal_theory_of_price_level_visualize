@@ -97,7 +97,6 @@ function drawIRFs() {
     .attr('viewBox', `0 0 ${W} ${H}`)
     .attr('preserveAspectRatio', 'xMidYMid meet')
 
-  const periods = Array.from({ length: PERIODS }, (_, t) => t)
 
   panelLabels.forEach(({ key, label }, idx) => {
     const col = idx % COLS
@@ -419,7 +418,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
         <!-- Step progress indicator -->
         <div style="display:flex; gap:8px; margin-bottom:20px; padding:0 4px;">
           <button
-            v-for="(s, i) in STEPS" :key="i"
+            v-for="(_s, i) in STEPS" :key="i"
             @click="currentStep = i; stopAnim()"
             style="flex:1; padding:8px 4px; border-radius:6px; border:1px solid; font-size:0.75rem; font-weight:600; cursor:pointer; transition:all 0.2s;"
             :style="{

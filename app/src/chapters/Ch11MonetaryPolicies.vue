@@ -68,7 +68,6 @@ function drawOMO() {
   }
 
   function drawStack(x: number, items: { label: string; value: number; color: string }[], title: string) {
-    const total = items.reduce((s, i) => s + i.value, 0)
     g.append('text').attr('x', x + colW / 2).attr('y', -10)
       .attr('fill', 'var(--text-secondary)').attr('font-size', 12).attr('font-weight', '700')
       .attr('text-anchor', 'middle').text(title)

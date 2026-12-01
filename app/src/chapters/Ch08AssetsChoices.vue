@@ -4,7 +4,6 @@ import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
-import ChartSVG from '../components/ChartSVG.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
@@ -116,7 +115,7 @@ function drawRegimeChart() {
 
   // Legend
   const legend = g.append('g').attr('transform', `translate(${w + 8}, 0)`)
-  Object.entries(regimes).forEach(([r, info], i) => {
+  Object.entries(regimes).forEach(([, info], i) => {
     const lg = legend.append('g').attr('transform', `translate(0,${i * 22})`)
     lg.append('line').attr('x1', 0).attr('x2', 16).attr('y1', 7).attr('y2', 7)
       .attr('stroke', info.color).attr('stroke-width', 2)
