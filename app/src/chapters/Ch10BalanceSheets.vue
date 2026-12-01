@@ -17,7 +17,7 @@ const bondIssuance = ref(0.50)
 const taxRevenue = ref(0.40)
 
 const sankeySvgRef = ref<SVGSVGElement>()
-const SW = 580, SH = 330
+const SW = 580, SH = 300
 const sm = { top: 30, right: 20, bottom: 20, left: 20 }
 
 function drawSankey() {
@@ -33,10 +33,10 @@ function drawSankey() {
 
   // Node positions (three pools)
   const nodes = [
-    { id: 'money', label: 'Money Pool', x: 80, y: 40, w: 100, h: 80, color: '#C15F3C', value: mc },
-    { id: 'bonds', label: 'Bond Pool', x: 80, y: 190, w: 100, h: 80, color: '#26c6da', value: bi },
-    { id: 'fiscal', label: 'Fiscal Backing', x: 390, y: 115, w: 110, h: 90, color: '#4caf50', value: tr },
-    { id: 'govt', label: 'Gov. Spending', x: 230, y: 115, w: 110, h: 80, color: '#f3df31', value: total },
+    { id: 'money', label: 'Money Pool', x: 80, y: 10, w: 100, h: 80, color: '#C15F3C', value: mc },
+    { id: 'bonds', label: 'Bond Pool', x: 80, y: 160, w: 100, h: 80, color: '#26c6da', value: bi },
+    { id: 'fiscal', label: 'Fiscal Backing', x: 390, y: 85, w: 110, h: 90, color: '#4caf50', value: tr },
+    { id: 'govt', label: 'Gov. Spending', x: 230, y: 85, w: 110, h: 80, color: '#f3df31', value: total },
   ]
 
   const g = svg.append('g').attr('transform', `translate(${sm.left},${sm.top})`)
@@ -44,9 +44,9 @@ function drawSankey() {
   // Flow links (simplified arcs)
   type FlowLink = { x1: number; y1: number; x2: number; y2: number; width: number; color: string; label: string }
   const flows: FlowLink[] = [
-    { x1: 180, y1: 80, x2: 230, y2: 155, width: mc * 30, color: '#C15F3C', label: `MC=${(mc*100).toFixed(0)}` },
-    { x1: 180, y1: 230, x2: 230, y2: 175, width: bi * 30, color: '#26c6da', label: `BI=${(bi*100).toFixed(0)}` },
-    { x1: 340, y1: 155, x2: 390, y2: 155, width: tr * 25, color: '#4caf50', label: `TR=${(tr*100).toFixed(0)}` },
+    { x1: 180, y1: 50, x2: 230, y2: 125, width: mc * 30, color: '#C15F3C', label: `MC=${(mc*100).toFixed(0)}` },
+    { x1: 180, y1: 200, x2: 230, y2: 145, width: bi * 30, color: '#26c6da', label: `BI=${(bi*100).toFixed(0)}` },
+    { x1: 340, y1: 125, x2: 390, y2: 125, width: tr * 25, color: '#4caf50', label: `TR=${(tr*100).toFixed(0)}` },
   ]
 
   flows.forEach(fl => {

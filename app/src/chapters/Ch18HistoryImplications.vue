@@ -69,8 +69,8 @@ function drawPanel(
   expLabel: string,
 ) {
   const W = svgEl.clientWidth || 340
-  const H = 272
-  const m = { top: 46, right: 14, bottom: 40, left: 48 }
+  const H = 284
+  const m = { top: 58, right: 14, bottom: 40, left: 48 }
   const iW = W - m.left - m.right
   const iH = H - m.top - m.bottom
 
@@ -102,13 +102,18 @@ function drawPanel(
   g.append('path').datum(expDisp).attr('d', line)
     .attr('fill', 'none').attr('stroke', color).attr('stroke-width', 2.2)
 
-  // Legend in a row above the plot (inside the plot it covered the adaptive path's 5% start)
-  g.append('line').attr('x1', 4).attr('x2', 20).attr('y1', -12).attr('y2', -12)
+  // Legend above the plot (inside the plot it covered the adaptive path's 5% start);
+  // one row when wide, two rows when the panel is narrow (tablet widths)
+  const narrow = iW < 200
+  const ly1 = narrow ? -32 : -16
+  g.append('line').attr('x1', 4).attr('x2', 20).attr('y1', ly1).attr('y2', ly1)
     .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 1.5)
-  g.append('text').attr('x', 24).attr('y', -8).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text('Actual π')
-  g.append('line').attr('x1', 84).attr('x2', 100).attr('y1', -12).attr('y2', -12)
+  g.append('text').attr('x', 24).attr('y', ly1 + 4).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text('Actual π')
+  // second entry wraps under the first when the panel is narrow (tablet widths)
+  const lx2 = narrow ? 4 : 84, ly2 = -16
+  g.append('line').attr('x1', lx2).attr('x2', lx2 + 16).attr('y1', ly2).attr('y2', ly2)
     .attr('stroke', color).attr('stroke-width', 2.2)
-  g.append('text').attr('x', 104).attr('y', -8).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text(expLabel)
+  g.append('text').attr('x', lx2 + 20).attr('y', ly2 + 4).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text(expLabel)
 
   svg.append('text').attr('x', W / 2).attr('y', 18)
     .attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', '700')
@@ -119,14 +124,14 @@ function drawAdaptive() {
   const el = adaptSvgRef.value
   if (!el) return
   const { piTrue, piExp } = runAdaptiveLearning(learningGain.value, MAX_STEPS)
-  drawPanel(el, piTrue, piExp, 'Adaptive Expectations', animStep.value, ACCENT, 'Adaptive forecast πᵉ')
+  drawPanel(el, piTrue, piExp, 'Adaptive Expectations', animStep.value, ACCENT, 'Forecast πᵉ')
 }
 
 function drawRE() {
   const el = reSvgRef.value
   if (!el) return
   const { piREActual, piRE } = runAdaptiveLearning(learningGain.value, MAX_STEPS)
-  drawPanel(el, piREActual, piRE, 'Rational Expectations', animStep.value, '#26c6da', 'Rational forecast πᵉ')
+  drawPanel(el, piREActual, piRE, 'Rational Expectations', animStep.value, '#26c6da', 'Forecast πᵉ')
 }
 
 // ── Viz 2: NK/Old-K Confusion Diagram ───────────────────────────────────────

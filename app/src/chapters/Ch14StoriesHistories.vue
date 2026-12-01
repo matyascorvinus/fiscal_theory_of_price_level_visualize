@@ -276,9 +276,9 @@ function drawWar() {
     // Axes
     lg.append('g').attr('transform', `translate(0,${laneH})`)
       .call(d3.axisBottom(xSc).ticks(5).tickFormat(d => String(+d)))
-      .selectAll('text').attr('fill', 'var(--text-tertiary)').attr('font-size', 9)
+      .selectAll('text').attr('fill', 'var(--text-tertiary)').attr('font-size', 10)
     lg.append('g').call(d3.axisLeft(ySc).ticks(3).tickFormat(d => `${(+d).toFixed(1)}`))
-      .selectAll('text').attr('fill', 'var(--text-tertiary)').attr('font-size', 9)
+      .selectAll('text').attr('fill', 'var(--text-tertiary)').attr('font-size', 10)
 
     // Parity line at P=1
     lg.append('line').attr('x1', 0).attr('x2', w).attr('y1', ySc(1.0)).attr('y2', ySc(1.0))
@@ -311,11 +311,12 @@ function drawWar() {
         .attr('fill', evColor).attr('stroke', 'var(--bg)').attr('stroke-width', 1)
       // Tooltip-style label
       // stagger labels vertically; anchor labels near the right edge to end at the marker
-      const labelY = 18 + (evIdx % 2) * 11
+      const labelY = 20 + (evIdx % 2) * 12
       const nearEnd = ex > w * 0.7
       lg.append('text').attr('x', nearEnd ? ex - 4 : ex + 3).attr('y', labelY)
         .attr('text-anchor', nearEnd ? 'end' : 'start')
-        .attr('fill', evColor).attr('font-size', 8).attr('font-weight', '600')
+        .attr('paint-order', 'stroke').attr('stroke', 'var(--card)').attr('stroke-width', 3)
+        .attr('fill', evColor).attr('font-size', 10).attr('font-weight', '600')
         .text(ev.label)
     })
   })

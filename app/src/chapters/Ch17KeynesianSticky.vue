@@ -179,7 +179,6 @@ function drawDeterminacy() {
   // Determinacy of x_t = E_t x_{t+1} - σ(i_t - E_tπ_{t+1}), π_t = βE_tπ_{t+1} + κx_t,
   // i_t = φ_π π_t + φ_x x_t (Woodford 2003 Prop. 4.3; Bullard–Mitra 2002), φ's ≥ 0:
   //   κ(φ_π - 1) + (1-β)φ_x > 0   ⇔   φ_π > 1 - ((1-β)/κ) φ_x    (independent of σ)
-  const phiPiRange = d3.range(0, 3.05, 0.05)
   const phiXRange  = d3.range(0, 2.05, 0.05)
 
   const xSc = d3.scaleLinear().domain([0, 3]).range([0, iW])
@@ -190,28 +189,15 @@ function drawDeterminacy() {
     .append('rect').attr('width', iW).attr('height', iH)
   const plot = g.append('g').attr('clip-path', 'url(#ch17-det-clip)')
 
-  // Build determinacy grid
-  const cellW = iW / phiPiRange.length
-  const cellH = iH / phiXRange.length
-
-  phiPiRange.forEach((phi_pi) => {
-    phiXRange.forEach((phi_x) => {
-      const determinate = kappa * (phi_pi - 1) + (1 - beta) * phi_x > 0
-      if (determinate) {
-        plot.append('rect')
-          .attr('x', xSc(phi_pi) - cellW / 2)
-          .attr('y', ySc(phi_x) - cellH / 2)
-          .attr('width', cellW + 1)
-          .attr('height', cellH + 1)
-          .attr('fill', ACCENT).attr('opacity', 0.18)
-      }
-    })
-  })
-
-  // Boundary line: phi_pi = 1 - ((1-beta)/kappa) * phi_x
-  const boundaryData: [number, number][] = phiXRange
-    .map((fx): [number, number] => [Math.max(0, 1 - ((1 - beta) / kappa) * fx), fx])
-    .filter(([pi]) => pi >= 0 && pi <= 3)
+  // Determinate region as one polygon (a grid of translucent cells left seams and a
+  // staircase edge). Points left of φ_π = 0 are removed by the clip path.
+  const c = (1 - beta) / kappa
+  const boundaryData: [number, number][] = phiXRange.map((fx): [number, number] => [1 - c * fx, fx])
+  const region: [number, number][] = [...boundaryData, [3.2, 2.05], [3.2, 0]]
+  plot.append('path')
+    .datum(region)
+    .attr('d', d3.line<[number, number]>().x(d => xSc(d[0])).y(d => ySc(d[1]))(region) + 'Z')
+    .attr('fill', ACCENT).attr('opacity', 0.18)
 
   plot.append('path')
     .datum(boundaryData)
@@ -383,5 +369,5 @@ watch([betaParam, kappaParam], drawDeterminacy)
 .key-equations { margin: 40px 0 24px; }
 .key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
 .prose { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.65; margin: 0 0 8px; }
-@media (max-width: 700px) { .viz-container { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .viz-container { grid-template-columns: 1fr; } }
 </style>
