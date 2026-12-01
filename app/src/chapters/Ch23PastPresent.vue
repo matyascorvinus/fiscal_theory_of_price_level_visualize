@@ -53,13 +53,13 @@ const MILESTONES: Milestone[] = [
     color: ACCENT, type: 'foundational',
   },
   {
-    id: 'woodford1994', year: 1994, author: 'Woodford', title: 'FTPL Foundations',
-    description: 'Provides rigorous micro-foundations for FTPL. Shows the government intertemporal budget constraint as an equilibrium condition, not a constraint.',
+    id: 'woodford1995', year: 1995, author: 'Woodford', title: '"Price-Level Determinacy Without Control of a Monetary Aggregate"',
+    description: 'Shows that fiscal theory can deliver a determinate price level with a passive money supply, and first uses the term "fiscal theory of the price level" (Cochrane §23.1). Woodford (2001) extends determinacy to an interest-rate peg.',
     color: ACCENT, type: 'foundational',
   },
   {
     id: 'cochrane1998', year: 1998, author: 'Cochrane', title: '"A Frictionless View of US Inflation"',
-    description: 'Applies FTPL empirically to US data. Argues fiscal news can account for inflation dynamics without money. Provokes significant debate.',
+    description: 'States the observational-equivalence theorem in terms of on- versus off-equilibrium responses, shows that an AR(1) surplus cannot fit the data, and uses a two-component model that produces an s-shaped surplus response. Cochrane later says it should have been titled "A Fiscal View" (§23.1).',
     color: ACCENT, type: 'empirical',
   },
   {
@@ -195,10 +195,10 @@ onMounted(drawTimeline)
         Friedman's monetarism to Leeper, Sims, Woodford, and the modern fiscal theory.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Intellectual lineage: Fisher quantity theory (1911) → Hicks IS-LM (1937) → Friedman monetarism (1960s) → Lucas rational expectations (1972) → FTPL (Leeper/Sims/Woodford, 1991–94).',
+        'Intellectual lineage: Fisher quantity theory (1911) → Hicks IS-LM (1937) → Friedman monetarism (1960s) → Lucas rational expectations (1972) → Sargent-Wallace unpleasant arithmetic (1981) → FTPL (Leeper 1991, Sims 1994, Woodford 1995).',
         'FTPL is not a radical break: it uses the same New Keynesian models but changes the equilibrium selection mechanism from the Taylor principle to the fiscal valuation equation.',
-        'Key critics (Buiter, McCallum, 1998–2002) argued FTPL was logically flawed — the ensuing debates were settled in favor of FTPL\'s internal coherence and applicability.',
-        'The fiscal theory moved from heretical in the 1990s to mainstream in the 2020s, partly because the COVID fiscal shock provided a compelling real-world test case.',
+        'Disputes: critics such as Buiter (1999, 2002) called the fiscal theory a fallacy that lets the government violate its budget constraint; Cochrane\'s answer (\'Money as Stock\', 2005) is that the valuation equation is an equilibrium condition, not a budget constraint (§23.3).',
+        'Leeper\'s regimes in the simplest model (23.1)–(23.4): active money and passive fiscal policy (φ > 1, γ > 0) or active fiscal and passive money (φ < 1, γ = 0) both pin down unexpected inflation; Leeper\'s contribution was to point out the second.',
       ]" />
     </header>
 
@@ -287,7 +287,6 @@ onMounted(drawTimeline)
       <h2>Key Equations of the History</h2>
       <EquationCard
         :latex="'MV = PY \\quad \\text{(Fisher, 1911)}'"
-        tag="23.1"
         description="Quantity theory: price level determined by money supply. The baseline FTPL challenges."
         purpose="States the classical quantity theory equation that dominated monetary economics for a century before FTPL."
         intuition="In the quantity theory, the price level P is mechanically tied to the money supply M. Double the money, double the price level. Velocity V and real output Y are treated as roughly constant or exogenous. FTPL challenges this by showing the price level can be determined entirely by fiscal fundamentals, with money supply passively adjusting via the central bank providing whatever money people demand."
@@ -295,7 +294,6 @@ onMounted(drawTimeline)
       />
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\text{(Sims/Woodford, 1994)}'"
-        tag="23.2"
         description="Fiscal theory valuation equation: the cornerstone identity developed in the 1990s."
         :highlighted="true"
         purpose="The central equation of FTPL: the price level is determined by the present value of expected future government surpluses."
@@ -303,12 +301,20 @@ onMounted(drawTimeline)
         notation="B_{t-1} — nominal government debt outstanding; P_t — price level; beta — discount factor; s_{t+j} — real primary surplus at time t+j; E_t — expectation conditional on time-t information"
       />
       <EquationCard
-        :latex="'\\phi_\\pi \\gtrless 1 \\Longleftrightarrow \\text{Active/Passive MP} \\quad \\text{(Leeper, 1991)}'"
+        :latex="'i_t = \\phi\\, \\pi_t + u_{i,t}'"
+        tag="23.2"
+        description="Interest-rate rule in the simple model Leeper (1991) analyzes: active money if phi > 1, passive if phi < 1."
+        purpose="Together with the Fisher equation i_t = E_t pi_{t+1} (23.1), the surplus rule (23.3) and the debt flow (23.4), it forms the simplest model in which Leeper's regimes can be stated."
+        intuition="With phi > 1 any inflation different from the equilibrium path would grow without bound, which (with passive fiscal policy) selects the equilibrium. With phi < 1, including an interest-rate peg phi = 0, the rule alone leaves unexpected inflation undetermined, and active fiscal policy pins it down. Leeper's singular contribution was to point out that second possibility."
+        notation="i_t — nominal interest rate; phi — response of the rate to inflation (> 1 active, < 1 passive); pi_t — inflation; u_{i,t} — monetary policy disturbance"
+      />
+      <EquationCard
+        :latex="'\\tilde s_{t+1} = \\gamma\\, v_t + u_{s,t+1}'"
         tag="23.3"
-        description="Leeper's regime classification: the Taylor principle threshold separating active and passive monetary policy."
-        purpose="Establishes the regime taxonomy that structures all of modern FTPL analysis."
-        intuition="Leeper showed that the economy's equilibrium depends on whether monetary and fiscal policy are each 'active' or 'passive.' If the central bank raises rates more than one-for-one with inflation (phi > 1, active monetary), it can stabilize prices — but only if fiscal policy passively adjusts surpluses. If phi < 1 (passive monetary), the central bank accommodates, and fiscal policy must be active to pin down the price level via the valuation equation."
-        notation="phi_pi — coefficient on inflation in the Taylor rule (i_t = phi_pi * pi_t + ...); > 1 — active monetary policy (Taylor principle satisfied); < 1 — passive monetary policy"
+        description="Surplus rule: passive fiscal policy if gamma > 0 (surpluses respond to the value of debt), active if gamma = 0."
+        purpose="Completes Leeper's taxonomy on the fiscal side."
+        intuition="Substituting the rules into the debt flow rho v_{t+1} = v_t + i_t - pi_{t+1} - tilde s_{t+1} (23.4) shows the logic: if gamma > 0 the value of debt grows more slowly than the interest rate, so any unexpected inflation is consistent with the transversality condition; if gamma = 0, only one value of unexpected inflation keeps debt from exploding."
+        notation="tilde s_{t+1} — scaled primary surplus; gamma — response of surpluses to the value of debt; v_t — log real value of debt; u_{s,t+1} — fiscal disturbance"
       />
     </section>
 

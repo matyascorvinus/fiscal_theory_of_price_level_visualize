@@ -228,9 +228,10 @@ function drawFiscalResolution() {
 
 function drawZLB() {
   if (nkSvgRef.value) drawZLBPanel(nkSvgRef.value, solveZLB(natRate.value, zlbDur.value, kappaZ.value, 'NK'),
-    'New-Keynesian selection: π_T = 0', zlbDur.value)
+    'New-Keynesian selection: zero inflation at T', zlbDur.value)
   if (nfSvgRef.value) drawZLBPanel(nfSvgRef.value, solveZLB(natRate.value, zlbDur.value, kappaZ.value, 1 - fiscalStance.value),
-    `Fiscal selection: π_0 = ${(1 - fiscalStance.value).toFixed(2)}·π_0^NK`, zlbDur.value)
+    fiscalStance.value >= 1 ? 'Fiscal selection: no jump, π₀ = 0'
+      : `Fiscal selection: π₀ = ${(1 - fiscalStance.value).toFixed(2)} × NK jump`, zlbDur.value)
 }
 
 onMounted(() => { drawZLB(); drawFiscalResolution() })
@@ -269,7 +270,7 @@ watch([stimulusSize], drawFiscalResolution)
         π<sub>0</sub> = 0, and inflation rises slightly during the trap, so the stuck nominal rate still
         delivers the lower real rate. Panels have separate vertical scales.
       </p>
-      <VizEquation label="Model solved below (exact, continuous time)" :latex="'\\begin{aligned} \\dot x_t &= \\sigma\\,(i_t - \\pi_t - u_{r,t}) && \\text{IS curve (20.5)} \\\\ \\dot \\pi_t &= \\rho\\,\\pi_t - \\kappa\\, x_t && \\text{Phillips curve (20.6), } g_t = 0 \\\\ u_{r,t} &= r^* \;(0 \\le t < T), \\quad \\bar r = 1\\% \;(t \\ge T) && \\text{natural-rate shock} \\\\ i_t &= 0 \;(t < T), \\quad i_t = u_{r,t} \;(t \\ge T) && \\text{zero bound, then the rate follows } u_r \\\\ \\text{left: } \\pi_T &= 0; \\quad \\text{right: } \\pi_0 = (1-f)\\,\\pi_0^{NK} && \\text{selects among forward-stable equilibria} \\end{aligned}'" />
+      <VizEquation label="Model solved below (exact, continuous time)" :latex="'\\begin{aligned} \\dot x_t &= \\sigma\\,(i_t - \\pi_t - u_{r,t}) && \\text{IS curve (20.5)} \\\\ \\dot \\pi_t &= \\rho\\,\\pi_t - \\kappa\\, x_t && \\text{Phillips curve (20.6), } g_t = 0 \\\\ u_{r,t} &= r^* \\;(0 \\le t < T), \\quad \\bar r = 1\\% \\;(t \\ge T) && \\text{natural-rate shock} \\\\ i_t &= 0 \\;(t < T), \\quad i_t = u_{r,t} \\;(t \\ge T) && \\text{zero bound, then the rate follows } u_r \\\\ \\text{left: } \\pi_T &= 0; \\quad \\text{right: } \\pi_0 = (1-f)\\,\\pi_0^{NK} && \\text{selects among forward-stable equilibria} \\end{aligned}'" />
       <p class="prose" style="font-size:0.82rem;">
         Fixed at the book's values σ = 1, ρ = 0.05 (ρ is the discount rate here). Inflation, output gap and
         rates in annual terms; x<sub>t</sub> = (ρπ<sub>t</sub> − π̇<sub>t</sub>)/κ from (20.6).
@@ -281,9 +282,9 @@ watch([stimulusSize], drawFiscalResolution)
         <SliderControl v-model="fiscalStance"  :min="0"     :max="1"   :step="0.05"    label="$f$ (fiscal backing, right panel)" />
       </div>
       <ParamHints :items="[
-        { sym: 'r^*', name: 'Natural rate in the trap', eq: 'u_{r,t} = r^* \;(0 \\le t < T)',
+        { sym: 'r^*', name: 'Natural rate in the trap', eq: 'u_{r,t} = r^* \\;(0 \\le t < T)',
           text: 'The real rate the economy needs while the nominal rate is stuck at zero. Inside the trap inflation is pulled toward $-r^*$ (the Fisher value $i - u_r$). Every path scales in proportion to $r^*$: a deeper shock means a bigger new-Keynesian deflation jump and a bigger slight inflation in the fiscal equilibrium.' },
-        { sym: 'T', name: 'Trap length', eq: 'i_t = 0 \;(t < T)',
+        { sym: 'T', name: 'Trap length', eq: 'i_t = 0 \\;(t < T)',
           text: 'Years with $i_t = 0$ (yellow band). The equilibria are stable forward and so unstable backward: the new-Keynesian deflation at $t = 0$ grows roughly like $e^{\\lambda^s T}$ as $T$ lengthens, while the fiscal $\\pi_0 = 0$ equilibrium barely changes.' },
         { sym: '\\kappa', name: 'Phillips-curve slope', eq: '\\dot \\pi_t = \\rho\\,\\pi_t - \\kappa\\, x_t',
           text: 'Price flexibility. In the new-Keynesian equilibrium the deflation and slump get worse without limit as $\\kappa$ rises (the book uses $\\kappa = 1$, which gives about $-130\\%$ at $T = 5$); in the fiscal equilibrium they get smaller, a smooth frictionless limit (§20.2.3).' },
@@ -294,7 +295,7 @@ watch([stimulusSize], drawFiscalResolution)
         <div class="viz-chart">
           <svg ref="nkSvgRef" style="width:100%; height:auto;"></svg>
           <div class="legend-row">
-            <span class="leg-item" style="color:v-bind(ACCENT)">— Inflation</span>
+            <span class="leg-item" :style="{ color: ACCENT }">— Inflation</span>
             <span class="leg-item" style="color:#26c6da">— Output gap</span>
             <span class="leg-item" style="color:#ab47bc">--- Nominal rate</span>
           </div>
@@ -302,7 +303,7 @@ watch([stimulusSize], drawFiscalResolution)
         <div class="viz-chart">
           <svg ref="nfSvgRef" style="width:100%; height:auto;"></svg>
           <div class="legend-row">
-            <span class="leg-item" style="color:v-bind(ACCENT)">— Inflation</span>
+            <span class="leg-item" :style="{ color: ACCENT }">— Inflation</span>
             <span class="leg-item" style="color:#26c6da">— Output gap</span>
             <span class="leg-item" style="color:#ab47bc">--- Nominal rate</span>
           </div>
@@ -319,7 +320,7 @@ watch([stimulusSize], drawFiscalResolution)
         any deficit is run, and inflation and the output gap then decay at the stable root λ.
         The nominal rate never moves; the fiscal news alone moves inflation.
       </p>
-      <VizEquation label="Model simulated below" :latex="'\\begin{aligned} x_t &= E_t x_{t+1} - \\sigma\\,(i_t - E_t \\pi_{t+1}) && \\text{IS curve (5.1)} \\\\ \\pi_t &= \\beta\\, E_t \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve (5.2)} \\\\ i_t &= 0 && \\text{rate stuck at the zero bound } (\\theta_{i\\pi} = 0) \\\\ \\beta\\, v_{t+1} &= v_t + i_t - \\pi_{t+1} - \\tilde s_{t+1}, \;\; v_{-1} = 0 && \\text{debt flow (linearized)} \\\\ d_t = -\\tilde s_t &= S \;(5 \\le t < 15), \\quad S\\, e^{-0.3(t-15)} \;(t \\ge 15) && \\text{unbacked deficits, announced at } t = 0 \\\\ \\Rightarrow\; \\pi_t &= \\pi_0 \\lambda^t, \;\; \\pi_0 = (1-\\beta\\lambda) \\textstyle\\sum_{t \\ge 0} \\beta^t d_t, \;\; x_t = \\tfrac{1-\\beta\\lambda}{\\kappa}\\, \\pi_t && \\text{solution; } \\beta = 0.99,\\ \\kappa = 0.1,\\ \\sigma = 1 \\end{aligned}'" />
+      <VizEquation label="Model simulated below" :latex="'\\begin{aligned} x_t &= E_t x_{t+1} - \\sigma\\,(i_t - E_t \\pi_{t+1}) && \\text{IS curve (5.1)} \\\\ \\pi_t &= \\beta\\, E_t \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve (5.2)} \\\\ i_t &= 0 && \\text{rate stuck at the zero bound } (\\theta_{i\\pi} = 0) \\\\ \\beta\\, v_{t+1} &= v_t + i_t - \\pi_{t+1} - \\tilde s_{t+1}, \;\\; v_{-1} = 0 && \\text{debt flow (linearized)} \\\\ d_t = -\\tilde s_t &= S \\;(5 \\le t < 15), \\quad S\\, e^{-0.3(t-15)} \\;(t \\ge 15) && \\text{unbacked deficits, announced at } t = 0 \\\\ \\Rightarrow\\; \\pi_t &= \\pi_0 \\lambda^t, \;\\; \\pi_0 = (1-\\beta\\lambda) \\textstyle\\sum_{t \\ge 0} \\beta^t d_t, \;\\; x_t = \\tfrac{1-\\beta\\lambda}{\\kappa}\\, \\pi_t && \\text{solution; } \\beta = 0.99,\\ \\kappa = 0.1,\\ \\sigma = 1 \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="stimulusSize" :min="0.002" :max="0.04" :step="0.002" label="$S$ (deficit size)" />
@@ -334,7 +335,7 @@ watch([stimulusSize], drawFiscalResolution)
         </div>
       </div>
       <ParamHints :items="[
-        { sym: 'S', name: 'Deficit size', eq: 'd_t = -\\tilde s_t = S \;(5 \\le t < 15)',
+        { sym: 'S', name: 'Deficit size', eq: 'd_t = -\\tilde s_t = S \\;(5 \\le t < 15)',
           text: 'Deficit per quarter, in units of the linearized surplus $\\tilde s$, during quarters 5–15 (then tapering), not backed by later surpluses. The model is linear, so inflation $\\pi_0 = (1-\\beta\\lambda)\\sum_t \\beta^t d_t$ and the output gap scale in proportion to $S$; their shapes do not change.' },
       ]" />
     </section>

@@ -296,7 +296,7 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         and ε ≤ 1 the base never shrinks fast enough, so there is no interior peak.
         Both curves are stylized functional forms for the book's interest-elastic money demand MV(i) = Py.
       </p>
-      <VizEquation label="Model plotted below (stylized money demand)" :latex="'\\begin{aligned} m(i) &= i^{-\\varepsilon} \\;\\text{ or }\\; e^{-\\varepsilon i} && \\text{money demand } \\tfrac{M}{Py} = \\tfrac{1}{V(i)} \\text{ in } MV(i) = Py \\;(19.41) \\\\ i &= r + \\mu && \\text{Fisher equation, steady state with } \\pi = \\mu \\\\ -s &= \\frac{\\mu}{1+\\mu}\\, m(r + \\mu) && \\text{seigniorage } \\tfrac{M_t - M_{t-1}}{P_t\\, y} \\text{ (right panel)} \\end{aligned}'" />
+      <VizEquation label="Model plotted below (stylized money demand)" :latex="'\\begin{aligned} m(i) &= i^{-\\varepsilon} \\;\\text{ or }\\; e^{-\\varepsilon i} && \\text{money demand } M/(Py)\\text{, cf. } MV(i) = Py \\text{ (19.41)} \\\\ i &= r + \\mu && \\text{Fisher, steady state } \\pi = \\mu \\\\ -s &= \\frac{\\mu}{1+\\mu}\\, m(r + \\mu) && \\text{seigniorage } (M_t - M_{t-1})/(P_t y) \\end{aligned}'" />
       <div class="viz-container-3col">
         <div class="viz-controls">
           <SliderControl v-model="elasticity" :min="0.1" :max="2.0" :step="0.05" label="$\varepsilon$ (money-demand elasticity)" />
@@ -333,7 +333,7 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
         accumulates, then must monetize the extra debt, and inflation overshoots A's.
         The switch date and the monetization rule in B are stylized choices of this illustration.
       </p>
-      <VizEquation label="Model simulated below (monetization rule stylized)" :latex="'\\begin{aligned} b_t &= (1+r)\\, b_{t-1} + d - T^{\\text{seig}}_t, \\;\\; b_0 = 0.5,\\; r = 3\\% && \\text{real (indexed) debt, flow form of (19.40); } d = -s \\\\ T^{\\text{seig}}_t &= \\frac{\\mu_t}{1+\\mu_t}\\, e^{-\\alpha\\,(\\mu_t + r)} && \\text{seigniorage, Cagan money demand} \\\\ \\pi_t &= \\mu_t && \\text{inflation = money growth (steady-state } MV = Py\\text{, 19.39)} \\\\ \\text{A: } \\mu_t &= \\mu && \\text{accommodate: constant money growth} \\\\ \\text{B: } \\mu_t &= \\begin{cases} 0.4\\,\\mu, & t < 20 \\\\ 0.4\\,\\mu + 0.8 \\max(0,\\, b_{t-1} - 0.5), & t \\ge 20 \\end{cases} && \\text{tight money, then forced monetization} \\end{aligned}'" />
+      <VizEquation label="Model simulated below (monetization rule stylized)" :latex="'\\begin{aligned} b_t &= (1+r)\\, b_{t-1} + d - T^{\\text{seig}}_t, \\;\\; b_0 = 0.5,\\; r = 3\\% && \\text{real debt, flow form of (19.40); } d = -s \\\\ T^{\\text{seig}}_t &= \\frac{\\mu_t}{1+\\mu_t}\\, e^{-\\alpha\\,(\\mu_t + r)} && \\text{seigniorage, Cagan money demand} \\\\ \\pi_t &= \\mu_t && \\text{inflation = money growth } (MV = Py\\text{, 19.39)} \\\\ \\text{A: } \\mu_t &= \\mu && \\text{accommodate} \\\\ \\text{B: } \\mu_t &= \\begin{cases} 0.4\\,\\mu, & t < 20 \\\\ 0.4\\,\\mu + 0.8 \\max(0,\\, b_{t-1} - 0.5), & t \\ge 20 \\end{cases} && \\text{tight money, then forced monetization} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="initDeficit" :min="0.005" :max="0.10" :step="0.005" label="$d$ (primary deficit)" />

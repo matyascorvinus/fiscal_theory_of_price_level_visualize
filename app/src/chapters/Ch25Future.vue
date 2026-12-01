@@ -29,6 +29,19 @@ interface ResearchEdge {
 
 const NODES: ResearchNode[] = [
   {
+    id: 'episodes',
+    label: 'Historical\nEpisodes',
+    sublabel: 'Book §25.1',
+    color: '#C15F3C',
+    size: 22,
+    description: 'Cochrane\'s first item: a comprehensive, quantitative fiscal-theory account of the 1970s inflation and the 1980s disinflation, plus cross-country episodes and the monetary and fiscal history of Latin America.',
+    questions: [
+      'What fiscal news drove the 1970s inflation, and what fiscal reform ended it?',
+      'Why did the 1970s deficits cause inflation when the larger 2008–2020 deficits did not?',
+      'What do Latin American monetary-fiscal histories teach?',
+    ],
+  },
+  {
     id: 'fiscal_monetary',
     label: 'Fiscal-Monetary\nInteraction',
     sublabel: 'Core',
@@ -99,7 +112,7 @@ const NODES: ResearchNode[] = [
     sublabel: 'Institutions',
     color: '#ab47bc',
     size: 18,
-    description: 'Why do governments choose active or passive fiscal policies? Electoral cycles, partisan politics, and institutional constraints on fiscal-monetary coordination.',
+    description: 'Inflation is a choice among inflating, defaulting, distorting taxes and spending cuts (book §25.2). Why do governments choose as they do? Institutions such as fiscal precommitments and central-bank independence communicate off-equilibrium commitments.',
     questions: [
       'Electoral cycles and fiscal regimes?',
       'Central bank independence under fiscal pressure?',
@@ -135,6 +148,9 @@ const NODES: ResearchNode[] = [
 ]
 
 const EDGES: ResearchEdge[] = [
+  { source: 'fiscal_monetary', target: 'episodes',        strength: 0.85 },
+  { source: 'episodes',        target: 'empirical_id',    strength: 0.7 },
+  { source: 'episodes',        target: 'political_economy', strength: 0.6 },
   { source: 'fiscal_monetary', target: 'heterogeneous',   strength: 0.9 },
   { source: 'fiscal_monetary', target: 'open_economy',    strength: 0.85 },
   { source: 'fiscal_monetary', target: 'empirical_id',    strength: 0.9 },
@@ -264,10 +280,10 @@ watch(selectedNode, sel => {
         and the ever-present challenge of empirical identification.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Open questions: heterogeneous-agent FTPL (who bears the inflation tax — rich or poor?), open-economy extensions, and fiscal risks from climate change and aging demographics.',
-        'Digital money and stablecoins introduce new private backing mechanisms that challenge the government monopoly on outside money — FTPL must be extended to these new liabilities.',
-        'The fiscal theory has moved from theoretical curiosity to policy-relevant framework — future central banks may explicitly incorporate FTPL into their monetary-fiscal coordination.',
-        'Empirical frontier: better data on fiscal expectations (sovereign CDS spreads, survey forecasts) will enable sharper, more credible tests of FTPL mechanisms going forward.',
+        'Episodes (§25.1): the rise of inflation in the 1970s and its end in the 1980s still need a quantitative, model-based fiscal-theory narrative, not just storytelling; cross-country and Latin American monetary-fiscal histories are a large untapped source.',
+        'Theory (§25.2): inflation is always a choice among inflating, defaulting, raising distorting taxes or cutting spending, so the fiscal theory belongs inside dynamic public finance, sovereign-debt analysis and political economy.',
+        'Institutions such as fiscal precommitments and the separation of central bank and treasury are ways of communicating off-equilibrium commitments, and need deeper study.',
+        'Integrating fiscal theory into standard DSGE models, and removing the restrictions those models impose to measure regimes, is described as easy and fertile. The heterogeneous-agent, climate and digital-money nodes in the map below are this app\'s additions, not topics of the book\'s chapter.',
       ]" />
     </header>
 
@@ -275,9 +291,11 @@ watch(selectedNode, sel => {
     <section class="viz-section">
       <h2 class="viz-title">Research Frontier Map</h2>
       <p class="prose">
-        A concept map of open research questions in the fiscal theory. Nodes represent research
-        programs; edges indicate intellectual connections. Click a node to expand its description
-        and open questions. Drag to rearrange; scroll to zoom.
+        A concept map of open research questions in the fiscal theory, drawn for this companion: the
+        historical-episodes, fiscal-monetary, political-economy and empirical nodes follow Cochrane's
+        Chapter 25; the others are broader frontiers of the field. Nodes represent research programs;
+        edges indicate intellectual connections. Click a node to expand its description and open
+        questions. Drag to rearrange; scroll to zoom. The map is a schematic, not a model.
       </p>
       <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\xrightarrow{?} \\quad \\text{heterogeneous agents, open economy, climate, digital money}'" label="Open Frontiers" />
       <div class="viz-chart map-chart">
@@ -358,7 +376,6 @@ watch(selectedNode, sel => {
       <h2>Looking Forward: Structural Questions</h2>
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\text{— the unifying identity}'"
-        tag="25.1"
         description="The valuation identity remains the unifying foundation. Future research extends the objects: heterogeneous agents, multiple countries, stochastic surpluses, climate risks."
         :highlighted="true"
         purpose="Restates the core FTPL identity as the foundation on which all future extensions must build."
@@ -367,15 +384,13 @@ watch(selectedNode, sel => {
       />
       <EquationCard
         :latex="'\\text{HA-FTPL: } \\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} + \\text{distribution effects}'"
-        tag="25.2"
-        description="Heterogeneous agents modify the valuation equation through MPC heterogeneity and distributional feedback."
+        description="Schematic, not an equation from the book: heterogeneous agents modify the valuation equation through MPC heterogeneity and distributional feedback."
         purpose="Extends the valuation equation to economies with heterogeneous households, where the wealth distribution affects price-level determination."
         intuition="In a HANK framework, households differ in their marginal propensities to consume (MPC). A fiscal transfer to high-MPC households generates more aggregate demand — and more inflation — than the same transfer to wealthy savers. The 'distribution effects' term captures how the composition of who holds government debt and who receives fiscal transfers alters the price-level response beyond what the representative-agent valuation equation predicts."
         notation="B_{t-1}/P_t — real value of government debt; s_{t+j} — aggregate primary surplus; distribution effects — additional terms from MPC heterogeneity and wealth inequality"
       />
       <EquationCard
         :latex="'\\frac{B_{t-1} + e_t B^*_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}, \\qquad \\frac{e_t B^*_{t-1}}{P_t} \\overset{PPP}{=} \\frac{B^*_{t-1}}{P^*_t}'"
-        tag="25.3"
         description="Open economy FTPL: the valuation must hold jointly across domestic and foreign-currency debt, linking exchange rates to fiscal fundamentals."
         purpose="Extends the fiscal valuation equation to an open economy where the government issues debt in both domestic and foreign currency."
         intuition="When a government borrows in foreign currency, the exchange rate becomes part of the fiscal equilibrium. A decline in expected surpluses must be absorbed by inflation and depreciation (P_t and e_t rising together), which devalue only the domestic-currency debt B_{t-1}, or by default. Foreign-currency debt cannot be inflated away: under PPP its real value e_t B*_{t-1}/P_t = B*_{t-1}/P*_t does not fall when the currency depreciates, so the more debt is in foreign currency, the larger the depreciation needed, and the likelier default becomes. Currency crises can thus be understood as fiscal crises — a sudden reassessment of the present value of surpluses collapses the exchange rate. This links sovereign debt sustainability directly to exchange rate dynamics."

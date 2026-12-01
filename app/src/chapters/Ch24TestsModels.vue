@@ -204,13 +204,15 @@ function drawFX() {
 
   const xMin = xExt[0] - xPad
   const xMax = xExt[1] + xPad
-  const se   = 0.002 * (samplePeriod.value === 2 ? 1 : samplePeriod.value === 1 ? 1.5 : 2.2)
-
-  // Confidence band
-  const bandData = d3.range(xMin, xMax, (xMax - xMin) / 40).map(x => ({ x, yHat: inter + slope * x }))
+  // ±1 standard-error band of the fitted mean: s·sqrt(1/n + (x − x̄)²/Sxx)
+  const n    = data.length
+  const sxx  = d3.sum(data.map(d => (d.surplus - xm) ** 2))
+  const sRes = Math.sqrt(d3.sum(data.map(d => (d.fx - inter - slope * d.surplus) ** 2)) / (n - 2))
+  const seAt = (x: number) => sRes * Math.sqrt(1 / n + (x - xm) ** 2 / sxx)
+  const bandData = d3.range(xMin, xMax + 1e-12, (xMax - xMin) / 40).map(x => ({ x, yHat: inter + slope * x }))
   g.append('path').datum(bandData).attr('d',
     d3.area<{ x: number; yHat: number }>()
-      .x(d => xSc(d.x)).y0(d => ySc(d.yHat - se)).y1(d => ySc(d.yHat + se)))
+      .x(d => xSc(d.x)).y0(d => ySc(d.yHat - seAt(d.x))).y1(d => ySc(d.yHat + seAt(d.x))))
     .attr('fill', ACCENT).attr('opacity', 0.12)
 
   g.append('line')
@@ -224,7 +226,7 @@ function drawFX() {
     .text(`Fiscal Fundamentals → Exchange Rates (${sampleLabels[samplePeriod.value]})`)
   svg.append('text').attr('x', W / 2).attr('y', H - 6)
     .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', ACCENT)
-    .text(`OLS slope = ${slope.toFixed(2)}, consistent with FTPL exchange rate model`)
+    .text(`OLS slope = ${slope.toFixed(2)} (synthetic data, assumed slope ${samplePeriod.value === 2 ? '1.8' : samplePeriod.value === 1 ? '1.4' : '1.1'})`)
 
   // Legend
   const leg = g.append('g').attr('transform', 'translate(4,4)')
@@ -250,9 +252,9 @@ watch([samplePeriod], drawFX)
       </p>
       <ChapterKeyIntuitions :items="[
         'VAR evidence on surplus-debt-inflation comovement is broadly consistent with FTPL but hard to distinguish from Ricardian alternatives — identification is the core challenge.',
-        'Cross-country evidence: high-debt / low-surplus countries have higher average inflation, consistent with fiscal theory predictions about the price-level-to-fiscal-backing link.',
-        'Exchange rate fiscal model: currency values reflect relative fiscal backing across countries — fiscal fundamentals help predict exchange rate movements beyond purchasing power parity.',
-        'Natural experiments (COVID, European debt crisis, 1980s disinflation) offer the cleanest identification tests — regime changes allow before/after comparisons of fiscal mechanisms.',
+        'Model building: most fiscal-theory work estimates DSGE models with switching regimes, tying policy rules to equilibrium selection (θ = φ, α = γ). Cochrane argues this forces active-fiscal regimes to fit badly; writing policy as (24.1)-(24.2) lets fiscal theory describe the whole sample.',
+        'Exchange rates: under PPP the exchange rate is the ratio of two price levels, so it reflects relative fiscal backing; exchange rates are better measured and less sticky than price indices, a natural place to apply the theory (§24.3).',
+        'Beyond formal tests: observational equivalence means regime tests rest on identifying assumptions; episodes, institutions and the plausibility of each story (e.g. the zero bound, COVID) carry much of the evidence.',
       ]" />
     </header>
 
@@ -262,13 +264,15 @@ watch([samplePeriod], drawFX)
         Stylized impulse responses of a three-variable VAR (surplus, debt, inflation): the shapes
         are generated in the code to illustrate the FTPL predictions, not estimated from data.
         A positive surplus shock should reduce debt and lower inflation under FTPL.
-        Confidence bands widen with longer lag length. Toggle between Cholesky and sign
-        restrictions identification to see robustness of the results.
+        Bands widen above four lags. The Cholesky / sign-restriction toggle only rescales all three
+        responses by 0.85 here. As Cochrane stresses (§24.1, §22.3), surplus
+        innovations that lower debt and inflation are consistent with both active- and passive-fiscal
+        readings, so such a VAR cannot by itself test the fiscal theory.
       </p>
-      <VizEquation :latex="'\\mathbf{x}_t = A_1 \\mathbf{x}_{t-1} + \\cdots + A_p \\mathbf{x}_{t-p} + \\boldsymbol{\\varepsilon}_t, \\quad \\mathbf{x}_t = (s_t,\\, b_t,\\, \\pi_t)^{\\prime}'" label="VAR System" />
+      <VizEquation label="VAR being mimicked, and the stylized responses actually plotted" :latex="'\\begin{aligned} \\mathbf{x}_t &= A_1 \\mathbf{x}_{t-1} + \\cdots + A_p \\mathbf{x}_{t-p} + \\boldsymbol{\\varepsilon}_t, \\quad \\mathbf{x}_t = (s_t,\\, b_t,\\, \\pi_t)^{\\prime} && \\text{VAR}(p)\\text{ (not estimated here)} \\\\ w_h &= c\\, e^{-0.3(1 + 0.1 p)\\, h}, \\quad c = 1 \\text{ (Cholesky)},\\; 0.85 \\text{ (sign)} && \\text{stylized decay} \\\\ s_h &= 1\\%\\, w_h, \\quad b_h = -2.5\\%\\, w_h\\,(1 - e^{-0.15 h}), \\quad \\pi_h = -1.2\\%\\, c\\, e^{-0.22 h} && \\text{responses to a +1\\% surplus shock} \\\\ \\text{band}_h &= \\pm 0.4\\%\\,(1 + 0.08 h)\\,k\\,(1.4 \\text{ if } p > 4), \;\\; k = 1,\\ 2,\\ 1.5 && \\text{illustrative bands for } s,\\ b,\\ \\pi \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="varLags" :min="1" :max="8" :step="1" label="VAR lag length p" />
+          <SliderControl v-model="varLags" :min="1" :max="8" :step="1" label="$p$ (VAR lag length, stylized)" />
           <div class="id-toggle">
             <label class="form-label">Identification</label>
             <div class="id-btns">
@@ -277,8 +281,8 @@ watch([samplePeriod], drawFX)
             </div>
           </div>
           <div class="info-box">
-            Shaded bands: illustrative 68% bands. Longer lags increase uncertainty (wider bands).
-            Sign restrictions impose FTPL-consistent signs — compare to unrestricted Cholesky.
+            Shaded bands: illustrative, not estimated; they widen with the horizon and by 40% above four lags.
+            The identification toggle stands in for Cholesky versus sign restrictions; here it only scales the responses.
           </div>
         </div>
         <div class="viz-chart">
@@ -286,7 +290,8 @@ watch([samplePeriod], drawFX)
         </div>
       </div>
       <ParamHints :items="[
-        { sym: 'p', name: 'VAR lag length', text: 'Number of lags of surplus, debt and inflation in each equation. In this stylized dashboard more lags make the responses die out faster, and above 4 lags the bands widen sharply, mimicking the cost of estimating more parameters.' },
+        { sym: 'p', name: 'VAR lag length (stylized index)', eq: 'w_h = c\\, e^{-0.3(1 + 0.1 p)\\, h}',
+          text: 'Nominally the number of lags in the VAR; nothing is estimated. In this stylized dashboard a larger $p$ makes the surplus and debt responses die out faster, and above $p = 4$ the bands widen by 40%, mimicking the cost of estimating more parameters. The inflation response does not depend on $p$.' },
       ]" />
     </section>
 
@@ -298,7 +303,7 @@ watch([samplePeriod], drawFX)
         currencies appreciate (higher present value of surpluses → higher real value of
         government liabilities). Regression line with confidence band shown.
       </p>
-      <VizEquation :latex="'\\mathcal{E}_t = \\dfrac{P_t}{P_t^*} = \\dfrac{B_{t-1}}{B_{t-1}^*} \\cdot \\dfrac{\\mathbb{E}_t \\sum \\beta^{*j} s_{t+j}^*}{\\mathbb{E}_t \\sum \\beta^j s_{t+j}} \\quad (\\text{PPP; home currency per foreign})'" label="Fiscal Exchange Rate" />
+      <VizEquation label="Fiscal exchange rate, and the synthetic data plotted" :latex="'\\begin{aligned} \\mathcal{E}_t &= \\dfrac{P_t}{P_t^*} = \\dfrac{B_{t-1}}{B_{t-1}^*} \\cdot \\dfrac{\\mathbb{E}_t \\sum \\beta^{*j} s_{t+j}^*}{\\mathbb{E}_t \\sum \\beta^j s_{t+j}} && \\text{PPP + two valuation equations (home currency per foreign)} \\\\ \\Delta e_i &= b\\, n_i + u_i, \\quad b = 1.1,\\ 1.4,\\ 1.8 \\text{ (full, post-2000, post-2010)} && \\text{synthetic: slope and noise assumed, 20 countries} \\\\ \\Delta e_i &= \\hat a + \\hat b\\, n_i \\pm \\text{SE} && \\text{OLS line and }\\pm 1\\text{ SE band of the fitted mean} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
           <div class="form-label">Sample period</div>
@@ -309,8 +314,8 @@ watch([samplePeriod], drawFX)
           </div>
           <div class="info-box" style="margin-top:12px;">
             Purple: advanced economies. Cyan: emerging markets.
-            Regression line and ±1 SE band shown.
-            Synthetic illustration: the slope and noise for each sample period are assumed in the code, not estimated from data.
+            Regression line and ±1 SE band of the fitted line, computed from the plotted points.
+            Synthetic illustration: the surplus news n<sub>i</sub>, the slope and the noise for each sample period are assumed in the code, not data.
           </div>
         </div>
         <div class="viz-chart">
@@ -322,8 +327,23 @@ watch([samplePeriod], drawFX)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        :latex="'\\begin{pmatrix} s_t \\\\ b_t \\\\ \\pi_t \\end{pmatrix} = A_1 \\begin{pmatrix} s_{t-1} \\\\ b_{t-1} \\\\ \\pi_{t-1} \\end{pmatrix} + \\cdots + \\varepsilon_t'"
+        :latex="'i_t = \\theta\\, \\pi_t^* + \\phi\\,(\\pi_t - \\pi_t^*) + u_{i,t}'"
         tag="24.1"
+        description="Cochrane's generalized monetary policy description: theta is the on-equilibrium response of the rate to inflation, phi the off-equilibrium equilibrium-selection response."
+        purpose="Separates monetary policy as observed in equilibrium (theta) from equilibrium-selection policy (phi), so that the whole sample can be described with fiscal theory."
+        intuition="Estimated models in this literature typically tie the two together (theta = phi), so that measuring the rule's response to inflation measures the regime. Cochrane argues that is an identifying restriction, not a fact: theta is measurable, phi is not, and only phi decides the regime."
+        notation="i_t — nominal rate; theta — on-equilibrium response to inflation; pi*_t — equilibrium inflation; phi — off-equilibrium response; u_{i,t} — monetary disturbance"
+      />
+      <EquationCard
+        :latex="'\\tilde s_{t+1} = \\alpha\\, v_t^* + \\gamma\\,(v_t - v_t^*) + u_{s,t+1}'"
+        tag="24.2"
+        description="Generalized surplus description: alpha is the observable response of surpluses to the value of debt, gamma the off-equilibrium (regime) response."
+        purpose="Lets an active-fiscal regime (gamma = 0) still have surpluses that repay debt (alpha > 0), the s-shaped surplus response the data need."
+        intuition="Regime-switching DSGE models usually impose alpha = gamma, so an active-fiscal regime can never repay debt and must fit the data badly. Allowing alpha > 0 with gamma = 0 lets fiscal theory fit the whole sample, at the price of giving up tests of regimes from equilibrium time series: a feature, not a bug, in Cochrane's view."
+        notation="tilde s_{t+1} — scaled primary surplus; alpha — on-equilibrium response to the value of debt; v*_t — equilibrium value of debt; gamma — off-equilibrium response; u_{s,t+1} — fiscal disturbance"
+      />
+      <EquationCard
+        :latex="'\\begin{pmatrix} s_t \\\\ b_t \\\\ \\pi_t \\end{pmatrix} = A_1 \\begin{pmatrix} s_{t-1} \\\\ b_{t-1} \\\\ \\pi_{t-1} \\end{pmatrix} + \\cdots + \\varepsilon_t'"
         description="VAR(p) system for surplus, debt, and inflation. Impulse responses reveal dynamic fiscal-inflation linkages."
         :highlighted="true"
         purpose="Specifies the VAR system used to empirically test FTPL predictions about surplus-debt-inflation dynamics."
@@ -332,7 +352,6 @@ watch([samplePeriod], drawFX)
       />
       <EquationCard
         :latex="'\\Delta e_t = a + b\\, \\Delta \\mathbb{E}_t\\!\\left[\\sum_{j=0}^\\infty \\beta^j s_{t+j}\\right] + u_t'"
-        tag="24.2"
         description="Exchange rate fiscal model: exchange rate change regressed on revision to expected surplus present value."
         purpose="Tests the FTPL prediction that exchange rates reflect revisions in expected fiscal fundamentals across countries."
         intuition="In an open economy, the exchange rate reflects the relative real value of two governments' liabilities. When a country receives good fiscal news — an upward revision in the present value of future surpluses — its currency should appreciate because the real backing of its debt has increased. This regression tests whether cross-country exchange rate movements line up with fiscal surplus innovations."
@@ -342,7 +361,7 @@ watch([samplePeriod], drawFX)
         :latex="'\\hat{b}_{OLS} > 0 \\Rightarrow \\text{Fiscal surpluses appreciate the currency}'"
         description="FTPL exchange rate prediction: better fiscal position → higher real value of government debt → currency appreciation."
         purpose="Summarizes the key empirical prediction of the open-economy fiscal theory for exchange rates."
-        intuition="If FTPL is correct, countries with unexpectedly higher surpluses should see their currencies strengthen. A positive OLS slope b confirms this channel: fiscal fundamentals drive exchange rates, not just interest rate differentials or monetary policy. The effect should be stronger in more recent samples as markets increasingly price fiscal risk."
+        intuition="If FTPL is correct, countries with unexpectedly higher surpluses should see their currencies strengthen. A positive OLS slope b confirms this channel: fiscal fundamentals drive exchange rates, not just interest rate differentials or monetary policy. In the synthetic data above, the assumed slope is larger in later samples; that is an assumption of the illustration, not a finding."
         notation="b_hat_OLS — estimated regression coefficient of exchange rate on surplus news; > 0 — fiscal improvement appreciates the currency"
       />
     </section>

@@ -254,7 +254,7 @@ watch([dataLength, noiseLevel], drawBohnTest)
         the reaction coefficients φ and γ, which define the regime, never show up in the data.
         The paths are stylized formulas, not solved from the rules.
       </p>
-      <VizEquation label="Policy description (22.1) and the stylized paths plotted below" :latex="'\\begin{aligned} i_t &= i^*_t + \\phi\\,(\\pi_t - \\pi^*_t) + u_{it} && \\text{monetary policy (22.1)} \\\\ \\tilde s_{t+1} &= \\alpha\\, v^*_t + \\gamma\\,(v_t - v^*_t) + u_{s,t+1} && \\text{fiscal policy (22.1)} \\\\ \\text{AF/PM: } \\phi &< 1,\; \\gamma = 0 \\qquad \\text{PF/AM: } \\phi > 1,\; \\gamma > 0 && \\text{regimes differ only off equilibrium} \\\\ \\pi_t &= \\pi^*_t = 1.5\\%\\, e^{-0.25 t}, \\quad i_t = i^*_t = 0.8\\%\\, e^{-0.25 t} && \\text{stylized equilibrium paths} \\\\ s_t &= -1\\%\\, e^{-0.3 t} + 0.5\\%\\,(1 - e^{-0.3 t})\\, e^{-0.07 t} && \\text{s-shaped surplus: deficit, then repayment} \\\\ b_t &= 1.01\\, b_{t-1} - s_{t-1}, \;\; b_0 = 0 && \\text{debt (stylized flow, } r = 1\\%) \\end{aligned}'" />
+      <VizEquation label="Policy description (22.1) and the stylized paths plotted below" :latex="'\\begin{aligned} i_t &= i^*_t + \\phi\\,(\\pi_t - \\pi^*_t) + u_{it} && \\text{monetary policy (22.1)} \\\\ \\tilde s_{t+1} &= \\alpha\\, v^*_t + \\gamma\\,(v_t - v^*_t) + u_{s,t+1} && \\text{fiscal policy (22.1)} \\\\ \\text{AF/PM: } \\phi &< 1,\\; \\gamma = 0 \\qquad \\text{PF/AM: } \\phi > 1,\\; \\gamma > 0 && \\text{regimes differ only off equilibrium} \\\\ \\pi_t &= \\pi^*_t = 1.5\\%\\, e^{-0.25 t}, \\quad i_t = i^*_t = 0.8\\%\\, e^{-0.25 t} && \\text{stylized equilibrium paths} \\\\ s_t &= -1\\%\\, e^{-0.3 t} + 0.5\\%\\,(1 - e^{-0.3 t})\\, e^{-0.07 t} && \\text{s-shaped surplus: deficit, then repayment} \\\\ b_t &= 1.01\\, b_{t-1} - s_{t-1}, \;\\; b_0 = 0 && \\text{debt (stylized flow, } r = 1\\%) \\end{aligned}'" />
       <div class="regime-toggle">
         <button :class="['regime-btn', regime === 'AF' ? 'active' : '']" @click="regime = 'AF'">
           Active Fiscal / Passive Monetary
@@ -265,7 +265,7 @@ watch([dataLength, noiseLevel], drawBohnTest)
       </div>
       <div class="regime-description" :style="{ borderColor: regime === 'AF' ? ACCENT : '#26c6da' }">
         <template v-if="regime === 'AF'">
-          <strong style="color:v-bind(ACCENT)">Active Fiscal / Passive Monetary:</strong>
+          <strong :style="{ color: ACCENT }">Active Fiscal / Passive Monetary:</strong>
           The government runs a deficit, raising household wealth. Inflation rises to restore the
           fiscal valuation equation. The central bank accommodates — it does not fight inflation.
           Fiscal shocks are the primitive cause of price-level changes.

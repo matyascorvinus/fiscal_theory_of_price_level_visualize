@@ -26,8 +26,8 @@ const policyAgg   = ref(1.5)
 
 function simulateIRF(rho: number, phi: number) {
   const T = 24
-  // Monetary policy disturbance (Cochrane §17.4.3): i_t = φπ_t + u_t,
-  // u_t = ρ u_{t-1} + ε_t, with a 1% innovation ε_0 = 0.01. All series are
+  // Monetary policy disturbance (Cochrane §17.4.3): i_t = φπ_t + u_{i,t},
+  // u_{i,t} = η u_{i,t-1} + ε_{i,t}, with a 1% innovation ε_{i,0} = 0.01 (rho here = book's η). All series are
   // deviations from steady state (no zero-bound clamp on deviations).
   const shock = 0.01
   const sigma = 1, kappa = 0.15, beta = 0.99
@@ -49,7 +49,7 @@ function simulateIRF(rho: number, phi: number) {
     oldP[t]  = (t === 0 ? 0 : oldP[t - 1]) + oldPi[t]
   }
 
-  // New-Keynesian (Cochrane 17.15–17.17): x_t = E_t x_{t+1} - σ(i_t - E_tπ_{t+1}),
+  // New-Keynesian (Cochrane 17.15–17.17, no IS/PC disturbances): x_t = E_t x_{t+1} - σ(i_t - E_tπ_{t+1}),
   // π_t = βE_tπ_{t+1} + κx_t, i_t = φπ_t + u_t. Bounded (MSV) solution π_t = a u_t,
   // x_t = b u_t:  a = -1 / [φ - ρ + (1-βρ)(1-ρ)/(σκ)],  b = a(1-βρ)/κ.
   // Inflation responds most on impact; i_t = (φa + 1)u_t can fall (Cochrane eq. A1.87).
@@ -92,7 +92,7 @@ function drawIRF() {
     { label: 'Inflation π', old: oldPi, nw: newPi },
     { label: 'Output gap x', old: oldX, nw: newX },
     { label: 'Interest rate i', old: oldI, nw: newI },
-    { label: 'Price level P', old: oldP, nw: newP },
+    { label: 'Log price level p', old: oldP, nw: newP },
   ]
 
   const T = oldPi.length
@@ -144,7 +144,7 @@ function drawIRF() {
   // Global legend
   svg.append('text').attr('x', W / 2).attr('y', H - 3).attr('text-anchor', 'middle')
     .attr('font-size', 10).attr('fill', 'var(--text-tertiary)')
-    .text('Periods after a 1% disturbance u₀ (deviations from steady state)')
+    .text('Periods after a 1% innovation ε_i,0 (deviations from steady state)')
 
   const leg = svg.append('g').attr('transform', `translate(${W / 2 - 160}, 8)`)
   leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 6).attr('y2', 6)
@@ -249,56 +249,61 @@ watch([betaParam, kappaParam], drawDeterminacy)
         determinacy boundary in policy-coefficient space.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Old Keynesian (IS-LM) has backward-looking adaptive expectations — monetary shocks have persistent real effects and inflation adjusts gradually through wage-price dynamics.',
-        'New Keynesian (Calvo pricing) has rational forward-looking expectations — monetary policy works through expectation management, with current inflation tied to expected future paths.',
-        'Determinacy boundary in (φ_π, φ_y) space separates regions where monetary policy alone anchors inflation from regions requiring fiscal backing to pin the equilibrium.',
-        'Sticky prices create the Phillips curve trade-off — but FTPL shows fiscal policy can achieve price stability even with sticky prices, without aggressive monetary tightening.',
+        'Old-Keynesian (adaptive expectations, π^e_t = π_{t−1}): a peg is unstable but determinate, and a rule with φ > 1 stabilizes it. Higher rates lower inflation by lowering demand (§17.1, 17.3).',
+        'New-Keynesian (rational expectations, π^e_t = E_tπ_{t+1}): a peg is stable but indeterminate, and φ > 1 deliberately destabilizes the economy so that a rule against explosions selects one equilibrium. One moved subscript flips stability and determinacy.',
+        'In the full NK model the response to a monetary disturbance depends on its persistence η: persistent disturbances give Fisherian co-movement of rates and inflation; only transitory ones give the textbook rate-up, inflation-down response (§17.4.3).',
+        'Determinacy is a property of the whole system’s eigenvalues, not just φ: an output-gap response φ_x widens the determinate region a little. Outside it, active fiscal policy can select the equilibrium instead (§17.5.2).',
       ]" />
     </header>
 
     <section class="viz-section">
       <h2 class="viz-title">Old vs. New Keynesian IRF Comparison</h2>
       <p class="prose">
-        A 1% monetary-policy disturbance u<sub>t</sub> in i<sub>t</sub> = φπ<sub>t</sub> + u<sub>t</sub> produces starkly
-        different impulse responses depending on whether expectations are backward-looking (Old-K) or
-        forward-looking (New-K). In New-K, inflation falls immediately; with persistent ρ the equilibrium
-        rate i<sub>t</sub> may barely move or even fall (Cochrane §17.4.3). With φ &lt; 1 Old-K explodes, and
-        New-K is indeterminate (the bounded MSV solution is shown). The vertical axes are clipped
-        at ±5× the shock (±0.05): for φ near or below ρ the MSV solution is near-singular and its
+        A 1% monetary-policy disturbance u<sub>i,t</sub> in i<sub>t</sub> = φπ<sub>t</sub> + u<sub>i,t</sub> produces starkly
+        different impulse responses depending on whether expectations are backward-looking (Old-K: the book's
+        simple adaptive model with a static IS curve, §17.1–17.3) or forward-looking (New-K: the full
+        three-equation model, §17.4). In New-K, inflation falls immediately; with persistent η the equilibrium
+        rate i<sub>t</sub> may barely move or even fall (§17.4.3). With φ &lt; 1 Old-K explodes, and
+        New-K is indeterminate (the bounded minimum-state-variable solution is shown). The vertical axes are clipped
+        at ±5× the shock (±0.05): where the New-K denominator below nears zero (φ a little below η) the
         responses grow without bound, so paths that leave the range are drawn flat at the edge.
       </p>
-      <VizEquation :latex="'\\underbrace{\\pi_t = \\pi_{t-1} + \\kappa x_t}_{\\text{Old Keynesian (adaptive)}} \\qquad \\text{vs} \\qquad \\underbrace{\\pi_t = \\beta\\,\\mathbb{E}_t\\pi_{t+1} + \\kappa x_t}_{\\text{New Keynesian (rational)}} \\qquad i_t = \\phi\\pi_t + u_t,\\; u_t = \\rho\\, u_{t-1} + \\varepsilon_t'" label="Phillips Curve Comparison" />
+      <VizEquation label="Models simulated below (σ = 1, κ = 0.15, β = 0.99)" :latex="'\\begin{aligned} i_t &= \\phi\\, \\pi_t + u_{i,t}, \\quad u_{i,t} = \\eta\\, u_{i,t-1} + \\varepsilon_{i,t},\\ \\varepsilon_{i,0} = 1\\% && \\text{rule and disturbance, both models (§17.4.3)} \\\\ \\text{Old-K:}\\quad x_t &= -\\sigma\\,(i_t - \\pi_{t-1}), \\quad \\pi_t = \\pi_{t-1} + \\kappa\\, x_t && \\text{(17.3), (17.4) with } \\pi^e_t = \\pi_{t-1} \\text{ (dashed)} \\\\ \\Rightarrow \\pi_t &= \\tfrac{1+\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\, \\pi_{t-1} - \\tfrac{\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\, u_{i,t} && \\text{(17.10), } \\pi_{-1} = 0 \\\\ \\text{New-K:}\\quad x_t &= E_t x_{t+1} - \\sigma\\,(i_t - E_t \\pi_{t+1}) && \\text{IS curve (5.1) (solid)} \\\\ \\pi_t &= \\beta\\, E_t \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve (5.2)} \\\\ \\Rightarrow \\pi_t &= \\frac{-u_{i,t}}{\\phi - \\eta + (1-\\beta\\eta)(1-\\eta)/(\\sigma\\kappa)}, \\quad x_t = \\tfrac{1-\\beta\\eta}{\\kappa}\\, \\pi_t && \\text{bounded solution} \\\\ p_t &= p_{t-1} + \\pi_t && \\text{log price level, both models} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="persistence" :min="0.1" :max="0.99" :step="0.01" label="Shock persistence ρ" />
-          <SliderControl v-model="policyAgg"   :min="0.5" :max="3.0"  :step="0.05" label="Policy aggressiveness φ" />
+          <SliderControl v-model="persistence" :min="0.1" :max="0.99" :step="0.01" label="$\eta$ (disturbance persistence)" />
+          <SliderControl v-model="policyAgg"   :min="0.5" :max="3.0"  :step="0.05" label="$\phi$ (response to inflation)" />
           <div class="info-box">
             <strong>Old-K (dashed):</strong> Backward-looking IS and Phillips curves. Inflation responds sluggishly.<br><br>
-            <strong>New-K (solid):</strong> Forward-looking agents. Immediate disinflationary impact — price puzzle resolved.
+            <strong>New-K (solid):</strong> Forward-looking IS and Phillips curves. Inflation jumps down on impact and then follows the disturbance.
           </div>
         </div>
         <div class="viz-chart">
           <svg ref="irfSvgRef" style="width:100%; height:auto;"></svg>
         </div>
         <ParamHints :items="[
-          { sym: '\\rho', name: 'Disturbance persistence', text: 'How long the policy disturbance uₜ lasts. In the New-Keynesian model a persistent disturbance makes inflation and the interest rate fall together (Fisherian); only fairly transitory ones give the textbook rate-up, inflation-down response.' },
-          { sym: '\\phi', name: 'Taylor-rule response', text: 'Reaction of the rate to inflation. In the old-Keynesian model φ > 1 stops the disinflation from spiraling (φ < 1 explodes, clipped); in the New-Keynesian model it scales the impact jump, −u/(φ − ρ + …), which blows up as φ nears ρ.' },
+          { sym: '\\eta', name: 'Disturbance persistence', eq: 'u_{i,t} = \\eta\\, u_{i,t-1} + \\varepsilon_{i,t}',
+            text: 'How long the policy disturbance $u_{i,t}$ lasts (the book writes $\\eta$). In the New-Keynesian model a persistent disturbance makes inflation and the interest rate fall together (Fisherian); only fairly transitory ones give the textbook rate-up, inflation-down response. In the old-Keynesian model more persistence just drags inflation down for longer.' },
+          { sym: '\\phi', name: 'Response to inflation', eq: 'i_t = \\phi\\, \\pi_t + u_{i,t}',
+            text: 'Reaction of the rate to inflation. In the old-Keynesian model $\\phi \\gt 1$ makes the coefficient on $\\pi_{t-1}$ in (17.10) less than 1 and stops the disinflation from spiraling ($\\phi \\lt 1$ explodes, clipped). In the New-Keynesian model it sets the impact jump $-u_{i,0}/[\\phi - \\eta + (1-\\beta\\eta)(1-\\eta)/(\\sigma\\kappa)]$, which blows up where the denominator hits zero.' },
         ]" />
       </div>
     </section>
 
     <section class="viz-section">
-      <h2 class="viz-title">Optimal Policy Determinacy Boundary</h2>
+      <h2 class="viz-title">Determinacy Boundary in Policy-Coefficient Space</h2>
       <p class="prose">
-        The shaded region shows parameter combinations (φ<sub>π</sub>, φ<sub>x</sub>) that yield
-        a determinate (unique) equilibrium in the New-Keynesian model. The boundary shifts with
-        structural parameters β and κ.
+        Add an output-gap response to the rule. The shaded region shows the coefficients (φ<sub>π</sub>, φ<sub>x</sub>)
+        for which the full New-Keynesian model has two explosive eigenvalues, so that, with passive fiscal
+        policy and a rule against explosive paths, it has a unique locally bounded equilibrium (§17.5.2).
+        Outside it, inflation is stable but indeterminate, and active fiscal policy can select the equilibrium.
+        The boundary shifts with β and κ; σ drops out. (With φ<sub>x</sub> = 0, φ<sub>π</sub> is the φ of the chart above.)
       </p>
-      <VizEquation :latex="'\\phi_\\pi > 1 \\iff \\text{Taylor principle} \\implies \\text{unique determinate equilibrium}'" label="Determinacy Condition" />
+      <VizEquation label="Model and condition drawn below" :latex="'\\begin{aligned} x_t &= E_t x_{t+1} - \\sigma\\,(i_t - E_t \\pi_{t+1}) && \\text{IS curve (5.1)} \\\\ \\pi_t &= \\beta\\, E_t \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve (5.2)} \\\\ i_t &= \\phi_\\pi\\, \\pi_t + \\phi_x\\, x_t && \\text{rule, as (18.1) without disturbance} \\\\ \\kappa\\,(\\phi_\\pi - 1) + (1 - \\beta)\\,\\phi_x &\\gt 0 && \\text{determinacy (shaded); boundary } \\phi_\\pi = 1 - \\tfrac{1-\\beta}{\\kappa}\\phi_x \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="betaParam"  :min="0.90" :max="0.999" :step="0.005" label="Discount factor β" />
-          <SliderControl v-model="kappaParam" :min="0.01" :max="0.50"  :step="0.01"  label="Slope κ (Phillips)" />
+          <SliderControl v-model="betaParam"  :min="0.90" :max="0.999" :step="0.005" label="$\beta$ (discount factor)" />
+          <SliderControl v-model="kappaParam" :min="0.01" :max="0.50"  :step="0.01"  label="$\kappa$ (Phillips slope)" />
           <div class="info-box">
             With φ<sub>x</sub> ≥ 0 the Taylor principle (φ<sub>π</sub> &gt; 1) is sufficient but not necessary:
             a positive φ<sub>x</sub> admits some φ<sub>π</sub> &lt; 1, since the condition is
@@ -310,8 +315,10 @@ watch([betaParam, kappaParam], drawDeterminacy)
           <svg ref="detSvgRef" style="width:100%; height:auto;"></svg>
         </div>
         <ParamHints :items="[
-          { sym: '\\beta', name: 'Discount factor', text: 'Weight on expected future inflation in the Phillips curve. The boundary is φ_π = 1 − (1−β)φ_x/κ, so as β → 1 the output-gap response stops helping and the boundary becomes the vertical line φ_π = 1.' },
-          { sym: '\\kappa', name: 'Phillips-curve slope', text: 'Price flexibility. A flatter curve (small κ) makes the output-gap response count for more, tilting the boundary so a large φ_x can deliver determinacy with φ_π < 1.' },
+          { sym: '\\beta', name: 'Discount factor', eq: '\\kappa(\\phi_\\pi - 1) + (1-\\beta)\\phi_x \\gt 0',
+            text: 'Weight on expected future inflation in the Phillips curve. The boundary is $\\phi_\\pi = 1 - (1-\\beta)\\phi_x/\\kappa$, so as $\\beta \\to 1$ the output-gap response stops helping and the boundary becomes the vertical line $\\phi_\\pi = 1$.' },
+          { sym: '\\kappa', name: 'Phillips-curve slope', eq: '\\kappa(\\phi_\\pi - 1) + (1-\\beta)\\phi_x \\gt 0',
+            text: 'Price flexibility. A flatter curve (small $\\kappa$) makes the output-gap response count for more, tilting the boundary so a large $\\phi_x$ can deliver determinacy with $\\phi_\\pi \\lt 1$.' },
         ]" />
       </div>
     </section>
@@ -319,37 +326,44 @@ watch([betaParam, kappaParam], drawDeterminacy)
     <section class="key-equations">
       <h2>Key Equations</h2>
       <EquationCard
-        :latex="'\\pi_t = \\beta \\mathbb{E}_t[\\pi_{t+1}] + \\kappa x_t \\quad \\text{(New-K)}'"
+        :latex="'x_t = E_t x_{t+1} - \\sigma(i_t - \\pi_t^e)'"
         tag="17.1"
-        description="Forward-looking NKPC: current inflation depends on expected future inflation."
+        description="IS curve with expected inflation pi^e_t: rational expectations set pi^e_t = E_t pi_{t+1} (new-Keynesian); adaptive expectations set pi^e_t = pi_{t-1} (old-Keynesian)."
         :highlighted="true"
-        purpose="Describes inflation dynamics under rational, forward-looking price setting in the New-Keynesian tradition."
-        intuition="In the NK model, firms that can reset prices look ahead to expected future inflation and marginal costs. A monetary tightening that credibly lowers future inflation immediately reduces current inflation through the expectations channel. This forward-looking structure is what distinguishes NK from Old-Keynesian dynamics and resolves the 'price puzzle' in IRFs."
-        notation="pi_t — inflation; beta — discount factor; E_t[pi_{t+1}] — expected future inflation; kappa — Phillips curve slope; x_t — output gap"
+        purpose="Lets one set of equations represent both the new- and the old-Keynesian model."
+        intuition="A higher real rate i_t − pi^e_t lowers output today relative to expected future output. The simplified versions in §17.1 drop E_t x_{t+1}, giving the static IS curve (17.3) used by the old-Keynesian lines in the chart."
+        notation="x_t — output gap; sigma — intertemporal substitution elasticity; i_t — nominal rate; pi^e_t — expected inflation"
       />
       <EquationCard
-        :latex="'\\pi_t = \\pi_{t-1} + \\kappa x_t \\quad \\text{(Old-K)}'"
+        :latex="'\\pi_t = \\pi_t^e + \\kappa x_t'"
         tag="17.2"
-        description="Backward-looking Phillips curve: inflation depends on lagged inflation (adaptive expectations)."
-        purpose="Captures the Old-Keynesian view where inflation has intrinsic inertia due to backward-looking expectations."
-        intuition="Under adaptive expectations, agents extrapolate from past inflation rather than forming model-consistent forecasts. This makes inflation sluggish: a monetary tightening reduces output first, and inflation falls only gradually as past inflation fades. The resulting IRFs show the classic pattern where output leads inflation, producing the 'price puzzle' in VARs."
-        notation="pi_t — current inflation; pi_{t-1} — last period's inflation (adaptive expectation pi^e_t = pi_{t-1}, Cochrane 17.1); kappa — slope of Phillips curve; x_t — output gap"
+        description="Phillips curve with expected inflation pi^e_t. With pi^e_t = pi_{t-1} it is the accelerationist old-Keynesian curve pi_t = pi_{t-1} + kappa x_t used in the chart."
+        purpose="Captures sticky prices: inflation exceeds expected inflation when output is above potential."
+        intuition="Moving one subscript, from pi_{t-1} to E_t pi_{t+1}, flips the model's dynamics: under adaptive expectations a peg is unstable but determinate; under rational expectations it is stable but indeterminate (§17.1). (The full new-Keynesian model of the chart uses beta E_t pi_{t+1}, as in Section 5.1.)"
+        notation="pi_t — inflation; pi^e_t — expected inflation; kappa — Phillips curve slope; x_t — output gap"
       />
       <EquationCard
-        :latex="'\\text{Determinacy: } \\kappa(\\phi_\\pi - 1) + (1-\\beta)\\,\\phi_x > 0'"
-        tag="17.3"
-        description="Necessary and sufficient condition (for φ_π, φ_x ≥ 0) for a locally unique bounded equilibrium (Woodford, 2003; Bullard and Mitra, 2002)."
-        purpose="Defines the boundary in policy-coefficient space that separates determinate from indeterminate NK equilibria."
-        intuition="For the Taylor rule to pin down a unique equilibrium, the central bank must raise the real interest rate when inflation rises. The generalized Taylor principle requires phi_pi > 1 (respond more than one-for-one to inflation), but a sufficiently aggressive output gap response phi_x can compensate for a weaker inflation response. The boundary tilts with structural parameters beta and kappa."
-        notation="beta — discount factor; phi_pi — Taylor rule inflation coefficient; phi_x — Taylor rule output gap coefficient; kappa — Phillips curve slope"
+        :latex="'\\pi_t = \\frac{1+\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\,\\pi_{t-1} - \\frac{\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\,u_{i,t}'"
+        tag="17.10"
+        description="Old-Keynesian equilibrium with the rule i_t = phi pi_t + u_{i,t}: phi > 1 makes the coefficient on lagged inflation less than one."
+        purpose="Shows how the Taylor principle stabilizes an otherwise unstable but determinate adaptive-expectations economy."
+        intuition="With phi < 1 the coefficient exceeds one and inflation spirals; with phi > 1 shocks die out because the central bank raises the real rate when inflation rises. This is the dashed path in the chart."
+        notation="phi — response of the rate to inflation; u_{i,t} — monetary policy disturbance; sigma, kappa — IS and Phillips slopes"
       />
       <EquationCard
-        :latex="'i_t = \\phi_\\pi \\pi_t + \\phi_x x_t + v_t'"
-        tag="17.4"
-        description="Generalized Taylor rule with inflation and output gap targeting, plus exogenous shock v_t."
-        purpose="Describes the central bank's systematic policy reaction function with an exogenous monetary policy shock."
-        intuition="The Taylor rule decomposes monetary policy into a systematic component (reacting to inflation and output) and a surprise component v_t. Monetary policy shocks (v_t) identify the causal effect of rate changes on the economy in structural VARs. The coefficients phi_pi and phi_x determine whether the equilibrium is determinate."
-        notation="i_t — nominal interest rate; phi_pi — inflation response coefficient; pi_t — inflation; phi_x — output gap response coefficient; x_t — output gap; v_t — exogenous monetary policy shock"
+        :latex="'E_t \\pi_{t+1} = \\frac{1+\\sigma\\kappa\\phi}{1+\\sigma\\kappa}\\,\\pi_t + \\frac{\\sigma\\kappa}{1+\\sigma\\kappa}\\,u_{i,t}'"
+        tag="17.11"
+        description="Rational-expectations counterpart: phi > 1 makes the coefficient greater than one."
+        purpose="Shows that under rational expectations the Taylor principle destabilizes a stable economy in order to make it determinate."
+        intuition="With phi < 1 inflation is stable but any unexpected inflation is possible. With phi > 1 all but one path explode; ruling those out selects one equilibrium. The same rule plays opposite roles in the two models."
+        notation="E_t pi_{t+1} — expected inflation; phi — response of the rate to inflation; u_{i,t} — monetary policy disturbance"
+      />
+      <EquationCard
+        :latex="'\\kappa(\\phi_\\pi - 1) + (1-\\beta)\\,\\phi_x > 0'"
+        description="Determinacy condition (for phi_pi, phi_x >= 0) of the three-equation model with i_t = phi_pi pi_t + phi_x x_t (Woodford 2003; Bullard and Mitra 2002) — the shaded region above. Not an equation numbered in the book."
+        purpose="Defines the boundary in policy-coefficient space between determinate and indeterminate new-Keynesian equilibria."
+        intuition="Determinacy needs two explosive eigenvalues, which is a property of the whole system, not of phi alone (§17.5.2). An output-gap response widens the determinate region, but only a little, because 1 − beta is small."
+        notation="beta — discount factor; phi_pi — rule's inflation coefficient; phi_x — rule's output-gap coefficient; kappa — Phillips curve slope"
       />
     </section>
 

@@ -148,7 +148,7 @@ function drawConfusion() {
   svg.selectAll('*').remove()
 
   const boxes = [
-    { id: 'data', x: W / 2 - 70, y: H / 2 - 30, w: 140, h: 60, label: 'Observed Data\n(same IRFs)', color: '#888', hover: null as null },
+    { id: 'data', x: W / 2 - 70, y: H / 2 - 30, w: 140, h: 60, label: 'Same equations\n(one subscript apart)', color: '#888', hover: null as null },
     { id: 'nk',   x: W * 0.12,   y: H * 0.1,    w: 160, h: 70, label: 'New-Keynesian\n(forward-looking)', color: ACCENT, hover: 'nk' as 'nk' },
     { id: 'oldk', x: W - 0.12 * W - 160, y: H * 0.1, w: 160, h: 70, label: 'Old-Keynesian\n(backward-looking)', color: '#C15F3C', hover: 'oldk' as 'oldk' },
   ]
@@ -192,8 +192,8 @@ function drawConfusion() {
   // Difference callouts
   // Cochrane §17.1: under a peg, adaptive (old-K) inflation is unstable but determinate;
   // rational-expectations (NK) inflation is stable but indeterminate.
-  const nkDiffs  = ['Expectations: forward', 'Policy: real effects transitory', 'Peg: stable, indeterminate (FTPL selects)']
-  const oldDiffs = ['Expectations: backward', 'Policy: persistent real effects', 'Peg: unstable, but determinate']
+  const nkDiffs  = ['Expectations: πᵉ = Eₜπₜ₊₁', 'Peg: stable, indeterminate (FTPL selects)', 'φ > 1: destabilizes to select']
+  const oldDiffs = ['Expectations: πᵉ = πₜ₋₁', 'Peg: unstable, but determinate', 'φ > 1: stabilizes']
   const hlNK  = highlighted.value === 'nk' || highlighted.value === null
   const hlOld = highlighted.value === 'oldk' || highlighted.value === null
 
@@ -235,31 +235,34 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
       <span class="chapter-number" :style="{ color: ACCENT }">Chapter 18</span>
       <h1 class="chapter-title">History and Implications</h1>
       <p class="chapter-subtitle">
-        How adaptive vs. rational expectations differ in convergence, and why
-        New-Keynesian and Old-Keynesian models can produce observationally similar data
-        from structurally different mechanisms.
+        How adaptive and rational expectations differ, and why New-Keynesian and Old-Keynesian
+        models — whose equations look alike — have opposite dynamics, a confusion that kept the
+        new-Keynesian equilibrium-selection problem hidden for decades.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Adaptive expectations (Old-K): agents learn slowly from past inflation — policy changes take time to shift expectations, creating persistent inflation inertia after regime changes.',
-        'Rational expectations (New-K): agents jump immediately to the new equilibrium — credible policy announcements work instantly without requiring realized inflation to adjust first.',
-        'NK and Old-K models can produce identical-looking impulse responses under certain parameterizations — distinguishing them requires structural identification, not just data fit.',
-        'Institutional credibility matters: central bank independence and fiscal rules shape how quickly expectations adjust — trust built over decades can be destroyed quickly.',
+        'New- vs old-Keynesian confusion (§18.1): in old-Keynesian models the Taylor principle stabilizes an unstable, determinate economy; in new-Keynesian models it destabilizes a stable, indeterminate one to select an equilibrium. Same rule, opposite role.',
+        'The NK model does not deliver the standard 1970s–80s story: it is Fisherian, so persistently low rates should, if anything, lower inflation; it gives a negative inflation response only for transitory rate movements.',
+        'Why not return to adaptive expectations (§18.2)? It predicts deflation spirals at the zero bound, which did not happen in the US, Europe or Japan, and it is not Lucas-critique proof.',
+        'Summary (§18.3): active interest-rate rules with passive fiscal policy are not a complete theory of inflation. Replacing the equilibrium-selection threat φ(π_t − π*_t) with the government debt valuation equation keeps the NK structure and fixes it.',
       ]" />
     </header>
 
     <section class="viz-section">
       <h2 class="viz-title">Adaptive vs. Rational Expectations Convergence</h2>
       <p class="prose">
-        Under adaptive learning agents update their inflation forecast by a fraction of their
-        recent forecast error. Rational expectations agents immediately know the model-consistent
-        forecast. Use the step animator to watch the time evolution side by side.
+        Under adaptive learning agents update their inflation forecast by a fraction g of their
+        recent forecast error (g = 1 is the π<sup>e</sup><sub>t</sub> = π<sub>t−1</sub> of the old-Keynesian model);
+        rational-expectations agents know the model-consistent forecast from the start. The economy
+        is a stylized one-equation illustration, not a model from the book. Use the step animator to
+        watch the time evolution side by side.
       </p>
-      <VizEquation :latex="'\\pi_t^e = (1-g)\\,\\pi_{t-1}^e + g\\,\\pi_{t-1} \\quad (\\text{adaptive}) \\qquad \\text{vs} \\qquad \\pi_t^e = \\mathbb{E}_{t-1}\\pi_t \\quad (\\text{rational}), \\qquad \\pi_t = 0.3\\,\\pi_t^e + \\varepsilon_t'" label="Expectations Formation" />
+      <VizEquation label="Stylized model simulated below (illustrative)" :latex="'\\begin{aligned} \\pi_t &= 0.3\\, \\pi^e_t + \\varepsilon_t, \\quad \\varepsilon_0 = 1\\%,\\ \\varepsilon_t \\sim \\text{i.i.d. uniform} \\pm 0.4\\% && \\text{economy (grey: actual } \\pi_t) \\\\ \\pi^e_t &= \\pi^e_{t-1} + g\\,(\\pi_{t-1} - \\pi^e_{t-1}), \\quad \\pi^e_0 = 5\\% && \\text{adaptive forecast (left)} \\\\ \\pi^e_t &= E_{t-1} \\pi_t = 0 \\;\\Rightarrow\\; \\pi_t = \\varepsilon_t && \\text{rational forecast (right)} \\\\ \\Rightarrow \\pi^e_t &= (1 - 0.7g)\\, \\pi^e_{t-1} + g\\, \\varepsilon_{t-1} && \\text{adaptive forecast converges at rate } 1 - 0.7g \\end{aligned}'" />
       <div class="viz-controls-row">
-        <SliderControl v-model="learningGain" :min="0.01" :max="0.5" :step="0.01" label="Learning gain g" />
+        <SliderControl v-model="learningGain" :min="0.01" :max="0.5" :step="0.01" label="$g$ (learning gain)" />
       </div>
       <ParamHints :items="[
-        { sym: 'g', name: 'Learning gain', text: 'Fraction of last period\'s forecast error by which adaptive agents revise their inflation forecast. A higher g pulls the adaptive forecast (left) from its 5% starting point to the rational value 0 faster, but makes it chase the noise more; the rational panel does not depend on g.' },
+        { sym: 'g', name: 'Learning gain', eq: '\\pi^e_t = \\pi^e_{t-1} + g\\,(\\pi_{t-1} - \\pi^e_{t-1})',
+          text: 'Fraction of last period\'s forecast error by which adaptive agents revise their inflation forecast. A higher $g$ pulls the adaptive forecast (left) from its 5% start toward the rational value 0 faster (rate $1 - 0.7g$), but makes it chase the noise more; the rational panel does not depend on $g$.' },
       ]" />
       <div class="anim-controls">
         <StepAnimator
@@ -286,12 +289,16 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
     </section>
 
     <section class="viz-section">
-      <h2 class="viz-title">NK / Old-K Observational Equivalence</h2>
+      <h2 class="viz-title">New- vs Old-Keynesian Confusion</h2>
       <p class="prose">
-        Both models can produce similar-looking impulse responses, making them hard to distinguish
-        in data alone. Click a model box to highlight its structural interpretation.
+        The two models share the same IS curve, Phillips curve and policy rule, apart from one
+        subscript in expected inflation — yet their stability and determinacy properties are exactly
+        opposite (§18.1). Writing new-Keynesian equations with old-Keynesian intuition is the source of
+        much confusion. (The observational-equivalence problem in the book is a different one: between
+        new-Keynesian and fiscal-theory readings of the same equilibrium, §16.6.) Click a model box to
+        highlight its properties.
       </p>
-      <VizEquation :latex="'\\{(\\pi_t, x_t, i_t)\\}_t \\text{ identical in equilibrium} \\implies \\text{structural model unidentified from data alone}'" label="Observational Equivalence" />
+      <VizEquation label="Same equations, one subscript apart (book's simple model, §17.1–17.3)" :latex="'\\begin{aligned} x_t &= -\\sigma\\,(i_t - \\pi^e_t), \\quad \\pi_t = \\pi^e_t + \\kappa\\, x_t, \\quad i_t = \\phi\\, \\pi_t + u_{i,t} && \\text{(17.3), (17.4) and the rule} \\\\ \\pi^e_t = \\pi_{t-1}:\\quad \\pi_t &= \\tfrac{1+\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\, \\pi_{t-1} - \\tfrac{\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\, u_{i,t} && \\text{old-K (17.10): } \\phi \\gt 1 \\text{ stabilizes} \\\\ \\pi^e_t = E_t\\pi_{t+1}:\\quad E_t \\pi_{t+1} &= \\tfrac{1+\\sigma\\kappa\\phi}{1+\\sigma\\kappa}\\, \\pi_t + \\tfrac{\\sigma\\kappa}{1+\\sigma\\kappa}\\, u_{i,t} && \\text{new-K (17.11): } \\phi \\gt 1 \\text{ destabilizes to select} \\end{aligned}'" />
       <div class="viz-chart wide-chart">
         <svg ref="confSvgRef" style="width:100%; height:auto;"></svg>
       </div>
@@ -301,16 +308,14 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
       <h2>Key Equations</h2>
       <EquationCard
         :latex="'\\pi^e_t = \\pi^e_{t-1} + g\\bigl(\\pi_{t-1} - \\pi^e_{t-1}\\bigr)'"
-        tag="18.1"
         description="Adaptive expectations update: agents revise forecast by fraction g of recent forecast error."
         :highlighted="true"
         purpose="Specifies how agents form inflation expectations under adaptive (backward-looking) learning."
-        intuition="Agents do not know the true model and instead update their beliefs by correcting a fraction g of their most recent forecast error. Small g means slow learning with long memory; large g means rapid adjustment but susceptibility to noise. This mechanism can generate inflation persistence and self-fulfilling dynamics that look like an expectations-augmented Phillips curve."
+        intuition="Agents do not know the true model and instead update their beliefs by correcting a fraction g of their most recent forecast error. Small g means slow learning with long memory; large g means rapid adjustment but susceptibility to noise. With g = 1 the forecast is last period's inflation, the pi^e_t = pi_{t-1} of the old-Keynesian model in Chapter 17."
         notation="pi^e_t — expected inflation at time t; pi_{t-1} — realized inflation last period; g — learning gain (adaptation speed)"
       />
       <EquationCard
         :latex="'\\pi^e_t = \\mathbb{E}_{t-1}[\\pi_t] \\text{ (model-consistent)}'"
-        tag="18.2"
         description="Rational expectations: expectations equal the mathematical expectation conditional on the model."
         purpose="Defines the rational expectations benchmark where subjective forecasts coincide with model-implied conditional expectations."
         intuition="Under rational expectations, agents know the model structure and form forecasts that are correct on average. There is no systematic forecast error to exploit. This assumption gives the NK model its sharp forward-looking properties but raises the question of whether observed data can distinguish RE from sufficiently well-calibrated adaptive learning."

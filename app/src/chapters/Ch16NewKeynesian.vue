@@ -42,7 +42,7 @@ function simulateEquilibrium(phi: number, etaS: number, shock: number) {
   // φ < 1: θ = φ, so the rule is just i_t = φπ_t and E_tπ_{t+1} = φπ_t (16.4).
   // φ > 1: the target π*_t is the fiscal-theory path, which follows θ; φ multiplies
   // π_t − π*_t = 0 in equilibrium and acts only off equilibrium.
-  const theta = phi > 1 ? THETA_ACTIVE : phi
+  const theta = phi > 1 + 1e-9 ? THETA_ACTIVE : phi
   const ftpl: number[] = Array.from({ length: T }, (_, t) => pi0 * Math.pow(theta, t))
 
   // Alternative equilibria: the same model without the fiscal anchor allows any
@@ -96,9 +96,11 @@ function drawEquilibrium() {
   plot.append('path').datum(ftpl).attr('d', line)
     .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.5)
 
-  const regime = phiPi.value > 1
+  const regime = phiPi.value > 1 + 1e-9
     ? 'φ > 1: alternative paths explode; observed path follows θ = 0.7'
-    : 'φ ≤ 1: alternative paths converge (indeterminate); fiscal shock selects'
+    : phiPi.value < 1 - 1e-9
+      ? 'φ < 1: alternative paths converge (indeterminate); fiscal shock selects'
+      : 'φ = 1: alternative paths stay parallel (indeterminate); fiscal shock selects'
   g.append('text').attr('x', iW / 2).attr('y', 14)
     .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('fill', ACCENT).attr('font-weight', '600')
     .text(regime)
@@ -114,7 +116,7 @@ function drawEquilibrium() {
 
 // ── Viz 2: Lower Bound Dynamics ─────────────────────────────────────────────
 const zlbSvgRef   = ref<SVGSVGElement>()
-const naturalRate = ref(0.00)
+const naturalRate = ref(-0.02)
 const phiPiZLB    = ref(1.5)
 const zlbDuration = ref(8)
 
@@ -139,7 +141,7 @@ function simulateZLB(rStar: number, phi: number, zlbT: number) {
   const deflatFactor = rStar < 0 ? Math.abs(rStar) * 1.5 : 0.002
   for (let t = zlbT - 1; t >= 0; t--) {
     const w = (zlbT - t) / zlbT
-    xg[t]   = -deflatFactor * w * (phi > 1 ? 0.75 : 1.2)
+    xg[t]   = -deflatFactor * w * (phi > 1 + 1e-9 ? 0.75 : 1.2)
     pi[t]   = kappa * xg[t] + beta * pi[t + 1]
     iNom[t] = Math.max(0, rStar + phi * pi[t])
   }
@@ -275,7 +277,7 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         solution of the full model, and they include no fiscal policy. The rate follows the max(0, ·) rule,
         so with r* ≥ 0 the bound may not actually bind inside the window.
       </p>
-      <VizEquation label="Stylized paths drawn below (β = 0.99, κ = 0.1)" :latex="'\\begin{aligned} x_t &= -d\\, \\frac{T_{ZLB} - t}{T_{ZLB}}\\, g(\\phi), \\quad d = 1.5\\,\\lvert r^* \\rvert \\ (r^* \\lt 0), \\ d = 0.2\\% \\ (r^* \\ge 0) && \\text{stylized recession for } t \\lt T_{ZLB};\\ g = 0.75 \\ (\\phi \\gt 1),\\ 1.2 \\ (\\phi \\le 1) \\\\ \\pi_t &= \\beta\\, \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve, solved backward from liftoff} \\\\ \\pi_t &= 0.4\\%\\, e^{-0.35(t - T_{ZLB})}, \\quad x_t = 0.3\\%\\, e^{-0.35(t - T_{ZLB})} && \\text{stylized recovery for } t \\ge T_{ZLB} \\\\ i_t &= \\max\\!\\left(0,\\; r^* + \\phi\\, \\pi_t\\right) && \\text{rate rule with the lower bound} \\end{aligned}'" />
+      <VizEquation label="Stylized paths drawn below (β = 0.99, κ = 0.1)" :latex="'\\begin{aligned} x_t &= -d\\, \\tfrac{T_{ZLB} - t}{T_{ZLB}}\\, g && \\text{stylized recession, } t \\lt T_{ZLB} \\\\ d &= 1.5\\,\\lvert r^* \\rvert \\ (r^* \\lt 0),\\ \\ 0.2\\% \\ (r^* \\ge 0) && \\text{depth} \\\\ g &= 0.75 \\ (\\phi \\gt 1),\\ \\ 1.2 \\ (\\phi \\le 1) && \\text{stylized policy scale} \\\\ \\pi_t &= \\beta\\, \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve, solved back from liftoff} \\\\ \\pi_t &= 0.4\\%\\, e^{-0.35(t - T_{ZLB})},\\ \\ x_t = 0.3\\%\\, e^{-0.35(t - T_{ZLB})} && \\text{stylized recovery, } t \\ge T_{ZLB} \\\\ i_t &= \\max(0,\\ r^* + \\phi\\, \\pi_t) && \\text{rate rule with the lower bound} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="naturalRate" :min="-0.05" :max="0.05" :step="0.005" label="$r^*$ (natural rate)" />
@@ -291,11 +293,11 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
           <svg ref="zlbSvgRef" style="width:100%; height:auto;"></svg>
         </div>
         <ParamHints :items="[
-          { sym: 'r^*', name: 'Natural rate', eq: 'x_t = -d\\,\\tfrac{T_{ZLB}-t}{T_{ZLB}}\\,g(\\phi),\\ \\ i_t = \\max(0, r^* + \\phi\\pi_t)',
-            text: 'Real rate the economy needs during the episode. Below zero it sets the depth $d = 1.5\\lvert r^*\\rvert$ of the stylized recession and deflation inside the yellow window; it also shifts the rate rule. With $r^* \\ge 0$ the bound may not bind at all.' },
-          { sym: '\\phi', name: 'Policy response (stylized)', eq: 'x_t = -d\\,\\tfrac{T_{ZLB}-t}{T_{ZLB}}\\,g(\\phi),\\ \\ i_t = \\max(0, r^* + \\phi\\pi_t)',
+          { sym: 'r^*', name: 'Natural rate', eq: 'x_t = -d\\,\\tfrac{T_{ZLB}-t}{T_{ZLB}}\\,g,\\ \\ i_t = \\max(0, r^* + \\phi\\pi_t)',
+            text: 'Real rate the economy needs during the episode. Below zero it sets the depth $d = 1.5\\lvert r^*\\rvert$ of the stylized recession and deflation inside the yellow window. It also enters the rate rule in every period, so with $r^* \\lt 0$ the rate can stay at zero after the window too; with $r^* \\ge 0$ the bound may not bind at all.' },
+          { sym: '\\phi', name: 'Policy response (stylized)', eq: 'x_t = -d\\,\\tfrac{T_{ZLB}-t}{T_{ZLB}}\\,g,\\ \\ i_t = \\max(0, r^* + \\phi\\pi_t)',
             text: 'A stylized switch, not a solved model: above 1 the recession is scaled by $g = 0.75$, at or below 1 by $g = 1.2$; within each side the value of $\\phi$ only matters through the rate rule $i_t = \\max(0, r^* + \\phi\\pi_t)$.' },
-          { sym: 'T_{ZLB}', name: 'Zero-bound spell', eq: 'x_t = -d\\,\\tfrac{T_{ZLB}-t}{T_{ZLB}}\\,g(\\phi)',
+          { sym: 'T_{ZLB}', name: 'Zero-bound spell', eq: 'x_t = -d\\,\\tfrac{T_{ZLB}-t}{T_{ZLB}}\\,g',
             text: 'Periods of the stylized zero-bound spell (yellow). The recession is deepest at $t = 0$ and shrinks linearly to liftoff; a longer spell gives the Phillips curve more periods of negative output gap to cumulate, so deflation is deeper before the recovery starts.' },
         ]" />
       </div>
