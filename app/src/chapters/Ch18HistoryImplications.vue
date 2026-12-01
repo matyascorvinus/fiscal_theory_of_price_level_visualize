@@ -148,15 +148,16 @@ function drawConfusion() {
   svg.selectAll('*').remove()
 
   const boxes = [
-    { id: 'data', x: W / 2 - 70, y: H / 2 - 30, w: 140, h: 60, label: 'Same equations\n(one subscript apart)', color: '#888', hover: null as null },
+    { id: 'data', x: W / 2 - 70, y: H - 100, w: 140, h: 60, label: 'Same equations\n(one subscript apart)', color: '#888', hover: null as null },
     { id: 'nk',   x: W * 0.12,   y: H * 0.1,    w: 160, h: 70, label: 'New-Keynesian\n(forward-looking)', color: ACCENT, hover: 'nk' as 'nk' },
     { id: 'oldk', x: W - 0.12 * W - 160, y: H * 0.1, w: 160, h: 70, label: 'Old-Keynesian\n(backward-looking)', color: '#C15F3C', hover: 'oldk' as 'oldk' },
   ]
 
   // Arrows from data to each model
   const arrowData = [
-    { x1: W / 2 - 20, y1: H / 2 - 30, x2: boxes[1].x + 80, y2: boxes[1].y + 70 },
-    { x1: W / 2 + 20, y1: H / 2 - 30, x2: boxes[2].x + 80, y2: boxes[2].y + 70 },
+    // from the shared-equations box (bottom) up to each model's list of properties
+    { x1: W / 2 - 20, y1: H - 100, x2: boxes[1].x + 80, y2: boxes[1].y + boxes[1].h + 62 },
+    { x1: W / 2 + 20, y1: H - 100, x2: boxes[2].x + 80, y2: boxes[2].y + boxes[2].h + 62 },
   ]
 
   const defs = svg.append('defs')
@@ -170,7 +171,7 @@ function drawConfusion() {
   })
 
   boxes.forEach(b => {
-    const isHl = highlighted.value === b.hover || b.hover === null
+    const isHl = highlighted.value === null || highlighted.value === b.hover || b.hover === null
     const g = svg.append('g')
       .attr('cursor', b.hover ? 'pointer' : 'default')
       .on('click', () => {
@@ -298,7 +299,7 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
         new-Keynesian and fiscal-theory readings of the same equilibrium, §16.6.) Click a model box to
         highlight its properties.
       </p>
-      <VizEquation label="Same equations, one subscript apart (book's simple model, §17.1–17.3)" :latex="'\\begin{aligned} x_t &= -\\sigma\\,(i_t - \\pi^e_t), \\quad \\pi_t = \\pi^e_t + \\kappa\\, x_t, \\quad i_t = \\phi\\, \\pi_t + u_{i,t} && \\text{(17.3), (17.4) and the rule} \\\\ \\pi^e_t = \\pi_{t-1}:\\quad \\pi_t &= \\tfrac{1+\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\, \\pi_{t-1} - \\tfrac{\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\, u_{i,t} && \\text{old-K (17.10): } \\phi \\gt 1 \\text{ stabilizes} \\\\ \\pi^e_t = E_t\\pi_{t+1}:\\quad E_t \\pi_{t+1} &= \\tfrac{1+\\sigma\\kappa\\phi}{1+\\sigma\\kappa}\\, \\pi_t + \\tfrac{\\sigma\\kappa}{1+\\sigma\\kappa}\\, u_{i,t} && \\text{new-K (17.11): } \\phi \\gt 1 \\text{ destabilizes to select} \\end{aligned}'" />
+      <VizEquation label="Same equations, one subscript apart (book's simple model, §17.1–17.3)" :latex="'\\begin{aligned} x_t &= -\\sigma\\,(i_t - \\pi^e_t), \\quad \\pi_t = \\pi^e_t + \\kappa\\, x_t, \\quad i_t = \\phi\\, \\pi_t + u_{i,t} && \\text{(17.3), (17.4), rule} \\\\ \\pi^e_t = \\pi_{t-1}:\\quad \\pi_t &= \\tfrac{1+\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\, \\pi_{t-1} - \\tfrac{\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\, u_{i,t} && \\text{old-K (17.10)} \\\\ \\pi^e_t = E_t\\pi_{t+1}:\\quad E_t \\pi_{t+1} &= \\tfrac{1+\\sigma\\kappa\\phi}{1+\\sigma\\kappa}\\, \\pi_t + \\tfrac{\\sigma\\kappa}{1+\\sigma\\kappa}\\, u_{i,t} && \\text{new-K (17.11)} \\end{aligned}'" />
       <div class="viz-chart wide-chart">
         <svg ref="confSvgRef" style="width:100%; height:auto;"></svg>
       </div>

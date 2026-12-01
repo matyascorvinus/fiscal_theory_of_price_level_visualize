@@ -235,7 +235,7 @@ onMounted(drawTAccount)
         middle node is the sum of the three slider flows (spending plus interest on the debt), and
         the green node is the tax revenue. It does not solve for the price level.
       </p>
-      <VizEquation label="Identities illustrated below (stylized units)" :latex="'\\begin{aligned} \\Delta M_t + \\Delta B_t + T_t &= G_t + i_{t-1} B_{t-1} && \\text{flow identity (nominal): middle node} \\\\ \\frac{M_{t-1} + B_{t-1}}{P_t} &= E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}, \\quad s_t = \\frac{T_t - G_t}{P_t} && \\text{consolidated valuation (money + bonds)} \\end{aligned}'" />
+      <VizEquation label="Identities illustrated below (stylized units)" :latex="'\\begin{aligned} \\Delta M_t + \\Delta B_t + T_t &= G_t + i_{t-1} B_{t-1} && \\text{flow identity} \\\\ \\frac{M_{t-1} + B_{t-1}}{P_t} &= E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}, \\quad s_t = \\frac{T_t - G_t}{P_t} && \\text{valuation} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="moneyCreation" :min="0.00" :max="0.80" :step="0.05" label="$\Delta M$ (money creation)" unit="" />
