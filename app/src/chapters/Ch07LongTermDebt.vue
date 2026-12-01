@@ -454,7 +454,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
           (the book's case, priced by Q<sup>(j)</sup>) has duration exactly j.
         </span>
       </p>
-      <VizEquation label="Curves plotted below (illustrative)" :latex="'\\begin{aligned} y(j) &= y_\\infty + (y_0 - y_\\infty)\\,\\frac{1-e^{-j/\\tau}}{j/\\tau} + h\\left(\\frac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right) && \\text{Nelson--Siegel curve} \\\\ Q^{(j)} &= (1+y(j))^{-j} && \\text{zero-coupon price} \\\\ D_{\\text{par}}(j) &= \\frac{\\sum_{k=1}^{j} k\\, C_k\\,(1+y(j))^{-k}}{\\sum_{k=1}^{j} C_k\\,(1+y(j))^{-k}} && \\text{par-bond duration} \\\\ C_k &= c + [k = j],\\quad c = \\max(y(j), 0) && \\text{coupon } c\\text{, principal 1 at } j \\\\ w_j &\\propto \\tfrac{w_S}{5},\\ \\tfrac{w_M}{10},\\ \\tfrac{1-w_S-w_M}{15} && j \\in 1\\text{–}5,\\ 6\\text{–}15,\\ 16\\text{–}30;\\ \\textstyle\\sum_j w_j = 1 \\\\ \\bar M = \\textstyle\\sum_j w_j\\, j,\\ \\ \\bar D &= \\textstyle\\sum_j w_j D_{\\text{par}}(j),\\ \\ \\bar y = \\textstyle\\sum_j w_j\\, y(j) && \\text{tiles below} \\end{aligned}'" />
+      <VizEquation label="Curves plotted below (illustrative)" :latex="'\\begin{aligned} y(j) &= y_\\infty + (y_0 - y_\\infty)\\,\\frac{1-e^{-j/\\tau}}{j/\\tau} + h\\left(\\frac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right) && \\text{Nelson--Siegel} \\\\ Q^{(j)} &= (1+y(j))^{-j} && \\text{bond price} \\\\ D_{\\text{par}}(j) &= \\frac{\\sum_{k=1}^{j} k\\, C_k\\,(1+y(j))^{-k}}{\\sum_{k=1}^{j} C_k\\,(1+y(j))^{-k}} && \\text{duration} \\\\ C_k &= c + [k = j],\\quad c = \\max(y(j), 0) && \\text{cash flows} \\\\ w_j &\\propto \\tfrac{w_S}{5},\\ \\tfrac{w_M}{10},\\ \\tfrac{1-w_S-w_M}{15} && \\text{weights} \\\\ \\bar M = \\textstyle\\sum_j w_j\\, j,\\ \\ \\bar D &= \\textstyle\\sum_j w_j D_{\\text{par}}(j),\\ \\ \\bar y = \\textstyle\\sum_j w_j\\, y(j) && \\text{averages} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -480,9 +480,9 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
             text: 'Maturity scale (years) over which the curve moves from $y_0$ to $y_\\infty$. Small $\\tau$: the curve reaches its long level within a few years; large $\\tau$: the transition is slow.' },
           { sym: 'h', name: 'Hump / curvature', eq: 'y(j) = \\dots + h\\left(\\tfrac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right)',
             text: 'Adds a hump ($h > 0$) or a dip ($h < 0$) peaking near $j \\approx 1.8\\,\\tau$, while leaving the two ends of the curve in place.' },
-          { sym: 'w_S', name: 'Short-end weight', eq: 'w_j \\propto w_S/5 \\;\\; (j \\le 5)',
+          { sym: 'w_S', name: 'Short-end weight', eq: 'w_j \\propto w_S/5,\\  j = 1,\\dots,5',
             text: 'Share of the debt portfolio maturing in 1–5 years, spread evenly over those maturities. More short debt lowers average maturity $\\bar M$ and duration $\\bar D$: more rollover, more exposure to runs (§7.2.2).' },
-          { sym: 'w_M', name: 'Mid-end weight', eq: 'w_j \\propto w_M/10 \\;\\; (5 < j \\le 15)',
+          { sym: 'w_M', name: 'Mid-end weight', eq: 'w_j \\propto w_M/10,\\  j = 6,\\dots,15',
             text: 'Share maturing in 6–15 years; the long share $1 - w_S - w_M$ (16–30 years) is whatever is left. If $w_S + w_M > 1$ the long share is zero and the two are rescaled to sum to one. More weight at the long end raises $\\bar M$, $\\bar D$ and the buffer against surplus shocks.' },
         ]" />
 
@@ -521,7 +521,7 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
           illustrative sizes; it does not compute that price-level response.
         </span>
       </p>
-      <VizEquation label="Accounting shown below" :latex="'\\begin{aligned} -\\textstyle\\sum_j Q^{(j)} \\tilde B^{(j)} &= \\phi \\textstyle\\sum_j Q^{(j)} B^{(j)} && \\text{central bank buys share } \\phi \\text{ of private bonds (}\\tilde B < 0\\text{), at market value} \\\\ \\Delta M &= -\\textstyle\\sum_j Q^{(j)} \\tilde B^{(j)} && \\text{paid for with newly created reserves} \\\\ \\dfrac{M + \\sum_j Q^{(j)} \\big(B^{(j)} + \\tilde B^{(j)}\\big)}{P} &= E \\textstyle\\sum_{j} \\beta^j s_{j} && \\text{valuation: numerator and surpluses unchanged at given prices} \\end{aligned}'" />
+      <VizEquation label="Accounting shown below" :latex="'\\begin{aligned} -\\textstyle\\sum_j Q^{(j)} \\tilde B^{(j)} &= \\phi \\textstyle\\sum_j Q^{(j)} B^{(j)} && \\text{CB buys share } \\phi \\text{ of private bonds} \\\\ \\Delta M &= -\\textstyle\\sum_j Q^{(j)} \\tilde B^{(j)} && \\text{paid with new reserves} \\\\ \\dfrac{M + \\sum_j Q^{(j)} \\big(B^{(j)} + \\tilde B^{(j)}\\big)}{P} &= E \\textstyle\\sum_{j} \\beta^j s_{j} && \\text{unchanged at given prices} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">

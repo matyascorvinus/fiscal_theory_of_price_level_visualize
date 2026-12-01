@@ -369,7 +369,7 @@ onUnmounted(() => ro?.disconnect())
           present-value Laffer limit binds at lower tax rates than this static peak.
         </span>
       </p>
-      <VizEquation label="Model plotted below (stylized)" :latex="'\\begin{aligned} y(\\tau) &= y_0\\,(1-\\tau)^{\\varepsilon} && \\text{output shrinks with the tax rate} \\\\ s(\\tau) &= \\tau\\, y(\\tau) - G && \\text{primary surplus = revenue} - \\text{spending} \\\\ PV(\\tau) &= \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s(\\tau) = \\dfrac{s(\\tau)}{1-\\beta} && \\text{same surplus every period, valued as a perpetuity} \\\\ \\dfrac{B_{t-1}}{P_t} &\\le \\max_{\\tau} PV(\\tau) = PV(\\tau^*),\\;\\; \\tau^* = \\dfrac{1}{1+\\varepsilon} && \\text{fiscal limit: debt the surpluses can back} \\end{aligned}'" />
+      <VizEquation label="Model plotted below (stylized)" :latex="'\\begin{aligned} y(\\tau) &= y_0\\,(1-\\tau)^{\\varepsilon} && \\text{tax base shrinks with } \\tau \\\\ s(\\tau) &= \\tau\\, y(\\tau) - G && \\text{surplus} \\\\ PV(\\tau) &= \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s(\\tau) = \\dfrac{s(\\tau)}{1-\\beta} && \\text{constant surplus as a perpetuity} \\\\ \\dfrac{B_{t-1}}{P_t} &\\le \\max_{\\tau} PV(\\tau) = PV(\\tau^*),\\;\\; \\tau^* = \\dfrac{1}{1+\\varepsilon} && \\text{fiscal limit} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -419,7 +419,7 @@ onUnmounted(() => ro?.disconnect())
           measured r &lt; g need not make debt a free lunch.
         </span>
       </p>
-      <VizEquation label="Model plotted below" :latex="'\\begin{aligned} b_{t+1} &= \\dfrac{1+r}{1+g}\\, b_t - s, \\quad b_0 \\text{ given} && \\text{debt/GDP flow (discrete analog of 6.4); } b = \\text{debt/GDP},\\ s = \\text{surplus/GDP} \\\\ (r, g) &\\to (\\max(0,\\, r - 0.015),\\ g + 0.01) && \\text{lower } r-g \\text{ path (green dashed)} \\\\ (r, g) &\\to (r + 0.02,\\ \\max(0,\\, g - 0.01)) && \\text{higher } r-g \\text{ path (red dotted)} \\end{aligned}'" />
+      <VizEquation label="Model plotted below" :latex="'\\begin{aligned} b_{t+1} &= \\dfrac{1+r}{1+g}\\, b_t - s, \\quad b_0 \\text{ given} && \\text{debt/GDP, discrete (6.4)} \\\\ (r, g) &\\to (\\max(0,\\, r - 0.015),\\ g + 0.01) && \\text{lower-}(r-g)\\text{ path} \\\\ (r, g) &\\to (r + 0.02,\\ \\max(0,\\, g - 0.01)) && \\text{higher-}(r-g)\\text{ path} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">

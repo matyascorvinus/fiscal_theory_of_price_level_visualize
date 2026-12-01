@@ -240,7 +240,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
           de-stabilize. The persistence η controls how long the initial inflation impulse lingers.
         </p>
       </div>
-      <VizEquation label="Model simulated below (stylized)" :latex="'\\begin{aligned} s_t &= s_0 + \\alpha\\,(b_t - b^*), \\quad s_0 = 0.01 && \\text{surplus rule (cf. the book\'s } s_t = s_{0,t} + \\alpha V_t^* \\text{, 9.4)} \\\\ b_{t+1} &= (1+r)\\, b_t - s_t, \\quad r = 0.03,\\ b_0 = b^* && \\text{debt/GDP accumulation} \\\\ \\pi_t &= r\\, b_t - s_t + u_t && \\text{stylized inflation: deficit incl. interest, plus impulse} \\\\ u_t &= \\eta\\, u_{t-1}, \\quad u_0 = 0.04 && \\text{inflation impulse} \\end{aligned}'" />
+      <VizEquation label="Model simulated below (stylized)" :latex="'\\begin{aligned} s_t &= s_0 + \\alpha\\,(b_t - b^*), \\quad s_0 = 0.01 && \\text{surplus rule (cf. 9.4)} \\\\ b_{t+1} &= (1+r)\\, b_t - s_t, \\quad r = 0.03,\\ b_0 = b^* && \\text{debt/GDP} \\\\ \\pi_t &= r\\, b_t - s_t + u_t && \\text{stylized inflation} \\\\ u_t &= \\eta\\, u_{t-1}, \\quad u_0 = 0.04 && \\text{impulse} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -290,7 +290,7 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
           instead the nominal-minus-indexed yield spread, i<sub>t</sub> − r<sub>t</sub> = expected inflation.
         </p>
       </div>
-      <VizEquation label="Curve plotted below (stylized)" :latex="'\\begin{aligned} \\text{spread}(b, s) &= \\max\\{0,\\ 0.08\\,(b - 0.40) - 1.2\\, s\\} && \\text{solid: your } s\\text{; dashed: } s = 0.005 \\\\ s_{\\text{zero spread}} &= 0.08\\,(b - 0.40)/1.2 && \\text{surplus that drives the spread to zero} \\end{aligned}'" />
+      <VizEquation label="Curve plotted below (stylized)" :latex="'\\begin{aligned} \\text{spread}(b, s) &= \\max\\{0,\\ 0.08\\,(b - 0.40) - 1.2\\, s\\} && \\text{solid: slider } s\\text{; dashed: } s = 0.005 \\\\ s_{\\text{zero spread}} &= 0.08\\,(b - 0.40)/1.2 && \\text{zero-spread surplus} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">

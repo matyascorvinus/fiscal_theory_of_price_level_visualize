@@ -211,7 +211,7 @@ const pegNullclines = computed(() => {
           approximation, so large shocks or high indexed shares exaggerate it.
         </p>
       </div>
-      <VizEquation label="Model plotted below" :latex="'\\begin{aligned} \\dfrac{B_{t-1}}{P_t} + b_{t-1} &= E_t \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s_{t+j} && \\text{valuation with nominal } B \\text{ and indexed } b \\text{ debt (8.3)} \\\\ \\dfrac{B_{-1}}{P_{-1}} = (1-\\alpha)\\, v, \\quad b_{-1} &= \\alpha\\, v && \\text{debt/GDP } v \\text{, indexed share } \\alpha \\\\ \\Delta E_0\\, s_j &= -\\Delta s\\, \\eta_s^{j}, \\quad \\eta_s = 0.6,\\ \\beta = 0.97 && \\text{surplus cut announced at } t = 0 \\\\ \\Delta \\ln P_0 &= \\dfrac{\\Delta s/(1-\\beta\\eta_s)}{(1-\\alpha)\\, v} && \\text{nominal debt: price level jumps and stays (log-linear)} \\\\ \\Delta \\ln P &= 0 && \\text{all-indexed (8.1) or foreign-currency (8.2) debt: surpluses must rise later, or default} \\end{aligned}'" />
+      <VizEquation label="Model plotted below" :latex="'\\begin{aligned} \\dfrac{B_{t-1}}{P_t} + b_{t-1} &= E_t \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s_{t+j} && \\text{valuation (8.3)} \\\\ \\dfrac{B_{-1}}{P_{-1}} = (1-\\alpha)\\, v, \\quad b_{-1} &= \\alpha\\, v && \\text{debt split} \\\\ \\Delta E_0\\, s_j &= -\\Delta s\\, \\eta_s^{j}, \\quad \\eta_s = 0.6,\\ \\beta = 0.97 && \\text{surplus cut at } t=0 \\\\ \\Delta \\ln P_0 &= \\dfrac{\\Delta s/(1-\\beta\\eta_s)}{(1-\\alpha)\\, v} && \\text{nominal debt (log-linear)} \\\\ \\Delta \\ln P &= 0 && \\text{indexed (8.1), foreign (8.2)} \\end{aligned}'" />
 
       <div class="viz-container">
         <!-- Regime Toggle -->
@@ -271,7 +271,7 @@ const pegNullclines = computed(() => {
           argues reserves are, to first order, irrelevant — the peg is backed by fiscal surpluses (§8.2).
         </p>
       </div>
-      <VizEquation label="Toy dynamics plotted below" :latex="'\\begin{aligned} \\dot R &= s - \\delta\\, e, \\quad \\delta = 0.04 && \\text{reserves: fiscal inflow minus drain; } \\dot R = 0 \\text{ on } e = s/\\delta \\text{ (red dashed)} \\\\ \\dot e &= \\lambda \\max(0,\\, R^* - R), \\quad R^* = 0.10 && \\text{exchange rate depreciates once reserves fall below } R^* \\text{ (blue dashed)} \\\\ e(0) &= 1,\\quad R(0) = R_0,\\quad \\lambda = 1.5 && \\text{full-commitment path} \\\\ s &\\to 0.3\\, s,\\quad R_0 \\to R_0/2,\\quad \\lambda = 3 && \\text{weak-commitment path} \\end{aligned}'" />
+      <VizEquation label="Toy dynamics plotted below" :latex="'\\begin{aligned} \\dot R &= s - \\delta\\, e, \\quad \\delta = 0.04 && \\text{reserves (toy)} \\\\ \\dot e &= \\lambda \\max(0,\\, R^* - R), \\quad R^* = 0.10 && \\text{attack below } R^* \\\\ e(0) &= 1,\\quad R(0) = R_0,\\quad \\lambda = 1.5 && \\text{full commitment} \\\\ s &\\to 0.3\\, s,\\quad R_0 \\to R_0/2,\\quad \\lambda = 3 && \\text{weak commitment} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
