@@ -247,8 +247,8 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
       <ChapterKeyIntuitions :items="[
         'COVID fiscal shock (2020): approximately $5T in transfers created a massive, immediate surge in household net worth — a textbook active-fiscal shock in the FTPL framework.',
         'FTPL prediction: the price level must rise to devalue the real stock of outstanding debt and absorb the excess purchasing power created by unfunded fiscal transfers.',
-        'Inflation decomposition 2021–2023: fiscal impulse was primary; supply chain disruptions and monetary accommodation were amplifiers, not the root cause.',
-        '2023 disinflation: inflation fell as pandemic-era transfer programs wound down, without a deep recession; how to apportion that disinflation between fiscal and monetary explanations remains an open question.',
+        'Supply shocks versus inflation: in Cochrane\'s reading, supply-chain problems and demand shifts change relative prices; inflation, a rise of all prices and wages together, is a fall in the value of government debt. The decomposition chart below lets you choose a split; it does not estimate one.',
+        'Will it continue? The book (finished in late 2021) argues that a one-time fiscal shock can still produce several years of inflation with sticky prices and a flat interest rate (Figs. 5.6–5.7), and that more depends on whether people expect future debts to be repaid. The 2022–2023 disinflation came after the book was written.',
       ]" />
     </header>
 
@@ -257,10 +257,13 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
       <p class="prose">
         Cumulative fiscal transfers (area, left axis) vs. annualized M2 growth (dashed, right axis).
         Key policy events — CARES Act, December 2020 stimulus, American Rescue Plan — annotated.
-        The fiscal shock preceded and drove the M2 surge under FTPL logic. Both series are stylized
-        monthly paths that trace the broad contours of the episode, not official data.
+        In the fiscal-theory reading the transfers came first and the money followed: about $3 trillion
+        of the new debt was bought by the Fed and became reserves, and M2 rose about $5.5 trillion while
+        federal debt held by the public rose about 30% (Cochrane Table 21.1). Both series are stylized
+        monthly paths that trace the broad contours of the episode, not official data, and the equation
+        is the lens for reading them, not something the chart computes.
       </p>
-      <VizEquation :latex="'\\Delta \\ln P_t \\approx \\Delta \\ln B_{t-1} - \\Delta \\ln \\!\\left(\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\right)'" label="COVID Fiscal Shock" />
+      <VizEquation :latex="'\\Delta \\ln P_t \\approx \\Delta \\ln B_{t-1} - \\Delta \\ln \\!\\left(\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\right)'" label="FTPL lens (logs of the valuation equation; not computed by the chart)" />
       <div class="viz-chart wide">
         <svg ref="timelineSvgRef" style="width:100%; height:auto;"></svg>
       </div>
@@ -271,14 +274,14 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
       <p class="prose">
         Bar heights are actual CPI inflation (YoY %, quarterly averages); the split into three channels
         is set entirely by the weights you choose, so it illustrates an attribution rather than estimating one.
-        In the FTPL view the fiscal channel dominates because transfer-driven demand is the primary
-        inflationary force.
+        A fiscal-theory reading puts most weight on the fiscal channel; the chart does not test that.
       </p>
+      <VizEquation label="Attribution plotted below (illustrative, weights chosen by you)" :latex="'\\begin{aligned} \\pi_t &= \\pi^{\\text{fiscal}}_t + \\pi^{\\text{monetary}}_t + \\pi^{\\text{supply}}_t && \\pi_t = \\text{actual CPI inflation, YoY \\%, quarterly average} \\\\ \\pi^{k}_t &= \\frac{w_k}{w_f + w_m + w_s}\\, \\pi_t, \\quad k \\in \\{f, m, s\\} && \\text{same shares in every quarter} \\end{aligned}'" />
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="fiscalWeight"   :min="0.0" :max="1.0" :step="0.05" label="Fiscal weight" />
-          <SliderControl v-model="monetaryWeight" :min="0.0" :max="1.0" :step="0.05" label="Monetary weight" />
-          <SliderControl v-model="supplyWeight"   :min="0.0" :max="1.0" :step="0.05" label="Supply weight" />
+          <SliderControl v-model="fiscalWeight"   :min="0.0" :max="1.0" :step="0.05" label="$w_f$ (fiscal weight)" />
+          <SliderControl v-model="monetaryWeight" :min="0.0" :max="1.0" :step="0.05" label="$w_m$ (monetary weight)" />
+          <SliderControl v-model="supplyWeight"   :min="0.0" :max="1.0" :step="0.05" label="$w_s$ (supply weight)" />
           <div class="info-box">
             Weights are relative — they are automatically normalized to sum to 1.
             Under FTPL, transfers directly raise household wealth → demand → inflation.
@@ -290,9 +293,12 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
         </div>
       </div>
       <ParamHints :items="[
-        { sym: 'w_f', name: 'Fiscal weight', text: 'Relative share of each quarter\'s inflation assigned to fiscal transfers and deficits. Raising it enlarges the bottom (fiscal) segment of every bar; the bar heights (actual CPI) never change.' },
-        { sym: 'w_m', name: 'Monetary weight', text: 'Relative share assigned to monetary accommodation (low rates, M2 growth). Weights are normalized by their sum, so raising this one shrinks the other two segments.' },
-        { sym: 'w_s', name: 'Supply weight', text: 'Relative share assigned to supply-chain and energy cost shocks (yellow segment). If all three weights are zero, the chart falls back to an equal split.' },
+        { sym: 'w_f', name: 'Fiscal weight', eq: '\\pi^{k}_t = \\frac{w_k}{w_f + w_m + w_s}\\, \\pi_t',
+          text: 'Relative share of each quarter\'s inflation $\\pi_t$ assigned to fiscal transfers and deficits. Raising it enlarges the bottom (fiscal) segment of every bar; the bar heights (actual CPI) never change. A display choice, not an estimate.' },
+        { sym: 'w_m', name: 'Monetary weight', eq: '\\pi^{k}_t = \\frac{w_k}{w_f + w_m + w_s}\\, \\pi_t',
+          text: 'Relative share assigned to monetary accommodation (low rates, M2 growth). Weights are normalized by their sum, so raising this one shrinks the other two segments.' },
+        { sym: 'w_s', name: 'Supply weight', eq: '\\pi^{k}_t = \\frac{w_k}{w_f + w_m + w_s}\\, \\pi_t',
+          text: 'Relative share assigned to supply-chain and energy cost shocks (yellow segment). If all three weights are zero, the chart falls back to an equal split.' },
       ]" />
     </section>
 
@@ -300,7 +306,6 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
       <h2>Key Equations</h2>
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
-        tag="21.1"
         description="FTPL: COVID transfers reduced expected future surpluses → price level rose immediately."
         :highlighted="true"
         purpose="Applies the fiscal valuation equation to the COVID episode: massive transfers reduced expected surpluses, causing the 2021-2022 inflation."
@@ -309,10 +314,9 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
       />
       <EquationCard
         :latex="'\\Delta E_t \\ln P_t \\approx -\\Delta E_t \\ln\\!\\left(\\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\right), \\quad \\Delta E_t \\equiv E_t - E_{t-1}'"
-        tag="21.2"
         description="Unexpected inflation equals the surprise decrease in expected future surpluses — fiscal news channel."
         purpose="Expresses inflation as the log-change in the price level driven by fiscal news -- surprises to expected future surpluses."
-        intuition="Taking logs and the expectation revision of the valuation equation (B_{t-1} is predetermined) shows that unexpected inflation is driven by bad fiscal news: a downward revision in expected surpluses. Each COVID stimulus announcement was a negative surplus shock. The cumulative surprise across CARES, December 2020, and ARP explains the bulk of the 2021-2022 inflation surge under FTPL, with the timing matching when households received and spent the transfers."
+        intuition="Taking logs and the expectation revision of the valuation equation (B_{t-1} is predetermined) shows that unexpected inflation is driven by bad fiscal news: a downward revision in expected surpluses. Each COVID stimulus announcement was a negative surplus shock. In the book's reading the cumulative surprise across CARES, December 2020, and ARP (debt up about 30%) accounts for the inflation that began in February 2021. One puzzle the simple models leave open: inflation started about a year after the first stimulus, whereas in the models it starts right away."
         notation="Delta E_t ln P_t — unexpected inflation (surprise log price level change); Delta E_t — revision in expectations E_t - E_{t-1} (fiscal news); s_{t+j} — future real primary surpluses; beta — discount factor"
       />
       <EquationCard

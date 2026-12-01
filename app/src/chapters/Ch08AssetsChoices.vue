@@ -47,8 +47,8 @@ const regimes: Record<Regime, RegimeInfo> = {
   },
 }
 
-// Price-level response to a surplus shortfall s_t = -shock·ρ^t announced at t = 0.
-// Frictionless one-period-debt model: the full PV of the shortfall, Σ β^j shock ρ^j,
+// Price-level response to a surplus shortfall s_t = -shock·η_s^t announced at t = 0.
+// Frictionless one-period-debt model: the full PV of the shortfall, Σ β^j shock η_s^j,
 // hits the price level on impact (Cochrane eq. 8.1 / Ch. 2); indexed and foreign-currency
 // debt cannot be inflated away, so P does not move (§8.1).
 const T = 30
@@ -59,8 +59,8 @@ function simRegime(r: Regime): { t: number; p: number }[] {
   const shock = shockSize.value
   const b = debtLevel.value
   const nominalShare = 1 - indexFraction.value // α = indexed share of debt
-  const rho = 0.6 // shock persistence
-  const pvShortfall = shock / (1 - BETA * rho)
+  const etaS = 0.6 // η_s: surplus-shock persistence (book's notation)
+  const pvShortfall = shock / (1 - BETA * etaS)
 
   return periods.map(t => {
     if (t < 0 || r !== 'nominal') return { t, p: 0 }
@@ -211,7 +211,7 @@ const pegNullclines = computed(() => {
           approximation, so large shocks or high indexed shares exaggerate it.
         </p>
       </div>
-      <VizEquation label="Model plotted below" :latex="'\\begin{aligned} \\dfrac{B_{t-1}}{P_t} + b_{t-1} &= E_t \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s_{t+j} && \\text{valuation with nominal } B \\text{ and indexed } b \\text{ debt (8.3)} \\\\ \\dfrac{B_{-1}}{P_{-1}} = (1-\\alpha)\\, v, \\quad b_{-1} &= \\alpha\\, v && \\text{debt/GDP } v \\text{, indexed share } \\alpha \\\\ \\Delta E_0\\, s_j &= -\\Delta s\\, \\rho^{j}, \\quad \\rho = 0.6,\\ \\beta = 0.97 && \\text{surplus cut announced at } t = 0 \\\\ \\Delta \\ln P_0 &= \\dfrac{\\Delta s/(1-\\beta\\rho)}{(1-\\alpha)\\, v} && \\text{nominal debt: price level jumps and stays (log-linear)} \\\\ \\Delta \\ln P &= 0 && \\text{all-indexed (8.1) or foreign-currency (8.2) debt: surpluses must rise later, or default} \\end{aligned}'" />
+      <VizEquation label="Model plotted below" :latex="'\\begin{aligned} \\dfrac{B_{t-1}}{P_t} + b_{t-1} &= E_t \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s_{t+j} && \\text{valuation with nominal } B \\text{ and indexed } b \\text{ debt (8.3)} \\\\ \\dfrac{B_{-1}}{P_{-1}} = (1-\\alpha)\\, v, \\quad b_{-1} &= \\alpha\\, v && \\text{debt/GDP } v \\text{, indexed share } \\alpha \\\\ \\Delta E_0\\, s_j &= -\\Delta s\\, \\eta_s^{j}, \\quad \\eta_s = 0.6,\\ \\beta = 0.97 && \\text{surplus cut announced at } t = 0 \\\\ \\Delta \\ln P_0 &= \\dfrac{\\Delta s/(1-\\beta\\eta_s)}{(1-\\alpha)\\, v} && \\text{nominal debt: price level jumps and stays (log-linear)} \\\\ \\Delta \\ln P &= 0 && \\text{all-indexed (8.1) or foreign-currency (8.2) debt: surpluses must rise later, or default} \\end{aligned}'" />
 
       <div class="viz-container">
         <!-- Regime Toggle -->
@@ -243,11 +243,11 @@ const pegNullclines = computed(() => {
           <SliderControl v-model="indexFraction" :min="0" :max="0.6" :step="0.05" label="$\alpha$ (indexed share, nominal case)" unit="" />
         </div>
         <ParamHints :items="[
-          { sym: '\\Delta s', name: 'Surplus cut on impact', eq: '\\Delta E_0\\, s_j = -\\Delta s\\, \\rho^{j}',
-            text: 'Cut in the surplus at the shock date, decaying with persistence $\\rho = 0.6$, so its present value $\\Delta s/(1-\\beta\\rho)$ is about 2.4 times the slider. A bigger cut raises the nominal-debt price jump proportionally; indexed and foreign debt stay flat at zero.' },
-          { sym: 'v', name: 'Total debt / GDP', eq: '\\Delta \\ln P_0 = \\dfrac{\\Delta s/(1-\\beta\\rho)}{(1-\\alpha)\\, v}',
+          { sym: '\\Delta s', name: 'Surplus cut on impact', eq: '\\Delta E_0\\, s_j = -\\Delta s\\, \\eta_s^{j}',
+            text: 'Cut in the surplus at the shock date, decaying with persistence $\\eta_s = 0.6$, so its present value $\\Delta s/(1-\\beta\\eta_s)$ is about 2.4 times the slider. A bigger cut raises the nominal-debt price jump proportionally; indexed and foreign debt stay flat at zero.' },
+          { sym: 'v', name: 'Total debt / GDP', eq: '\\Delta \\ln P_0 = \\dfrac{\\Delta s/(1-\\beta\\eta_s)}{(1-\\alpha)\\, v}',
             text: 'Size of outstanding debt relative to GDP. More debt means a given surplus shortfall is a smaller fraction of debt, so the price level jumps less: debt acts as a cushion.' },
-          { sym: '\\alpha', name: 'Indexed share of debt', eq: '\\Delta \\ln P_0 = \\dfrac{\\Delta s/(1-\\beta\\rho)}{(1-\\alpha)\\, v}',
+          { sym: '\\alpha', name: 'Indexed share of debt', eq: '\\Delta \\ln P_0 = \\dfrac{\\Delta s/(1-\\beta\\eta_s)}{(1-\\alpha)\\, v}',
             text: 'Fraction of debt that is real (indexed), $b_{-1} = \\alpha v$. Only the nominal part $(1-\\alpha)v$ can be inflated away, so raising $\\alpha$ shrinks the equity-like cushion and raises the nominal-case price jump as $1/(1-\\alpha)$.' },
         ]" />
 

@@ -20,13 +20,13 @@ interface Dimension {
 const dimensions: Dimension[] = [
   {
     label: 'What determines the price level?',
-    monetarist: 'The money supply M, via MV = PY. Velocity V is stable; P is proportional to M.',
+    monetarist: 'The money supply M, via MV = Py. Velocity V is stable; P is proportional to M.',
     fiscal: 'The present value of government surpluses. P = B / PV(s). Money supply is endogenous.',
   },
   {
     label: 'What is money?',
     monetarist: 'A unique asset with special liquidity properties. Its supply is exogenously controlled by the central bank.',
-    fiscal: 'Just another government liability — the same as bonds, except shorter maturity and no interest (at zero bound). The line between M and B is fuzzy.',
+    fiscal: 'Just another government liability, like a bond of zero maturity that usually pays less interest. At a zero rate, or when money pays the bond rate, money and bonds are the same thing. The line between M and B is fuzzy.',
   },
   {
     label: 'Role of fiscal policy',
@@ -78,10 +78,10 @@ const viewColors = {
         perspectives across the dimensions that matter most for policy and research.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Fiscal theory is Copernican: the fiscal authority determines the price level through the budget constraint, and the central bank accommodates — not the reverse.',
-        'Monetarism is Ptolemaic: central bank money supply is the driving force, fiscal policy is secondary — FTPL argues this reverses the true causal direction.',
-        'Both theories are observationally equivalent in normal times — they diverge only in counterfactuals and off-equilibrium commitments, making empirical discrimination hard.',
-        'The choice between theories reflects priors about institutions, commitment mechanisms, and the transmission channel — it is not simply a matter of fitting the data better.',
+        'Simple and elegant: fiscal theory builds the price level on a frictionless supply-and-demand foundation and adds frictions only as needed, as the rest of economics does. Simpler theories are often correct; epicycles seldom survive.',
+        'More Chicago than Chicago: monetarism needs a big friction separating money from bonds and cannot survive fully liquid bonds or interest-paying money. Fiscal theory allows free financial innovation, liquidity satiation and the Friedman-optimal quantity of money.',
+        'Theories also prosper by being useful: Keynesianism, monetarism and new-Keynesian models each served the debates and the central bankers of their day. A useful monetary theory today must speak to interest-rate targets.',
+        'Fiscal theory need not replace new-Keynesian models: it can fix their equilibrium-selection foundations while keeping their structure. Esthetics are secondary; the primary case is logic, institutions and facts such as the quiet zero-bound decade.',
       ]" />
     </div>
 
@@ -130,8 +130,8 @@ const viewColors = {
           because it is useful for transactions — just like bonds are held for savings — and its
           value is ultimately determined by the government's fiscal capacity, just as any asset's
           value is determined by its cash flows. The price level equation P<sub>t</sub> = B<sub>t-1</sub> / PV(s)
-          is mathematically identical to the equity pricing equation P = E/r — a formula every
-          economist understands for firms, applied to the government.
+          has the same form as valuing a stock — price per share equals the present value of dividends
+          per share — a formula every economist understands for firms, applied to the government.
         </p>
 
         <h3 style="font-size:1rem;font-weight:600;margin:24px 0 12px;color:var(--text-secondary);">
@@ -144,8 +144,8 @@ const viewColors = {
           liabilities — and didn't obviously change the money supply in the traditional sense.
           The fiscal explanation is more direct: the US ran deficits of 15% of GDP in 2020 and
           10% in 2021, with no clear commitment to future surpluses to pay them back. The fiscal
-          theory predicts exactly this: large deficits without fiscal backing produce inflation,
-          regardless of what the Federal Reserve does.
+          theory reads this as large deficits without expected fiscal backing producing inflation
+          (Part V of the book takes up this episode).
         </p>
         <p>
           The distinction matters enormously for policy. If inflation is monetary, the cure is
@@ -160,7 +160,7 @@ const viewColors = {
     <div class="viz-section">
       <h2>Fiscal vs. Monetarist: Side-by-Side Comparison</h2>
 
-      <VizEquation :latex="'\\underbrace{MV = PY}_{\\text{Monetarist}} \\qquad \\text{vs} \\qquad \\underbrace{\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t\\!\\sum \\beta^j s_{t+j}}_{\\text{Fiscal Theory}}'" label="Two Worldviews" />
+      <VizEquation :latex="'\\underbrace{MV = Py}_{\\text{Monetarist}} \\qquad \\text{vs} \\qquad \\underbrace{\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t\\!\\sum \\beta^j s_{t+j}}_{\\text{Fiscal Theory}}'" label="Two Worldviews" />
 
       <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
         <button
@@ -274,15 +274,16 @@ const viewColors = {
           plausible.
         </p>
         <p>
-          Moreover, empirical tests of the fiscal theory are difficult because it is observationally
-          equivalent to monetarism in many circumstances. Both predict that fiscal expansions
-          without monetary accommodation will eventually produce inflation; they differ mainly
-          on the timing and mechanism. Identifying the fiscal channel separately from the monetary
-          channel requires careful structural analysis of historical episodes and natural experiments.
+          Moreover, empirical tests are difficult because of observational equivalence (§16.6): the same
+          equilibrium time series of inflation, interest rates and surpluses can be produced by an
+          active-money/passive-fiscal regime or by a passive-money/active-fiscal one. The two differ in
+          off-equilibrium commitments, which the data do not reveal, so distinguishing them needs
+          identifying assumptions and careful study of episodes.
         </p>
         <p>
-          Despite these challenges, the fiscal theory has emerged as the serious alternative to
-          the standard New Keynesian paradigm. Cochrane's project is to show that taking fiscal
+          Despite these challenges, Cochrane argues the fiscal theory can repair the foundations of
+          the standard new-Keynesian models, keeping their structure while selecting equilibria in a
+          different way. Cochrane's project is to show that taking fiscal
           theory seriously changes how we think about almost everything in macroeconomics — from
           the zero lower bound, to the role of central bank independence, to the design of fiscal
           institutions for an era of high government debt. Whether one ultimately accepts the
@@ -296,26 +297,23 @@ const viewColors = {
     <div class="key-equations">
       <h3>Key Equations — Chapter 15</h3>
       <EquationCard
-        :latex="'MV = PY \\quad \\text{(Quantity Theory)} \\qquad \\text{vs.} \\qquad \\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\text{ (Fiscal Theory)}'"
-        tag="COMP"
+        :latex="'MV = Py \\quad \\text{(Quantity Theory)} \\qquad \\text{vs.} \\qquad \\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\text{ (Fiscal Theory)}'"
         description="The two competing theories of the price level. Quantity theory: P proportional to M. Fiscal theory: P determined by ratio of debt to fiscal backing."
         :highlighted="true"
         purpose="Places the two competing paradigms side by side as the central intellectual choice in monetary economics."
         intuition="The quantity theory requires a special theory of money demand, stable velocity, and a sharp distinction between money and near-money. The fiscal theory requires none of these — it treats money as just another government liability whose real value is determined by fiscal backing, exactly as equity value is determined by future dividends. The 2020-22 inflation episode sharpens the choice: QE swapped bonds for reserves without changing total liabilities, yet large fiscal deficits without surplus commitments drove inflation."
-        notation="M — money supply; V — velocity of money; P — price level; Y — real output; B_{t-1} — nominal government debt outstanding at the start of t; s_{t+j} — real primary surplus; beta — discount factor"
+        notation="M — money supply; V — velocity of money; P — price level; y — real output; B_{t-1} — nominal government debt outstanding at the start of t; s_{t+j} — real primary surplus; beta — discount factor"
       />
       <EquationCard
         :latex="'P_t = \\frac{\\text{Nominal government liabilities}}{\\text{PV of fiscal surpluses}} = \\frac{B_{t-1}}{E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}}'"
-        tag="FT"
         description="Government valuation equation — identical in form to the dividend discount model for equities. Inflation is a fiscal phenomenon."
         purpose="Expresses the fiscal theory's core insight as an asset-pricing equation for government debt."
-        intuition="Just as a firm's stock price equals the present value of its future dividends (P = E/r), the real value of government debt equals the present value of future fiscal surpluses. The price level is the 'exchange rate' between nominal government liabilities and real goods. This framing requires no special theory of money demand, no velocity assumption, and no sharp distinction between money and bonds."
+        intuition="Just as a firm's share price times shares outstanding equals the present value of its future dividends, the real value of government debt equals the present value of future fiscal surpluses. The price level is the 'exchange rate' between nominal government liabilities and real goods. This framing requires no special theory of money demand, no velocity assumption, and no sharp distinction between money and bonds."
         notation="P_t — price level; B_{t-1} — total nominal government liabilities outstanding at the start of t; E_t sum beta^j s_{t+j} — present value of current and future real primary surpluses"
       />
       <EquationCard
-        :latex="'\\min_{\\text{assumptions}} \\frac{\\text{phenomena explained}}{\\text{assumptions made}}'"
-        tag="EST"
-        description="Cochrane's esthetic criterion: a theory is beautiful if it explains many phenomena with few special assumptions. Fiscal theory requires no special theory of money or velocity."
+        :latex="'\\max_{\\text{theory}} \\; \\frac{\\text{phenomena explained}}{\\text{special assumptions made}} \\quad \\text{(a heuristic, not an equation in the book)}'"
+        description="A heuristic summary of the esthetic criterion: a theory is beautiful if it explains many phenomena with few special assumptions. Fiscal theory requires no special theory of money or velocity."
         purpose="Formalizes Cochrane's meta-criterion for evaluating competing macroeconomic theories."
         intuition="A beautiful theory maximizes explanatory power per assumption. The monetarist framework requires special assumptions: a unique 'money' asset, a stable velocity, an interest-elastic money demand function, and a sharp money/near-money boundary that modern financial innovation has blurred. The fiscal theory dispenses with all of these, using only the government budget constraint and standard asset pricing — tools every economist already accepts for firms."
         notation="assumptions — special modeling postulates required by the theory; phenomena explained — range of macroeconomic observations the theory accounts for"

@@ -245,14 +245,14 @@ watch([stimulusSize], drawFiscalResolution)
       <span class="chapter-number" :style="{ color: ACCENT }">Chapter 20</span>
       <h1 class="chapter-title">The Zero Bound</h1>
       <p class="chapter-subtitle">
-        Deflation spirals, the Neo-Fisherian paradox, and how fiscal backing provides
-        a coherent resolution of the zero lower bound puzzle.
+        Deflation spirals, new-Keynesian deflation jumps, and how choosing the equilibrium by
+        fiscal policy at the start of the trap resolves the zero lower bound puzzles.
       </p>
       <ChapterKeyIntuitions :items="[
         'ZLB trap: old-Keynesian models predict a deflation spiral; standard new-Keynesian models predict sunspot volatility or, with the usual equilibrium selection, a deflation jump. Neither happened — inflation was quiet at the zero bound.',
-        'Neo-Fisherian paradox: raising nominal rates permanently raises inflation in the long run — the Fisher equation (i = r + π) dominates over the short-run liquidity effect.',
+        'Equilibrium selection: the new-Keynesian approach picks the zero-bound equilibrium by inflation when the trap ends (π_T = 0), which implies a big deflation jump at the start; fiscal theory picks it by inflation at the start, and with no fiscal contraction there is no jump (§20.2.2).',
         'Fiscal resolution: a fiscal expansion that is NOT backed by higher future surpluses raises the price level via the valuation equation, ending deflation at the ZLB without requiring interest rate increases.',
-        'Deflation spiral vs. fiscal exit: which path prevails depends entirely on the fiscal-monetary regime — FTPL provides the theoretical foundation for fiscal stimulus at the ZLB.',
+        'The puzzles of the new-Keynesian selection (deflation that worsens without limit as prices get more flexible or the trap gets longer, magical forward-guidance and multiplier effects) disappear once the time-0 fiscal contraction is bounded (§20.2.3–20.2.5).',
       ]" />
     </header>
 
@@ -341,6 +341,22 @@ watch([stimulusSize], drawFiscalResolution)
 
     <section class="key-equations">
       <h2>Key Equations</h2>
+      <EquationCard
+        :latex="'\\frac{dx_t}{dt} = \\sigma(i_t - \\pi_t - u_{r,t})'"
+        tag="20.5"
+        description="Continuous-time IS curve: output grows when the real rate exceeds the natural rate u_r."
+        purpose="Demand side of the continuous-time new-Keynesian model used for the zero-bound experiment in the first chart."
+        intuition="With the nominal rate stuck at zero and a negative natural rate, the real rate i − π is too high unless inflation rises. Output then has to be low today and grow toward the future; that is how the IS curve produces a slump at the start of the trap."
+        notation="x_t — output gap; sigma — intertemporal substitution elasticity; i_t — nominal rate; pi_t — inflation; u_{r,t} — natural-rate disturbance"
+      />
+      <EquationCard
+        :latex="'\\frac{d\\pi_t}{dt} = \\rho\\pi_t - \\kappa(x_t + g_t)'"
+        tag="20.6"
+        description="Continuous-time Phillips curve; rho is the discount rate and g_t a Phillips-curve disturbance (zero in the chart)."
+        purpose="Supply side of the continuous-time model; together with (20.5) it gives one second-order equation for inflation with one explosive and one stable root."
+        intuition="Inflation is high today relative to the future when output is high. Because both roots are real, ruling out forward explosions leaves one free constant: a family of equilibria that some selection criterion, new-Keynesian (pi_T = 0) or fiscal (pi_0 = 0), must pin down."
+        notation="pi_t — inflation; rho — discount rate; kappa — Phillips-curve slope; x_t — output gap; g_t — Phillips-curve disturbance"
+      />
       <EquationCard
         :latex="'i_t = r^* + \\mathbb{E}_t[\\pi_{t+1}] \\quad \\text{(Fisher equation)}'"
         description="Fisher equation: nominal rate = real rate + expected inflation. At ZLB: i=0 → E[π] = -r*."

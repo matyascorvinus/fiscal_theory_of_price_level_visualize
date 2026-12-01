@@ -346,15 +346,15 @@ onMounted(drawWar)
       <h1 class="chapter-title">Stories and Histories</h1>
       <p class="chapter-subtitle">
         Historical episodes of hyperinflation and war finance provide the most dramatic
-        illustrations of fiscal theory. Price levels collapsed when fiscal backing was
-        restored — not when monetary policy tightened alone. The 1920s episodes and wartime US fit the fiscal
-        narrative; Zimbabwe ended only when its currency was abandoned.
+        illustrations of fiscal theory. Inflations ended when fiscal backing was
+        restored — not when monetary policy tightened alone. The 1920s hyperinflations and the Civil War
+        return to parity fit the fiscal narrative; Zimbabwe's ended only when its currency was abandoned.
       </p>
       <ChapterKeyIntuitions :items="[
         'Historical pattern: price level stabilizations follow fiscal consolidations, not merely monetary tightenings — credible future surpluses, not money supply cuts, end hyperinflations.',
         'German (1923) and Hungarian (1946) hyperinflations ended when fiscal backing was credibly restored — printing stopped because governments could tax again. Zimbabwe’s ended differently: in 2009 the Zimbabwe dollar was abandoned for a multi-currency (dollarized) system, alongside a cash-budget fiscal rule.',
-        'U.S. war finance (Civil War, WWI, WWII): greenbacks and bonds depreciated when fiscal backing was uncertain and recovered when credible surplus paths were established.',
-        'FTPL retrodiction: across all historical episodes, price level stabilizations coincide precisely with regime changes in fiscal policy, not with changes in monetary aggregates.',
+        'War and parity (§14.4): in the Civil War, greenbacks lost value against gold with Union defeats and gained with victories, and recovered fully when the US committed to repay at par (resumption in 1879) — the market valued the government\'s ability to repay, not the quantity of paper.',
+        'Ends of inflations (§14.3): Sargent\'s 1920s stabilizations came with joint fiscal and monetary reforms — and money growth often rose afterwards, as real money demand recovered. Monetary tightening alone, or temporary fiscal measures, have often failed.',
       ]" />
     </div>
 
@@ -364,8 +364,8 @@ onMounted(drawWar)
       <div class="prose">
         <p>
           Each line shows the price index (log scale) for a historical hyperinflation episode,
-          indexed to 1 at the start. Toggle episodes on and off. Note the exponential (linear
-          in log scale) character of all episodes — consistent with unanchored fiscal deficits.
+          indexed to 1 at the start. Toggle episodes on and off. Note that the lines bend upward even
+          on a log scale: inflation itself accelerates as confidence in future surpluses collapses.
           The 1920s stabilizations came through credible fiscal reform, not just monetary contraction; Zimbabwe ended by abandoning its currency.
         </p>
         <p>
@@ -375,7 +375,7 @@ onMounted(drawWar)
           Yugoslavia paths are illustrative magnitudes, not data.
         </p>
       </div>
-      <VizEquation :latex="'P_t = \\dfrac{B_{t-1}}{\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}} \\uparrow \\infty \\text{ when } \\mathbb{E}[s] \\to 0'" label="Hyperinflation Condition" />
+      <VizEquation label="Interpretation (the chart shows data and illustrative paths, not this equation)" :latex="'P_t = \\dfrac{B_{t-1}}{E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}} \\to \\infty \\;\\text{ as }\\; E_t \\textstyle\\sum_j \\beta^j s_{t+j} \\to 0'" />
       <div class="viz-container">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
           <button
@@ -409,18 +409,20 @@ onMounted(drawWar)
       <h2>War-Parity Timeline: Fiscal Backing and Price Stabilization</h2>
       <div class="prose">
         <p>
-          War finance inflates prices as governments spend beyond tax revenues. The return
-          to price stability — "parity" — is determined by the credibility of future fiscal
-          adjustment, not merely by monetary policy. The shaded area shows the inflation
-          premium relative to pre-war parity (P = 1). Key events are annotated.
+          War finance inflates prices as governments spend beyond tax revenues. Whether prices
+          return to pre-war "parity" depends on whether the government repays its currency and debt
+          with future surpluses rather than inflating them away. The shaded area shows the price
+          level relative to the start year (P = 1). Key events are annotated.
         </p>
         <p>
-          In all three episodes, prices stabilized only when fiscal credibility was
-          re-established: the Resumption Act of 1875 for Civil War greenbacks, post-WWI
-          fiscal consolidation, and the 1951 Fed-Treasury Accord for WWII debt.
+          The paths are approximate annual US price indices, rounded for illustration; they are not
+          the book's figures. Only the Civil War is a return to parity in the sense of §14.4: the
+          Resumption Act of 1875 and gold convertibility in 1879 repaid greenbacks in full, and prices
+          fell back to their pre-war level. After WWI US prices fell back only partway (the 1920–21
+          deflation), and after WWII they never returned: the wartime debt was partly inflated away.
         </p>
       </div>
-      <VizEquation :latex="'P_{\\text{gold}} = \\dfrac{B_{\\text{outstanding}}}{\\mathbb{E}[\\text{PV of war-time surpluses}]}'" label="War Finance" />
+      <VizEquation label="Interpretation (the chart shows approximate data, not this equation)" :latex="'\\frac{M_{t-1} + B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\text{(post-war surpluses back the war-time currency and debt)}'" />
       <div class="viz-container">
         <div class="viz-chart">
           <svg ref="warSvgRef" style="width:100%; height:auto;"></svg>
@@ -433,7 +435,6 @@ onMounted(drawWar)
       <h3>Key Equations — Chapter 14</h3>
       <EquationCard
         :latex="'P_t = \\frac{B_{t-1}}{E_t \\sum_{j=0}^\\infty \\beta^j s_{t+j}}'"
-        tag="FT"
         description="Hyperinflation: PV(surpluses) → 0 drives P_t → ∞. Stabilization requires credible commitment to positive future surpluses."
         :highlighted="true"
         purpose="Explains why hyperinflations are fundamentally fiscal phenomena, not monetary ones."
@@ -442,7 +443,6 @@ onMounted(drawWar)
       />
       <EquationCard
         :latex="'\\Delta \\ln P_t < 0 \\iff \\Delta E_t[PV(s)] > 0'"
-        tag="STAB"
         description="Prices fall when the market updates upward its expectation of future surpluses — fiscal credibility, not just monetary tightening."
         purpose="Identifies the mechanism by which hyperinflations are stabilized: an upward revision in expected fiscal surpluses."
         intuition="Disinflation occurs when the market revises upward its forecast of future government surpluses. This is why every successful hyperinflation stabilization — Germany 1923, Hungary 1946, Bolivia 1985 — involved a structural fiscal reform (balanced budgets, tax reform, spending cuts) that restored confidence, not merely a monetary contraction."
@@ -450,10 +450,9 @@ onMounted(drawWar)
       />
       <EquationCard
         :latex="'G_t - T_t = \\Delta B_t + \\Delta M_t \\implies s_{t+j} \\uparrow \\; \\text{or} \\; P_t \\uparrow'"
-        tag="WAR"
         description="War deficits must be repaid with future surpluses or inflated away. The path of prices reveals market expectations of future fiscal adjustment."
         purpose="Captures the intertemporal tradeoff in war finance: deficit spending must be resolved by future surpluses or current inflation."
-        intuition="Wartime governments spend far beyond tax revenue, financing the gap by issuing money and bonds. The fiscal valuation equation says this debt must be repaid with future surpluses, or the price level must rise to reduce its real value. The Civil War greenback, WWI, and WWII episodes all show prices rising during war and stabilizing only when credible fiscal adjustment was established."
+        intuition="Wartime governments spend far beyond tax revenue, financing the gap by issuing money and bonds. The fiscal valuation equation says this debt must be repaid with future surpluses, or the price level must rise to reduce its real value. Civil War greenbacks are the book's example: they fell against gold during the war and returned to par only when the government committed to repay at the pre-war parity."
         notation="G_t — government spending; T_t — tax revenue; Delta B_t — change in bond issuance; Delta M_t — change in money issuance; s_{t+j} — future primary surplus; P_t — price level"
       />
     </div>
