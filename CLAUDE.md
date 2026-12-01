@@ -79,7 +79,7 @@ and fail the GitHub Pages deploy), then builds. Pushing to `main` deploys to Git
   (`components/ParamHints.vue`): one card per slider; `eq` is the displayed equation the parameter enters
   (shown as "ENTERS …"); `text` uses `$...$` for inline math.
 - Slider labels accept inline math: `label="$\kappa$ (Phillips slope)"` (static attribute: single backslash).
-- Use the book's notation (e.g. θ_{iπ} for the interest-rate-rule coefficient), one symbol per parameter
+- Use the book's notation (e.g. θ_{iπ} for the interest-rate-rule coefficient, η for shock persistence, ρ for the linearization constant), one symbol per parameter
   across chart, cards, sliders and prose.
 
 ## Textbook Structure

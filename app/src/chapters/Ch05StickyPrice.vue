@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import * as d3 from 'd3'
+import katex from 'katex'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
@@ -19,43 +20,44 @@ const svg1Ref = ref<SVGSVGElement>()
 const kappa = ref(0.1)      // slope of Phillips curve
 const sigma = ref(1.0)      // IS elasticity
 const beta = ref(0.99)      // discount factor
-// Passive money (φ_π < 1) is required for a bounded fiscal-theory equilibrium in this
+// Passive money (θ_iπ < 1) is required for a bounded fiscal-theory equilibrium in this
 // model; Cochrane (2023, §5.5.3) uses θ_iπ = 0.8 "to easily generate a stationary
-// passive-money model". With φ_π ≥ 1 both NK roots are unstable and no bounded
+// passive-money model". With θ_iπ ≥ 1 both NK roots are unstable and no bounded
 // response to a surplus shock exists.
-const phiPi = ref(0.8)      // Taylor coefficient (passive: < 1)
-const rho = ref(0.7)        // persistence of surplus shock
+const phiPi = ref(0.8)      // interest-rate-rule coefficient θ_iπ (passive: < 1)
+const etaS = ref(0.7)       // persistence η_s of the surplus shock (book notation, cf. 5.70)
 
 const PERIODS = 20
 
 /**
- * Exact IRFs to an AR(1) surplus shock s̃_t = ρ^t (hitting at t = 0) in the
+ * Exact IRFs to an AR(1) surplus shock s̃_t = η_s^t (hitting at t = 0) in the
  * sticky-price fiscal-theory model of Cochrane (2023, §5.1.2), one-period debt:
  *   x_t = E_t x_{t+1} − σ(i_t − E_t π_{t+1})     (IS, book 5.1)
  *   π_t = β E_t π_{t+1} + κ x_t                  (NKPC, book 5.2)
- *   i_t = φ_π π_t                                (Taylor rule, deviations)
- *   β v_{t+1} = v_t + i_t − π_{t+1} − s̃_{t+1}    (linearized debt flow, ρ_book = β)
+ *   i_t = θ_iπ π_t                               (rule, book 5.53 with θ_ix = u_i = 0)
+ *   β v_{t+1} = v_t + i_t − π_{t+1} − s̃_{t+1}    (debt flow, book 5.16 with ρ = β)
  *
- * After the shock the path is deterministic. With φ_π < 1 there is exactly one
- * stable root λ ∈ (0,1) of βλ² − (1+β+σκ)λ + (1+σκφ_π) = 0, so
+ * After the shock the path is deterministic. With θ_iπ < 1 there is exactly one
+ * stable root λ ∈ (θ_iπ, 1) of βλ² − (1+β+σκ)λ + (1+σκθ_iπ) = 0, so
  *   π_t = π_0 λ^t,  x_t = (1 − βλ) π_t / κ.
- * The fiscal valuation equation (debt flow solved forward, v_{−1} = 0) pins π_0:
- *   π_0 = −ε_Σ + Σ_{j≥1} β^j (i_{j−1} − π_j)  ⇒  π_0 = −ε_Σ (1 − βλ)/(1 − βφ_π),
- * with ε_Σ = Σ_j β^j ρ^j = 1/(1 − βρ). (Check: φ_π = 0, κ = 0.25, σ = 1, ρ = 0
- * gives |π_0| ≈ 0.39, the "0.4%" impact response of book Fig. 5.3.)
+ * The fiscal valuation equation (debt flow solved forward, v_{−1} = i_{−1} = 0)
+ * pins π_0 (book 5.13 with ρ = β):
+ *   π_0 = −ε_Σ + Σ_{j≥1} β^j (i_{j−1} − π_j)  ⇒  π_0 = −ε_Σ (1 − βλ)/(1 − βθ_iπ),
+ * with ε_Σ = Σ_j β^j η_s^j = 1/(1 − βη_s). (Check: θ_iπ = 0, κ = 0.25, σ = 1,
+ * η_s = 0, β = 1/1.01 gives |π_0| ≈ 0.39, the "0.4%" impact response of book Fig. 5.3.)
  */
-function computeIRFs(κ: number, σ: number, β: number, φπ: number, ρ: number) {
+function computeIRFs(κ: number, σ: number, β: number, φπ: number, η: number) {
   const a = 1 + β + σ * κ
   const disc = a * a - 4 * β * (1 + σ * κ * φπ)
   const lam = disc >= 0 ? (a - Math.sqrt(disc)) / (2 * β) : NaN
   const periods = Array.from({ length: PERIODS }, (_, t) => t)
-  const s = periods.map(t => Math.pow(ρ, t))
+  const s = periods.map(t => Math.pow(η, t))
   if (!isFinite(lam) || lam >= 1 || φπ * β >= 1) {
     const zeros = periods.map(() => 0)
     return { lam: NaN, pi: zeros, x: zeros, i: zeros, r: zeros, s, b: zeros }
   }
 
-  const epsSigma = 1 / (1 - β * ρ)
+  const epsSigma = 1 / (1 - β * η)
   const p0 = -epsSigma * (1 - β * lam) / (1 - β * φπ)
 
   const pi = periods.map(t => p0 * Math.pow(lam, t))
@@ -70,7 +72,7 @@ function computeIRFs(κ: number, σ: number, β: number, φπ: number, ρ: numbe
   return { lam, pi, x, i, r, s, b }
 }
 
-const irfs = computed(() => computeIRFs(kappa.value, sigma.value, beta.value, phiPi.value, rho.value))
+const irfs = computed(() => computeIRFs(kappa.value, sigma.value, beta.value, phiPi.value, etaS.value))
 
 const panelLabels = [
   { key: 'pi', label: 'Inflation π', unit: '%' },
@@ -197,47 +199,65 @@ const { playing: _animPlaying } = useAnimation(() => {})
 
 interface PropagationStep {
   title: string
-  desc: string
+  desc: string        // prose; inline math between $...$
+  eqLabel: string
   equation: string
   values: { pi: number; x: number; i: number; s: number; b: number }
 }
 
+// Prose with $...$ segments → HTML (step descriptions)
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+function proseHtml(t: string) {
+  return t.split(/(\$[^$]+\$)/g)
+    .map(part => part.length > 2 && part.startsWith('$') && part.endsWith('$')
+      ? katex.renderToString(part.slice(1, -1), { throwOnError: false, displayMode: false })
+      : esc(part))
+    .join('')
+}
+
 // Step values are read off the solved model above (impact responses at t = 0,
 // and the t = PERIODS−1 values for the final step), so the bars always agree with
-// the IRF panel. A positive surplus shock is disinflationary in the fiscal theory.
+// the IRF panel. Steps 1–4 unpack one simultaneous t = 0 equilibrium; they are not
+// separate periods. A positive surplus shock is disinflationary in the fiscal theory.
 const STEPS = computed<PropagationStep[]>(() => {
   const d = irfs.value
   const T = PERIODS - 1
-  const lamTxt = isFinite(d.lam) ? d.lam.toFixed(2) : '—'
+  const f2 = (v: number) => (isFinite(v) ? v.toFixed(2) : '—')
+  const epsSig = 1 / (1 - beta.value * etaS.value)
   return [
     {
       title: '1. Fiscal Surplus Shock',
-      desc: `An unexpected, persistent rise in primary surpluses, s̃_t = ρ^t. Its present value is ε_Σ = 1/(1 − βρ) = ${(1 / (1 - beta.value * rho.value)).toFixed(2)}.`,
-      equation: '\\tilde{s}_t = \\rho\\, \\tilde{s}_{t-1} + \\varepsilon_t^s, \\quad \\varepsilon_0^s = 1 > 0',
+      desc: `An unexpected, persistent rise in primary surpluses: $\\varepsilon_{s,0} = 1$, then $\\tilde s_t = \\eta_s^t$. Its present value is $\\varepsilon_\\Sigma = 1/(1 - \\beta\\eta_s) = ${f2(epsSig)}$.`,
+      eqLabel: 'Surplus process (AR(1), as 5.70)',
+      equation: '\\tilde{s}_t = \\eta_s\\, \\tilde{s}_{t-1} + \\varepsilon_{s,t}, \\quad \\varepsilon_{s,0} = 1 \\;\\Rightarrow\\; \\varepsilon_\\Sigma = \\sum_{j \\ge 0} \\beta^j \\eta_s^j = \\frac{1}{1 - \\beta\\eta_s}',
       values: { pi: 0, x: 0, i: 0, s: d.s[0], b: 0 },
     },
     {
       title: '2. Fiscal Revaluation: Prices Fall',
-      desc: 'The present value of surpluses rises while nominal debt B_{t−1} is given, so the real value B_{t−1}/P_t must rise: the price level falls. With sticky prices only part of the adjustment comes on impact\; the rest comes from deflation spread over time and from higher real returns on the debt.',
-      equation: '\\frac{B_{t-1}}{P_t} = E_t \\sum_{j \\geq 0} \\beta^j s_{t+j} \\uparrow \\;\\Rightarrow\\; P_t \\downarrow,\\ \\pi_0 < 0',
+      desc: `Nominal debt $B_{-1}$ is given, so higher surpluses must raise its real value: the price level falls, $\\pi_0 = ${f2(d.pi[0])}$. With sticky prices only part of $\\varepsilon_\\Sigma$ comes through on impact. Deflation continues, and each period the nominal rate falls by less than the next period's deflation ($i_{j-1} = \\theta_{i\\pi}\\pi_{j-1}$ vs. $\\pi_j = \\lambda\\pi_{j-1}$, with $\\theta_{i\\pi} < \\lambda$), so bondholders also earn positive real returns $i_{j-1} - \\pi_j$ later. The debt bar is end-of-period debt after the period-0 surplus, $\\beta v_0 = -\\pi_0 - \\tilde s_0$.`,
+      eqLabel: 'Inflation identity (5.13) with ρ = β, at t = 0',
+      equation: '\\pi_0 = -\\varepsilon_\\Sigma + \\sum_{j \\geq 1} \\beta^j \\left(i_{j-1} - \\pi_j\\right) = -\\varepsilon_\\Sigma\\, \\frac{1 - \\beta\\lambda}{1 - \\beta\\theta_{i\\pi}} < 0',
       values: { pi: d.pi[0], x: 0, i: 0, s: d.s[0], b: d.b[0] },
     },
     {
       title: '3. Phillips Curve: Output Falls',
-      desc: 'Inflation is below expected future inflation (deflation is dying out), and the forward-looking Phillips curve then requires a negative output gap.',
+      desc: 'Inflation is below expected future inflation ($\\pi_0 < E_0\\pi_1 = \\lambda\\pi_0$: the deflation is dying out), and the forward-looking Phillips curve then requires a negative output gap.',
+      eqLabel: 'Phillips curve (5.2) along the decaying path',
       equation: '\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t \\;\\Rightarrow\\; x_t = \\frac{1-\\beta\\lambda}{\\kappa}\\,\\pi_t < 0',
       values: { pi: d.pi[0], x: d.x[0], i: 0, s: d.s[0], b: d.b[0] },
     },
     {
       title: '4. Monetary Policy Reaction',
-      desc: 'The central bank follows a passive interest-rate rule, i_t = θ_iπ π_t with θ_iπ < 1: lower inflation means a lower nominal rate, by less than one-for-one.',
+      desc: 'The central bank follows a passive interest-rate rule, $i_t = \\theta_{i\\pi}\\pi_t$ with $\\theta_{i\\pi} < 1$: lower inflation means a lower nominal rate, by less than one-for-one.',
+      eqLabel: 'Interest-rate rule (5.53), no output term, no monetary shock',
       equation: 'i_t = \\theta_{i\\pi} \\pi_t \\;\\Rightarrow\\; i_t \\downarrow',
       values: { pi: d.pi[0], x: d.x[0], i: d.i[0], s: d.s[0], b: d.b[0] },
     },
     {
       title: '5. Gradual Return',
-      desc: `Inflation, output and the interest rate decay at the stable root λ = ${lamTxt}\; the surplus decays at ρ. The shock is transitory, so all variables, including the real value of debt, return to steady state. Bars show t = ${T}.`,
-      equation: '\\pi_t = \\pi_0 \\lambda^t \\to 0, \\; x_t \\to 0, \\; v_t \\to 0',
+      desc: `Inflation, output and the interest rate decay at the stable root $\\lambda = ${f2(d.lam)}$; the surplus decays at $\\eta_s$. The shock is transitory, so all variables, including the real value of debt, head back to steady state (slowly when $\\lambda$ is near 1). Bars show $t = ${T}$.`,
+      eqLabel: 'Decay toward steady state',
+      equation: '\\pi_t = \\pi_0 \\lambda^t \\to 0, \\; x_t \\to 0, \\; i_t \\to 0, \\; \\tilde s_t = \\eta_s^t \\to 0, \\; v_t \\to 0',
       values: { pi: d.pi[T], x: d.x[T], i: d.i[T], s: d.s[T], b: d.b[T] },
     },
   ]
@@ -352,7 +372,7 @@ function drawPropagation() {
     .text('deviation from steady state')
 }
 
-watch([kappa, sigma, beta, phiPi, rho], () => { drawIRFs(); drawPropagation() })
+watch([kappa, sigma, beta, phiPi, etaS], () => { drawIRFs(); drawPropagation() })
 watch(currentStep, drawPropagation)
 onMounted(() => { drawIRFs(); drawPropagation() })
 
@@ -377,9 +397,9 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
         as an equilibrium-selection device (Chapter 16).
       </p>
       <ChapterKeyIntuitions :items="[
-        'NK-FTPL combines the Phillips curve, IS equation, Taylor rule, and government valuation equation into a complete, fully-determined system — fiscal and monetary policy jointly set P.',
+        'NK-FTPL combines the Phillips curve, IS equation, interest-rate rule, and the government debt flow / valuation equation into a complete, fully determined system — fiscal and monetary policy jointly set the price level.',
         'A fiscal shock (surprise change in the present value of surpluses) moves inflation even with no change in monetary policy — but with sticky prices the response is drawn out over time rather than a one-period price-level jump, and part of the revaluation comes through lower real returns on the debt.',
-        'Long-term debt slows the inflation response: fiscal surprises hit bond prices first, with inflation passing through gradually over the bond maturity horizon.',
+        'Long-term debt changes the response to interest-rate rises: with sticky prices, a surprise permanent rate rise brings a drawn-out temporary disinflation and output decline before inflation rises (Fig. 5.4). It leaves the response to a fiscal shock unaltered when interest rates do not move.',
         'FTPL provides unique equilibrium selection in the NK model — even when the interest-rate rule alone (θ_iπ < 1) would leave the model indeterminate.',
       ]" />
     </header>
@@ -389,14 +409,14 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
       <h2>NK-FTPL Impulse Responses to a Surplus Shock</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          A positive fiscal surplus shock (ε<sup>s</sup> = 1) propagates through the NK-FTPL system.
-          The surplus decays at rate ρ; inflation, output and interest rates decay at the stable
+          A positive fiscal surplus shock (ε<sub>s,0</sub> = 1) propagates through the NK-FTPL system.
+          The surplus decays at rate η<sub>s</sub>; inflation, output and interest rates decay at the stable
           root λ of the NK system, with impact π<sub>0</sub> pinned by the debt valuation equation.
           A positive surplus shock is disinflationary. Monetary policy must be passive
           (θ<sub>iπ</sub> &lt; 1) for a bounded fiscal-theory solution in this model.
         </span>
       </p>
-      <VizEquation label="Model simulated below" :latex="'\\begin{aligned} x_t &= E_t x_{t+1} - \\sigma\\,(i_t - E_t \\pi_{t+1}) && \\text{IS curve (5.1)} \\\\ \\pi_t &= \\beta\\, E_t \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve (5.2)} \\\\ i_t &= \\theta_{i\\pi}\\, \\pi_t && \\text{interest-rate rule} \\\\ \\beta\\, v_{t+1} &= v_t + i_t - \\pi_{t+1} - \\tilde s_{t+1} && \\text{debt flow (linearized, } v_{-1}=0) \\\\ \\tilde s_t &= \\rho\\, \\tilde s_{t-1} + \\varepsilon_{s,t}, \\;\\; \\varepsilon_{s,0} = 1 && \\text{surplus shock} \\end{aligned}'" />
+      <VizEquation label="Model simulated below" :latex="'\\begin{aligned} x_t &= E_t x_{t+1} - \\sigma\\,(i_t - E_t \\pi_{t+1}) && \\text{IS curve (5.1)} \\\\ \\pi_t &= \\beta\\, E_t \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve (5.2)} \\\\ i_t &= \\theta_{i\\pi}\\, \\pi_t && \\text{interest-rate rule (5.53), } \\theta_{ix} = 0 \\\\ \\beta\\, v_{t+1} &= v_t + i_t - \\pi_{t+1} - \\tilde s_{t+1} && \\text{debt flow (5.16), } \\rho = \\beta;\\ v_{-1} = i_{-1} = 0 \\\\ \\tilde s_t &= \\eta_s\\, \\tilde s_{t-1} + \\varepsilon_{s,t}, \\;\\; \\varepsilon_{s,0} = 1 && \\text{surplus shock (AR(1), as 5.70)} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
@@ -408,8 +428,8 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
             label="$\beta$ (discount factor)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="phiPi" :min="0" :max="0.95" :step="0.05"
             label="$\theta_{i\pi}$ (interest-rate rule)" style="flex:1; min-width:150px;" />
-          <SliderControl v-model="rho" :min="0" :max="0.99" :step="0.01"
-            label="$\rho$ (surplus persistence)" style="flex:1; min-width:150px;" />
+          <SliderControl v-model="etaS" :min="0" :max="0.99" :step="0.01"
+            label="$\eta_s$ (surplus persistence)" style="flex:1; min-width:150px;" />
         </div>
         <ParamHints :items="[
           { sym: '\\kappa', name: 'Phillips-curve slope', eq: '\\pi_t = \\beta E_t\\pi_{t+1} + \\kappa x_t',
@@ -417,11 +437,11 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
           { sym: '\\sigma', name: 'IS elasticity', eq: 'x_t = E_t x_{t+1} - \\sigma(i_t - E_t\\pi_{t+1})',
             text: 'How much demand responds to the real interest rate $i_t - E_t\\pi_{t+1}$. In this model $\\sigma$ and $\\kappa$ enter only as the product $\\sigma\\kappa$, so raising $\\sigma$ works like raising $\\kappa$: a sharper, shorter disinflation.' },
           { sym: '\\beta', name: 'Discount factor', eq: '\\beta v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde s_{t+1}',
-            text: 'Discounts expected inflation in the Phillips curve and future surpluses in the debt flow (the book linearizes around $\\rho = \\beta$). Higher $\\beta$ raises the present value $1/(1-\\beta\\rho)$ of the surplus shock but also slows the decay; over this narrow range the panels change only slightly.' },
+            text: 'Discounts expected inflation in the Phillips curve and future surpluses in the debt flow (the book’s linearization constant $\\rho$ is set to $\\beta$). Higher $\\beta$ raises the present value $1/(1-\\beta\\eta_s)$ of the surplus shock and slightly lowers $\\lambda$; over this narrow range inflation barely changes and the output gap $x_t = (1-\\beta\\lambda)\\pi_t/\\kappa$ shrinks a little.' },
           { sym: '\\theta_{i\\pi}', name: 'Interest-rate rule (passive)', eq: 'i_t = \\theta_{i\\pi}\\,\\pi_t',
             text: 'How much the central bank moves the nominal rate with inflation (Taylor-type rule; Cochrane writes $\\theta_{i\\pi}$), so the nominal-rate panel is $\\theta_{i\\pi}$ times the inflation panel. Higher $\\theta_{i\\pi}$ makes the disinflation deeper and more persistent ($\\lambda \\to 1$). At $\\theta_{i\\pi} \\ge 1$ this model has no bounded fiscal-theory equilibrium, so the slider stops at 0.95; Chapter 16 takes up active rules.' },
-          { sym: '\\rho', name: 'Surplus persistence', eq: '\\tilde s_t = \\rho\\,\\tilde s_{t-1} + \\varepsilon_{s,t}',
-            text: 'How slowly the surplus shock decays. Higher $\\rho$ raises the present value of the extra surpluses, so inflation, output and the interest rates scale up in proportion; they decay at $\\lambda$, not $\\rho$, so their shapes stay the same.' },
+          { sym: '\\eta_s', name: 'Surplus persistence', eq: '\\tilde s_t = \\eta_s\\,\\tilde s_{t-1} + \\varepsilon_{s,t}',
+            text: 'How slowly the surplus shock decays (Cochrane writes $\\eta_s$). Higher $\\eta_s$ raises the present value of the extra surpluses, so inflation, output and the interest rates scale up in proportion; they decay at $\\lambda$, not $\\eta_s$, so their shapes stay the same.' },
         ]" />
         <div class="viz-chart">
           <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
@@ -437,11 +457,13 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
       <h2>Surplus Shock Propagation — Step by Step</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          Walk through how a fiscal surplus shock travels through the NK-FTPL model,
-          from the initial balance-sheet revaluation to the new equilibrium.
+          Walk through how a fiscal surplus shock travels through the NK-FTPL model above,
+          from the initial revaluation of the debt to the return to steady state. Steps 1–4 unpack
+          a single period-0 equilibrium in logical order (everything happens at once); step 5 jumps
+          to t = 19. The bars are the solved model's values and follow the sliders above.
         </span>
       </p>
-      <VizEquation :latex="'\\tilde s_t = \\rho\\, \\tilde s_{t-1} + \\varepsilon_{s,t}'" label="Surplus Process" />
+      <VizEquation label="Solution of the model above, plotted in the bars" :latex="'\\begin{aligned} \\pi_t &= \\pi_0\\, \\lambda^t, \\quad x_t = \\frac{1-\\beta\\lambda}{\\kappa}\\, \\pi_t, \\quad i_t = \\theta_{i\\pi}\\, \\pi_t && \\text{path; (5.2), rule} \\\\ 0 &= \\beta\\lambda^2 - (1+\\beta+\\sigma\\kappa)\\lambda + 1 + \\sigma\\kappa\\theta_{i\\pi} && \\text{stable root } \\lambda \\in (\\theta_{i\\pi}, 1) \\\\ \\pi_0 &= -\\varepsilon_\\Sigma\\, \\frac{1-\\beta\\lambda}{1-\\beta\\theta_{i\\pi}}, \\quad \\varepsilon_\\Sigma = \\frac{1}{1-\\beta\\eta_s} && \\text{valuation (5.13), } \\rho = \\beta \\\\ \\beta\\, v_t &= v_{t-1} + i_{t-1} - \\pi_t - \\tilde s_t, \\quad \\tilde s_t = \\eta_s^t && \\text{debt flow (5.16)} \\end{aligned}'" />
 
       <div class="viz-container">
         <!-- Step progress indicator -->
@@ -465,12 +487,12 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
             {{ step.title }}
           </div>
           <div style="font-size:0.875rem; color:var(--text-secondary); line-height:1.6;">
-            {{ step.desc }}
+            <span v-html="proseHtml(step.desc)" />
           </div>
         </div>
 
         <!-- Equation for this step -->
-        <EquationCard :latex="step.equation" :highlighted="true" />
+        <EquationCard :latex="step.equation" :label="step.eqLabel" :highlighted="true" />
 
         <!-- Bar chart -->
         <div class="viz-chart" style="margin-top:16px;">
@@ -513,18 +535,20 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
         notation="x_t — output gap; E_t x_{t+1} — expected future output gap; sigma — intertemporal elasticity of substitution; i_t — nominal interest rate; E_t pi_{t+1} — expected inflation (all variables are deviations from steady state)"
       />
       <EquationCard
-        :latex="'i_t = \\theta_{i\\pi} \\pi_t + u_{i,t}'"
-        description="Interest-rate rule: the central bank sets the nominal rate in response to inflation."
+        :latex="'i_t = \\theta_{i\\pi} \\pi_t + \\theta_{ix} x_t + u_{i,t}'"
+        tag="5.53"
+        description="Interest-rate rule: the central bank sets the nominal rate in response to inflation and the output gap, plus a monetary-policy disturbance. The simulation above uses i_t = θ_iπ π_t (no output response, no monetary shock)."
         purpose="Specifies the central bank's interest rate rule, closing the NK model by linking monetary policy to macroeconomic conditions."
-        intuition="The central bank raises the nominal rate when inflation rises. The simulation uses a passive rule, phi_pi < 1 (rates move less than one-for-one with inflation), which keeps the model stationary; the fiscal valuation equation then pins down unexpected inflation. The rule shapes the dynamics after a fiscal shock but does not by itself determine the equilibrium. Cochrane later reinterprets phi_pi > 1 as an equilibrium-selection device (Chapter 16)."
-        notation="i_t — nominal interest rate set by the central bank; r* — steady-state real interest rate; phi_pi — rule coefficient on inflation (passive: phi_pi < 1); pi_t — inflation"
+        intuition="The central bank raises the nominal rate when inflation rises. The simulation uses a passive rule, θ_iπ < 1 (rates move less than one-for-one with inflation), which keeps the model stationary; the fiscal valuation equation then pins down unexpected inflation. The rule shapes the dynamics after a fiscal shock but does not by itself determine the equilibrium. Cochrane later reinterprets θ_iπ > 1 as an equilibrium-selection device (Chapter 16)."
+        notation="i_t — nominal interest rate set by the central bank; θ_iπ — rule coefficient on inflation (passive: θ_iπ < 1); θ_ix — rule coefficient on the output gap; u_i,t — monetary-policy disturbance; pi_t — inflation; x_t — output gap"
       />
       <EquationCard
-        :latex="'\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
-        description="FTPL valuation equation: with a passive interest-rate rule (θ_iπ < 1), it selects the unique price level consistent with government solvency."
-        purpose="Provides the fiscal anchor that selects a unique equilibrium in the sticky-price model: with a passive rule, inflation is determined by fiscal news through the government valuation equation."
-        intuition="With an active rule the NK model has one bounded equilibrium but many explosive ones; standard NK rules those out by assumption, while the fiscal theory selects the equilibrium via the valuation equation. Here the rule is passive (phi_pi < 1), and the initial price level P_t is determined by fiscal fundamentals; the NK equations then govern dynamics around that fiscally determined starting point. Cochrane later reinterprets phi_pi > 1 via equilibrium selection (Chapter 16)."
-        notation="B_{t-1} — nominal government debt; P_t — price level; E_t — expectations operator; beta — discount factor; s_{t+j} — real primary surplus at t+j"
+        :latex="'\\Delta E_{t+1} \\pi_{t+1} = \\Delta E_{t+1} \\sum_{j=1}^{\\infty} \\rho^j \\left( i_{t+j} - \\pi_{t+1+j} \\right) - \\varepsilon_{\\Sigma,t+1}'"
+        tag="5.13"
+        description="Linearized fiscal valuation (unexpected-inflation identity): surprise inflation equals minus the news in the present value of surpluses, plus news about future real returns on the debt. It is the debt flow (5.16) solved forward; it pins the impact response π_0 in the charts above (with ρ = β)."
+        purpose="Provides the fiscal anchor that selects a unique equilibrium in the sticky-price model: with a passive rule, unexpected inflation is determined by fiscal news through the government valuation equation."
+        intuition="With flexible prices and constant real rates, a surplus surprise is absorbed entirely by a one-period price-level jump. With sticky prices, expected real returns on the debt move too, so part of the revaluation comes through lower (deficit shock) or higher (surplus shock) real returns on the debt in later periods, and the impact jump is smaller. Here the rule is passive (θ_iπ < 1); with an active rule the NK model has one bounded equilibrium but many explosive ones, and Cochrane later reinterprets θ_iπ > 1 via equilibrium selection (Chapter 16)."
+        notation="ΔE_{t+1} — news, E_{t+1} − E_t; pi — inflation; i — nominal interest rate (one-period debt, so it is the nominal return on the debt); rho — linearization constant (set to beta in the charts); ε_Σ,t+1 — news in the present value of surpluses, Σ_j ρ^j ΔE_{t+1} s̃_{t+1+j} (5.12)"
       />
     </section>
 
