@@ -21,15 +21,18 @@ app/
 │   ├── components/          # EquationCard, EquationDrawer, SliderControl, StepAnimator, ChartSVG, PhasePortrait, MatrixDisplay
 │   ├── composables/         # useAnimation, useMath, useSimulation, useSeededRNG
 │   ├── workers/             # surplus.worker.ts, nk.worker.ts, montecarlo.worker.ts
-│   ├── data/equations.json  # 908 equations from textbook (lazy-loaded by EquationDrawer)
+│   ├── data/equations.json  # GENERATED equation catalog (lazy-loaded by EquationDrawer) — do not hand-edit
 │   ├── theme/anthropic.ts   # Color palette, chapter metadata by Part
 │   ├── router/index.ts
 │   ├── style.css            # Global tokens, KaTeX overrides, layout utilities
 │   ├── App.vue              # Shell: collapsible sidebar + RouterView
 │   └── main.ts
+├── scripts/build_equations.mjs  # base + patches → src/data/equations.json, KaTeX-validates
 ├── package.json
 └── vite.config.ts
-equations/                   # 26 chapter markdown files with decoded LaTeX
+equations/                   # 26 chapter markdown files with decoded LaTeX (original decode) +
+  equations_base.json        #   frozen catalog, 898 equations (page = book page)
+  patches/<ch>.json          #   corrections + per-equation plain-English explanations (edit these)
 decode_results/              # Raw JSON from vision decoding pipeline
 FTPL_Visualize_plan.md       # Implementation roadmap
 ```
@@ -52,7 +55,24 @@ npm run dev      # Vite dev server
 npm run build    # Production build to dist/
 ```
 
-Note: `npm run build` runs `vue-tsc` type checking which may show unused-variable warnings — the Vite build still succeeds via `npx vite build`.
+`npm run build` first rebuilds the equation catalog, then type-checks (strict: unused locals are errors
+and fail the GitHub Pages deploy), then builds. Pushing to `main` deploys to GitHub Pages
+(`.github/workflows/deploy-pages.yml`).
+
+## Equation catalog
+
+- Fix a drawer equation or add its explanation in `equations/patches/<ch>.json`, keyed by the 0-based
+  index into that chapter's array in `equations/equations_base.json`; include `orig` (first ~25 chars of
+  the base LaTeX) so index drift is caught. Never edit `app/src/data/equations.json` directly.
+  A patch can also set `tag`, `section`, `page`, or `hide: true` (junk/duplicate rows);
+  `"add": [{after, tag, latex, page, section, explanation}]` inserts equations missing from the base.
+- `cd app && node scripts/build_equations.mjs --check` validates patches and prints per-chapter status.
+- Each row gets `status` ok/partial/broken at build time; the drawer flags non-ok rows.
+
+## Parameter cards
+
+Every slider group is followed by `<ParamHints :items="[{ sym, name, text }]" />`
+(`components/ParamHints.vue`): one plain-English card per slider, `sym` as inline LaTeX.
 
 ## Textbook Structure
 

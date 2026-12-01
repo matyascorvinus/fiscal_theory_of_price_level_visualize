@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc -b && vite build",
+    "build": "node scripts/build_equations.mjs && vue-tsc -b && vite build",
+    "equations": "node scripts/build_equations.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

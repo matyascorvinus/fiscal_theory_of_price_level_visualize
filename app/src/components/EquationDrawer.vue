@@ -12,6 +12,8 @@ interface Equation {
   description: string
   quality: string
   page: number
+  status?: 'ok' | 'partial' | 'broken'
+  explanation?: string   // plain-English reading of the equation (equations/patches)
 }
 
 const isOpen = ref(false)
@@ -84,7 +86,9 @@ const grouped = computed(() => {
             :key="i"
             :latex="eq.latex"
             :tag="eq.tag || undefined"
-            :description="eq.description"
+            :description="eq.explanation || ''"
+            :class="{ flagged: eq.status && eq.status !== 'ok' }"
+            :title="eq.status && eq.status !== 'ok' ? 'Decoded source may be incomplete' : undefined"
           />
         </div>
       </div>
@@ -148,6 +152,7 @@ const grouped = computed(() => {
 .pagination button:hover { border-color: var(--dim); }
 .pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
 .eq-group { margin: 16px 0; }
+.eq-grid :deep(.flagged) { border-left-color: var(--yellow); }
 .eq-section-title {
   font-size: 12px;
   color: var(--accent);
