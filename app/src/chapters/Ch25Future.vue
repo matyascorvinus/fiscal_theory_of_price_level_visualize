@@ -297,7 +297,7 @@ watch(selectedNode, sel => {
         edges indicate intellectual connections. Click a node to expand its description and open
         questions. Drag to rearrange; scroll to zoom. The map is a schematic, not a model.
       </p>
-      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\xrightarrow{?} \\quad \\text{heterogeneous agents, open economy, climate, digital money}'" label="Open Frontiers" />
+      <VizEquation :latex="'\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j} \\quad \\xrightarrow{?} \\quad \\text{episodes, public finance, institutions, DSGE models, open economy}'" label="Open Frontiers" />
       <div class="viz-chart map-chart">
         <svg ref="mapSvgRef" style="width:100%; height:auto;"></svg>
       </div>

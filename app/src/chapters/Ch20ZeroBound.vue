@@ -228,10 +228,10 @@ function drawFiscalResolution() {
 
 function drawZLB() {
   if (nkSvgRef.value) drawZLBPanel(nkSvgRef.value, solveZLB(natRate.value, zlbDur.value, kappaZ.value, 'NK'),
-    'New-Keynesian selection: zero inflation at T', zlbDur.value)
+    'NK selection: π = 0 at t = T', zlbDur.value)
   if (nfSvgRef.value) drawZLBPanel(nfSvgRef.value, solveZLB(natRate.value, zlbDur.value, kappaZ.value, 1 - fiscalStance.value),
-    fiscalStance.value >= 1 ? 'Fiscal selection: no jump, π₀ = 0'
-      : `Fiscal selection: π₀ = ${(1 - fiscalStance.value).toFixed(2)} × NK jump`, zlbDur.value)
+    fiscalStance.value >= 1 ? 'Fiscal selection: π₀ = 0'
+      : `Fiscal: π₀ = ${(1 - fiscalStance.value).toFixed(2)} × NK jump`, zlbDur.value)
 }
 
 onMounted(() => { drawZLB(); drawFiscalResolution() })
@@ -390,7 +390,7 @@ watch([stimulusSize], drawFiscalResolution)
 .chapter-page { padding: 32px 40px 60px; }
 .viz-title { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); margin: 0 0 8px; }
 .viz-section { margin: 40px 0; }
-.viz-controls-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0; }
+.viz-controls-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 12px 0; }
 .dual-chart { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
 .viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
 .viz-controls { display: flex; flex-direction: column; gap: 4px; }
