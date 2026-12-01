@@ -230,8 +230,8 @@ const STEPS = computed<PropagationStep[]>(() => {
     },
     {
       title: '4. Monetary Policy Reaction',
-      desc: 'The central bank follows a passive rule (φ_π < 1): lower inflation means a lower nominal rate, by less than one-for-one.',
-      equation: 'i_t = \\phi_\\pi \\pi_t \\;\\Rightarrow\\; i_t \\downarrow',
+      desc: 'The central bank follows a passive interest-rate rule, i_t = θ_iπ π_t with θ_iπ < 1: lower inflation means a lower nominal rate, by less than one-for-one.',
+      equation: 'i_t = \\theta_{i\\pi} \\pi_t \\;\\Rightarrow\\; i_t \\downarrow',
       values: { pi: d.pi[0], x: d.x[0], i: d.i[0], s: d.s[0], b: d.b[0] },
     },
     {
@@ -372,15 +372,15 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
       <p class="chapter-subtitle">
         The New Keynesian model with fiscal theory (NK-FTPL) combines the New Keynesian
         Phillips curve, the IS equation, a Taylor rule, and the government's intertemporal
-        budget constraint. The model here uses a passive interest-rate rule (φ<sub>π</sub> &lt; 1),
-        and inflation is determined by fiscal news; Cochrane later reinterprets φ<sub>π</sub> &gt; 1
+        budget constraint. The model here uses a passive interest-rate rule (θ<sub>iπ</sub> &lt; 1),
+        and inflation is determined by fiscal news; Cochrane later reinterprets θ<sub>iπ</sub> &gt; 1
         as an equilibrium-selection device (Chapter 16).
       </p>
       <ChapterKeyIntuitions :items="[
         'NK-FTPL combines the Phillips curve, IS equation, Taylor rule, and government valuation equation into a complete, fully-determined system — fiscal and monetary policy jointly set P.',
         'A fiscal shock (surprise change in the present value of surpluses) moves inflation even with no change in monetary policy — but with sticky prices the response is drawn out over time rather than a one-period price-level jump, and part of the revaluation comes through lower real returns on the debt.',
         'Long-term debt slows the inflation response: fiscal surprises hit bond prices first, with inflation passing through gradually over the bond maturity horizon.',
-        'FTPL provides unique equilibrium selection in the NK model — even when the Taylor rule alone (φ_π < 1) would leave the model indeterminate.',
+        'FTPL provides unique equilibrium selection in the NK model — even when the interest-rate rule alone (θ_iπ < 1) would leave the model indeterminate.',
       ]" />
     </header>
 
@@ -393,30 +393,35 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
           The surplus decays at rate ρ; inflation, output and interest rates decay at the stable
           root λ of the NK system, with impact π<sub>0</sub> pinned by the debt valuation equation.
           A positive surplus shock is disinflationary. Monetary policy must be passive
-          (φ<sub>π</sub> &lt; 1) for a bounded fiscal-theory solution in this model.
+          (θ<sub>iπ</sub> &lt; 1) for a bounded fiscal-theory solution in this model.
         </span>
       </p>
-      <VizEquation :latex="'\\pi_t = \\beta\\,\\mathbb{E}_t\\pi_{t+1} + \\kappa x_t, \\qquad x_t = \\mathbb{E}_t x_{t+1} - \\sigma(i_t - \\mathbb{E}_t\\pi_{t+1})'" label="NK System" />
+      <VizEquation label="Model simulated below" :latex="'\\begin{aligned} x_t &= E_t x_{t+1} - \\sigma\\,(i_t - E_t \\pi_{t+1}) && \\text{IS curve (5.1)} \\\\ \\pi_t &= \\beta\\, E_t \\pi_{t+1} + \\kappa\\, x_t && \\text{Phillips curve (5.2)} \\\\ i_t &= \\theta_{i\\pi}\\, \\pi_t && \\text{interest-rate rule} \\\\ \\beta\\, v_{t+1} &= v_t + i_t - \\pi_{t+1} - \\tilde s_{t+1} && \\text{debt flow (linearized, } v_{-1}=0) \\\\ \\tilde s_t &= \\rho\\, \\tilde s_{t-1} + \\varepsilon_{s,t}, \\;\\; \\varepsilon_{s,0} = 1 && \\text{surplus shock} \\end{aligned}'" />
 
       <div class="viz-container">
         <div class="viz-controls">
           <SliderControl v-model="kappa" :min="0.01" :max="0.5" :step="0.01"
-            label="κ (Phillips slope)" style="flex:1; min-width:150px;" />
+            label="$\kappa$ (Phillips slope)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="sigma" :min="0.5" :max="2" :step="0.05"
-            label="σ (IS elasticity)" style="flex:1; min-width:150px;" />
+            label="$\sigma$ (IS elasticity)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="beta" :min="0.95" :max="0.999" :step="0.001"
-            label="β (discount factor)" style="flex:1; min-width:150px;" />
+            label="$\beta$ (discount factor)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="phiPi" :min="0" :max="0.95" :step="0.05"
-            label="φ_π (Taylor coefficient, passive)" style="flex:1; min-width:150px;" />
+            label="$\theta_{i\pi}$ (interest-rate rule)" style="flex:1; min-width:150px;" />
           <SliderControl v-model="rho" :min="0" :max="0.99" :step="0.01"
-            label="ρ (shock persistence)" style="flex:1; min-width:150px;" />
+            label="$\rho$ (surplus persistence)" style="flex:1; min-width:150px;" />
         </div>
         <ParamHints :items="[
-          { sym: '\\kappa', name: 'Phillips-curve slope', text: 'How strongly inflation responds to the output gap. Higher κ means more flexible prices: the stable root λ falls toward φ_π, so the deflation is larger on impact but dies out faster, and output moves less per unit of inflation.' },
-          { sym: '\\sigma', name: 'IS elasticity', text: 'How much demand responds to the real interest rate. In this model σ and κ enter only as the product σκ, so raising σ works like raising κ: a sharper, shorter disinflation.' },
-          { sym: '\\beta', name: 'Discount factor', text: 'Weight on expected inflation in the Phillips curve and the discount factor in the debt valuation equation. Higher β raises the present value 1/(1 − βρ) of the surplus shock but also slows the decay; over this narrow range the panels change only slightly.' },
-          { sym: '\\phi_\\pi', name: 'Taylor coefficient (passive)', text: 'How much the nominal rate moves with inflation, i = φ_π π, so the nominal-rate panel is φ_π times the inflation panel. Higher φ_π makes the disinflation both deeper and more persistent (λ rises toward 1). At φ_π ≥ 1 there is no bounded fiscal-theory equilibrium here, so the slider stops at 0.95.' },
-          { sym: '\\rho', name: 'Surplus persistence', text: 'How slowly the surplus shock decays, s̃_t = ρ^t. Higher ρ raises the present value of the extra surpluses, so inflation, output and the interest rates scale up in proportion; they decay at λ, not ρ, so their shapes stay the same.' },
+          { sym: '\\kappa', name: 'Phillips-curve slope', eq: '\\pi_t = \\beta E_t\\pi_{t+1} + \\kappa x_t',
+            text: 'How strongly inflation responds to the output gap. Higher $\\kappa$ means more flexible prices: the stable root $\\lambda$ falls toward $\\theta_{i\\pi}$, so the deflation is larger on impact but dies out faster, and output moves less per unit of inflation.' },
+          { sym: '\\sigma', name: 'IS elasticity', eq: 'x_t = E_t x_{t+1} - \\sigma(i_t - E_t\\pi_{t+1})',
+            text: 'How much demand responds to the real interest rate $i_t - E_t\\pi_{t+1}$. In this model $\\sigma$ and $\\kappa$ enter only as the product $\\sigma\\kappa$, so raising $\\sigma$ works like raising $\\kappa$: a sharper, shorter disinflation.' },
+          { sym: '\\beta', name: 'Discount factor', eq: '\\beta v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde s_{t+1}',
+            text: 'Discounts expected inflation in the Phillips curve and future surpluses in the debt flow (the book linearizes around $\\rho = \\beta$). Higher $\\beta$ raises the present value $1/(1-\\beta\\rho)$ of the surplus shock but also slows the decay; over this narrow range the panels change only slightly.' },
+          { sym: '\\theta_{i\\pi}', name: 'Interest-rate rule (passive)', eq: 'i_t = \\theta_{i\\pi}\\,\\pi_t',
+            text: 'How much the central bank moves the nominal rate with inflation (Taylor-type rule; Cochrane writes $\\theta_{i\\pi}$), so the nominal-rate panel is $\\theta_{i\\pi}$ times the inflation panel. Higher $\\theta_{i\\pi}$ makes the disinflation deeper and more persistent ($\\lambda \\to 1$). At $\\theta_{i\\pi} \\ge 1$ this model has no bounded fiscal-theory equilibrium, so the slider stops at 0.95; Chapter 16 takes up active rules.' },
+          { sym: '\\rho', name: 'Surplus persistence', eq: '\\tilde s_t = \\rho\\,\\tilde s_{t-1} + \\varepsilon_{s,t}',
+            text: 'How slowly the surplus shock decays. Higher $\\rho$ raises the present value of the extra surpluses, so inflation, output and the interest rates scale up in proportion; they decay at $\\lambda$, not $\\rho$, so their shapes stay the same.' },
         ]" />
         <div class="viz-chart">
           <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
@@ -436,7 +441,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
           from the initial balance-sheet revaluation to the new equilibrium.
         </span>
       </p>
-      <VizEquation :latex="'s_t = \\rho_s\\, s_{t-1} + \\varepsilon_t^s'" label="Surplus Process" />
+      <VizEquation :latex="'\\tilde s_t = \\rho\\, \\tilde s_{t-1} + \\varepsilon_{s,t}'" label="Surplus Process" />
 
       <div class="viz-container">
         <!-- Step progress indicator -->
@@ -508,7 +513,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
         notation="x_t — output gap; E_t x_{t+1} — expected future output gap; sigma — intertemporal elasticity of substitution; i_t — nominal interest rate; E_t pi_{t+1} — expected inflation (all variables are deviations from steady state)"
       />
       <EquationCard
-        :latex="'i_t = r^* + \\phi_\\pi \\pi_t'"
+        :latex="'i_t = \\theta_{i\\pi} \\pi_t + u_{i,t}'"
         description="Interest-rate rule: the central bank sets the nominal rate in response to inflation."
         purpose="Specifies the central bank's interest rate rule, closing the NK model by linking monetary policy to macroeconomic conditions."
         intuition="The central bank raises the nominal rate when inflation rises. The simulation uses a passive rule, phi_pi < 1 (rates move less than one-for-one with inflation), which keeps the model stationary; the fiscal valuation equation then pins down unexpected inflation. The rule shapes the dynamics after a fiscal shock but does not by itself determine the equilibrium. Cochrane later reinterprets phi_pi > 1 as an equilibrium-selection device (Chapter 16)."
@@ -516,7 +521,7 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
       />
       <EquationCard
         :latex="'\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}'"
-        description="FTPL valuation equation: with a passive interest-rate rule (φ_π < 1), it selects the unique price level consistent with government solvency."
+        description="FTPL valuation equation: with a passive interest-rate rule (θ_iπ < 1), it selects the unique price level consistent with government solvency."
         purpose="Provides the fiscal anchor that selects a unique equilibrium in the sticky-price model: with a passive rule, inflation is determined by fiscal news through the government valuation equation."
         intuition="With an active rule the NK model has one bounded equilibrium but many explosive ones; standard NK rules those out by assumption, while the fiscal theory selects the equilibrium via the valuation equation. Here the rule is passive (phi_pi < 1), and the initial price level P_t is determined by fiscal fundamentals; the NK equations then govern dynamics around that fiscally determined starting point. Cochrane later reinterprets phi_pi > 1 via equilibrium selection (Chapter 16)."
         notation="B_{t-1} — nominal government debt; P_t — price level; E_t — expectations operator; beta — discount factor; s_{t+j} — real primary surplus at t+j"

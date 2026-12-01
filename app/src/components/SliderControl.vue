@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import katex from 'katex'
 
 const props = withDefaults(defineProps<{
   modelValue: number
@@ -22,6 +23,13 @@ const displayVal = computed(() =>
   props.modelValue.toFixed(props.decimals) + (props.unit ? ' ' + props.unit : '')
 )
 
+// Label may mix prose and inline math: "$\\kappa$ (Phillips slope)"
+const labelHtml = computed(() => props.label.split(/(\$[^$]+\$)/g).map(part =>
+  part.length > 2 && part.startsWith('$') && part.endsWith('$')
+    ? katex.renderToString(part.slice(1, -1), { throwOnError: false })
+    : part.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+).join(''))
+
 function onInput(e: Event) {
   emit('update:modelValue', parseFloat((e.target as HTMLInputElement).value))
 }
@@ -30,7 +38,7 @@ function onInput(e: Event) {
 <template>
   <div class="slider-control">
     <div class="slider-header">
-      <span class="slider-label">{{ label }}</span>
+      <span class="slider-label" v-html="labelHtml" />
       <span class="slider-value mono">{{ displayVal }}</span>
     </div>
     <input
