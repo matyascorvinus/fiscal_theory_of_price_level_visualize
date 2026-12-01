@@ -1,0 +1,254 @@
+{
+  "0": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "section": "7: Long-Term Debt Dynamics",
+    "explanation": "Flow condition with long-term debt, bond prices replaced by expected price levels: debt maturing at t is paid by the surplus s_t plus revenue from net sales of bonds maturing at every later date t + j, each valued at β^j E_t(1/P_{t+j})."
+  },
+  "1": {
+    "orig": "\\sum_{j=0}^{\\infty} \\beta",
+    "section": "7: Long-Term Debt Dynamics",
+    "explanation": "Present value relation with long-term debt: every outstanding zero-coupon bond B_{t−1}^{(t+j)}, valued at the expected real value of a dollar at its maturity, adds up to the present value of surpluses. Future price levels, not just P_t, absorb fiscal news."
+  },
+  "2": {
+    "orig": "\\frac{\\sum_{j=0}^{T} Q_0^",
+    "explanation": "Forward-guidance setup: split the outstanding debt into bonds maturing before the announced rate rise at T and bonds maturing after. Only the second group changes price, so only it moves P_0."
+  },
+  "3": {
+    "orig": "Q_0^{(T+j)} = \\frac{1}{(1",
+    "explanation": "Bond price after an announced permanent rise from r to i starting at T: a bond maturing at T + j is discounted at r for the first T periods and at i only afterwards, so it falls less than under an immediate rise. Forward guidance is weaker than the same move made now."
+  },
+  "4": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "tag": "7.4",
+    "section": "7.2: Bond Quantities",
+    "explanation": "The flow condition to be solved for the price path: maturing debt equals the surplus plus real revenue from selling (or minus the cost of buying back) bonds of each future maturity."
+  },
+  "5": {
+    "orig": "B_{t-1}^{(1)} = P_t s_t +",
+    "tag": "",
+    "section": "7.2.2: Intertemporal Linkages, Runs, and Defaults",
+    "latex": "B_{t-1}^{(t)} = P_t s_t + \\sum_{j=1}^{\\infty} Q_t^{(t+j)} \\left(B_t^{(t+j)} - B_{t-1}^{(t+j)}\\right),",
+    "explanation": "Nominal flow relation behind the present value: dollars needed to redeem maturing debt come from the nominal surplus plus revenue from new bond sales. Disappointing sales revenue (the second term) means inflation today; this is the rollover channel."
+  },
+  "6": {
+    "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+    "section": "7.2.1: Maturing Debt and a Buffer",
+    "explanation": "The present value condition still holds when debt is simply paid off as it matures. Bad news about a future surplus lowers that maturity's bond price Q_t^{(t+j)} in the numerator, so the market value of debt absorbs the shock and the current price level P_t need not move."
+  },
+  "7": {
+    "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+    "section": "7.5: Constraints on Policy",
+    "explanation": "End-of-period valuation: the market value of debt outstanding after this period's sales equals the present value of surpluses. It is the same however much debt is outstanding, the long-term version of the unit elasticity of the one-period model."
+  },
+  "8": {
+    "orig": "\\frac{B_{t-2}^{(T-1)}}{P_",
+    "section": "7.2.2: Intertemporal Linkages, Runs, and Defaults",
+    "latex": "\\frac{B_{T-2}^{(T-1)}}{P_{T-1}} = s_{T-1} + \\beta E_{T-1}\\left(\\frac{B_{T-1}^{(T)}}{P_T}\\right) = s_{T-1} + \\beta E_{T-1}(s_T),",
+    "explanation": "Rollover chain with short-term debt: fear of low surpluses at T means low revenue from selling debt at T − 1, hence a higher price level at T − 1, and so on back to today. Short-term debt makes inflation run-like."
+  },
+  "9": {
+    "orig": "Q_t^{(t+j)} = E_t\\left(\\b",
+    "section": "7: Long-Term Debt Dynamics",
+    "explanation": "Bond pricing with a constant real rate: a nominal zero-coupon bond paying one dollar at t + j costs β^j times the expected ratio of today's to that date's price level. This lets bond prices be replaced by expected price levels."
+  },
+  "10": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "tag": "7.6",
+    "section": "7.2.1: Maturing Debt and a Buffer",
+    "latex": "\\frac{B_{t-1}^{(t)}}{P_t} = \\frac{B_{-1}^{(t)}}{P_t} = s_t.",
+    "explanation": "No sales or repurchases after time 0: the bond issued before time 0 and maturing at t is paid off by that date's surplus alone, so each date's price level is set like a one-period model. Bad news about a later surplus shows up only in that later price level and today's bond prices."
+  },
+  "11": {
+    "orig": "\\frac{B_{-1}^{(0)}}{P_0} ",
+    "tag": "7.12",
+    "explanation": "Price level after time-0 sales of long-term debt: each future surplus s_j is split between new and old holders of date-j bonds, and only the newly sold fraction (B_0 − B_{−1})/B_0 raises revenue today. Selling more long-term debt dilutes existing bondholders and lowers P_0."
+  },
+  "12": {
+    "orig": "\\frac{B_{-1}^{(0)}}{P_0} ",
+    "tag": "7.13",
+    "section": "7.3.1: No Outstanding Debt",
+    "explanation": "With no long-term debt outstanding, (7.12) collapses to the familiar one-period valuation: P_0 depends only on surpluses, and long-term bond sales just raise future price levels and lower bond prices."
+  },
+  "13": {
+    "orig": "p = B^{-1} R s.",
+    "tag": "",
+    "section": "7.4: A General Formula",
+    "explanation": "Solution of the matrix system Bp = Rs: the vector of inverse price levels p equals the inverse debt matrix times the discounting matrix R times the surplus vector s. Correct but rarely intuitive."
+  },
+  "14": {
+    "orig": "W_t^{(1)} = A_t^{(t+1)}",
+    "section": "7.4: A General Formula",
+    "explanation": "First weight in the weighted present value: the weight on next period's surplus equals the fraction of time t + 1 debt that was sold at time t."
+  },
+  "15": {
+    "orig": "\\frac{B_{-1}^{(0)}}{P_{-1",
+    "section": "7.3.2: Outstanding Debt",
+    "latex": "\\frac{B_{-1}^{(0)}}{P_{-1}} \\Delta E_0 \\left(\\frac{P_{-1}}{P_0}\\right) = \\Delta E_0 s_0 + \\sum_{j=1}^{\\infty} \\beta^j \\Delta E_0 \\left[\\frac{B_0^{(j)} - B_{-1}^{(j)}}{B_0^{(j)}}\\, s_j\\right]",
+    "explanation": "Innovation version of (7.12): unexpected inflation at 0 equals the surprise in the current surplus plus surprises in revenue from long-term sales. A deficit shock can be met by selling more long-term debt instead of current inflation, at the cost of higher future inflation."
+  },
+  "16": {
+    "orig": "W_t^{(2)} = A_{t+1}^{(t+2",
+    "section": "7.4: A General Formula",
+    "explanation": "Second weight, built recursively: the weight on s_{t+2} combines debt for t + 2 sold at t + 1 (scaled by the first weight) and debt for t + 2 sold at t."
+  },
+  "17": {
+    "orig": "W_t^{(3)} = A_{t+2}^{(t+3",
+    "tag": "",
+    "section": "7.4: A General Formula",
+    "explanation": "Third weight in the recursion: debt for t + 3 sold at each of t, t + 1 and t + 2, each scaled by the weight of the period in which it was sold."
+  },
+  "18": {
+    "orig": "W_t^{(j)} = \\sum_{k=1}^{j",
+    "section": "7.4: A General Formula",
+    "latex": "W_t^{(j)} = \\sum_{k=0}^{j-1} A_{t+k}^{(t+j)} W_t^{(k)}.",
+    "explanation": "General recursion for the weights: the weight on the surplus j periods ahead sums the fractions of date-(t + j) debt sold at each intermediate date, each multiplied by that date's own weight, starting from W^{(0)} = 1."
+  },
+  "19": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "section": "7.4: A General Formula",
+    "explanation": "The flow relations restated for the general case: one for each date, linking the price levels at all future dates to debt sales and surpluses."
+  },
+  "20": {
+    "orig": "\\sum_{j=0}^{\\infty} \\beta",
+    "tag": "7.15",
+    "section": "7.4: A General Formula",
+    "explanation": "The present value relations at every date, the system to solve for the path of price levels given debt policy {B} and surpluses {s}."
+  },
+  "21": {
+    "orig": "\\begin{bmatrix} B_{-1}^{(",
+    "section": "7.4: A General Formula",
+    "latex": "\\begin{bmatrix} B_{-1}^{(0)} & \\beta B_{-1}^{(1)} & \\beta^2 B_{-1}^{(2)} & \\cdots \\\\ & B_0^{(1)} & \\beta B_0^{(2)} & \\cdots \\\\ & & B_1^{(2)} & \\cdots \\\\ & & & \\ddots \\end{bmatrix} \\begin{bmatrix} 1/P_0 \\\\ 1/P_1 \\\\ 1/P_2 \\\\ \\vdots \\end{bmatrix} = \\begin{bmatrix} 1 & \\beta & \\beta^2 & \\cdots \\\\ & 1 & \\beta & \\cdots \\\\ & & 1 & \\cdots \\\\ & & & \\ddots \\end{bmatrix} \\begin{bmatrix} s_0 \\\\ s_1 \\\\ s_2 \\\\ \\vdots \\end{bmatrix}",
+    "explanation": "(7.15) in matrix form (expectations suppressed): an upper-triangular matrix of outstanding debt times the vector of inverse price levels equals a discounting matrix times the surplus vector. Linear, so it can always be solved."
+  },
+  "22": {
+    "orig": "Bp = Rs",
+    "section": "7.4: A General Formula",
+    "explanation": "Compact notation for the matrix system: debt matrix B times the vector p of inverse price levels equals discount matrix R times surpluses s."
+  },
+  "23": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "section": "7.4: A General Formula",
+    "explanation": "Cochrane's weighted present value: the real value of maturing debt equals future surpluses weighted by W^{(j)}, which reflect how much of each future date's debt has already been sold. With only one-period debt every weight is one."
+  },
+  "24": {
+    "orig": "A_t^{(t+j)} = \\frac{B_t^{",
+    "section": "7.4: A General Formula",
+    "explanation": "Definition of the weights' building block: A is the fraction of date-(t + j) debt that is sold at time t, net sales divided by the total amount due at t + j."
+  },
+  "25": {
+    "orig": "W_t^{(0)} = 1",
+    "tag": "",
+    "section": "7.4: A General Formula",
+    "explanation": "Starting value of the weight recursion: the current surplus always gets weight one."
+  },
+  "26": {
+    "orig": "\\frac{\\sum_{j=1}^{\\infty}",
+    "latex": "\\frac{\\sum_{j=0}^{\\infty} Q_0^{(j)} B_{-1}^{(j)}}{P_0} = \\sum_{j=0}^{\\infty} \\beta^j B_{-1}^{(j)} E_0\\left(\\frac{1}{P_j}\\right) = E_0 \\sum_{j=0}^{\\infty} \\beta^j s_j",
+    "explanation": "Present value condition at time 0: the maturity structure inherited from before time 0 acts as a budget constraint on the whole path of expected price levels that surplus-neutral debt or interest-rate policy can deliver."
+  },
+  "27": {
+    "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+    "explanation": "End-of-period value of debt after time-0 sales equals the present value of later surpluses, independent of the quantity B_0^{(j)} sold. Debt quantities move bond prices and future price levels, not real value."
+  },
+  "28": {
+    "orig": "\\frac{B_{-1}^{(0)}}{P_t} ",
+    "latex": "\\frac{B_{t-1}^{(t)}}{P_t} = E_t \\sum_{k=0}^{\\infty} \\beta^k s_{t+k}.",
+    "explanation": "Second example policy: buy back all long-term debt and roll over one-period debt in the quantity that delivers the desired price level each period. Many debt policies support the same price path."
+  },
+  "29": {
+    "orig": "\\sum_{j=0}^{\\infty} \\beta",
+    "section": "7.6.1: QE with a Separate Treasury and Central Bank",
+    "latex": "\\sum_{j=0}^{\\infty} \\beta^{j} \\omega^{j} \\frac{B}{P} = \\frac{B}{P} \\frac{1}{1 - \\beta \\omega} = \\frac{s}{1 - \\beta}.",
+    "explanation": "Steady state with a geometric maturity structure B^{(t+j)} = ω^j B: the market value of debt, B/P scaled by 1/(1 − βω), equals the present value of a constant surplus s/(1 − β)."
+  },
+  "30": {
+    "orig": "\\tilde{B}_t^{(0)} = B_0^{",
+    "tag": "7.22",
+    "section": "7.6.1: QE with a Separate Treasury and Central Bank",
+    "latex": "\\tilde{B}_t^{(j)} = \\tilde{B}_0^{(j)}, \\quad j = 1, 2, 3, \\ldots",
+    "explanation": "The central bank's QE intervention: it buys or sells long-term bonds once at time 0 and then lets them roll off to maturity, never trading them again."
+  },
+  "31": {
+    "orig": "\\frac{M_{t-1}^{(0)}}{P_t}",
+    "tag": "",
+    "section": "7.6.1: QE with a Separate Treasury and Central Bank",
+    "latex": "\\frac{M_{t-1}^{(0)}}{P_t} + \\sum_{j=1}^{\\infty} \\beta^{j-1} \\omega^{j-1} \\frac{\\tilde{B}^{(j)}}{P_j} = \\frac{1}{1 - \\beta \\omega} \\frac{B}{P} = \\frac{s}{1 - \\beta}.",
+    "explanation": "Present value relation at each date t > 0 with Treasury geometric debt, the central bank's QE holdings and its reserves M. Total market value of all three must equal the unchanged present value of surpluses."
+  },
+  "32": {
+    "orig": "\\frac{M_{t-1}^{(0)}}{P_t}",
+    "tag": "7.23",
+    "section": "7.6.1: QE with a Separate Treasury and Central Bank",
+    "explanation": "Using (7.22), the present value relation as a ratio to the steady state: given a desired price path, choosing reserves M or QE purchases B̃ pins down the other, reverse-engineering the policy that delivers that path."
+  },
+  "33": {
+    "orig": "\\sum_{j=0}^{\\infty} \\beta",
+    "tag": "",
+    "section": "7.6.2: Quantitative Easing and Maturity Structure",
+    "explanation": "Present value relation restated: fixing surpluses, the only restriction on debt is that the total market value of debt at each date moves with the desired price level. The maturity structure itself is irrelevant beyond setting the jump in P_0."
+  },
+  "34": {
+    "orig": "\\frac{M_{t-1}^{(0)} + \\su",
+    "tag": "7.24",
+    "section": "7.6.1: QE with a Separate Treasury and Central Bank",
+    "explanation": "(7.23) written in market values: the numerator, reserves plus Treasury plus QE bonds at market prices, must move in proportion to the desired price level at each date. Any mix of M and B̃ that does this works."
+  },
+  "add": [
+    {
+      "after": 4,
+      "tag": "7.5",
+      "page": 215,
+      "section": "7.2: Bond Quantities",
+      "latex": "\\sum_{j=0}^{\\infty} \\beta^j B_{t-1}^{(t+j)} E_t\\left(\\frac{1}{P_{t+j}}\\right) = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+      "explanation": "The present value conditions to be solved alongside (7.4). With only one-period debt this single equation determines P_t; with long-term debt the conditions at all dates must be solved together."
+    },
+    {
+      "after": 5,
+      "tag": "",
+      "page": 216,
+      "section": "7.2.2: Intertemporal Linkages, Runs, and Defaults",
+      "latex": "\\frac{B_{t-1}^{(t)}}{P_t} = s_t + Q_t^{(t+1)} \\frac{B_t^{(t+1)}}{P_t} = s_t + \\beta E_t\\left(\\frac{B_t^{(t+1)}}{P_{t+1}}\\right),",
+      "explanation": "One-period debt that is rolled over: maturing debt is paid by the surplus plus revenue from selling new one-period debt, whose value depends on next period's price level. Iterating this rollover is what links today's price level to far-future surpluses."
+    },
+    {
+      "after": 10,
+      "tag": "7.8",
+      "page": 219,
+      "section": "7.3: Bond Sales and Bond Price Targets",
+      "latex": "\\frac{B_{-1}^{(0)}}{P_0} = s_0 + \\sum_{j=1}^{\\infty} Q_0^{(j)} \\frac{B_0^{(j)} - B_{-1}^{(j)}}{P_0}",
+      "explanation": "Flow condition at t = 0 when the government may sell extra long-term debt at time 0 only: maturing debt is paid by the surplus plus revenue from time-0 sales of each maturity j."
+    },
+    {
+      "after": 10,
+      "tag": "7.9",
+      "page": 219,
+      "section": "7.3: Bond Sales and Bond Price Targets",
+      "latex": "\\frac{B_0^{(j)}}{P_j} = s_j, \\quad j > 0",
+      "explanation": "After the time-0 sales each date's bonds are paid by that date's surplus, as with outstanding debt, so the future price level P_j is set by the total amount of date-j debt."
+    },
+    {
+      "after": 10,
+      "tag": "7.10",
+      "page": 219,
+      "section": "7.3: Bond Sales and Bond Price Targets",
+      "latex": "Q_0^{(j)} = \\beta^j E_0\\left(\\frac{P_0}{P_j}\\right)",
+      "explanation": "Price of a bond maturing at j: β^j times the expected purchasing power of a dollar at j relative to today. Selling more date-j debt raises P_j and lowers this price."
+    },
+    {
+      "after": 10,
+      "tag": "7.11",
+      "page": 219,
+      "section": "7.3: Bond Sales and Bond Price Targets",
+      "latex": "\\frac{Q_0^{(j)} B_0^{(j)}}{P_0} = \\beta^j E_0(s_j)",
+      "explanation": "Real market value of all date-j debt equals the present value of the date-j surplus, whatever the quantity sold: the unit elasticity that lets the government peg long-term bond prices with finite sales."
+    },
+    {
+      "after": 27,
+      "tag": "7.18",
+      "page": 225,
+      "section": "7.5: Constraints on Policy",
+      "latex": "\\sum_{j=0}^{\\infty} \\beta^j B_{-1}^{(j)} E_0\\left(\\frac{1}{P_j}\\right) = E_0 \\sum_{j=0}^{\\infty} \\beta^j s_j",
+      "explanation": "The only constraint on surplus-neutral debt or interest-rate policy: price levels weighted by the inherited maturity structure must equal the present value of surpluses. Lower prices at some dates require higher prices at others; policy can shift inflation in time but not eliminate it."
+    }
+  ]
+}

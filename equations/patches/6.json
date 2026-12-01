@@ -1,0 +1,284 @@
+{
+  "0": {
+    "orig": "\\frac{B_{-1}}{P_1} = \\iot",
+    "section": "6.3: Crashes and Breakouts",
+    "latex": "\\frac{B_{-1}}{P_0} = s_0 + \\beta E_0 s_1.",
+    "explanation": "Time-0 valuation in the two-period crash model: debt coming due at 0 is paid by the current surplus s_0 plus the discounted surplus s_1 promised for date 1. Once s_1 is stuck at its maximum, any deficit s_0 must show up in the price level P_0."
+  },
+  "1": {
+    "orig": "\\frac{B_0}{P_0} = s_1^{\\m",
+    "section": "6.3: Crashes and Breakouts",
+    "latex": "\\frac{B_0}{P_1} = s_1^{\\max}",
+    "explanation": "Constrained regime of the crash model: the surplus is at its ceiling s_1^max, so the date-1 price level P_1 adjusts to make the real value of debt B_0 equal that maximum. Higher interest rates (more B_0) now only raise P_1."
+  },
+  "2": {
+    "orig": "\\frac{\\partial \\log(\\tau ",
+    "latex": "\\frac{\\partial \\log(\\tau y)}{\\partial \\log \\tau} = 1 + \\frac{\\partial \\log y}{\\partial \\log \\tau}",
+    "explanation": "Static Laffer calculation: the elasticity of revenue τy to the tax rate τ is one (more tax per unit of income) plus the (negative) elasticity of output y to the tax rate. Revenue still rises with τ as long as output falls less than one for one."
+  },
+  "3": {
+    "orig": "PV_t = \\int_{u=0}^{\\infty",
+    "explanation": "Present value of tax revenue when output grows at rate g and is discounted at r: a growing perpetuity, τ y_t/(r − g). Because r − g is small, the present value is very sensitive to growth."
+  },
+  "4": {
+    "orig": "\\frac{\\partial \\log (PV_t",
+    "explanation": "Present-value Laffer elasticity: on top of the static terms, a tax increase that lowers growth g is multiplied by 1/(r − g). With r − g = 1%, a growth cost of 0.01 per unit of log τ already puts the economy at the top of the present-value Laffer curve."
+  },
+  "5": {
+    "orig": "\\beta(1 + i_0) \\frac{s_1^",
+    "latex": "\\beta(1 + i_0) \\frac{B_{-1}}{P^*} - s_0 < \\beta s_1^{\\max}.",
+    "explanation": "Condition for staying in the unconstrained regime of the crash model: outstanding debt B_{-1}, a deficit (low s_0) or a high interest rate i_0 all raise the surplus needed at date 1. Once the left side exceeds β s_1^max, deficits turn into inflation and rate hikes stop working."
+  },
+  "6": {
+    "orig": "\\frac{d}{dt}\\left(\\frac{b",
+    "tag": "6.4",
+    "section": "6.4.1: Sustainability and Fiscal Theory in Risk-Free Analysis",
+    "explanation": "Law of motion of the debt-to-GDP ratio b/y in continuous time: it grows at r − g and falls with the primary surplus-to-GDP ratio s/y. With r < g the ratio shrinks on its own even with zero surpluses."
+  },
+  "7": {
+    "orig": "\\frac{1}{M} \\frac{dM}{dt}",
+    "section": "6.4.5: Liquidity",
+    "explanation": "Differentiating money demand with a constant interest rate: in steady state money grows at inflation π plus real growth g."
+  },
+  "8": {
+    "orig": "\\frac{s}{y} + \\frac{M}{Py",
+    "section": "6.4.5: Liquidity",
+    "latex": "\\frac{s}{y} + i\\frac{M}{Py} = (r^\\prime - g) \\frac{M}{Py}.",
+    "explanation": "The middle term of (6.9) in the money-financed steady state: the primary deficit plus the interest saved by issuing non-interest-bearing money equals (r^f − g) times real money balances, so seigniorage repays the initial money stock at the real rate."
+  },
+  "9": {
+    "orig": "\\frac{M_t}{P_t y_t} = \\in",
+    "tag": "6.13",
+    "section": "6.4.5: Liquidity",
+    "latex": "\\frac{M_t}{P_t y_t} = \\int_{s=t}^{T} e^{-(r^\\prime-g)(s-t)} \\left(\\frac{s_s}{y_s} + i_s \\frac{M_s}{P_s y_s}\\right) ds + e^{-(r^\\prime-g)(T-t)} \\frac{M_T}{P_T y_T}",
+    "explanation": "Money-only version of (6.9) with a terminal term: real money relative to GDP equals surpluses plus the interest-savings (liquidity) flow, discounted at the real rate r^f minus growth. Both the integral and the terminal term converge, so the value of money is a well-defined present value."
+  },
+  "10": {
+    "orig": "\\frac{d}{dt}\\left(\\frac{M",
+    "section": "6.4.5: Liquidity",
+    "latex": "\\frac{d}{dt}\\left(\\frac{M_t}{P_t y_t}\\right) = \\frac{M_t}{P_t y_t}\\left(\\frac{1}{M_t}\\frac{dM_t}{dt} - \\pi - g\\right)",
+    "explanation": "Footnote step toward (6.10): the money-to-GDP ratio grows at money growth minus inflation minus real growth."
+  },
+  "11": {
+    "orig": "\\frac{d}{dt}\\left(\\frac{M",
+    "section": "6.4.5: Liquidity",
+    "explanation": "Substituting money-financed deficits (6.7) into the previous step: the money-to-GDP ratio falls with inflation, growth and the money printed to cover deficits. Rearranged, this is (6.10)."
+  },
+  "12": {
+    "orig": "1 = E_t\\left(R_{t+1}^{-1}",
+    "section": "6.4.6: Discount Rates versus Rates of Return",
+    "explanation": "Trivial one-period identity: any one-period payoff can be discounted by its own ex post return, since the return times its inverse is one. The point that follows is that this trick need not extend to infinite streams."
+  },
+  "13": {
+    "orig": "e^{-\\delta(1-\\gamma)g + (",
+    "section": "6.4.7: Aggregate Uncertainty",
+    "latex": "e^{-\\delta + (1-\\gamma)g + (1-\\gamma)^2 \\sigma^2/2} < 1 < e^{-\\delta + (1-\\gamma)g + \\gamma^2 \\sigma^2/2},",
+    "explanation": "With lognormal consumption growth (mean g, volatility σ) and risk aversion γ > 1, the correctly discounted terms can shrink (left) while the terms of the mistaken r − g formula grow (right). The true present value of surpluses converges even though plugging average r and g into a certainty formula says it explodes."
+  },
+  "14": {
+    "orig": "s_1 = \\min\\left(\\frac{B_0",
+    "section": "6.3: Crashes and Breakouts",
+    "explanation": "Fiscal rule of the crash model: the government raises the surplus needed to repay debt B_0 at the price-level target P*, but never more than the limit s_1^max set by a Laffer curve or political will."
+  },
+  "15": {
+    "orig": "\\frac{B_0}{P_1} = s_1",
+    "tag": "",
+    "section": "6.3: Crashes and Breakouts",
+    "explanation": "Date-1 valuation in the crash model: debt B_0 is paid off by the date-1 surplus. In the unconstrained region the surplus adjusts and P_1 = P*; at the limit P_1 adjusts instead."
+  },
+  "16": {
+    "orig": "\\frac{b_t}{y_t} = \\frac{B",
+    "latex": "\\frac{b_t}{y_t} = \\frac{B_t}{P_t y_t} = \\int_{0}^{\\infty} e^{-(r-g)\\tau} \\frac{s}{y}\\, d\\tau = \\frac{s/y}{r - g}",
+    "explanation": "Perfect-foresight valuation with a constant surplus-to-GDP ratio: debt-to-GDP equals (s/y)/(r − g). With r < g this looks infinite, which is the puzzle the rest of Section 6.4 resolves."
+  },
+  "17": {
+    "orig": "b_t = E_t\\left\\{\\sum_{j=1",
+    "section": "6.4.7: Aggregate Uncertainty",
+    "latex": "b_t = E_t\\left\\{\\sum_{j=1}^{T} \\beta^j \\left(\\frac{c_{t+j}}{c_t}\\right)^{-\\gamma} s_{t+j}\\right\\} + E_t\\left\\{\\beta^T \\left(\\frac{c_{t+T}}{c_t}\\right)^{-\\gamma} b_{t+T}\\right\\}",
+    "explanation": "Bohn-style example, discounting with marginal utility: end-of-period debt equals surpluses weighted by the stochastic discount factor β^j (c_{t+j}/c_t)^{-γ}, plus a terminal term that the transversality condition sends to zero."
+  },
+  "18": {
+    "orig": "= E_t\\left\\{\\sum_{j=1}^{T",
+    "section": "6.4.7: Aggregate Uncertainty",
+    "latex": "= E_t\\left\\{\\sum_{j=1}^{T} \\beta^j \\left(\\frac{c_{t+j}}{c_t}\\right)^{-\\gamma} \\left[(1+r)c_{t+j-1} - c_{t+j}\\right]\\right\\} + E_t\\left\\{\\beta^T \\left(\\frac{c_{t+T}}{c_t}\\right)^{-\\gamma} c_{t+T}\\right\\}.",
+    "explanation": "Substituting the surplus of the constant debt/GDP policy, repay (1 + r)c last period and borrow c now: each borrow-and-repay pair has zero present value, so the sum collapses to the value of the first repayment and the present value is finite even though r < g."
+  },
+  "19": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "hide": true
+  },
+  "20": {
+    "orig": "r = \\delta + \\gamma g.",
+    "section": "6.4.4: Population, Demographics, and Dynamic Efficiency",
+    "explanation": "Consumer first-order condition with power utility, also (6.1): the real rate equals time preference δ plus γ times consumption growth g. With δ > 0 and γ ≥ 1 this gives r > g, so the basic growth model resists r < g."
+  },
+  "21": {
+    "orig": "\\lim_{T \\to \\infty} u'(c_",
+    "section": "6.4.4: Population, Demographics, and Dynamic Efficiency",
+    "latex": "\\lim_{T \\to \\infty} u^\\prime(c_T)\\, b_T = \\lim_{T \\to \\infty} c_T^{1-\\gamma} \\frac{b_T}{c_T} = 0",
+    "explanation": "Transversality condition with δ = 0: marginal utility times debt must vanish. With γ > 1 a stable debt/GDP ratio suffices; with γ < 1 the c^{1−γ} factor grows, so a steady debt ratio is not enough."
+  },
+  "22": {
+    "orig": "r = \\delta + \\gamma(g - n",
+    "section": "6.4.4: Population, Demographics, and Dynamic Efficiency",
+    "explanation": "First-order condition when people do not care about their children or immigrants: the interest rate is tied to per-capita growth g − n, so with population growth n the government's tax base can grow faster than r."
+  },
+  "23": {
+    "orig": "\\sum_{j=0}^{\\infty} \\beta",
+    "hide": true
+  },
+  "24": {
+    "orig": "\\frac{\\sum_{j=0}^{T} Q_0^",
+    "hide": true
+  },
+  "25": {
+    "orig": "Q_0^{(T+j)} = \\frac{1}{(1",
+    "hide": true
+  },
+  "26": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "hide": true
+  },
+  "27": {
+    "orig": "\\sum_{j=0}^{\\infty} \\beta",
+    "hide": true
+  },
+  "28": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "hide": true
+  },
+  "29": {
+    "orig": "\\frac{dM_t}{dt} = -P_t s_",
+    "tag": "6.7",
+    "explanation": "Money-financed government: the deficit (−s) is paid by printing money, so money grows by the nominal deficit P_t s_t."
+  },
+  "30": {
+    "orig": "\\left(\\pi + g\\right) \\fra",
+    "tag": "6.8",
+    "explanation": "Steady state of a money-financed government: it can run a permanent deficit equal to inflation plus growth times real money demand M/(Py). This is an r < g example, since money returns −π."
+  },
+  "31": {
+    "orig": "\\frac{M_t + B_t}{P_t y_t}",
+    "tag": "6.9",
+    "explanation": "Valuation with money and debt (from (3.54)): the real value of money plus bonds relative to GDP equals discounted surpluses plus the interest saved on money, i M/(Py), discounted at the real rate r^f > g. Fiscal theory works even though the average return on government liabilities is below g."
+  },
+  "32": {
+    "orig": "MV(i) = Py.",
+    "tag": "",
+    "explanation": "Quantity-theory money demand: money M times a velocity V(i) that rises with the nominal interest rate equals nominal GDP Py."
+  },
+  "33": {
+    "orig": "\\frac{d}{dt}\\left(\\frac{M",
+    "tag": "6.10",
+    "explanation": "Money-to-GDP dynamics written with the government-debt return r = −π: integrating forward discounts at −π, below g, which produces exploding terms."
+  },
+  "34": {
+    "orig": "\\frac{d}{dt}\\left(\\frac{M",
+    "tag": "6.11",
+    "section": "6.4.5: Liquidity",
+    "explanation": "The same dynamics rewritten with i = r^f + π, so the money ratio is discounted at r^f − g and the interest saving i M/(Py) enters as a flow. Integrating forward gives the well-behaved (6.9)."
+  },
+  "35": {
+    "orig": "\\frac{M_t}{P_t y_t} = \\in",
+    "tag": "6.12",
+    "section": "6.4.5: Liquidity",
+    "latex": "\\frac{M_t}{P_t y_t} = \\int_{s=t}^{T} e^{(\\pi+g)(s-t)} \\frac{s_s}{y_s} ds + e^{(\\pi+g)(T-t)} \\frac{M_T}{P_T y_T}",
+    "explanation": "Integrating (6.10) forward, i.e. discounting at the bond return −π: with steady deficits the present-value integral goes to minus infinity while the terminal term goes to plus infinity. Correct, but misleading."
+  },
+  "36": {
+    "orig": "e^{-\\rho(t-\\tau)} \\frac{u",
+    "section": "6.4.5: Liquidity",
+    "explanation": "In (6.9) and (6.13) the discounting uses the consumer's marginal rate of substitution, which under certainty equals discounting at the real risk-free rate r^f, not at the return on money."
+  },
+  "37": {
+    "orig": "\\lim_{T \\to \\infty} e^{-\\",
+    "section": "6.4.5: Liquidity",
+    "explanation": "Transversality condition with marginal-utility discounting: the discounted real value of money must vanish in the far future, which is why the terminal term in (6.9) converges."
+  },
+  "38": {
+    "orig": "p_t = E_t\\left(\\sum_{j=1}",
+    "section": "6.4.6: Discount Rates versus Rates of Return",
+    "latex": "p_t = E_t\\left(\\sum_{j=1}^{T} \\prod_{k=1}^{j} \\frac{1}{R_{t+k}}\\, d_{t+j}\\right) + E_t\\left(\\prod_{k=1}^{T} \\frac{1}{R_{t+k}}\\, p_{t+T}\\right),",
+    "explanation": "Asset value written by discounting payoffs d with ex post returns R. Always true, but the sum and the terminal term can explode in opposite directions; convergence is a stochastic version of r > g."
+  },
+  "39": {
+    "orig": "p_t = E_t\\left(\\sum_{j=1}",
+    "tag": "6.14",
+    "section": "6.4.6: Discount Rates versus Rates of Return",
+    "explanation": "Asset price as the present value of payoffs d discounted by the stochastic discount factor Λ_{t+j}/Λ_t, plus a terminal value. Both terms converge when the transversality condition holds."
+  },
+  "40": {
+    "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+    "hide": true
+  },
+  "41": {
+    "orig": "\\frac{B_{t-1}^{(t)}}{P_t}",
+    "hide": true
+  },
+  "42": {
+    "orig": "\\frac{b_t}{y_t} = E_t \\su",
+    "tag": "6.15",
+    "explanation": "Correct present value of surpluses with uncertainty: debt/GDP equals future surplus/GDP ratios weighted by marginal-utility growth times output growth. The covariance between them is what keeps the sum finite."
+  },
+  "43": {
+    "orig": "\\sum_j E_t\\left[\\frac{u'(",
+    "tag": "6.16",
+    "explanation": "The tempting mistake: moving the expectation inside the sum drops the covariance terms and turns the formula into a certainty r − g discounting that can explode when average r < g."
+  },
+  "44": {
+    "orig": "E_t\\left[\\frac{u'(c_{t+j}",
+    "latex": "E_t\\left[\\frac{u^\\prime(c_{t+j})}{u^\\prime(c_t)} \\frac{y_{t+j}}{y_t}\\right] = E_t\\left[\\left(\\frac{c_{t+j}}{c_t}\\right)^{1-\\gamma}\\right] = e^{\\{(1-\\gamma)g + (1-\\gamma)^2 \\sigma^2/2\\}},",
+    "explanation": "Per-period term of the correct formula (6.15) with power utility and lognormal growth, c = y: the joint expectation gives variance term (1 − γ)²σ²/2."
+  },
+  "45": {
+    "orig": "E_t\\left[\\frac{u'(c_{t+j}",
+    "explanation": "Per-period term of the incorrect formula (6.16), where marginal utility and output growth are averaged separately; the variance term involves γ² rather than (1 − γ)², which is larger when γ > 1."
+  },
+  "46": {
+    "orig": "r = \\delta + \\gamma g - \\",
+    "explanation": "Risk-free rate with precautionary saving in the lognormal model: volatility σ lowers r below δ + γg, possibly below g, without making the properly discounted present value infinite."
+  },
+  "47": {
+    "orig": "b_t = (1 + r) c_{t-1} - c",
+    "latex": "s_t = (1 + r) c_{t-1} - c_t.",
+    "explanation": "Surplus of a government that keeps debt equal to GDP: each period it repays last period's borrowing with interest, (1 + r)c_{t−1}, and borrows this period's c_t."
+  },
+  "48": {
+    "orig": "\\frac{B_{t-2}^{(T-1)}}{P_",
+    "hide": true
+  },
+  "49": {
+    "orig": "Q_0^{(j)} = \\beta^j E_0\\l",
+    "hide": true
+  },
+  "50": {
+    "orig": "Q_0^{(j)} B_0^{(j)} = \\be",
+    "hide": true
+  },
+  "51": {
+    "orig": "\\frac{B_{-1}^{(0)}}{P_0} ",
+    "hide": true
+  },
+  "52": {
+    "orig": "\\frac{B_{-1}^{(0)}}{P_0} ",
+    "hide": true
+  },
+  "add": [
+    {
+      "after": 4,
+      "tag": "6.1",
+      "latex": "r = \\delta + \\gamma g",
+      "page": 190,
+      "section": "6.2: Discount Rates",
+      "explanation": "Consumer first-order condition: the real interest rate equals the subjective discount rate δ plus γ (inverse intertemporal substitution elasticity) times growth g. Faster growth brings higher discount rates, offsetting part of its benefit to the present value of surpluses."
+    },
+    {
+      "after": 4,
+      "tag": "",
+      "latex": "\\frac{b}{y} = \\frac{s/y}{r - g}",
+      "page": 190,
+      "section": "6.2: Discount Rates",
+      "explanation": "Steady-state fiscal theory with a constant surplus-to-GDP ratio: debt/GDP is the surplus ratio divided by r − g. Combined with (6.1), higher growth raises r more than g when γ > 1, lowering the value of debt."
+    }
+  ]
+}

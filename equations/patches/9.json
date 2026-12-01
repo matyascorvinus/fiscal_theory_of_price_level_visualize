@@ -1,0 +1,359 @@
+{
+  "0": {
+    "orig": "Q_t = \\frac{1}{1 + i_t} =",
+    "tag": "9.5",
+    "explanation": "Monetary half of the inflation target: the central bank sets the nominal rate i_t (bond price Q_t) consistent with the price-level target path P*, which requires knowing the real rate.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "1": {
+    "orig": "\\beta E_t \\left( V_{t+1}^",
+    "explanation": "Substituting the interest-rate target into the law of motion of V*: the target-valued debt V* evolves like real debt, falling with surpluses and growing at the real rate.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "2": {
+    "orig": "\\beta E_t \\left( V_{t+1}^",
+    "tag": "9.6",
+    "latex": "\\beta E_t \\left( V_{t+1}^* \\right) = (1 - \\alpha) V_t^* - s_{0,t}.",
+    "explanation": "Adding the surplus rule s_t = s_{0,t} + αV*_t: with α > 0 the target-valued debt mean-reverts, because the government repays deficits it incurred at the target price level.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "3": {
+    "orig": "V_t^* = \\frac{B_t}{P_t^*}",
+    "tag": "",
+    "explanation": "State variable of the inflation-target model: debt valued at the target price level P*_t rather than the actual one. It accumulates past deficits but ignores off-target inflation or deflation.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "4": {
+    "orig": "V_{t+1}^* = \\frac{1}{Q_t}",
+    "tag": "9.3",
+    "explanation": "Law of motion of V*: the same as for the real value of debt (9.2), but with the target price levels P* in place of actual ones. Comparing the two shows that V* is what debt would be worth if prices always hit the target.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "5": {
+    "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+    "explanation": "Flow condition with one-period nominal debt: maturing debt is paid by the surplus plus revenue from new bonds, written with next period's real value of the new debt.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "6": {
+    "orig": "\\lim_{T \\to \\infty} \\beta",
+    "tag": "",
+    "explanation": "Transversality-type limit: for bounded deficits s_0, the discounted expected target-valued debt V* vanishes in the far future, so (9.6) can be iterated forward.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "7": {
+    "orig": "V_t^* = E_t \\sum_{j=0}^{\\",
+    "explanation": "Iterating forward: V*_t equals the present value of surpluses. Since the real value of nominal debt also equals that present value, B_{t−1}/P_t = V*_t, which pins the price level at P_t = P*_t.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "8": {
+    "orig": "b_t = b_{r,t} + b_{p,t}.",
+    "tag": "",
+    "section": "9.3.3: A Better Fiscal Rule",
+    "explanation": "Total indexed debt is the sum of the regular-budget debt b_r, which is repaid, and the price-stabilization debt b_p, which is not."
+  },
+  "9": {
+    "orig": "\\frac{B_t}{P_{t+1}} = \\fr",
+    "tag": "9.2",
+    "explanation": "The flow condition solved for next period's real value of debt: it grows at the nominal return times realized deflation, net of the surplus. Actual inflation surprises change it, unlike V*.",
+    "section": "9.2: A Simple Model of an Inflation Target"
+  },
+  "10": {
+    "orig": "s_t = s_{0,t} + a V_t^*.",
+    "tag": "9.4",
+    "latex": "s_t = s_{0,t} + \\alpha V_t^*.",
+    "explanation": "Fiscal half of the inflation target: surpluses respond to target-valued debt V*, repaying deficits incurred at the target, but not to changes in the real value of debt caused by off-target inflation."
+  },
+  "11": {
+    "orig": "s_T(P_T) = b_{T-1} + \\the",
+    "explanation": "Better one-period fiscal rule: the government repays its indexed debt and adds a surplus θ(P_T − P*_T) when prices overshoot the target, a deficit when they undershoot. Equilibrium then has P_T = P*_T, with no nominal debt at all."
+  },
+  "12": {
+    "orig": "b_{T-1} = s_T(P_T).",
+    "section": "9.3.1: Indexed Debt in a One-Period Model",
+    "explanation": "One-period model with only indexed debt: if the surplus rises with the price level, s′(P) > 0, this equation can determine P_T. Fiscal theory needs something nominal in the equation; the fiscal rule supplies it."
+  },
+  "13": {
+    "orig": "b_{t-1} = s_1(P_t) + \\bet",
+    "tag": "9.8",
+    "latex": "b_{t-1} = s_t(P_t) + \\beta b_t.",
+    "explanation": "Flow condition with indexed debt and a price-dependent surplus: old real debt is paid by the surplus, which depends on the price level, plus new real debt.",
+    "section": "9.3.2: A Dynamic Fiscal Rule with Indexed Debt"
+  },
+  "14": {
+    "orig": "b_{t-1} = \\sum_{j=0}^{\\in",
+    "explanation": "Section summary of the valuation equation under the surplus rule: real debt equals the present value of baseline surpluses plus θ times a discounted sum of price-level deviations from target, which the rule pins down.",
+    "section": "9.3.2: A Dynamic Fiscal Rule with Indexed Debt"
+  },
+  "15": {
+    "orig": "b_{t-1} = \\sum_{j=0}^{\\in",
+    "explanation": "Iterating the indexed-debt flow condition forward: real debt must be repaid by surpluses (or defaulted on). The price level can move to generate those surpluses.",
+    "section": "9.3.2: A Dynamic Fiscal Rule with Indexed Debt"
+  },
+  "16": {
+    "orig": "s_t = s_{0,t} + \\theta_P ",
+    "explanation": "Dynamic fiscal rule: the surplus is a baseline s_{0,t} plus θ times the deviation of the price level from target.",
+    "section": "9.3.2: A Dynamic Fiscal Rule with Indexed Debt"
+  },
+  "17": {
+    "orig": "b_{t-1} = s_{0,t} + \\thet",
+    "tag": "9.10",
+    "explanation": "Flow budget constraint including money: if the price level is below target, the government runs an unbacked, money-financed fiscal expansion (M_t > 0) rather than selling more debt.",
+    "section": "9.3.2: A Dynamic Fiscal Rule with Indexed Debt"
+  },
+  "18": {
+    "orig": "\\beta b_t = b_{t-1} - s_{",
+    "tag": "9.11",
+    "explanation": "Debt-sale rule that completes the regime: real debt sales just roll over existing debt and finance the baseline deficit. Then the flow condition forces P_t = P*_t every period.",
+    "section": "9.3.2: A Dynamic Fiscal Rule with Indexed Debt"
+  },
+  "19": {
+    "orig": "b_{t-1} = \\sum_{j=0}^{\\in",
+    "tag": "9.9",
+    "explanation": "Valuation equation under the surplus rule: since baseline surpluses repay themselves (a(β) = 0), there are no surprises in the first term, so the discounted sum of price deviations from target cannot jump. This fixes the sum, but not each date's price level.",
+    "section": "9.3.2: A Dynamic Fiscal Rule with Indexed Debt"
+  },
+  "20": {
+    "orig": "\\frac{1}{1 + i_t} = \\beta",
+    "tag": "9.12",
+    "explanation": "Interest-rate target with indexed debt: the nominal rate pins down expected inflation via the Euler equation.",
+    "section": "9.3.2: A Dynamic Fiscal Rule with Indexed Debt"
+  },
+  "21": {
+    "orig": "\\frac{1}{1 + i_t} = \\beta",
+    "explanation": "Setting the interest rate to match the target path: only P_t = P*_t satisfies both the valuation equation (9.9) and the Euler equation (9.12).",
+    "section": "9.3.3: A Better Fiscal Rule"
+  },
+  "22": {
+    "orig": "b_{r,t} = R \\left( b_{r,t",
+    "section": "9.3.3: A Better Fiscal Rule",
+    "explanation": "Regular-budget debt accumulates at the gross real rate R from past regular debt minus the regular surplus."
+  },
+  "23": {
+    "orig": "s_{p,t} = \\theta_P (P_t -",
+    "tag": "9.13",
+    "section": "9.3.3: A Better Fiscal Rule",
+    "explanation": "Price-stabilization budget: surpluses rise when prices are above target and fall below it, with no repayment term. This is the threat of unbacked expansion or contraction."
+  },
+  "24": {
+    "orig": "b_{p,t-1} = \\sum_{j=0}^{\\",
+    "tag": "9.14",
+    "section": "9.3.3: A Better Fiscal Rule",
+    "explanation": "The stabilization budget's debt equals θ times the discounted sum of price deviations from target. It fixes that weighted sum; a debt target b_p = 0 or an interest-rate target picks the path."
+  },
+  "25": {
+    "orig": "s_{r,t} = s_{0,t} + a_r b",
+    "section": "9.3.3: A Better Fiscal Rule",
+    "latex": "s_{r,t} = s_{0,t} + \\alpha_r b_{r,t}",
+    "explanation": "Regular-budget surplus: baseline plus α_r times regular debt, so regular deficits are repaid automatically and drop out of price-level determination."
+  },
+  "26": {
+    "orig": "s_t = s_{r,t} + s_{p,t}",
+    "tag": "",
+    "section": "9.3.3: A Better Fiscal Rule",
+    "explanation": "The total surplus is the regular (backed) surplus plus the price-stabilization (unbacked) surplus, the Roosevelt-style split between a regular and an emergency budget."
+  },
+  "27": {
+    "orig": "E_t \\pi_{t+1} = \\theta_{i",
+    "tag": "9.15",
+    "section": "9.3.4: A Fiscal Rule with Inflation and Interest Rates",
+    "explanation": "With flexible prices and a constant real rate, the interest-rate rule sets expected inflation: E_t π_{t+1} = θ_{iπ} π_t + u_t."
+  },
+  "28": {
+    "orig": "b_{t-1} = \\frac{\\theta_s}",
+    "section": "9.3.4: A Fiscal Rule with Inflation and Interest Rates",
+    "latex": "b_{t-1} = \\frac{\\theta_{s\\pi}}{1 - \\beta \\theta_{i\\pi}} \\pi_t + \\frac{\\beta \\theta_{s\\pi}}{(1 - \\beta \\theta_{i\\pi})(1 - \\beta \\eta)} u_t + E_t \\sum_{j=0}^{\\infty} \\beta^j s_{0,t+j}.",
+    "explanation": "Section summary: with an interest-rate rule and a surplus that responds to inflation, the indexed-debt valuation equation determines current inflation π_t, even though no debt is nominal."
+  },
+  "29": {
+    "orig": "b_{t-1} = \\frac{\\theta_s}",
+    "section": "9.3.4: A Fiscal Rule with Inflation and Interest Rates",
+    "latex": "b_{t-1} = \\frac{\\theta_{s\\pi}}{1 - \\beta \\theta_{i\\pi}} \\pi_t + \\frac{\\beta \\theta_{s\\pi}}{(1 - \\beta \\theta_{i\\pi})(1 - \\beta \\eta)} u_t + E_t \\sum_{j=0}^{\\infty} \\beta^j s_{0,t+j},",
+    "explanation": "Using (9.15) to replace expected future inflation in the valuation equation: real debt equals baseline surpluses plus the inflation-driven surpluses, which depend on π_t and the monetary shock u_t. Without the surplus response θ_{sπ}, π_t drops out."
+  },
+  "30": {
+    "orig": "i_t = \\theta_{i\\pi} \\pi_t",
+    "section": "9.3.4: A Fiscal Rule with Inflation and Interest Rates",
+    "explanation": "Monetary policy rule: the nominal rate responds to inflation with coefficient θ_{iπ} < 1, plus a policy disturbance u_t."
+  },
+  "31": {
+    "orig": "u_t = \\eta u_{t-1} + \\var",
+    "section": "9.3.4: A Fiscal Rule with Inflation and Interest Rates",
+    "explanation": "The monetary policy disturbance follows an AR(1) with persistence η."
+  },
+  "32": {
+    "orig": "b_t = \\theta_{s\\pi} \\pi_t",
+    "tag": "",
+    "section": "9.3.4: A Fiscal Rule with Inflation and Interest Rates",
+    "latex": "b_{t-1} = \\theta_{s\\pi} \\pi_t + \\frac{\\beta \\theta_{s\\pi}}{1 - \\beta \\eta} u_t + E_t \\sum_{j=0}^{\\infty} \\beta^j s_{0,t+j}.",
+    "explanation": "Special case θ_{iπ} = 0, so i_t = u_t: inflation is still determined, showing that the monetary response to inflation is not essential, but some interest-rate target is."
+  },
+  "33": {
+    "orig": "b_{T-1} + \\frac{B_{T-1}}{",
+    "section": "9.3.5: Fiscal Rules with Nominal Debt",
+    "explanation": "One-period model with real debt b and nominal debt B and a price-dependent surplus: the price level is determined, and a surplus that rises with P strengthens determination when nominal debt is small."
+  },
+  "34": {
+    "orig": "b_{p,t} = R \\left( b_{p,t",
+    "section": "9.3.3: A Better Fiscal Rule",
+    "explanation": "Price-stabilization debt accumulates from past stabilization debt minus the stabilization surplus, separately from regular debt."
+  },
+  "35": {
+    "orig": "b_{r,t-1} = \\sum_{j=0}^{\\",
+    "section": "9.3.3: A Better Fiscal Rule",
+    "latex": "b_{r,t-1} = \\sum_{j=0}^{\\infty} \\beta^j s_{r,t+j},",
+    "explanation": "With α_r > 0 the regular budget repays its own debt: regular debt equals the present value of regular surpluses, independent of the price level."
+  },
+  "36": {
+    "orig": "i_t = E_t \\pi_{t+1}.",
+    "section": "9.4: Targeting the Spread",
+    "explanation": "With a constant real rate (normalized to zero), the nominal interest rate equals expected inflation; targeting the nominal-real spread targets expected inflation directly."
+  },
+  "37": {
+    "orig": "s_t = s_{0,t} + \\theta_{s",
+    "section": "9.3.4: A Fiscal Rule with Inflation and Interest Rates",
+    "explanation": "Fiscal rule that responds to inflation: the surplus rises by θ_{sπ} per point of inflation above its baseline s_{0,t}."
+  },
+  "38": {
+    "orig": "x_t = -\\sigma (i_t - E_t ",
+    "tag": "9.17",
+    "explanation": "Static IS curve of the simple sticky-price model: output x falls when the real rate i − E π rises."
+  },
+  "39": {
+    "orig": "\\pi_t = E_t \\pi_{t+1} + \\",
+    "tag": "9.18",
+    "explanation": "Phillips curve of the simple model: current inflation equals expected inflation plus κ times the output gap."
+  },
+  "40": {
+    "orig": "r_t = \\hat{\\imath}_t - E_",
+    "tag": "9.19",
+    "latex": "r_t = i_t - E_t \\pi_{t+1}.",
+    "explanation": "Definition of the real interest rate, the yield on indexed debt."
+  },
+  "41": {
+    "orig": "i_t = \\theta r_t + \\pi^{*",
+    "tag": "9.20",
+    "explanation": "The spread target as an interest-rate rule reacting to the real rate: θ = 0 is an interest-rate peg, θ = 1 is a pure spread target i − r = π*."
+  },
+  "42": {
+    "orig": "E_t \\left( \\pi_{t+1} - \\p",
+    "tag": "9.21",
+    "explanation": "Expected inflation converges to target at rate (1 − θ)/(1 − θ + σκ): stable for any θ in [0, 1], faster as θ rises, and immediate under the spread target."
+  },
+  "43": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "tag": "9.22",
+    "explanation": "Linearized government debt valuation equation: unexpected inflation equals minus news about discounted surpluses plus news about future real returns. This pins down the unexpected inflation that (9.21) leaves free."
+  },
+  "44": {
+    "orig": "E_t \\left( \\pi_{t+1} - \\p",
+    "latex": "E_t \\left( \\pi_{t+1} - \\pi^{*} \\right) = \\frac{1}{1 + \\sigma \\kappa} \\left( \\pi_t - \\pi^{*} \\right)",
+    "explanation": "The interest-rate-peg case θ = 0 of (9.21): inflation returns to target as an AR(1) with coefficient 1/(1 + σκ) set by price stickiness."
+  },
+  "45": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "explanation": "Interest-rate-peg case θ = 0: only fiscal shocks ε_s move unexpected inflation, here a fraction of the shock."
+  },
+  "46": {
+    "orig": "E_t \\pi_{t+1} = \\pi^*.",
+    "tag": "",
+    "explanation": "Spread-target case θ = 1 of (9.21): expected inflation equals the target every period."
+  },
+  "47": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "explanation": "Spread-target case θ = 1 of (9.23): unexpected inflation is a fraction σκ/(σκ + ρ) of the fiscal shock."
+  },
+  "48": {
+    "orig": "\\pi_{t+1} = \\pi^* - \\frac",
+    "explanation": "Under the spread target inflation is the target plus a serially uncorrelated fiscal surprise, as close to the target as an expected-inflation target allows."
+  },
+  "49": {
+    "orig": "x_t = E_t x_{t+1} - \\sigm",
+    "tag": "9.24",
+    "explanation": "Full new-Keynesian IS curve with expected output and an IS shock u_x."
+  },
+  "50": {
+    "orig": "\\pi_t = \\beta E_t \\pi_{t+",
+    "tag": "9.25",
+    "explanation": "Full new-Keynesian Phillips curve with discounting β and a cost-push shock u_π."
+  },
+  "51": {
+    "orig": "r_t = \\frac{1}{\\sigma \\ka",
+    "explanation": "Real rate under the spread target in the full model: it moves with inflation surprises and with both IS and Phillips-curve shocks; σr_t offsets the IS shock so it never reaches output."
+  },
+  "52": {
+    "orig": "x_t = \\frac{1}{\\kappa} \\l",
+    "explanation": "Simple model under the spread target: output follows inflation's deviation from target through the Phillips curve."
+  },
+  "53": {
+    "orig": "r_t = -\\frac{1}{\\sigma \\k",
+    "explanation": "The real rate moves opposite to inflation surprises: a fiscal shock raises inflation and output, and the IS curve then requires a lower real (and nominal) rate."
+  },
+  "54": {
+    "orig": "\\pi_t^{*} = \\pi^{*}.",
+    "explanation": "Constant inflation target in the spread-target example."
+  },
+  "55": {
+    "orig": "i_t = r_t^* + \\phi(\\pi_t ",
+    "latex": "i_t = i_t^* + \\phi(\\pi_t - \\pi_t^*) \\;\\to\\; \\pi_t^{e*} = i_t - r_t = \\pi_t^* + \\phi(\\pi_t - \\pi_t^*)",
+    "explanation": "New-Keynesian alternative: instead of fiscal theory, the spread target can react more than one for one (φ > 1) to inflation deviations, threatening explosive spreads for all but one equilibrium. The spread idea does not depend on active fiscal policy."
+  },
+  "56": {
+    "orig": "b_{t-1} = E_t \\sum_{j=0}^",
+    "tag": "",
+    "section": "9.3.4: A Fiscal Rule with Inflation and Interest Rates",
+    "explanation": "Indexed-debt valuation with the inflation-responsive surplus: real debt equals the present value of baseline surpluses plus θ_{sπ} times discounted expected inflation."
+  },
+  "57": {
+    "orig": "\\beta b_t + \\beta B_t E_t",
+    "tag": "9.27",
+    "explanation": "Valuation in end-of-period values: real debt sold plus nominal debt valued at β E_t(1/P_{t+1}) equals the present value of future surpluses. Swapping real for nominal debt at market prices changes nothing."
+  },
+  "58": {
+    "orig": "b_{t-1} + \\frac{B_{t-1}}{",
+    "tag": "9.26",
+    "explanation": "Valuation with both indexed debt b and nominal debt B: the real value of all debt equals the present value of surpluses."
+  },
+  "59": {
+    "orig": "dB_t \\left[ E_t \\left( \\f",
+    "tag": "",
+    "explanation": "Differentiating after the government swaps nominal for real bonds at rate P*: unless 1/P* equals E_t(1/P_{t+1}), a change in nominal debt B_t moves the expected price level."
+  },
+  "60": {
+    "orig": "d \\left[ E_t \\left( \\frac",
+    "explanation": "Solving: offering more nominal bonds per real bond than the market (1/P* < E_t(1/P_{t+1})) raises the expected price level as nominal debt grows, so free exchange at P* drives E_t(1/P_{t+1}) to 1/P* with finite trades."
+  },
+  "61": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "tag": "9.23",
+    "section": "9.4.1: Fiscal Theory with a Spread Target",
+    "explanation": "Unexpected inflation under the rule (9.20): a fraction of the fiscal shock ε_s that depends on θ, σκ and ρ. Together with (9.21) it describes the whole inflation path."
+  },
+  "62": {
+    "orig": "r_t = \\frac{1}{1 - \\theta",
+    "section": "9.4.1: Fiscal Theory with a Spread Target",
+    "explanation": "Footnote algebra: combining the rule (9.20) with the real-rate definition (9.19) gives the real rate in terms of expected inflation's gap from target."
+  },
+  "63": {
+    "orig": "E_{t+1} \\pi_{t+1+j} = \\le",
+    "section": "9.4.1: Fiscal Theory with a Spread Target",
+    "latex": "E_{t+1}\\left(\\pi_{t+1+j} - \\pi^*\\right) = \\left( \\frac{1 - \\theta}{1 - \\theta + \\sigma \\kappa} \\right)^{j} \\left(\\pi_{t+1} - \\pi^*\\right).",
+    "explanation": "Iterating (9.21): expected future inflation gaps decay geometrically from today's gap."
+  },
+  "64": {
+    "orig": "b_{t-1} = s_t + q_t b_t =",
+    "tag": "9.28",
+    "explanation": "Real flow condition under an indexed-bond price peg: bonds sell at the nominal price βP*_t, so their real price is βP*_t/P_t. If P_t < P*_t the real rate is too low and demand pushes the price level up.",
+    "section": "9.5: A Price Level Target via Indexed Debt"
+  },
+  "65": {
+    "orig": "\\frac{\\beta P^*}{P_t} u'(",
+    "explanation": "Consumer first-order condition under the peg: buying an indexed bond at nominal price βP* costs βP*/P_t units of consumption today for one unit tomorrow. Too low a price level makes consumption today attractive, raising demand and P_t.",
+    "section": "9.5: A Price Level Target via Indexed Debt"
+  },
+  "66": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "section": "9.4.1: Fiscal Theory with a Spread Target",
+    "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\varepsilon_{s,t+1} - \\sum_{j=1}^{\\infty} \\rho^j \\Delta E_{t+1} \\left[ \\frac{1}{1 - \\theta} (\\pi^{*} - \\pi_{t+1+j}) \\right]",
+    "explanation": "Footnote algebra: the valuation equation (9.22) with the real rate from the rule substituted in; solving gives (9.23)."
+  }
+}

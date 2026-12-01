@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const accentColor = getPartColor(6)
 
@@ -126,7 +127,7 @@ function drawLaffer() {
     .attr('y1', 0).attr('y2', iH)
     .attr('stroke', '#f3df31').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,3')
 
-  g.append('text').attr('x', optX + 4).attr('y', 14)
+  g.append('text').attr('x', optX + 4).attr('y', 40)
     .attr('fill', '#f3df31').attr('font-size', '10px')
     .text(`τ* = ${(optimalTau.value * 100).toFixed(0)}%`)
 
@@ -159,6 +160,8 @@ function drawLaffer() {
 
   // Legend
   const leg = g.append('g').attr('transform', `translate(${iW - 240}, ${iH - 55})`)
+  leg.append('rect').attr('x', -6).attr('y', -2).attr('width', 120).attr('height', 56)
+    .attr('rx', 4).attr('fill', '#1c1e2a').attr('opacity', 0.85)
   leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 8).attr('y2', 8)
     .attr('stroke', accentColor).attr('stroke-width', 2.5)
   leg.append('text').attr('x', 26).attr('y', 12).attr('fill', '#e8e6e3').attr('font-size', '10px').text('PV Surplus')
@@ -221,8 +224,9 @@ function drawRgExplorer() {
   if (!el) return
 
   const scens = scenarios.value
-  const W = 680, H = 320
-  const M = { top: 28, right: 20, bottom: 48, left: 64 }
+  const W = 680, H = 380
+  // bottom margin holds the three-row legend below the x-axis, clear of the paths
+  const M = { top: 28, right: 52, bottom: 108, left: 64 }
   const iW = W - M.left - M.right
   const iH = H - M.top - M.bottom
 
@@ -242,11 +246,12 @@ function drawRgExplorer() {
     .attr('fill', rRate.value < gRate.value ? '#4caf50' : '#e05252')
     .attr('opacity', 0.04)
 
+  const regimeLabel = rRate.value < gRate.value ? 'r < g regime' : rRate.value > gRate.value ? 'r > g regime' : 'r = g regime'
   g.append('text')
     .attr('x', iW - 8).attr('y', iH - 10)
-    .attr('text-anchor', 'end').attr('fill', rRate.value < gRate.value ? '#4caf50' : '#e05252')
+    .attr('text-anchor', 'end').attr('fill', rRate.value < gRate.value ? '#4caf50' : rRate.value > gRate.value ? '#e05252' : '#9b97a0')
     .attr('font-size', '12px').attr('font-weight', '700')
-    .text(rRate.value < gRate.value ? 'r < g regime' : 'r > g regime')
+    .text(regimeLabel)
 
   // Gridlines
   g.append('g').attr('class', 'grid')
@@ -267,6 +272,7 @@ function drawRgExplorer() {
     .y(d => yScale(d))
     .curve(d3.curveCatmullRom)
 
+  const endLabels: { y: number; text: string; color: string }[] = []
   scens.forEach((sc, si) => {
     g.append('path').datum(sc.data)
       .attr('fill', 'none').attr('stroke', sc.color)
@@ -274,24 +280,28 @@ function drawRgExplorer() {
       .attr('stroke-dasharray', si === 0 ? 'none' : si === 1 ? '6,3' : '3,3')
       .attr('d', line)
 
-    // End label
-    const lastVal = sc.data[YEARS]
-    if (isFinite(lastVal) && Math.abs(lastVal) < 100) {
-      g.append('text')
-        .attr('x', iW + 4).attr('y', yScale(lastVal))
-        .attr('dominant-baseline', 'middle').attr('fill', sc.color)
-        .attr('font-size', '9px')
-        .text(lastVal.toFixed(1))
-    }
+    // End label (debt/GDP after YEARS, in % of GDP), nudged apart so the three never overlap
+    endLabels.push({ y: yScale(sc.data[YEARS]), text: `${(sc.data[YEARS] * 100).toFixed(0)}%`, color: sc.color })
+  })
+  endLabels.sort((a, b) => a.y - b.y)
+  for (let i = 1; i < endLabels.length; i++) {
+    endLabels[i].y = Math.max(endLabels[i].y, endLabels[i - 1].y + 11)
+  }
+  endLabels.forEach(l => {
+    g.append('text')
+      .attr('x', iW + 4).attr('y', Math.min(l.y, iH))
+      .attr('dominant-baseline', 'middle').attr('fill', l.color)
+      .attr('font-size', '9px')
+      .text(l.text)
   })
 
   // Axes
   g.append('g').attr('transform', `translate(0,${iH})`)
-    .call(d3.axisBottom(xScale).ticks(10).tickFormat(d => `${d}y`))
+    .call(d3.axisBottom(xScale).ticks(10).tickFormat(d => `${d}`))
     .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
 
   g.append('g')
-    .call(d3.axisLeft(yScale).ticks(5).tickFormat(d => `${(+d * 100).toFixed(0)}%`))
+    .call(d3.axisLeft(yScale).ticks(5).tickFormat(yScale.tickFormat(5, '%')))
     .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
 
   g.append('text').attr('transform', 'rotate(-90)')
@@ -305,7 +315,7 @@ function drawRgExplorer() {
 
   // Legend
   scens.forEach((sc, si) => {
-    const ly = iH - 60 + si * 18
+    const ly = iH + 56 + si * 17
     g.append('line').attr('x1', 0).attr('x2', 22).attr('y1', ly).attr('y2', ly)
       .attr('stroke', sc.color).attr('stroke-width', si === 0 ? 2.5 : 1.8)
       .attr('stroke-dasharray', si === 0 ? 'none' : si === 1 ? '6,3' : '3,3')
@@ -374,6 +384,13 @@ onUnmounted(() => ro?.disconnect())
           <SliderControl v-model="currentDebt" :min="0" :max="30" :step="0.5"
             label="Current debt level" style="flex:1; min-width:160px;" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\varepsilon', name: 'Output-tax elasticity', text: 'How fast output shrinks as the tax rate rises, Y = Y₀(1−τ)^ε. Higher ε moves the revenue peak τ* = 1/(1+ε) to the left and lowers the whole PV curve, so less debt is sustainable.' },
+          { sym: '\\beta', name: 'Discount factor', text: 'Converts the per-period surplus into a present value, PV = s/(1−β). Raising β toward 0.99 stretches the PV curve up (and deficits down), so the same tax system can back far more debt.' },
+          { sym: 'Y_0', name: 'Baseline output', text: 'Size of the tax base before any tax distortion. Revenue scales one for one with Y₀, so the curve rises but its peak τ* does not move.' },
+          { sym: 'G', name: 'Government spending', text: 'Spending subtracted from revenue to get the primary surplus. More spending shifts the PV curve down and shrinks the green sustainable zone.' },
+          { sym: 'B/P', name: 'Current debt level', text: 'Real debt to be backed (red dashed line). If it sits above the peak of the PV curve, no tax rate can repay it and the chart reports UNSUSTAINABLE.' },
+        ]" />
         <div class="viz-chart">
           <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
         </div>
@@ -407,6 +424,12 @@ onUnmounted(() => ro?.disconnect())
           <SliderControl v-model="surplus" :min="-0.05" :max="0.05" :step="0.005"
             label="Primary surplus/GDP s" unit="" style="flex:1; min-width:160px;" />
         </div>
+        <ParamHints :items="[
+          { sym: 'b_0', name: 'Initial debt/GDP', text: 'Starting debt ratio for all three paths (0.9 = 90% of GDP). A larger b₀ magnifies the effect of r − g, which acts on the stock of debt.' },
+          { sym: 'r', name: 'Real interest rate', text: 'Real rate paid on debt in the baseline path. Raising r above g makes the debt ratio snowball unless the surplus covers (r − g)·b.' },
+          { sym: 'g', name: 'Growth rate', text: 'Real GDP growth in the baseline path. Raising g above r makes the ratio shrink on its own, the r < g case of Section 6.4.' },
+          { sym: 's', name: 'Primary surplus/GDP', text: 'Constant primary surplus as a share of GDP; negative values are deficits. A surplus pulls every path down; a deficit pushes them up, even when r < g.' },
+        ]" />
         <div style="padding:4px 4px 12px; font-size:0.82rem; font-weight:600;"
           :style="{ color: rRate < gRate ? '#4caf50' : '#e05252' }">
           Current regime: {{ rRate < gRate ? 'r < g (stabilising)' : rRate === gRate ? 'r = g (neutral)' : 'r > g (explosive)' }}

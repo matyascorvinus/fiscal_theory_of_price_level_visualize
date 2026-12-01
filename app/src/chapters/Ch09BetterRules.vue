@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const color = getPartColor(9)
 
@@ -16,6 +17,7 @@ const bStar = ref(0.60)        // debt target
 const rho = ref(0.70)          // shock persistence
 const T = 40
 const R_REAL = 0.03            // real interest rate on debt
+const B_EXPLODE = 3            // debt/GDP above 300%: treat the path as explosive and stop plotting it
 
 function simFiscalRule() {
   const g = gamma.value
@@ -29,6 +31,7 @@ function simFiscalRule() {
   let b = bT, piT = 0.02
   let shock = shockMag
 
+  let explodedAt: number | null = null
   for (let t = 0; t < T; t++) {
     // Surplus rule: s = s_bar + gamma*(b - b*)
     const sBar = 0.01
@@ -39,11 +42,14 @@ function simFiscalRule() {
     piT = r_real * b - sT + shock // shock decays at rate rho each period
     b = (1 + r_real) * b - sT
     shock *= r
+    // With gamma < r (and especially gamma < 0) debt grows geometrically; values like
+    // -12,000,000% swamp the axis. Stop at the first period debt leaves a sane range.
+    if (!isFinite(b) || Math.abs(b) > B_EXPLODE) { explodedAt = t; break }
     pi.push(Math.max(-0.1, Math.min(0.3, piT)))
     surplus.push(sT)
     debt.push(b)
   }
-  return { pi, surplus, debt }
+  return { pi, surplus, debt, explodedAt }
 }
 
 const sim = computed(() => simFiscalRule())
@@ -63,15 +69,16 @@ function drawInflationChart() {
 
   const xSc = d3.scaleLinear().domain([0, T - 1]).range([0, w])
 
-  const allVals = [...sim.value.pi, ...sim.value.surplus, ...sim.value.debt.map(d => d * 0.05)]
+  const allVals = [0, ...sim.value.pi, ...sim.value.surplus, ...sim.value.debt.map(d => d * 0.05)]
   const yMin = d3.min(allVals)!
   const yMax = d3.max(allVals)!
-  const ySc = d3.scaleLinear().domain([yMin * 1.1, yMax * 1.1]).range([h, 0])
+  const pad = Math.max(yMax - yMin, 0.01) * 0.08
+  const ySc = d3.scaleLinear().domain([yMin - pad, yMax + pad]).nice().range([h, 0])
 
   g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(xSc).ticks(8))
     .append('text').attr('x', w / 2).attr('y', 38).attr('fill', 'var(--text-primary)')
     .attr('text-anchor', 'middle').text('Periods')
-  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d => `${(+d * 100).toFixed(1)}%`))
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(ySc.tickFormat(6, '%')))
     .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -50)
     .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Rate (%)')
 
@@ -84,13 +91,29 @@ function drawInflationChart() {
   const series = [
     { data: sim.value.pi, color: '#C15F3C', label: 'Inflation π' },
     { data: sim.value.surplus, color: '#26c6da', label: 'Surplus s' },
-    { data: sim.value.debt.map(d => d * 0.05), color: '#f3df31', label: 'Debt (×5%)' },
+    { data: sim.value.debt.map(d => d * 0.05), color: '#f3df31', label: 'Debt/GDP × 0.05' },
   ]
 
   series.forEach(s => {
     g.append('path').datum(s.data).attr('d', lineGen)
       .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2)
   })
+
+  // Explosive path: say so instead of drawing an unreadable axis
+  const ex = sim.value.explodedAt
+  if (ex !== null) {
+    const xe = xSc(Math.max(ex - 0.5, 0))
+    g.append('line').attr('x1', xe).attr('x2', xe).attr('y1', 0).attr('y2', h)
+      .attr('stroke', '#e57373').attr('stroke-dasharray', '4,3')
+    g.append('rect').attr('x', w / 2 - 150).attr('y', h / 2 - 26).attr('width', 300).attr('height', 52)
+      .attr('rx', 6).attr('fill', '#3a1a1a').attr('stroke', '#e57373')
+    g.append('text').attr('x', w / 2).attr('y', h / 2 - 6).attr('text-anchor', 'middle')
+      .attr('fill', '#e57373').attr('font-size', 12).attr('font-weight', 700)
+      .text('Explosive: no bounded equilibrium')
+    g.append('text').attr('x', w / 2).attr('y', h / 2 + 13).attr('text-anchor', 'middle')
+      .attr('fill', '#e57373').attr('font-size', 10)
+      .text(`Debt passes ${B_EXPLODE * 100}% of GDP in period ${ex}; path cut there`)
+  }
 
   // Legend
   const leg = g.append('g').attr('transform', `translate(${w + 8},10)`)
@@ -221,6 +244,11 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
           <SliderControl v-model="bStar" :min="0.20" :max="1.20" :step="0.05" label="Debt target b*" unit="" />
           <SliderControl v-model="rho" :min="0.10" :max="0.99" :step="0.05" label="Shock persistence ρ" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\gamma', name: 'Fiscal response to debt', text: 'How much the surplus rises per unit of debt above target. Above r = 3% debt mean-reverts and inflation settles; below r debt drifts up, and with γ < 0 it explodes, so the chart stops the path and flags it.' },
+          { sym: 'b^*', name: 'Debt target', text: 'Debt/GDP level the rule steers toward; the simulation also starts there. A higher target means more interest to pay (r·b), so with a weak response debt and inflation drift up faster.' },
+          { sym: '\\rho', name: 'Shock persistence', text: 'How slowly the initial 4-point inflation impulse decays each period. Near 1 the impulse lingers for many periods; near 0.1 it is gone almost at once.' },
+        ]" />
 
         <div
           v-if="gamma <= R_REAL"
@@ -263,6 +291,10 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
           <SliderControl v-model="debtGDP" :min="0.20" :max="1.40" :step="0.05" label="Current Debt / GDP" unit="" />
           <SliderControl v-model="surplusCommit" :min="0.00" :max="0.08" :step="0.005" label="Surplus commitment (s)" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: 'b', name: 'Current debt/GDP', text: 'Moves the blue dot along the spread curve. Above the 40% safe level each extra point of debt adds 0.08 points of spread.' },
+          { sym: 's', name: 'Surplus commitment', text: 'Committed primary surplus; each point lowers the spread by 1.2 points, shifting the solid curve right of the dashed weak-surplus (0.5%) curve. Enough surplus drives the spread to zero.' },
+        ]" />
 
         <div style="display:flex;gap:20px;margin-bottom:12px;flex-wrap:wrap;">
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;font-size:0.85rem;">

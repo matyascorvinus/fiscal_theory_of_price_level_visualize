@@ -8,6 +8,7 @@ import PhasePortrait from '../components/PhasePortrait.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const color = getPartColor(8)
 
@@ -72,8 +73,9 @@ const indexedSim = computed(() => simRegime('indexed'))
 const foreignSim = computed(() => simRegime('foreign'))
 
 const regimeSvgRef = ref<SVGSVGElement>()
-const W = 560, H = 300
-const margin = { top: 20, right: 100, bottom: 50, left: 60 }
+const W = 600, H = 300
+// right margin holds the legend; 'Foreign-Currency Debt' needs ~120px
+const margin = { top: 20, right: 140, bottom: 50, left: 60 }
 
 function drawRegimeChart() {
   if (!regimeSvgRef.value) return
@@ -91,9 +93,9 @@ function drawRegimeChart() {
   g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(xSc).ticks(6))
     .append('text').attr('x', w / 2).attr('y', 38).attr('fill', 'var(--text-primary)')
     .attr('text-anchor', 'middle').text('Periods after shock')
-  g.append('g').call(d3.axisLeft(ySc).ticks(5))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(ySc.tickFormat(5, '%')))
     .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -48)
-    .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Δ ln P (vs. pre-shock level)')
+    .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Δ ln P vs. pre-shock (log %)')
 
   const line = d3.line<{ t: number; p: number }>().x(d => xSc(d.t)).y(d => ySc(d.p)).curve(d3.curveStepAfter)
 
@@ -239,6 +241,11 @@ const pegNullclines = computed(() => {
           <SliderControl v-model="debtLevel" :min="0.20" :max="1.50" :step="0.05" label="Debt / GDP (b)" unit="" />
           <SliderControl v-model="indexFraction" :min="0" :max="0.6" :step="0.05" label="Indexed share of debt α (nominal case)" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\Delta s', name: 'Surplus shock size', text: 'Cut in the surplus at the shock date, decaying with persistence 0.6, so its present value is about 2.4 times the slider. A bigger cut raises the nominal-debt price jump proportionally; indexed and foreign debt stay flat at zero.' },
+          { sym: 'b', name: 'Debt / GDP', text: 'Size of outstanding debt relative to GDP. More debt means a given surplus shortfall is a smaller fraction of debt, so the price level jumps less: debt acts as a cushion.' },
+          { sym: '\\alpha', name: 'Indexed share of debt', text: 'Fraction of debt that is real (indexed). Only the nominal part 1 − α can be inflated away, so raising α shrinks the equity-like cushion and raises the nominal-case price jump as 1/(1 − α).' },
+        ]" />
 
         <div class="viz-chart">
           <svg ref="regimeSvgRef" style="width:100%; height:auto;"></svg>
@@ -267,6 +274,10 @@ const pegNullclines = computed(() => {
           <SliderControl v-model="fiscalSurplus" :min="0.00" :max="0.10" :step="0.005" label="Fiscal surplus commitment (s)" unit="" />
           <SliderControl v-model="reservesLevel" :min="0.05" :max="0.50" :step="0.01" label="Initial reserves (R₀)" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: 's', name: 'Fiscal surplus commitment', text: 'Surplus devoted to backing the peg; reserves rise by s − 0.04·e each period. Above 0.04 reserves accumulate and the peg holds; below it reserves drain toward the attack threshold. The weak path uses only 0.3·s.' },
+          { sym: 'R_0', name: 'Initial reserves', text: 'Starting stock of foreign reserves for the full-commitment path (the weak path starts with half). More reserves only delay the attack when the surplus is too small, which is the point that backing is fiscal.' },
+        ]" />
 
         <div class="viz-chart">
           <PhasePortrait

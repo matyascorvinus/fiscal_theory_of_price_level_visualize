@@ -8,6 +8,7 @@ import StepAnimator from '../components/StepAnimator.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const accentColor = getPartColor(7)
 
@@ -111,8 +112,12 @@ function drawYieldChart() {
   const g = svg.append('g').attr('transform', `translate(${M.left},${M.top})`)
 
   const xScale = d3.scaleLinear().domain([1, 30]).range([0, iW])
-  const yYield = d3.scaleLinear().domain([0, Math.max(d3.max(data, d => d.yield) ?? 0.1, r30.value) * 1.2]).range([iH, 0])
-  const yPrice = d3.scaleLinear().domain([0, 1.05]).range([iH, 0])
+  // Yields can be zero or negative (r1 = r30 = 0, negative hump): keep a non-degenerate domain that includes them.
+  const yHi = Math.max(d3.max(data, d => d.yield) ?? 0, r30.value, 0.005) * 1.2
+  const yLo = Math.min(d3.min(data, d => d.yield) ?? 0, 0) * 1.2
+  const yYield = d3.scaleLinear().domain([yLo, yHi]).nice().range([iH, 0])
+  // Negative yields push zero-coupon prices above 1
+  const yPrice = d3.scaleLinear().domain([0, Math.max(1.05, (d3.max(data, d => d.price) ?? 1) * 1.05)]).range([iH, 0])
 
   // Portfolio weight shading
   const ps = portfolioStats.value
@@ -177,7 +182,8 @@ function drawYieldChart() {
   g.append('line').attr('x1', xScale(avgM)).attr('x2', xScale(avgM))
     .attr('y1', 0).attr('y2', iH)
     .attr('stroke', '#f3df31').attr('stroke-width', 1.5).attr('stroke-dasharray', '4,3')
-  g.append('text').attr('x', xScale(avgM) + 4).attr('y', 20)
+  // bottom of the plot, clear of the legend in the top-left corner
+  g.append('text').attr('x', xScale(avgM) + 4).attr('y', iH - 8)
     .attr('fill', '#f3df31').attr('font-size', '10px')
     .text(`Avg M=${avgM.toFixed(1)}y`)
 
@@ -188,7 +194,7 @@ function drawYieldChart() {
 
   // Left axis (yield)
   g.append('g')
-    .call(d3.axisLeft(yYield).ticks(6).tickFormat(d => `${(+d * 100).toFixed(1)}%`))
+    .call(d3.axisLeft(yYield).ticks(6).tickFormat(yYield.tickFormat(6, '%')))
     .selectAll('text').attr('fill', accentColor).attr('font-size', '10px')
 
   // Bottom axis (maturity)
@@ -213,6 +219,9 @@ function drawYieldChart() {
 
   // Legend
   const leg = g.append('g').attr('transform', `translate(10,10)`)
+  // backing panel keeps the legend readable when the curves pass through this corner
+  leg.append('rect').attr('x', -6).attr('y', -4).attr('width', 160).attr('height', 60)
+    .attr('rx', 4).attr('fill', '#1c1e2a').attr('opacity', 0.85)
   leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 8).attr('y2', 8).attr('stroke', accentColor).attr('stroke-width', 2.5)
   leg.append('text').attr('x', 26).attr('y', 12).attr('fill', '#e8e6e3').attr('font-size', '10px').text('Yield curve')
   leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 26).attr('y2', 26).attr('stroke', '#26c6da').attr('stroke-width', 2).attr('stroke-dasharray', '6,3')
@@ -462,6 +471,14 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
           <SliderControl v-model="midWeight" :min="0" :max="0.8" :step="0.05"
             label="Mid-end weight (5-15y)" style="flex:1; min-width:150px;" />
         </div>
+        <ParamHints :items="[
+          { sym: 'y(0)', name: 'Short rate', text: 'Yield at the very short end, β₀ + β₁. Raising it lifts the short end of the curve and, above the long rate, inverts it; short bond prices Q(j) fall slightly, long ones barely move.' },
+          { sym: 'y(\\infty)', name: 'Long-run level', text: 'Yield that long maturities approach, β₀. Raising it lifts the long end and pushes 20–30 year bond prices down sharply: the duration effect that makes long debt a fiscal buffer.' },
+          { sym: '\\tau', name: 'Decay speed', text: 'Maturity scale over which the curve moves from the short rate to the long rate. Small τ means the curve reaches its long level within a few years; large τ makes the transition slow.' },
+          { sym: '\\beta_2', name: 'Hump / curvature', text: 'Adds a hump (positive) or a dip (negative) at medium maturities around τ, without changing the two ends.' },
+          { sym: 'w_S', name: 'Short-end weight', text: 'Share of the debt portfolio maturing in 1–5 years. More short debt lowers average maturity and duration: more rollover, more exposure to runs (§7.2.2).' },
+          { sym: 'w_M', name: 'Mid-end weight', text: 'Share maturing in 5–15 years; the long share (15–30 years) is whatever is left. Shifting weight to the long end raises average maturity and the buffer against surplus shocks.' },
+        ]" />
 
         <div class="viz-chart">
           <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
@@ -503,6 +520,9 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
           <SliderControl v-model="qeAmount" :min="0" :max="0.8" :step="0.05"
             label="QE Amount (fraction of bonds)" style="flex:1; min-width:220px;" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\Delta B', name: 'QE amount', text: 'Fraction of privately held bonds the central bank buys, paying with newly created reserves. Raising it grows the central bank\'s bond and reserve bars by the same amount and swaps bonds for reserves in the private sector; surpluses, and so total debt value, are unchanged.' },
+        ]" />
 
         <div class="viz-chart" style="margin-top:8px;">
           <svg ref="svg2Ref" style="width:100%; height:auto;"></svg>

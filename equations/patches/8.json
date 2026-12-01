@@ -1,0 +1,106 @@
+{
+  "0": {
+    "orig": "P_t b_{t-1} = P_t s_t + P",
+    "explanation": "Nominal flow condition when all debt is indexed: the government prints P_t b_{t−1} dollars to redeem indexed debt and soaks them up with nominal surpluses and indexed-debt sales worth β P_t b_t. It holds at any price level if surpluses repay the debt, so P_t is not determined."
+  },
+  "1": {
+    "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+    "latex": "\\frac{B_{t-1}}{P_t} = s_t + \\beta b_t = s_t + \\beta \\sum_{j=0}^{\\infty} \\beta^j s_{t+1+j}",
+    "explanation": "Nominal debt is outstanding but the government now issues indexed debt b_t: maturing nominal debt is valued against the current surplus plus the present value of later surpluses, so the price level is determined for this period."
+  },
+  "2": {
+    "orig": "b_{t-1} = \\sum_{j=0}^{\\in",
+    "explanation": "Indexed debt iterated forward: the real value of indexed debt must equal the present value of surpluses. With surpluses independent of P this is a no-default constraint on surpluses, not a price-level equation."
+  },
+  "3": {
+    "orig": "b_{t-1} P_t = P_t s_t + E",
+    "latex": "b_{t-1} P_t = P_t s_t + E_t \\left[ \\beta \\frac{P_t}{P_{t+1}} \\times P_{t+1} \\right] b_t",
+    "explanation": "Flow condition with one-period indexed debt: each bond pays P_t dollars. The bracket is the nominal price of an indexed bond, β times the discounted dollar payoff P_{t+1}, which simplifies to β P_t."
+  },
+  "4": {
+    "orig": "b_{t+1} = s_t + \\beta B_t",
+    "tag": "",
+    "latex": "b_{t-1} = s_t + \\beta b_t.",
+    "explanation": "The indexed-debt flow condition in real terms: real debt due is paid by the real surplus plus real revenue from new indexed debt. The price level has dropped out."
+  },
+  "5": {
+    "orig": "\\int_0^{\\infty} E_t e^{-\\",
+    "section": "8.4: Maturity, Pegs, Promises, and Runs",
+    "explanation": "Continuous-time present value with long-term debt: nominal bonds of every maturity τ, discounted at nominal rates, equal surpluses discounted at real rates. If the maturity profile of real debt matches the surplus stream, real-rate changes cancel from both sides."
+  },
+  "6": {
+    "orig": "V_t^* = \\frac{B_t}{P_t^*}",
+    "hide": true
+  },
+  "7": {
+    "orig": "V_{t+1}^* = \\frac{1}{Q_t}",
+    "hide": true
+  },
+  "8": {
+    "orig": "\\sum_{j=0}^{\\infty} \\omeg",
+    "tag": "8.4",
+    "explanation": "Linearized identity (3.22) with geometric maturity ω: news about the present value of surpluses is spread over current and future inflation. ω = 0 (short debt) puts it all into current inflation; longer debt spreads it and, as ω approaches ρ, insulates inflation from real-rate shocks."
+  },
+  "9": {
+    "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+    "hide": true
+  },
+  "10": {
+    "orig": "\\frac{B_t}{P_{t+1}} = \\fr",
+    "hide": true
+  },
+  "11": {
+    "orig": "s_t = s_{0,t} + \\alpha V_",
+    "hide": true
+  },
+  "12": {
+    "orig": "Q_t = \\frac{1}{1+i_t} = \\",
+    "hide": true
+  },
+  "13": {
+    "orig": "\\beta E_t \\left( V_{t+1}^",
+    "hide": true
+  },
+  "add": [
+    {
+      "after": 4,
+      "tag": "8.2",
+      "page": 238,
+      "section": "8.1: Indexed Debt, Foreign Debt",
+      "latex": "\\frac{B_{t-1}}{P_t^*} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+      "explanation": "Dollarized or permanently pegged government: debt is denominated in foreign currency and P*_t is the foreign-currency price of goods, so this is a constraint on surpluses (repay or default), not a determinant of the price level."
+    },
+    {
+      "after": 4,
+      "tag": "8.3",
+      "page": 244,
+      "section": "8.3: The Corporate Finance of Government Debt",
+      "latex": "\\frac{B_{t-1}}{P_t} + b_{t-1} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+      "explanation": "Valuation with both nominal debt B and real debt b: only the nominal part can be devalued, so it alone determines the price level. Like a firm with more debt and less equity, more real debt makes inflation more volatile and default more likely."
+    },
+    {
+      "after": 13,
+      "tag": "8.5",
+      "page": 252,
+      "section": "8.5: Default",
+      "latex": "\\frac{B_{t-1} D_t}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+      "explanation": "Valuation with a partial default: the government pays only D_t < 1 per dollar of debt. An unexpected write-down absorbs a fiscal shock with less inflation, and the price level is still determined."
+    },
+    {
+      "after": 13,
+      "tag": "8.6",
+      "page": 252,
+      "section": "8.5: Default",
+      "latex": "\\frac{B_{t-1}}{P_t} = s_t + Q_t \\frac{B_t}{P_t}",
+      "explanation": "Flow condition with no current default: maturing debt is paid by the surplus plus revenue from new bonds. An expected future default lowers the bond price Q_t but, with surpluses unchanged, leaves today's price level alone."
+    },
+    {
+      "after": 13,
+      "tag": "8.7",
+      "page": 252,
+      "section": "8.5: Default",
+      "latex": "Q_t = \\beta E_t\\left(D_{t+1} \\frac{P_t}{P_{t+1}}\\right)",
+      "explanation": "Bond price with default risk: expected repayment D_{t+1} enters the price. If the central bank lets the interest rate rise with the default premium, an announced haircut that signals lower surpluses raises today's and tomorrow's price levels like a devaluation."
+    }
+  ]
+}
