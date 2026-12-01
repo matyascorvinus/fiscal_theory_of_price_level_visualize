@@ -1,0 +1,11 @@
+{
+  "0": {
+    "orig": "\\frac{B_{t-1}+M_{t-1}}{P_",
+    "tag": "11.1",
+    "explanation": "Government debt valuation with interest-paying money: bonds B plus money M, in real terms, equal the present value of primary surpluses plus seigniorage, the interest saved by paying i^m < i on money."
+  },
+  "1": {
+    "orig": "M_t V(i_t - i_t^m, \\cdot)",
+    "explanation": "Money demand: money times velocity, which depends on the spread i - i^m between bond and money rates, equals nominal income. Monetarists use it to set P from M; in fiscal theory P comes from (11.1) and M passively adjusts to satisfy this."
+  }
+}

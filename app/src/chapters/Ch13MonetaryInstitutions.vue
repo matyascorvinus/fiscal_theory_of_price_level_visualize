@@ -9,6 +9,7 @@ import ConvergenceMonitor from '../components/ConvergenceMonitor.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const color = getPartColor(13)
 
@@ -99,7 +100,11 @@ function drawMultiplier() {
   const xSc = d3.scaleBand().domain(vis.map(r => String(r.round))).range([0, w]).padding(0.3)
   const ySc = d3.scaleLinear().domain([0, initialDeposit * 1.05]).range([h, 0])
 
-  g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(xSc).tickFormat(d => `R${+d}`))
+  // With up to 200 rounds on screen, label only ~12 evenly spaced rounds so labels don't collide
+  const every = Math.max(1, Math.ceil(vis.length / 12))
+  const tickRounds = vis.filter(r => r.round % every === 0).map(r => String(r.round))
+  g.append('g').attr('transform', `translate(0,${h})`)
+    .call(d3.axisBottom(xSc).tickValues(tickRounds).tickFormat(d => `R${+d}`))
     .append('text').attr('x', w / 2).attr('y', 38).attr('fill', 'var(--text-primary)')
     .attr('text-anchor', 'middle').text('Deposit Round')
   g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d => `${(+d).toFixed(2)}`))
@@ -129,7 +134,7 @@ function drawMultiplier() {
   const cumSoFar = vis.reduce((s, r) => s + r.deposit, 0)
   g.append('text').attr('x', w - 4).attr('y', 14).attr('fill', '#f3df31').attr('font-size', 11)
     .attr('text-anchor', 'end').attr('font-weight', '700')
-    .text(`Sum: ${cumSoFar.toFixed(2)} / ∞ → ${multiplier.value.toFixed(2)}`)
+    .text(`Cumulative deposits: ${cumSoFar.toFixed(2)} → limit 1/rr = ${multiplier.value.toFixed(2)}`)
 }
 
 watch([visibleRounds, reserveRatio], drawMultiplier)
@@ -158,7 +163,8 @@ function drawFriedman() {
   const iRange = d3.range(0, 0.152, 0.001)
   const eta = moneyElasticity.value
   const xSc = d3.scaleLinear().domain([0, 0.15]).range([0, w])
-  const ySc = d3.scaleLinear().domain([0, welfareShoeLeather(0.15, eta) * 1.15]).range([h, 0])
+  // Fixed vertical scale (largest η on the slider), so changing η visibly steepens or flattens the curve
+  const ySc = d3.scaleLinear().domain([0, welfareShoeLeather(0.15, 2.0) * 1.15]).range([h, 0])
 
   // Grid
   g.append('g').selectAll('line').data(ySc.ticks(5)).enter().append('line')
@@ -168,7 +174,9 @@ function drawFriedman() {
   g.append('g').attr('transform', `translate(0,${h})`).call(d3.axisBottom(xSc).ticks(8).tickFormat(d => `${(+d * 100).toFixed(0)}%`))
     .append('text').attr('x', w / 2).attr('y', 42).attr('fill', 'var(--text-primary)')
     .attr('text-anchor', 'middle').text('Nominal Interest Rate i')
-  g.append('g').call(d3.axisLeft(ySc).ticks(5))
+  const yTicks = ySc.ticks(5)
+  const yFmt = d3.format(`.${d3.precisionFixed(yTicks[1] - yTicks[0])}f`)
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d => yFmt(+d)))
     .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -52)
     .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Welfare Loss (shoe-leather cost)')
 
@@ -248,6 +256,9 @@ onMounted(drawFriedman)
         <div class="viz-controls">
           <SliderControl v-model="reserveRatio" :min="0.01" :max="0.50" :step="0.01" label="Reserve ratio (rr)" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\text{rr}', name: 'Reserve ratio', text: 'Share of each deposit a bank keeps as reserves (blue); the rest is lent and redeposited. A lower ratio means slower-shrinking rounds and a larger multiplier 1/rr, so it takes more rounds to converge. In fiscal theory this inside-money creation need not be controlled to pin down the price level.' },
+        ]" />
 
         <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
           <StepAnimator
@@ -313,6 +324,9 @@ onMounted(drawFriedman)
         <div class="viz-controls">
           <SliderControl v-model="moneyElasticity" :min="0.10" :max="2.00" :step="0.05" label="Money demand elasticity η" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\eta', name: 'Interest elasticity of money demand', text: 'How strongly people economize on money when the interest rate rises. The loss ½ηi² grows with η, so a larger η steepens the curve and enlarges the triangle at i = 4%; i = 0 is optimal for every η.' },
+        ]" />
         <div class="viz-chart">
           <svg ref="friedSvgRef" style="width:100%; height:auto;"></svg>
         </div>

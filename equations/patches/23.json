@@ -1,0 +1,24 @@
+{
+  "0": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "tag": "23.1",
+    "explanation": "Fisher equation in Leeper’s frictionless model: the nominal rate equals expected inflation."
+  },
+  "1": {
+    "orig": "i_t = \\phi \\pi_t + u_{i,t",
+    "tag": "23.2",
+    "explanation": "Interest-rate rule: φ > 1 is active monetary policy; φ < 1 is passive, which includes an interest-rate peg."
+  },
+  "2": {
+    "orig": "\\tilde{s}_{t+1} = \\gamma ",
+    "tag": "23.3",
+    "latex": "\\tilde{s}_{t+1} = \\gamma v_t + u_{s,t+1}",
+    "explanation": "Fiscal rule: surpluses respond to the real value of debt v_t with γ; γ > 0 is passive fiscal policy, γ = 0 active."
+  },
+  "3": {
+    "orig": "\\rho v_{t+1} = \\pi_t + b_",
+    "tag": "23.4",
+    "latex": "\\rho v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde{s}_{t+1},",
+    "explanation": "Evolution of the value of debt. With γ = 0 only one value of unexpected inflation keeps debt from exploding, so fiscal policy determines inflation even under a passive or pegged interest rate: Leeper’s fiscal regime."
+  }
+}

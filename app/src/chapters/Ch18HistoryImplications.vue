@@ -8,6 +8,15 @@ import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import ParamHints from '../components/ParamHints.vue'
+
+// Percent tick labels with just enough decimals for the tick spacing.
+function pctFormat(sc: d3.ScaleLinear<number, number>, n: number) {
+  const t = sc.ticks(n)
+  const step = t.length > 1 ? Math.abs(t[1] - t[0]) : 0.01
+  const fmt = d3.format(`.${d3.precisionFixed(step * 100)}f`)
+  return (d: d3.NumberValue) => `${fmt(+d * 100)}%`
+}
 
 const ACCENT = getPartColor(18)
 
@@ -60,8 +69,8 @@ function drawPanel(
   expLabel: string,
 ) {
   const W = svgEl.clientWidth || 340
-  const H = 260
-  const m = { top: 30, right: 14, bottom: 40, left: 48 }
+  const H = 272
+  const m = { top: 46, right: 14, bottom: 40, left: 48 }
   const iW = W - m.left - m.right
   const iH = H - m.top - m.bottom
 
@@ -81,7 +90,9 @@ function drawPanel(
 
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickSize(3))
-  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d3.format('.3f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(pctFormat(ySc, 5)))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 32).attr('text-anchor', 'middle')
+    .attr('font-size', 10).attr('fill', 'var(--text-tertiary)').text('Period t')
   g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
     .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
 
@@ -91,13 +102,13 @@ function drawPanel(
   g.append('path').datum(expDisp).attr('d', line)
     .attr('fill', 'none').attr('stroke', color).attr('stroke-width', 2.2)
 
-  // Legend
-  g.append('line').attr('x1', 4).attr('x2', 20).attr('y1', 8).attr('y2', 8)
+  // Legend in a row above the plot (inside the plot it covered the adaptive path's 5% start)
+  g.append('line').attr('x1', 4).attr('x2', 20).attr('y1', -12).attr('y2', -12)
     .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 1.5)
-  g.append('text').attr('x', 24).attr('y', 12).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text('Actual π')
-  g.append('line').attr('x1', 4).attr('x2', 20).attr('y1', 22).attr('y2', 22)
+  g.append('text').attr('x', 24).attr('y', -8).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text('Actual π')
+  g.append('line').attr('x1', 84).attr('x2', 100).attr('y1', -12).attr('y2', -12)
     .attr('stroke', color).attr('stroke-width', 2.2)
-  g.append('text').attr('x', 24).attr('y', 26).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text(expLabel)
+  g.append('text').attr('x', 104).attr('y', -8).attr('font-size', 9).attr('fill', 'var(--text-secondary)').text(expLabel)
 
   svg.append('text').attr('x', W / 2).attr('y', 18)
     .attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', '700')
@@ -108,14 +119,14 @@ function drawAdaptive() {
   const el = adaptSvgRef.value
   if (!el) return
   const { piTrue, piExp } = runAdaptiveLearning(learningGain.value, MAX_STEPS)
-  drawPanel(el, piTrue, piExp, 'Adaptive Expectations', animStep.value, ACCENT, 'Adaptive π^e')
+  drawPanel(el, piTrue, piExp, 'Adaptive Expectations', animStep.value, ACCENT, 'Adaptive forecast πᵉ')
 }
 
 function drawRE() {
   const el = reSvgRef.value
   if (!el) return
   const { piREActual, piRE } = runAdaptiveLearning(learningGain.value, MAX_STEPS)
-  drawPanel(el, piREActual, piRE, 'Rational Expectations', animStep.value, '#26c6da', 'Rational π^e')
+  drawPanel(el, piREActual, piRE, 'Rational Expectations', animStep.value, '#26c6da', 'Rational forecast πᵉ')
 }
 
 // ── Viz 2: NK/Old-K Confusion Diagram ───────────────────────────────────────
@@ -242,6 +253,9 @@ watch([learningGain, animStep], () => { drawAdaptive(); drawRE() })
       <div class="viz-controls-row">
         <SliderControl v-model="learningGain" :min="0.01" :max="0.5" :step="0.01" label="Learning gain g" />
       </div>
+      <ParamHints :items="[
+        { sym: 'g', name: 'Learning gain', text: 'Fraction of last period\'s forecast error by which adaptive agents revise their inflation forecast. A higher g pulls the adaptive forecast (left) from its 5% starting point to the rational value 0 faster, but makes it chase the noise more; the rational panel does not depend on g.' },
+      ]" />
       <div class="anim-controls">
         <StepAnimator
           :playing="isPlaying"

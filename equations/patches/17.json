@@ -1,0 +1,312 @@
+{
+  "0": {
+    "orig": "x_t = E_t x_{t+1} - \\sigm",
+    "tag": "17.1",
+    "explanation": "IS curve (17.1): the output gap x is lower when the real rate iₜ − πᵉₜ is high. Expected inflation πᵉ is either rational (Eₜπₜ₊₁, new-Keynesian) or adaptive (πₜ₋₁, old-Keynesian)."
+  },
+  "1": {
+    "orig": "\\pi_t = \\pi_t^e + \\kappa ",
+    "tag": "17.2",
+    "explanation": "Phillips curve (17.2): inflation equals expected inflation plus κ times the output gap; κ measures price flexibility."
+  },
+  "2": {
+    "orig": "x_t = -\\sigma(i_t - \\pi_t",
+    "explanation": "Static IS curve of the simplified model, as previewed: output falls with the real interest rate, σ being the intertemporal substitution elasticity."
+  },
+  "3": {
+    "orig": "\\pi_t = -\\sigma\\kappa\\, i",
+    "explanation": "Single equilibrium condition as previewed: eliminating output, inflation combines expected inflation (weight 1+σκ) and the nominal rate (weight −σκ)."
+  },
+  "4": {
+    "orig": "\\pi_t = (1 + \\sigma\\kappa",
+    "explanation": "Adaptive-expectations version, as previewed: the coefficient 1+σκ > 1 on lagged inflation makes inflation unstable but determinate under an interest-rate peg."
+  },
+  "5": {
+    "orig": "E_t \\pi_{t+1} = \\frac{1}{",
+    "explanation": "Rational-expectations version, as previewed: the coefficient 1/(1+σκ) < 1 makes inflation stable but indeterminate under a peg, and a higher rate raises future inflation."
+  },
+  "6": {
+    "orig": "x_t = -\\sigma(i_t - \\pi_t",
+    "tag": "17.3",
+    "explanation": "Static IS curve (17.3): (17.1) without the Eₜxₜ₊₁ term, so output is lower whenever the real rate iₜ − πᵉₜ is higher."
+  },
+  "7": {
+    "orig": "\\pi_t = \\pi_t^e + \\kappa ",
+    "tag": "17.4",
+    "explanation": "Phillips curve (17.4) of the simplified model, the same as (17.2)."
+  },
+  "8": {
+    "orig": "\\pi_t = -\\sigma\\kappa\\, i",
+    "tag": "17.5",
+    "explanation": "Equilibrium condition (17.5): eliminating xₜ from (17.3)-(17.4), inflation depends only on expected inflation and the nominal rate."
+  },
+  "9": {
+    "orig": "\\pi_t = (1 + \\sigma\\kappa",
+    "tag": "17.6",
+    "explanation": "Old-Keynesian (adaptive) dynamics (17.6): inflation feeds on its own past with coefficient 1+σκ > 1 and higher rates push it down, so an interest-rate peg sets off a spiral."
+  },
+  "10": {
+    "orig": "E_t \\pi_{t+1} = \\frac{1}{",
+    "tag": "17.7",
+    "explanation": "New-Keynesian (rational) dynamics (17.7): expected inflation is pulled toward the interest rate, so the model is stable and Fisherian, but unexpected inflation is not determined."
+  },
+  "11": {
+    "orig": "\\pi_{t+1} = \\frac{\\sigma\\",
+    "latex": "\\pi_{t+1} = \\frac{\\sigma\\kappa}{1+\\sigma\\kappa} \\sum_{j=0}^{\\infty} \\left(\\frac{1}{1+\\sigma\\kappa}\\right)^j i_{t-j} + \\sum_{j=0}^{\\infty} \\left(\\frac{1}{1+\\sigma\\kappa}\\right)^j \\delta_{t+1-j}",
+    "explanation": "Bounded solution of (17.7): inflation is a backward-looking moving average of past interest rates plus past unexpected-inflation shocks δ, a smoothed version of the frictionless πₜ₊₁ = iₜ + δₜ₊₁."
+  },
+  "12": {
+    "orig": "\\pi_t - \\pi_{t-1} = -\\sig",
+    "explanation": "Adaptive case rearranged: inflation falls when the nominal rate exceeds last period's inflation, that is, when the real rate is high — the standard old-Keynesian intuition."
+  },
+  "13": {
+    "orig": "\\pi_{t+1} = i_t + \\delta_",
+    "tag": "",
+    "latex": "\\pi_{t+1} = i_t + \\delta_{t+1}",
+    "explanation": "Frictionless benchmark: inflation follows the interest rate with a one-period lag plus an unexpected jump δₜ₊₁; sticky prices smooth this response out over time."
+  },
+  "14": {
+    "orig": "i_t = i_t^* + \\phi(\\pi_t ",
+    "explanation": "Rule that selects one of the multiple sticky-price equilibria: with φ > 1, a ban on nominal explosions and passive fiscal policy, the central bank can make any of the paths π*ₜ the equilibrium."
+  },
+  "15": {
+    "orig": "\\pi_t = \\frac{1+\\sigma\\ka",
+    "tag": "17.10",
+    "explanation": "Adaptive equilibrium with a Taylor rule (17.10): φ > 1 pushes the coefficient on lagged inflation below 1, so the rule stabilizes an otherwise explosive economy."
+  },
+  "16": {
+    "orig": "\\pi_t = \\frac{1+\\sigma\\ka",
+    "tag": "17.9",
+    "explanation": "Equilibrium condition with the rule iₜ = φπₜ + uᵢ,ₜ (17.9): eliminating iₜ from the simplified model, for either kind of expectations."
+  },
+  "17": {
+    "orig": "i_t = \\phi\\pi_t + u_{i,t}",
+    "explanation": "Interest-rate policy rule: reaction φ to inflation plus a monetary policy disturbance uᵢ,ₜ."
+  },
+  "18": {
+    "orig": "E_t \\pi_{t+1} = \\frac{1+\\",
+    "explanation": "Rational-expectations version with the rule, as previewed: φ > 1 makes the coefficient on πₜ exceed 1, so the Taylor principle destabilizes an otherwise stable economy in order to make it determinate."
+  },
+  "19": {
+    "orig": "E_t \\pi_{t+1} - \\pi_t = \\",
+    "section": "17.1: Newversus Old Keynesian Models",
+    "explanation": "Rational case rearranged: higher real rates raise subsequent expected inflation — the opposite sign from the adaptive model."
+  },
+  "20": {
+    "orig": "\\pi_t = -\\frac{\\sigma\\kap",
+    "tag": "",
+    "explanation": "Forward solution of (17.11) under the rule against nominal explosions: inflation is minus a discounted sum of expected future policy disturbances."
+  },
+  "21": {
+    "orig": "E_t \\pi_{t+1} = \\frac{1+\\",
+    "tag": "17.11",
+    "explanation": "Rational-expectations equilibrium with the rule (17.11): with φ < 1 inflation is stable but indeterminate; letting κ → ∞ gives the frictionless condition (16.4)."
+  },
+  "22": {
+    "orig": "\\pi_t = -\\frac{1}{\\phi - ",
+    "tag": "",
+    "explanation": "Permanent disturbance (η = 1): inflation jumps at once to −u/(φ−1) and stays there, moving one for one with the interest rate — a super-Fisherian response despite sticky prices."
+  },
+  "23": {
+    "orig": "\\pi_t = \\frac{\\sigma\\kapp",
+    "tag": "17.12",
+    "latex": "\\pi_t = -\\frac{\\sigma\\kappa}{1+\\sigma\\kappa\\phi} \\cdot \\frac{1}{1 - \\eta\\,\\frac{1+\\sigma\\kappa}{1+\\sigma\\kappa\\phi}}\\, u_{i,t} = -\\frac{1}{\\phi - \\eta + \\frac{1-\\eta}{\\sigma\\kappa}}\\, u_{i,t}",
+    "explanation": "Inflation response to an AR(1) disturbance (17.12): proportional to the disturbance; as κ → ∞ it becomes the frictionless −u/(φ−η)."
+  },
+  "24": {
+    "orig": "i_t = \\left(1 - \\phi - \\f",
+    "tag": "17.13",
+    "latex": "i_t = \\left(1 - \\frac{\\phi}{\\phi - \\eta + \\frac{1-\\eta}{\\sigma\\kappa}}\\right) u_{i,t} = -\\frac{\\eta - \\frac{1-\\eta}{\\sigma\\kappa}}{\\phi - \\eta + \\frac{1-\\eta}{\\sigma\\kappa}}\\, u_{i,t}",
+    "explanation": "Interest-rate response (17.13), from iₜ = φπₜ + uᵢ,ₜ: for persistent shocks (η > (1−η)/σκ) a positive disturbance lowers the rate along with inflation; for transitory ones it raises the rate while inflation falls, the standard result."
+  },
+  "25": {
+    "orig": "\\eta = \\frac{1}{1+\\sigma\\",
+    "explanation": "Open-mouth persistence: at η = 1/(1+σκ) the coefficient in (17.13) is zero, so the interest rate does not move."
+  },
+  "26": {
+    "orig": "\\pi_t = -\\frac{1}{\\phi}\\,",
+    "explanation": "Open-mouth operation: inflation moves by −u/φ on the announcement while the interest rate never moves."
+  },
+  "27": {
+    "orig": "i_t = -\\frac{1}{\\phi - 1}",
+    "explanation": "Interest rate with a permanent disturbance (η = 1): the same −u/(φ−1) as inflation."
+  },
+  "28": {
+    "orig": "\\pi_t = i_t",
+    "explanation": "Hence with a permanent disturbance inflation equals the interest rate every period: both rise together immediately."
+  },
+  "29": {
+    "orig": "i_t^* = \\left(1 + \\frac{1",
+    "tag": "",
+    "explanation": "Sticky-price version of i*ₜ = Eₜπ*ₜ₊₁, from (17.7): the interest-rate target consistent with an inflation-target path, which leaves the target's initial jump free."
+  },
+  "30": {
+    "orig": "i_t = i_t^* + \\phi(\\pi_t ",
+    "tag": "",
+    "explanation": "Policy rule in * form: the equilibrium-selection term φ(πₜ − π*ₜ) can pick a positive or negative inflation response to an announcement for any persistence of i*ₜ."
+  },
+  "31": {
+    "orig": "E_t i_{t+1}^* = \\frac{1}{",
+    "explanation": "Alternative way of writing the restriction from (17.7) between the interest-rate target and the inflation-target path; it still leaves the jump in the target at the announcement unconstrained."
+  },
+  "32": {
+    "orig": "i_t = \\frac{1}{\\sigma\\kap",
+    "tag": "17.18",
+    "section": "17.4.1: Interest Rates and Inflation",
+    "explanation": "Inflation–interest rate relation of the full model (17.18), after eliminating xₜ from (17.15)-(17.17): sticky prices add dynamics to the Fisher equation iₜ = Eₜπₜ₊₁, so inflation is a two-sided moving average of interest rates."
+  },
+  "33": {
+    "orig": "\\pi_t = \\beta E_t \\pi_{t+",
+    "explanation": "New-Keynesian Phillips curve: inflation equals discounted expected inflation plus κ times the output gap."
+  },
+  "34": {
+    "orig": "\\left(1 - \\frac{1+\\sigma\\",
+    "explanation": "Long-run level with adaptive expectations and a permanent disturbance: setting πₜ = πₜ₋₁ in (17.10) gives the steady inflation, −u/(φ−1), reached after the disinflation."
+  },
+  "35": {
+    "orig": "x_t = E_t x_{t+1} - \\sigm",
+    "explanation": "IS curve of the full model (17.15)-(17.17): the output gap depends on expected future output and the real rate rₜ, plus an IS disturbance uₓ."
+  },
+  "36": {
+    "orig": "i_t = r_t + E_t \\pi_{t+1}",
+    "explanation": "Real-rate definition in the full model: the nominal rate equals the real rate plus expected inflation."
+  },
+  "37": {
+    "orig": "\\pi_t = \\beta E_t \\pi_{t+",
+    "explanation": "Phillips curve of the full model with a cost-push (inflation) disturbance u_π."
+  },
+  "38": {
+    "orig": "i_t = \\phi\\pi_t + u_t",
+    "tag": "",
+    "explanation": "Standard form of the policy rule: many disturbance paths uₜ can produce the same interest-rate path, each with different inflation and different required fiscal support."
+  },
+  "39": {
+    "orig": "i_t = i_t^* + \\phi(\\pi_t ",
+    "tag": "",
+    "explanation": "Active rule in * form: choosing π*ₜ as one of the plotted paths, and i*ₜ consistent with it, the central bank can select any equilibrium of Figure 17.6 — but each needs its own fiscal response."
+  },
+  "40": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+2} ",
+    "tag": "17.19",
+    "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\Delta E_{t+1} \\sum_{j=0}^{\\infty} \\rho^j \\tilde{s}_{t+1+j} + \\Delta E_{t+1} \\sum_{j=1}^{\\infty} \\rho^j r_{t+1+j}",
+    "explanation": "Unexpected-inflation identity with one-period debt (17.19): a disinflation requires a rise in the present value of surpluses s̃, and more still if real rates r rise, because higher real rates raise the cost of servicing the debt."
+  },
+  "41": {
+    "orig": "x_t = E_t x_{t+1} - \\sigm",
+    "tag": "",
+    "explanation": "IS curve of the standard new-Keynesian model used in the fiscal-backing example: output falls when the real rate iₜ − Eₜπₜ₊₁ is high."
+  },
+  "42": {
+    "orig": "i_t = i_t^* + \\phi(\\pi_t ",
+    "explanation": "Reverse-engineering the disturbance: a chosen target pair (i*, π*) becomes a conventional rule with uₜ = i*ₜ − φπ*ₜ."
+  },
+  "43": {
+    "orig": "\\pi_t^* = E_t \\sum_{j=0}^",
+    "section": "17.5.1: Optimal Policy",
+    "explanation": "Inflation consistent with a zero output gap: with x* = 0 the Phillips curve makes inflation the discounted sum of expected cost-push shocks."
+  },
+  "44": {
+    "orig": "\\min \\lambda\\,\\mathrm{var",
+    "section": "17.5.1: Optimal Policy",
+    "explanation": "Woodford-style objective: minimize a weighted sum of output-gap and inflation variance; x* = 0 and π* = 0 are the two corner cases."
+  },
+  "45": {
+    "orig": "i_t = \\phi\\pi_t + u_{i,t}",
+    "explanation": "Standard new-Keynesian policy rule used for the AR(1) responses of Figure 17.8."
+  },
+  "46": {
+    "orig": "u_{i,t} = \\eta u_{i,t-1} ",
+    "explanation": "AR(1) monetary policy disturbance with persistence η."
+  },
+  "47": {
+    "orig": "\\pi_t = -\\frac{1}{\\phi - ",
+    "explanation": "Permanent disturbance (η = 1) in the full model: inflation jumps at once to −u/(φ−1), a super-Fisherian response."
+  },
+  "48": {
+    "orig": "x_t = \\frac{1}{\\kappa} \\c",
+    "section": "17.4.3: Responses to AR(1) Monetary Policy Disturbances",
+    "latex": "x_t = -\\frac{1}{\\kappa} \\cdot \\frac{1-\\beta}{\\phi-1}\\,u_{i,t}",
+    "explanation": "Output with a permanent disturbance: from the Phillips curve, x = (1−β)π/κ, a small permanent change (1−β is small) in the same direction as inflation."
+  },
+  "49": {
+    "orig": "i_t = -\\frac{1}{\\phi - 1}",
+    "section": "17.4.3: Responses to AR(1) Monetary Policy Disturbances",
+    "explanation": "Interest rate with a permanent disturbance: it moves one for one with inflation, so a negative disturbance raises rates because the φπₜ term wins."
+  },
+  "50": {
+    "orig": "\\eta - \\frac{(1-\\beta\\eta",
+    "section": "17.4.3: Responses to AR(1) Monetary Policy Disturbances",
+    "explanation": "Open-mouth persistence in the full model: at this η, φπₜ and uᵢ,ₜ cancel exactly, so output and inflation move while the interest rate does not."
+  },
+  "51": {
+    "orig": "i_t = i_t^* + \\phi(\\pi_t ",
+    "latex": "i_t = i_t^* + \\phi(\\pi_t - \\pi_t^*) = (i_t^* - \\phi\\pi_t^*) + \\phi\\pi_t = \\phi\\pi_t + u_t",
+    "explanation": "The * rule in familiar forms: the target pair (i*, π*) is equivalent to a stochastic intercept i* − φπ* in a conventional Taylor rule, i.e. a disturbance uₜ that reacts to the other shocks."
+  },
+  "52": {
+    "orig": "i_t = i_t^* + \\phi(\\pi_t ",
+    "tag": "17.22",
+    "section": "17.5: Optimal Policy, Determinacy, and Selection",
+    "explanation": "King (2000) form of the policy rule (17.22): we only observe iₜ = i*ₜ and πₜ = π*ₜ, so φ drops out of equilibrium dynamics."
+  },
+  "53": {
+    "orig": "\\pi_t^* = E_t x_{t+1}^* -",
+    "tag": "17.23",
+    "latex": "x_t^* = E_t x_{t+1}^* - \\sigma(i_t^* - E_t \\pi_{t+1}^*) + u_{x,t}",
+    "explanation": "IS curve in target variables (17.23): the output-gap target depends on expected output, the target real rate i* − Eπ*, and the IS shock."
+  },
+  "54": {
+    "orig": "\\pi_t^* = \\beta E_t \\pi_{",
+    "tag": "17.24",
+    "explanation": "Phillips curve in target variables (17.24)."
+  },
+  "55": {
+    "orig": "x_t^* = -\\frac{1}{\\kappa}",
+    "explanation": "Zero-inflation policy (π* = 0): the output gap must absorb cost-push shocks, x* = −u_π/κ."
+  },
+  "56": {
+    "orig": "\\tilde{x}_t = E_t \\tilde{",
+    "tag": "",
+    "section": "17.5.2: Determinacy",
+    "explanation": "Deviations from the * equilibrium (King 2000), IS line: an alternative equilibrium's output deviation follows the IS curve without constants or shocks."
+  },
+  "57": {
+    "orig": "i_t^* = \\frac{1}{\\sigma\\k",
+    "tag": "17.25",
+    "explanation": "Interest-rate target for zero inflation (17.25): the rate offsets cost-push and IS shocks; with π* = 0 it is directly the rule's intercept i* − φπ*."
+  },
+  "58": {
+    "orig": "i_t^* = E_t \\sum_{j=0}^{\\",
+    "tag": "17.26",
+    "explanation": "Interest-rate target for a zero output gap (17.26): the rate tracks expected future cost-push shocks plus the IS shock."
+  },
+  "59": {
+    "orig": "i_t^* = \\frac{1}{\\sigma\\k",
+    "tag": "17.27",
+    "explanation": "Interest-rate target that produces any inflation path π* (17.27), from (17.23)-(17.24): the sticky-price generalization of i* = Eπ*ₜ₊₁, plus terms that offset shocks."
+  },
+  "60": {
+    "orig": "i_t = r_t^* + \\pi^* + \\th",
+    "tag": "",
+    "section": "17.5.1: Optimal Policy",
+    "explanation": "Rule in the language of current policy debate: slow-moving natural rate r*ₜ plus the 2% target π*, responses θ to inflation and output, the φ(πₜ − π*) term, and a disturbance."
+  },
+  "61": {
+    "orig": "i_t^* - \\phi\\pi_t^* = (1-",
+    "section": "17.5.1: Optimal Policy",
+    "explanation": "Rule intercept needed for a zero output gap: the \"disturbance\" i* − φπ* offsets cost-push and IS shocks, so measured monetary policy shocks are correlated with the other shocks rather than independent."
+  },
+  "62": {
+    "orig": "\\tilde{\\pi}_t = \\beta E_t",
+    "explanation": "Deviations from the * equilibrium, Phillips-curve line."
+  },
+  "63": {
+    "orig": "\\tilde{i}_t = \\phi \\tilde",
+    "tag": "17.32",
+    "explanation": "Policy rule for deviations (17.32): the only place φ appears. It reads 0 = 0 in equilibrium, so φ is purely an off-equilibrium threat."
+  },
+  "64": {
+    "orig": "\\tilde{i}_t = \\tilde{r}_t",
+    "explanation": "Deviations from the * equilibrium, real-rate line: the nominal-rate deviation equals the real-rate deviation plus expected inflation deviation."
+  }
+}

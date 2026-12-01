@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 // ── Viz 1: Price Level Determination ────────────────────────────────────────
 const eq1SvgRef = ref<SVGSVGElement>()
@@ -29,54 +30,67 @@ function drawEq1() {
   svg.selectAll('*').remove()
   const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
 
-  // Price domain: 0.1 to 2× max plausible P
-  const Pmax = Math.max(debtB0.value / 0.1, 10)
-  const x = d3.scaleLinear().domain([0.1, Pmax]).range([0, iW])
-
-  // Real value axis (B/P)
-  const yMax = Math.max(debtB0.value / 0.1 * 0.4, surplusS1.value * 2.5)
+  // Fixed axes so slider moves are visible: the surplus line shifts and the debt hyperbola
+  // B0/P stretches. When P* = B0/s1 exceeds the axis, an edge marker reports it.
+  const Pmax = 10
+  const yMax = 3.5
+  const x = d3.scaleLinear().domain([0, Pmax]).range([0, iW])
   const y = d3.scaleLinear().domain([0, yMax]).range([iH, 0])
+  const fmt = (sc: d3.ScaleLinear<number, number>) => sc.tickFormat(6)
+
+  // Grid (drawn first so curves sit on top)
+  g.append('g').attr('class', 'grid')
+    .call(d3.axisLeft(y).ticks(5).tickSize(-iW).tickFormat(() => ''))
+    .call(s => s.select('.domain').remove())
+    .call(s => s.selectAll('line').attr('stroke', 'var(--border)').attr('opacity', 0.5))
 
   // Axes
-  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(x).ticks(6))
-  g.append('g').call(d3.axisLeft(y).ticks(5))
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(x).ticks(6).tickFormat(fmt(x)))
+  g.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(fmt(y)))
 
   // Axis labels
   g.append('text').attr('x', iW / 2).attr('y', iH + 42)
     .attr('text-anchor', 'middle').attr('font-size', 13).attr('fill', 'var(--text-secondary)')
-    .text('Price Level P')
+    .text('Price level P₁')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -50)
     .attr('text-anchor', 'middle').attr('font-size', 13).attr('fill', 'var(--text-secondary)')
-    .text('Real Value / Surplus')
+    .text('Real value (goods)')
 
-  // Debt real-value curve: B₀/P (hyperbola)
-  const Prange = d3.range(0.15, Pmax, Pmax / 300)
+  // Debt real-value curve: B₀/P (hyperbola), drawn where it fits the plot
+  const Pmin = debtB0.value / yMax
+  const Prange = d3.range(Pmin, Pmax, (Pmax - Pmin) / 300).concat([Pmax])
   const debtLine = d3.line<number>()
     .x(P => x(P))
-    .y(P => y(Math.min(debtB0.value / P, yMax)))
-    .defined(P => debtB0.value / P <= yMax)
+    .y(P => y(debtB0.value / P))
 
   g.append('path').datum(Prange)
     .attr('d', debtLine)
     .attr('fill', 'none').attr('stroke', '#C15F3C').attr('stroke-width', 2.5)
 
-  g.append('text').attr('x', x(Pmax * 0.3)).attr('y', y(debtB0.value / (Pmax * 0.3)) - 8)
-    .attr('font-size', 11).attr('fill', '#C15F3C').text('B₀/P  (debt demand)')
+  const Plab = 6
+  g.append('text').attr('x', x(Plab)).attr('y', y(debtB0.value / Plab) - 8)
+    .attr('text-anchor', 'middle')
+    .attr('font-size', 11).attr('fill', '#C15F3C').text('B₀/P  (real value of debt)')
 
-  // Surplus supply line: horizontal at s₁
-  if (surplusS1.value <= yMax) {
-    g.append('line')
-      .attr('x1', 0).attr('x2', iW)
-      .attr('y1', y(surplusS1.value)).attr('y2', y(surplusS1.value))
-      .attr('stroke', '#26c6da').attr('stroke-width', 2.5).attr('stroke-dasharray', '8,4')
+  // Surplus line: horizontal at s₁
+  g.append('line')
+    .attr('x1', 0).attr('x2', iW)
+    .attr('y1', y(surplusS1.value)).attr('y2', y(surplusS1.value))
+    .attr('stroke', '#26c6da').attr('stroke-width', 2.5).attr('stroke-dasharray', '8,4')
 
-    g.append('text').attr('x', iW - 4).attr('y', y(surplusS1.value) - 7)
-      .attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#26c6da').text('s₁  (surplus supply)')
-  }
+  g.append('text').attr('x', iW - 4).attr('y', y(surplusS1.value) - 7)
+    .attr('text-anchor', 'end').attr('font-size', 11).attr('fill', '#26c6da').text('s₁  (real surplus)')
 
   // Equilibrium point
   const Peq = impliedP1.value
-  if (Peq < Pmax && surplusS1.value <= yMax) {
+  if (Peq > Pmax) {
+    // Off the axis: arrow at the right edge on the surplus line
+    const yy = y(surplusS1.value)
+    g.append('path').attr('d', `M${iW - 12},${yy - 7}L${iW},${yy}L${iW - 12},${yy + 7}Z`).attr('fill', '#f3df31')
+    g.append('text').attr('x', iW - 16).attr('y', yy + 20)
+      .attr('text-anchor', 'end').attr('font-size', 12).attr('font-weight', '700').attr('fill', '#f3df31')
+      .text(`P* = ${Peq.toFixed(1)} (off scale)`)
+  } else {
     // Vertical dashed line
     g.append('line')
       .attr('x1', x(Peq)).attr('x2', x(Peq))
@@ -88,17 +102,14 @@ function drawEq1() {
       .attr('cx', x(Peq)).attr('cy', y(surplusS1.value))
       .attr('r', 7).attr('fill', '#f3df31').attr('stroke', '#fff').attr('stroke-width', 2)
 
-    // Label
-    g.append('text').attr('x', x(Peq) + 10).attr('y', y(surplusS1.value) - 10)
+    // Label (flip to the left side near the right edge)
+    const flip = x(Peq) > iW - 90
+    g.append('text').attr('x', x(Peq) + (flip ? -10 : 10)).attr('y', y(surplusS1.value) + (flip ? 22 : -10))
+      .attr('text-anchor', flip ? 'end' : 'start')
       .attr('font-size', 12).attr('font-weight', '700').attr('fill', '#f3df31')
       .text(`P* = ${Peq.toFixed(2)}`)
   }
 
-  // Grid
-  g.append('g').attr('class', 'grid')
-    .call(d3.axisLeft(y).ticks(5).tickSize(-iW).tickFormat(() => ''))
-    .call(s => s.select('.domain').remove())
-    .call(s => s.selectAll('line').attr('stroke', 'var(--border)').attr('opacity', 0.5))
 }
 
 // ── Viz 2: Active vs Passive Policy Phase Diagram ───────────────────────────
@@ -167,6 +178,10 @@ watch([debtB0, surplusS1], drawEq1)
         <div class="viz-controls">
           <SliderControl v-model="debtB0"    :min="0.5" :max="5"  :step="0.1"  label="Nominal Debt B₀" />
           <SliderControl v-model="surplusS1" :min="0.1" :max="3"  :step="0.05" label="Primary Surplus s₁" />
+          <ParamHints :items="[
+            { sym: 'B_0', name: 'Nominal debt', text: 'Dollars of one-period bonds coming due on the last day. The government must print B₀ dollars to pay them, so more debt with the same surplus raises P₁ one for one.' },
+            { sym: 's_1', name: 'Real primary surplus', text: 'Taxes net of transfers, in goods, that soak up the dollars. A higher s₁ moves the dashed line up and slides the intersection left: the price level falls.' },
+          ]" />
 
           <div class="result-card">
             <div class="result-row">
@@ -217,6 +232,10 @@ watch([debtB0, surplusS1], drawEq1)
             label="Fiscal Activeness (normalized; > 0.5 = surpluses do not validate arbitrary P)" />
           <SliderControl v-model="monetaryActive" :min="0" :max="1" :step="0.01"
             label="Monetary Activeness (normalized; > 0.5 = Taylor principle φ > 1)" />
+          <ParamHints :items="[
+            { sym: 'x', name: 'Fiscal activeness', text: 'A stylized 0-1 index, not a model parameter. Above 0.5 surpluses do not adjust to validate any price level (active); below 0.5 they rise one for one with the real value of debt, s₁ = B₀/P₁ (passive).' },
+            { sym: 'y', name: 'Monetary activeness', text: 'A stylized 0-1 index. Above 0.5 the central bank follows the Taylor principle, raising rates more than one for one with inflation; below 0.5 it pegs or moves rates less than one for one.' },
+          ]" />
 
           <div class="regime-card" :style="{ borderColor: policyRegime.color }">
             <div class="regime-badge" :style="{ background: policyRegime.color }">
@@ -309,7 +328,7 @@ watch([debtB0, surplusS1], drawEq1)
 .viz-title { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; color: var(--text-primary); }
 .viz-container { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
 .viz-controls { display: flex; flex-direction: column; gap: 8px; }
-.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; flex-direction: column; }
 
 .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-top: 8px; }
 .result-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); }
@@ -330,8 +349,9 @@ watch([debtB0, surplusS1], drawEq1)
 .quad-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 
 .phase-chart { position: relative; }
-.phase-overlay { position: absolute; inset: 0; pointer-events: none; }
-.quadrant-labels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; padding: 40px 40px 60px 70px; }
+/* Overlay sits exactly on the PhasePortrait plot area (460×380 drawing at the top-left of the svg, margins 20/20/50/60) */
+.phase-overlay { position: absolute; top: 13px; left: 13px; width: 460px; height: 380px; pointer-events: none; }
+.quadrant-labels { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; height: 100%; padding: 20px 20px 50px 60px; box-sizing: border-box; }
 .ql { font-size: 0.72rem; font-weight: 600; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; opacity: 0.7; }
 .top-left { grid-column: 1; grid-row: 1; }
 .top-right { grid-column: 2; grid-row: 1; }
@@ -341,8 +361,11 @@ watch([debtB0, surplusS1], drawEq1)
 .key-equations { margin: 40px 0 24px; }
 .key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
 
-@media (max-width: 700px) {
+/* Stack controls above charts when the content column is too narrow (e.g. iPad with sidebar) */
+@media (max-width: 1000px) {
   .viz-container { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
   .phase-overlay { display: none; }
 }
 </style>

@@ -1,0 +1,20 @@
+{
+  "0": {
+    "orig": "c_t \\approx k_t + \\frac{r",
+    "latex": "c_t \\approx k_t + \\frac{r\\beta}{1 - \\beta\\rho} y_t \\approx k_t + \\frac{r}{1 + r - \\rho} y_t",
+    "explanation": "Permanent-income consumption with AR(1) income of persistence ρ: consumption looks like a Keynesian consumption function, but the marginal propensity to consume r/(1+r-ρ) changes whenever policy changes income persistence, so it is not a structural parameter (the Lucas critique)."
+  },
+  "1": {
+    "orig": "i_t = \\phi_{i,1} i_{t-1} ",
+    "latex": "i_t = \\phi_{i,1} i_{t-1} + \\phi_\\pi \\pi_t + \\phi_x x_t + \\phi_{\\pi,1} E_t \\pi_{t+1} + \\phi_{x,1} E_t x_{t+1} + u_{it}",
+    "explanation": "Empirical Taylor rule with interest-rate inertia and responses to expected inflation and output: the realistic policy rules fitted to data, which carry over unchanged from old-Keynesian to new-Keynesian models."
+  },
+  "2": {
+    "orig": "M_t V_t = P_t y_t",
+    "hide": true
+  },
+  "3": {
+    "orig": "i_t = \\phi_\\pi \\pi_t + \\p",
+    "explanation": "Original Taylor rule: the interest rate responds to inflation (φ_π) and the output gap (φ_x). Stabilizing in old-Keynesian models, the same equation becomes an equilibrium-selection threat in new-Keynesian models."
+  }
+}

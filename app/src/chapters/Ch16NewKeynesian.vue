@@ -7,6 +7,15 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import ParamHints from '../components/ParamHints.vue'
+
+// Percent tick labels with just enough decimals for the tick spacing.
+function pctFormat(sc: d3.ScaleLinear<number, number>, n: number) {
+  const t = sc.ticks(n)
+  const step = t.length > 1 ? Math.abs(t[1] - t[0]) : 0.01
+  const fmt = d3.format(`.${d3.precisionFixed(step * 100)}f`)
+  return (d: d3.NumberValue) => `${fmt(+d * 100)}%`
+}
 
 const ACCENT = getPartColor(16)
 
@@ -74,11 +83,11 @@ function drawEquilibrium() {
 
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(x).ticks(8))
-  g.append('g').call(d3.axisLeft(y).ticks(6).tickFormat(d3.format('.3f')))
+  g.append('g').call(d3.axisLeft(y).ticks(6).tickFormat(pctFormat(y, 6)))
   g.append('text').attr('x', iW / 2).attr('y', iH + 36)
     .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Period t')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
-    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Inflation πt')
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Inflation π (deviation)')
 
   const line = d3.line<number>().x((_, i) => x(i)).y(d => y(d))
 
@@ -127,7 +136,8 @@ function simulateZLB(rStar: number, phi: number, zlbT: number) {
   }
 
   // At ZLB: backward induction
-  const deflatFactor = rStar < 0 ? Math.abs(rStar) * 18 : 0.002
+  // Stylized recession depth: ~1.5× |r*| (the old 18× gave output gaps beyond −100% at r* = −5%)
+  const deflatFactor = rStar < 0 ? Math.abs(rStar) * 1.5 : 0.002
   for (let t = zlbT - 1; t >= 0; t--) {
     const w = (zlbT - t) / zlbT
     xg[t]   = -deflatFactor * w * (phi > 1 ? 0.75 : 1.2)
@@ -142,8 +152,8 @@ function drawZLB() {
   const el = zlbSvgRef.value
   if (!el) return
   const W = el.clientWidth || 680
-  const H = 340
-  const m = { top: 20, right: 30, bottom: 44, left: 56 }
+  const H = 356
+  const m = { top: 36, right: 30, bottom: 44, left: 56 }
   const iW = W - m.left - m.right
   const iH = H - m.top - m.bottom
 
@@ -168,7 +178,7 @@ function drawZLB() {
     .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', '#9a7c00').text('ZLB active')
 
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(8))
-  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d3.format('.3f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(pctFormat(ySc, 6)))
   g.append('text').attr('x', iW / 2).attr('y', iH + 36)
     .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Period t')
   g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
@@ -187,11 +197,12 @@ function drawZLB() {
       .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-dasharray', s.dash)
   })
 
-  const leg = svg.append('g').attr('transform', `translate(${m.left + 8},${m.top + 4})`)
+  // Legend in a row above the plot so it never covers the paths or the 'ZLB active' label
+  const leg = svg.append('g').attr('transform', `translate(${m.left + 8},12)`)
   series.forEach((s, i) => {
-    leg.append('line').attr('x1', 0).attr('x2', 18).attr('y1', i * 15 + 4).attr('y2', i * 15 + 4)
+    leg.append('line').attr('x1', i * 120).attr('x2', i * 120 + 18).attr('y1', 4).attr('y2', 4)
       .attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-dasharray', s.dash)
-    leg.append('text').attr('x', 22).attr('y', i * 15 + 8)
+    leg.append('text').attr('x', i * 120 + 22).attr('y', 8)
       .attr('font-size', 9.5).attr('fill', 'var(--text-secondary)').text(s.label)
   })
 }
@@ -240,6 +251,11 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         <div class="viz-chart">
           <svg ref="eqSvgRef" style="width:100%; height:auto;"></svg>
         </div>
+        <ParamHints :items="[
+          { sym: '\\phi_\\pi', name: 'Taylor-rule response', text: 'Reaction of the rate to inflation. Below 1 (passive) the fiscal-theory path decays at rate φ and the gray sunspot paths die out; above 1 the gray paths explode, and the observed path follows the interest-rate policy θ = 0.7 because φ acts only off equilibrium.' },
+          { sym: '\\rho', name: 'Surplus persistence', text: 'How long the deficit news lasts. A more persistent deficit lowers the present value of surpluses by more, so the initial inflation jump is larger.' },
+          { sym: '\\varepsilon_s', name: 'Deficit shock size', text: 'First-period deficit as a share of output. Scales the unexpected inflation one for one: the jump is the present value of the deficits divided by the debt (4 quarters of output).' },
+        ]" />
       </div>
     </section>
 
@@ -267,6 +283,11 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
         <div class="viz-chart">
           <svg ref="zlbSvgRef" style="width:100%; height:auto;"></svg>
         </div>
+        <ParamHints :items="[
+          { sym: 'r^*', name: 'Natural rate', text: 'Real rate the economy needs during the episode. More negative values drive a deeper stylized recession and deflation inside the yellow window; with r* ≥ 0 the bound may not bind at all.' },
+          { sym: '\\phi_\\pi', name: 'Policy-response scale', text: 'Stylized strength of the policy response: above 1 it dampens the output gap inside the window, below 1 it deepens it; after liftoff it scales how the rate i = max(0, r* + φπ) reacts to inflation.' },
+          { sym: 'T_{ZLB}', name: 'ZLB duration', text: 'Periods the rate is stuck at zero (yellow). A longer spell accumulates a deeper output gap and more deflation before the recovery starts.' },
+        ]" />
       </div>
     </section>
 
@@ -317,6 +338,7 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
 .viz-section { margin: 40px 0; }
 .viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
 .viz-controls { display: flex; flex-direction: column; gap: 4px; }
+.viz-container > .param-hints { grid-column: 1 / -1; margin-bottom: 0; }
 .viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
 .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
 .key-equations { margin: 40px 0 24px; }

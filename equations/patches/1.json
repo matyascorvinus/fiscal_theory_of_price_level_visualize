@@ -1,0 +1,136 @@
+{
+  "0": {
+    "orig": "\\frac{B_0}{P_1} = s_1.",
+    "explanation": "Headline result of the one-period model: the real value of maturing nominal debt, B_0 dollars divided by the price level P_1, equals the real primary surplus s_1. Debt is predetermined, so the price level is what adjusts."
+  },
+  "1": {
+    "orig": "B_0 = P_1 s_1",
+    "explanation": "The same condition in dollars: money printed in the morning to pay off the maturing bonds B_0 must all be soaked up by nominal tax payments P_1 s_1 by evening, because nobody wants to hold money after the last day."
+  },
+  "2": {
+    "orig": "\\frac{B_{-1}}{P_0} = s_0 ",
+    "tag": "1.1",
+    "latex": "\\frac{B_0}{P_1} = s_1.",
+    "explanation": "The one-period fiscal theory equation: the real value of nominal debt equals the real surplus that backs it. With B_0 inherited and s_1 set by fiscal policy, the price level P_1 adjusts to make it hold."
+  },
+  "3": {
+    "orig": "\\frac{B_{-1}}{P_0} = s_0 ",
+    "hide": true
+  },
+  "4": {
+    "orig": "B_{-1} \\equiv P_0 s_0 + Q",
+    "tag": "1.2",
+    "explanation": "Time-0 flow condition: dollars printed to redeem maturing debt B_{-1} are soaked up by the nominal surplus P_0 s_0 plus the revenue Q_0 B_0 from selling new one-period bonds at price Q_0."
+  },
+  "5": {
+    "orig": "\\frac{B_0}{P_1} = s_1",
+    "explanation": "Section summary, time 1: the last-day condition still sets the real value of the debt B_0 issued at time 0 equal to the time-1 surplus, which pins down P_1."
+  },
+  "6": {
+    "orig": "\\frac{B_{-1}}{P_0} = s_0 ",
+    "explanation": "Section summary, time 0: the real value of initial debt equals the present value of surpluses, today's s_0 plus the discounted expected s_1. P_0 adjusts, so a lower discount factor (higher real rate) is inflationary even with unchanged surpluses."
+  },
+  "7": {
+    "orig": "\\frac{1}{1+i_0} = \\beta E",
+    "hide": true
+  },
+  "8": {
+    "orig": "\\frac{B_{-1}}{P_0} = s_0 ",
+    "hide": true
+  },
+  "9": {
+    "orig": "Q_0 = \\frac{1}{1+i_0} = \\",
+    "tag": "1.3",
+    "explanation": "Bond pricing: the price Q_0 of a bond paying one dollar defines the nominal rate i_0 and equals the discounted expected real payoff, β (equivalently 1/R) times expected P_0/P_1. A nonlinear Fisher equation: nominal rate = real rate + expected inflation."
+  },
+  "10": {
+    "orig": "\\frac{B_0}{P_1} = s_1,",
+    "tag": "1.6",
+    "explanation": "Price level at time 1: debt sold at time 0 is backed only by the time-1 surplus. Selling more B_0 with unchanged s_1 raises P_1 in proportion, like a share split."
+  },
+  "11": {
+    "orig": "\\frac{B_0}{P_1} = s_1",
+    "hide": true
+  },
+  "12": {
+    "orig": "\\frac{B_{-1}}{P_0} = s_0 ",
+    "tag": "1.7",
+    "explanation": "Price level at time 0: P_0 depends only on maturing debt B_{-1} and the present value of surpluses, so selling more B_0 without changing surpluses leaves P_0 unchanged."
+  },
+  "13": {
+    "orig": "\\frac{B_{-1}}{P_0} = s_0 ",
+    "tag": "1.8",
+    "explanation": "Why bond sales without new surpluses raise no revenue: the real revenue Q_0 B_0 / P_0 always equals β E_0 s_1, so selling more B_0 only lowers the bond price, raises i_0, and raises the expected price level P_1."
+  },
+  "14": {
+    "orig": "\\frac{B_0}{P_0}(E_1 - E_0",
+    "tag": "1.10",
+    "explanation": "Taking innovations of (1.6) times P_0: unexpected inflation (the surprise in P_0/P_1), scaled by the real value of debt, equals the surprise in the surplus s_1. Fiscal news sets unexpected inflation while the interest rate target sets expected inflation."
+  },
+  "15": {
+    "orig": "\\frac{B_0}{P_0} = s_1",
+    "tag": "1.11",
+    "latex": "\\frac{B_0}{P_1} = s_1",
+    "explanation": "The time-1 condition restated for a fiscal debt sale: if B_0 and the promised surplus s_1 rise in proportion, the price level P_1 does not change."
+  },
+  "16": {
+    "orig": "\\frac{B_{-1}}{P_0} = s_0 ",
+    "tag": "1.12",
+    "explanation": "The chain (1.8) read right to left for a debt sale backed by higher s_1: real revenue Q_0 B_0 / P_0 = β E_0 s_1 rises, which can fund a deficit (lower s_0) or lower P_0. This is an equity issue rather than a share split."
+  },
+  "17": {
+    "orig": "s_1 = \\frac{B_0}{P_1^*}",
+    "tag": "1.13",
+    "explanation": "Fiscal rule with a price level target P_1^*: the time-1 surplus rises with nominal debt so as to repay it at the target price level, which makes P_1 = P_1^* the equilibrium."
+  },
+  "18": {
+    "orig": "\\frac{B_0}{P_1} = s_1",
+    "tag": "1.14",
+    "explanation": "The last-day condition (1.1) restated: it is an equilibrium condition (the budget constraint plus consumers' zero demand for leftover money), not a government budget constraint that must hold at any price level."
+  },
+  "19": {
+    "orig": "B_0 = P_1 s_1 + M_1",
+    "tag": "1.15",
+    "explanation": "The true budget constraint, valid at any price level: maturing debt is retired either by nominal surpluses P_1 s_1 or by money M_1 left outstanding. Only consumers' refusal to hold money after the last day makes M_1 = 0."
+  },
+  "20": {
+    "orig": "s_1 = f(y) = \\frac{B_0}{P",
+    "tag": "1.16",
+    "latex": "s_1 = \\frac{B_0}{P_1}",
+    "explanation": "Passive fiscal policy: the government sets the surplus to whatever B_0/P_1 requires at any price level, as if (1.14) were a budget constraint. P_1 then cancels out and fiscal policy no longer determines the price level."
+  },
+  "add": [
+    {
+      "after": 9,
+      "tag": "1.4",
+      "page": 9,
+      "section": "1.3: ATwo-Period Model and Present Value",
+      "latex": "\\frac{B_{-1}}{P_0} = s_0 + \\beta E_0\\left(\\frac{1}{P_1}\\right) B_0,",
+      "explanation": "Substituting the bond price (1.3) into the flow condition (1.2) and dividing by P_0: the real value of maturing debt equals today's surplus plus the real revenue from selling B_0, each dollar of which is worth β E_0(1/P_1) today."
+    },
+    {
+      "after": 9,
+      "tag": "1.5",
+      "page": 9,
+      "section": "1.3: ATwo-Period Model and Present Value",
+      "latex": "\\frac{B_{-1}}{P_0} = s_0 + \\beta E_0(s_1).",
+      "explanation": "Government debt valuation equation: using B_0/P_1 = s_1, the real value of nominal debt equals the present value of surpluses s_0 + β E_0 s_1. P_0 adjusts like a stock price, so large debts or deficits need not mean inflation if future surpluses back them."
+    },
+    {
+      "after": 13,
+      "tag": "1.9",
+      "page": 10,
+      "section": "1.4: Monetary Policy, Fiscal Policy, and Inflation",
+      "latex": "\\frac{1}{1+i_0} = \\beta E_0\\left(\\frac{P_0}{P_1}\\right).",
+      "explanation": "The interest rate target sets expected inflation: if the government fixes i_0 and sells whatever B_0 people demand, this Fisher relation pins down E_0(P_0/P_1), while P_0 itself is unaffected (a Fisherian, neutral response)."
+    },
+    {
+      "after": 17,
+      "tag": "",
+      "page": 14,
+      "section": "1.6: Debt Reactions and a Price Level Target",
+      "latex": "\\frac{B_{-1}}{P_0} = s_0 + \\beta E_0(s_1) = s_0 + \\beta E_0\\left(\\frac{B_0}{P_1^*}\\right).",
+      "explanation": "Time-0 valuation under the price-level-target rule: since s_1 = B_0/P_1^*, more nominal debt brings more future surplus and more real revenue. Borrowing can finance a deficit without inflation, and a higher interest rate lowers P_0 instead of raising P_1."
+    }
+  ]
+}

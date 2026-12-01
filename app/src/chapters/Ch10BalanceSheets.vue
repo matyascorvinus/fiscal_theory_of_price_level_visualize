@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const color = getPartColor(10)
 
@@ -16,7 +17,7 @@ const bondIssuance = ref(0.50)
 const taxRevenue = ref(0.40)
 
 const sankeySvgRef = ref<SVGSVGElement>()
-const SW = 580, SH = 380
+const SW = 580, SH = 330
 const sm = { top: 30, right: 20, bottom: 20, left: 20 }
 
 function drawSankey() {
@@ -32,10 +33,10 @@ function drawSankey() {
 
   // Node positions (three pools)
   const nodes = [
-    { id: 'money', label: 'Money Pool', x: 80, y: 120, w: 100, h: 80, color: '#C15F3C', value: mc },
-    { id: 'bonds', label: 'Bond Pool', x: 80, y: 270, w: 100, h: 80, color: '#26c6da', value: bi },
-    { id: 'fiscal', label: 'Fiscal Backing', x: 390, y: 195, w: 110, h: 90, color: '#4caf50', value: tr },
-    { id: 'govt', label: 'Government\nSpending', x: 230, y: 195, w: 110, h: 80, color: '#f3df31', value: total },
+    { id: 'money', label: 'Money Pool', x: 80, y: 40, w: 100, h: 80, color: '#C15F3C', value: mc },
+    { id: 'bonds', label: 'Bond Pool', x: 80, y: 190, w: 100, h: 80, color: '#26c6da', value: bi },
+    { id: 'fiscal', label: 'Fiscal Backing', x: 390, y: 115, w: 110, h: 90, color: '#4caf50', value: tr },
+    { id: 'govt', label: 'Gov. Spending', x: 230, y: 115, w: 110, h: 80, color: '#f3df31', value: total },
   ]
 
   const g = svg.append('g').attr('transform', `translate(${sm.left},${sm.top})`)
@@ -43,9 +44,9 @@ function drawSankey() {
   // Flow links (simplified arcs)
   type FlowLink = { x1: number; y1: number; x2: number; y2: number; width: number; color: string; label: string }
   const flows: FlowLink[] = [
-    { x1: 180, y1: 160, x2: 230, y2: 235, width: mc * 30, color: '#C15F3C', label: `MC=${(mc*100).toFixed(0)}` },
-    { x1: 180, y1: 310, x2: 230, y2: 255, width: bi * 30, color: '#26c6da', label: `BI=${(bi*100).toFixed(0)}` },
-    { x1: 340, y1: 235, x2: 390, y2: 235, width: tr * 25, color: '#4caf50', label: `TR=${(tr*100).toFixed(0)}` },
+    { x1: 180, y1: 80, x2: 230, y2: 155, width: mc * 30, color: '#C15F3C', label: `MC=${(mc*100).toFixed(0)}` },
+    { x1: 180, y1: 230, x2: 230, y2: 175, width: bi * 30, color: '#26c6da', label: `BI=${(bi*100).toFixed(0)}` },
+    { x1: 340, y1: 155, x2: 390, y2: 155, width: tr * 25, color: '#4caf50', label: `TR=${(tr*100).toFixed(0)}` },
   ]
 
   flows.forEach(fl => {
@@ -87,9 +88,9 @@ function drawSankey() {
   })
 
   // Title annotations
-  g.append('text').attr('x', SW / 2 - sm.left - sm.right).attr('y', SH - sm.top - sm.bottom - 5)
+  g.append('text').attr('x', (SW - sm.left - sm.right) / 2).attr('y', SH - sm.top - sm.bottom + 8)
     .attr('fill', 'var(--text-tertiary)').attr('font-size', 10).attr('text-anchor', 'middle')
-    .text('Fiscal solvency: Money Creation + Bond Issuance + Tax Revenue → Government Spending / Debt Service')
+    .text('Financing identity: money creation + bond issuance + tax revenue = spending + debt service')
 }
 
 watch([moneyCreation, bondIssuance, taxRevenue], drawSankey)
@@ -150,7 +151,7 @@ function drawTAccount() {
   const liabItems = [
     { label: 'Currency', value: currency.value, color: '#C15F3C' },
     { label: 'Reserves', value: reserveDeposits.value, color: '#f3df31' },
-    { label: 'Equity', value: Math.abs(equity.value), color: equity.value >= 0 ? '#4caf50' : '#e57373' },
+    { label: equity.value >= 0 ? 'Equity' : 'Equity (negative)', value: equity.value, color: equity.value >= 0 ? '#4caf50' : '#e57373' },
   ]
 
   let ay = 44
@@ -177,7 +178,8 @@ function drawTAccount() {
   let ly = 44
   const lx = halfW + 20
   liabItems.forEach(item => {
-    g.append('rect').attr('x', lx).attr('y', ly).attr('width', Math.abs(item.value) * barScale).attr('height', 26)
+    // cap the bar so a large equity value cannot run past the right edge of the chart
+    g.append('rect').attr('x', lx).attr('y', ly).attr('width', Math.min(Math.abs(item.value) * barScale, w - lx)).attr('height', 26)
       .attr('fill', item.color).attr('opacity', 0.7).attr('rx', 4)
     g.append('text').attr('x', lx + 6).attr('y', ly + 16)
       .attr('fill', 'var(--text-primary)').attr('font-size', 11).attr('font-weight', '600')
@@ -191,8 +193,8 @@ function drawTAccount() {
   // Balance check
   g.append('text').attr('x', w).attr('y', h).attr('text-anchor', 'end')
     .attr('font-size', 10)
-    .attr('fill', '#4caf50')
-    .text(`Equity = ${equity.value.toFixed(3)}`)
+    .attr('fill', equity.value >= 0 ? '#4caf50' : '#e57373')
+    .text(`Equity = assets − liabilities = ${equity.value.toFixed(3)}`)
 }
 
 watch([govBonds, foreignRes, loans, currency, reserveDeposits], drawTAccount)
@@ -235,6 +237,11 @@ onMounted(drawTAccount)
           <SliderControl v-model="bondIssuance" :min="0.00" :max="1.00" :step="0.05" label="Bond issuance" unit="" />
           <SliderControl v-model="taxRevenue" :min="0.10" :max="0.80" :step="0.05" label="Tax revenue" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\Delta M', name: 'Money creation rate', text: 'Seigniorage: spending financed by issuing new money. Widens the orange flow into spending; in fiscal theory it is just another nominal liability that must ultimately be backed by surpluses.' },
+          { sym: '\\Delta B', name: 'Bond issuance', text: 'Spending financed by selling new government bonds. Widens the blue flow; bonds and money together are the nominal debt whose real value the surplus backs.' },
+          { sym: 's', name: 'Tax revenue', text: 'Primary surpluses that back all nominal liabilities. Widens the green fiscal-backing flow; higher surpluses support a higher real value of money plus bonds, i.e. a lower price level.' },
+        ]" />
         <div class="viz-chart">
           <svg ref="sankeySvgRef" style="width:100%; height:auto;"></svg>
         </div>
@@ -261,6 +268,13 @@ onMounted(drawTAccount)
           <SliderControl v-model="currency" :min="0.05" :max="0.60" :step="0.02" label="Currency in circulation (liab.)" unit="" />
           <SliderControl v-model="reserveDeposits" :min="0.00" :max="0.60" :step="0.02" label="Reserve deposits (liab.)" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: 'B^{CB}', name: 'Government bonds held', text: 'Treasury securities on the central bank asset side. Raising it (QE) adds to assets and, with liabilities fixed, to equity.' },
+          { sym: 'R^*', name: 'Foreign reserves', text: 'Foreign-currency assets. Real assets like these are the kind of backing that can pin down the value of central bank money on their own.' },
+          { sym: 'L', name: 'Loans to banks', text: 'Lending to commercial banks (discount window, repo). Adds to assets; a riskier asset whose losses would hit equity.' },
+          { sym: 'M', name: 'Currency in circulation', text: 'Notes held by the public, a central bank liability. Raising it with assets unchanged lowers equity.' },
+          { sym: '\\text{Res}', name: 'Reserve deposits', text: 'Bank deposits at the central bank, the other monetary liability. When liabilities exceed assets, equity turns negative (red) and the bank would need a fiscal recapitalization.' },
+        ]" />
 
         <div
           :style="{

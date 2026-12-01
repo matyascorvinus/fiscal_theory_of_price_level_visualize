@@ -7,6 +7,15 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import ParamHints from '../components/ParamHints.vue'
+
+// Percent tick labels with just enough decimals for the tick spacing.
+function pctFormat(sc: d3.ScaleLinear<number, number>, n: number) {
+  const t = sc.ticks(n)
+  const step = t.length > 1 ? Math.abs(t[1] - t[0]) : 0.01
+  const fmt = d3.format(`.${d3.precisionFixed(step * 100)}f`)
+  return (d: d3.NumberValue) => `${fmt(+d * 100)}%`
+}
 
 const ACCENT = getPartColor(17)
 
@@ -92,7 +101,7 @@ function drawIRF() {
     const col = idx % nCols
     const row = Math.floor(idx / nCols)
     const ox = col * pW + m.left
-    const oy = row * pH + m.top + (row === 0 ? 24 : 0)
+    const oy = 24 + row * pH + m.top            // 24px band for the shared legend
     const iW = pW - m.left - m.right
     const iH = pH - m.top - m.bottom
 
@@ -110,7 +119,11 @@ function drawIRF() {
     const ySc = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([iH, 0])
 
     g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickSize(3))
-    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(d3.format('.3f')))
+    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(pctFormat(ySc, 4)))
+    if ([...panel.old, ...panel.nw].some(v => Math.abs(v) > Y_CAP)) {
+      g.append('text').attr('x', iW - 2).attr('y', 10).attr('text-anchor', 'end')
+        .attr('font-size', 9).attr('fill', '#e57373').text('off scale: clipped at ±5%')
+    }
     g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
       .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
 
@@ -129,13 +142,17 @@ function drawIRF() {
   })
 
   // Global legend
-  const leg = svg.append('g').attr('transform', `translate(${W / 2 - 120}, 8)`)
+  svg.append('text').attr('x', W / 2).attr('y', H - 3).attr('text-anchor', 'middle')
+    .attr('font-size', 10).attr('fill', 'var(--text-tertiary)')
+    .text('Periods after a 1% disturbance u₀ (deviations from steady state)')
+
+  const leg = svg.append('g').attr('transform', `translate(${W / 2 - 160}, 8)`)
   leg.append('line').attr('x1', 0).attr('x2', 20).attr('y1', 6).attr('y2', 6)
     .attr('stroke', '#C15F3C').attr('stroke-width', 2).attr('stroke-dasharray', '5,3')
   leg.append('text').attr('x', 24).attr('y', 10).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('Old-Keynesian (backward)')
-  leg.append('line').attr('x1', 150).attr('x2', 170).attr('y1', 6).attr('y2', 6)
+  leg.append('line').attr('x1', 180).attr('x2', 200).attr('y1', 6).attr('y2', 6)
     .attr('stroke', ACCENT).attr('stroke-width', 2)
-  leg.append('text').attr('x', 174).attr('y', 10).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('New-Keynesian (forward)')
+  leg.append('text').attr('x', 204).attr('y', 10).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('New-Keynesian (forward)')
 }
 
 // ── Viz 2: Optimal Policy Determinacy Boundary ─────────────────────────────
@@ -169,6 +186,9 @@ function drawDeterminacy() {
   const ySc = d3.scaleLinear().domain([0, 2]).range([iH, 0])
 
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
+  svg.append('defs').append('clipPath').attr('id', 'ch17-det-clip')
+    .append('rect').attr('width', iW).attr('height', iH)
+  const plot = g.append('g').attr('clip-path', 'url(#ch17-det-clip)')
 
   // Build determinacy grid
   const cellW = iW / phiPiRange.length
@@ -178,7 +198,7 @@ function drawDeterminacy() {
     phiXRange.forEach((phi_x) => {
       const determinate = kappa * (phi_pi - 1) + (1 - beta) * phi_x > 0
       if (determinate) {
-        g.append('rect')
+        plot.append('rect')
           .attr('x', xSc(phi_pi) - cellW / 2)
           .attr('y', ySc(phi_x) - cellH / 2)
           .attr('width', cellW + 1)
@@ -193,7 +213,7 @@ function drawDeterminacy() {
     .map((fx): [number, number] => [Math.max(0, 1 - ((1 - beta) / kappa) * fx), fx])
     .filter(([pi]) => pi >= 0 && pi <= 3)
 
-  g.append('path')
+  plot.append('path')
     .datum(boundaryData)
     .attr('d', d3.line<[number, number]>().x(d => xSc(d[0])).y(d => ySc(d[1])))
     .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.2)
@@ -215,13 +235,17 @@ function drawDeterminacy() {
   g.append('text').attr('x', xSc(2.2)).attr('y', ySc(1.5))
     .attr('font-size', 11).attr('fill', ACCENT).attr('font-weight', '600')
     .attr('text-anchor', 'middle').text('DETERMINATE')
-  g.append('text').attr('x', xSc(0.3)).attr('y', ySc(0.3))
-    .attr('font-size', 11).attr('fill', '#888').attr('font-weight', '600')
-    .attr('text-anchor', 'middle').text('INDETERMINATE')
+  // Place the label inside the indeterminate region (it shrinks to nothing for small κ / β)
+  const bnd = 1 - ((1 - beta) / kappa) * 0.08
+  if (bnd > 0.45) {
+    g.append('text').attr('x', xSc(bnd / 2)).attr('y', ySc(0.08) - 4)
+      .attr('font-size', 11).attr('fill', '#888').attr('font-weight', '600')
+      .attr('text-anchor', 'middle').text('INDETERMINATE')
+  }
 
   g.append('text').attr('x', iW / 2).attr('y', -12)
     .attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', '700')
-    .attr('fill', 'var(--text-primary)').text(`β = ${beta.toFixed(2)},  κ = ${kappa.toFixed(2)}`)
+    .attr('fill', 'var(--text-primary)').text(`β = ${beta.toFixed(3)},  κ = ${kappa.toFixed(2)}`)
 }
 
 onMounted(() => { drawIRF(); drawDeterminacy() })
@@ -270,6 +294,10 @@ watch([betaParam, kappaParam], drawDeterminacy)
         <div class="viz-chart">
           <svg ref="irfSvgRef" style="width:100%; height:auto;"></svg>
         </div>
+        <ParamHints :items="[
+          { sym: '\\rho', name: 'Disturbance persistence', text: 'How long the policy disturbance uₜ lasts. In the New-Keynesian model a persistent disturbance makes inflation and the interest rate fall together (Fisherian); only fairly transitory ones give the textbook rate-up, inflation-down response.' },
+          { sym: '\\phi', name: 'Taylor-rule response', text: 'Reaction of the rate to inflation. In the old-Keynesian model φ > 1 stops the disinflation from spiraling (φ < 1 explodes, clipped); in the New-Keynesian model it scales the impact jump, −u/(φ − ρ + …), which blows up as φ nears ρ.' },
+        ]" />
       </div>
     </section>
 
@@ -295,6 +323,10 @@ watch([betaParam, kappaParam], drawDeterminacy)
         <div class="viz-chart">
           <svg ref="detSvgRef" style="width:100%; height:auto;"></svg>
         </div>
+        <ParamHints :items="[
+          { sym: '\\beta', name: 'Discount factor', text: 'Weight on expected future inflation in the Phillips curve. The boundary is φ_π = 1 − (1−β)φ_x/κ, so as β → 1 the output-gap response stops helping and the boundary becomes the vertical line φ_π = 1.' },
+          { sym: '\\kappa', name: 'Phillips-curve slope', text: 'Price flexibility. A flatter curve (small κ) makes the output-gap response count for more, tilting the boundary so a large φ_x can deliver determinacy with φ_π < 1.' },
+        ]" />
       </div>
     </section>
 
@@ -345,6 +377,7 @@ watch([betaParam, kappaParam], drawDeterminacy)
 .viz-section { margin: 40px 0; }
 .viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
 .viz-controls { display: flex; flex-direction: column; gap: 4px; }
+.viz-container > .param-hints { grid-column: 1 / -1; margin-bottom: 0; }
 .viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
 .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }
 .key-equations { margin: 40px 0 24px; }

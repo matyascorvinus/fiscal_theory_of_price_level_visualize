@@ -7,6 +7,15 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
+
+// Percent tick labels with just enough decimals for the tick spacing (avoids '1.2%, 1.2%').
+function pctFormat(sc: d3.ScaleLinear<number, number>, n: number) {
+  const t = sc.ticks(n)
+  const step = t.length > 1 ? Math.abs(t[1] - t[0]) : 0.01
+  const fmt = d3.format(`.${d3.precisionFixed(step * 100)}f`)
+  return (d: d3.NumberValue) => `${fmt(+d * 100)}%`
+}
 
 const color = getPartColor(12)
 
@@ -32,8 +41,11 @@ function drawTaylor() {
   const w = TW - tm.left - tm.right
   const h = TH - tm.top - tm.bottom
   const g = svg.append('g').attr('transform', `translate(${tm.left},${tm.top})`)
+  svg.append('defs').append('clipPath').attr('id', 'ch12-taylor-clip')
+    .append('rect').attr('width', w).attr('height', h)
+  const plot = g.append('g').attr('clip-path', 'url(#ch12-taylor-clip)')
 
-  const piRange = d3.range(-0.02, 0.12, 0.001)
+  const piRange = d3.range(-0.02, 0.1205, 0.001)
   const xSc = d3.scaleLinear().domain([-0.02, 0.12]).range([0, w])
   const ySc = d3.scaleLinear().domain([-0.02, 0.16]).range([h, 0])
 
@@ -54,7 +66,7 @@ function drawTaylor() {
   // 45-degree line (Fisher line: i = π + r*)
   const fisher = piRange.map(pi => ({ pi, i: pi + rStar.value }))
   const fisherLine = d3.line<{ pi: number; i: number }>().x(d => xSc(d.pi)).y(d => ySc(d.i))
-  g.append('path').datum(fisher).attr('d', fisherLine)
+  plot.append('path').datum(fisher).attr('d', fisherLine)
     .attr('fill', 'none').attr('stroke', 'var(--border)').attr('stroke-width', 1.5)
     .attr('stroke-dasharray', '8,4')
   g.append('text').attr('x', xSc(0.10)).attr('y', ySc(0.10 + rStar.value) - 6)
@@ -64,8 +76,16 @@ function drawTaylor() {
   const taylorData = piRange.map(pi => ({ pi, i: taylorRate(pi) }))
   const taylorLine = d3.line<{ pi: number; i: number }>().x(d => xSc(d.pi)).y(d => ySc(d.i))
   const ruleColor = phiPi.value > 1 ? '#4caf50' : '#e57373'
-  g.append('path').datum(taylorData).attr('d', taylorLine)
+  plot.append('path').datum(taylorData).attr('d', taylorLine)
     .attr('fill', 'none').attr('stroke', ruleColor).attr('stroke-width', 2.5)
+
+  // Same rule in a recession (output gap x = -2%): shifted down by phi_x * 2%
+  const recData = piRange.map(pi => ({ pi, i: taylorRate(pi, -0.02) }))
+  if (phiX.value > 0) {
+    plot.append('path').datum(recData).attr('d', taylorLine)
+      .attr('fill', 'none').attr('stroke', ruleColor).attr('stroke-width', 1.5)
+      .attr('stroke-dasharray', '3,3').attr('opacity', 0.7)
+  }
 
   // Stability region shading
   // Determinacy is a property of the rule's slope, not a region of the (pi, i) plane
@@ -84,13 +104,19 @@ function drawTaylor() {
     .attr('fill', ruleColor).attr('stroke', '#fff').attr('stroke-width', 2)
   g.append('text').attr('x', xSc(eqPi) + 10).attr('y', ySc(eqI) - 4)
     .attr('fill', ruleColor).attr('font-size', 11).attr('font-weight', '700')
-    .text(`(π*=${(piStar.value*100).toFixed(0)}%, i=${(eqI*100).toFixed(1)}%)`)
+    .text(`(π*=${(piStar.value*100).toFixed(1)}%, i=${(eqI*100).toFixed(1)}%)`)
 
   // Legend
   g.append('line').attr('x1', w - 160).attr('x2', w - 144).attr('y1', 8).attr('y2', 8)
     .attr('stroke', ruleColor).attr('stroke-width', 2.5)
   g.append('text').attr('x', w - 140).attr('y', 12).attr('fill', 'var(--text-secondary)').attr('font-size', 10)
     .text(`Taylor rule (φ_π=${phiPi.value.toFixed(2)})`)
+  if (phiX.value > 0) {
+    g.append('line').attr('x1', w - 160).attr('x2', w - 144).attr('y1', 24).attr('y2', 24)
+      .attr('stroke', ruleColor).attr('stroke-width', 1.5).attr('stroke-dasharray', '3,3')
+    g.append('text').attr('x', w - 140).attr('y', 28).attr('fill', 'var(--text-secondary)').attr('font-size', 10)
+      .text('same rule, output gap −2%')
+  }
 }
 
 watch([phiPi, phiX, rStar, piStar], drawTaylor)
@@ -165,7 +191,7 @@ function drawIRF() {
 
     g.append('g').attr('transform', `translate(0,${panelH})`)
       .call(d3.axisBottom(xSc).ticks(5).tickFormat(d => String(+d)))
-    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(d => `${(+d * 100).toFixed(1)}%`))
+    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(pctFormat(ySc, 4)))
 
     // Zero line
     if (ext[0] < 0 && ext[1] > 0) {
@@ -185,7 +211,7 @@ function drawIRF() {
   // Peg annotation
   svg.append('text').attr('x', IW / 2).attr('y', IH - 2)
     .attr('fill', 'var(--text-tertiary)').attr('font-size', 10).attr('text-anchor', 'middle')
-    .text(`Interest rate peg ī = ${(pegLevel.value * 100).toFixed(1)}% — price level determined by fiscal theory`)
+    .text(`Periods after a 1% surplus shortfall · peg ī = ${(pegLevel.value * 100).toFixed(1)}% · price level determined by fiscal theory`)
 }
 
 watch([irfs], drawIRF)
@@ -231,6 +257,12 @@ onMounted(drawIRF)
           <SliderControl v-model="rStar" :min="0.00" :max="0.06" :step="0.005" label="r* — natural rate" unit="" />
           <SliderControl v-model="piStar" :min="0.00" :max="0.05" :step="0.005" label="π* — inflation target" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\phi_\\pi', name: 'Inflation coefficient', text: 'Slope of the rule: how many points the rate rises per point of inflation. Above 1 the line is steeper than the Fisher line (green, active, determinate in the new-Keynesian model); below 1 it is flatter (red, passive) and fiscal policy must select the price level.' },
+          { sym: '\\phi_x', name: 'Output-gap coefficient', text: 'How much the rate responds to the output gap. The solid line holds the gap at zero; the dashed line shows the same rule in a recession (gap −2%), shifted down by 2φ_x points.' },
+          { sym: 'r^*', name: 'Natural real rate', text: 'Real rate consistent with a zero output gap. Raising it shifts both the Fisher line and the rule up one for one, so the crossing stays at π = π*.' },
+          { sym: '\\pi^*', name: 'Inflation target', text: 'Inflation at which the rule crosses the Fisher line (the dot). Moving it slides the equilibrium point along the Fisher line.' },
+        ]" />
 
         <div
           :style="{
@@ -269,6 +301,10 @@ onMounted(drawIRF)
           <SliderControl v-model="pegLevel" :min="0.00" :max="0.10" :step="0.005" label="Peg level ī" unit="" />
           <SliderControl v-model="surplusPersist" :min="0.10" :max="0.99" :step="0.05" label="Surplus persistence ρ" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\bar{\\imath}', name: 'Interest-rate peg', text: 'Fixed nominal rate. Inflation settles at ī minus the real rate (about 3%) — the Fisher relation — so a higher peg means higher long-run inflation, not lower.' },
+          { sym: '\\rho', name: 'Surplus persistence', text: 'How slowly the 1% surplus shortfall dies out. A more persistent shortfall lowers the present value of surpluses by more, so the inflation jump at t = 0 is larger.' },
+        ]" />
         <div class="viz-chart">
           <svg ref="irfSvgRef" style="width:100%; height:auto;"></svg>
         </div>

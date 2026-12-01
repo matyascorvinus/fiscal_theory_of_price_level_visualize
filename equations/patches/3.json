@@ -1,0 +1,904 @@
+{
+ "0": {
+  "orig": "B_{t-1}^{(t)} = P_t s_t +",
+  "explanation": "Flow condition with long-term debt (section preview of (3.2)): bonds maturing at t, B_{t-1}^{(t)}, are paid off with the primary surplus P_t s_t or by net sales of bonds of every longer maturity t+j at their prices Q_t^{(t+j)}."
+ },
+ "1": {
+  "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+  "explanation": "Valuation equation with long-term debt (section preview of (3.3)): the market value of all outstanding zero-coupon debt, each maturity priced at Q_t^{(t+j)}, divided by the price level equals the present value of real primary surpluses."
+ },
+ "2": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "Q_t^{(t+j)} = E_t \\left( \\beta^j \\frac{P_t}{P_{t+j}} \\right)",
+  "tag": "3.1",
+  "page": 53,
+  "explanation": "Price of a nominal zero-coupon bond due at t+j: the discounted expected real value of its $1 payoff, β^j E_t(P_t/P_{t+j}). Expected future inflation lowers long-term bond prices today."
+ },
+ "3": {
+  "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+  "latex": "B_{t-1}^{(t)} = P_t s_t + \\sum_{j=1}^{\\infty} Q_t^{(t+j)} \\left( B_t^{(t+j)} - B_{t-1}^{(t+j)} \\right)",
+  "tag": "3.2",
+  "page": 53,
+  "explanation": "Nominal flow condition with long-term debt: money created to redeem maturing bonds B_{t-1}^{(t)} must be soaked up by the primary surplus or by sales (net of repurchases) of longer-maturity bonds at market prices Q_t^{(t+j)}."
+ },
+ "4": {
+  "orig": "B_{t-1} = P_t s_t + \\frac",
+  "latex": "\\frac{\\sum_{j=0}^{\\infty} Q_t^{(t+j)} B_{t-1}^{(t+j)}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+  "tag": "3.3",
+  "page": 53,
+  "explanation": "Valuation equation with long-term debt: the real market value of nominal debt equals the present value of real primary surpluses. A fiscal shock can now be absorbed by lower bond prices (expected future inflation) instead of a jump in P_t."
+ },
+ "5": {
+  "orig": "Q_t^{(t+j)} = E_t \\left( ",
+  "latex": "\\frac{B_{t-1}}{P_t y_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j \\frac{y_{t+j}}{y_t} \\frac{s_{t+j}}{y_{t+j}}",
+  "page": 54,
+  "explanation": "Valuation equation in ratios to GDP (section preview): the debt-to-GDP ratio B_{t-1}/(P_t y_t) equals the present value of future surplus-to-GDP ratios, weighted by cumulative output growth y_{t+j}/y_t."
+ },
+ "6": {
+  "orig": "B_{t-1}^{(t)} = P_t s_t +",
+  "latex": "\\frac{1}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j \\left( \\frac{s_{t+j}}{B_{t-1}} \\right)",
+  "page": 54,
+  "explanation": "Value of a single dollar (section preview of (3.4)): 1/P_t equals the present value of future surpluses divided by the debt outstanding today, B_{t-1}."
+ },
+ "7": {
+  "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+  "hide": true
+ },
+ "8": {
+  "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+  "latex": "\\frac{B_{t-1}}{P_t y_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j \\frac{y_{t+j}}{y_t} \\frac{s_{t+j}}{y_{t+j}}",
+  "page": 54,
+  "explanation": "Debt-to-GDP valuation: multiplying and dividing by real GDP y_t, the debt-to-GDP ratio equals the present value of surplus-to-GDP ratios plus an adjustment for growth y_{t+j}/y_t; more growth means larger surpluses at the same surplus/GDP ratio."
+ },
+ "9": {
+  "orig": "r_{t+1} \\equiv r_{t+1}^n ",
+  "latex": "\\frac{1}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j \\left( \\frac{s_{t+j}}{B_{t-1}} \\right)",
+  "tag": "3.4",
+  "page": 54,
+  "explanation": "Price-level form of the valuation equation: the real value of a dollar, 1/P_t, equals discounted future surpluses divided by today's nominal debt B_{t-1}, so it is surpluses per dollar of debt outstanding that pin down the price level."
+ },
+ "10": {
+  "orig": "\\frac{1}{P_t} = E_t \\sum_",
+  "hide": true
+ },
+ "11": {
+  "orig": "\\frac{B_{t-1}}{P_t y_t} =",
+  "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} s_{t+j}",
+  "page": 55,
+  "explanation": "Valuation with a general stochastic discount factor (section preview of (3.5)): real debt equals the expected sum of future surpluses weighted by the discount factor ratio Λ_{t+j}/Λ_t (e.g. marginal-utility growth) instead of β^j."
+ },
+ "12": {
+  "orig": "\\tilde{s}_{t+1} \\equiv \\f",
+  "latex": "\\frac{B_{t-1}}{P_t} = \\sum_{j=0}^{\\infty} \\left( \\prod_{k=1}^{j} \\frac{1}{R_{t+k}} \\right) s_{t+j}",
+  "page": 55,
+  "explanation": "Valuation discounted at ex post government-bond returns (section preview of (3.6)): real debt equals future surpluses discounted by the cumulative realized real return R on government debt."
+ },
+ "13": {
+  "orig": "B_t^{(t+j)} = \\omega^j B_",
+  "latex": "R_{t+1} = \\frac{1}{Q_t} \\frac{P_t}{P_{t+1}} = (1 + i_t) \\frac{P_t}{P_{t+1}}",
+  "page": 55,
+  "explanation": "Ex post real return on one-period government debt: the gross nominal rate 1+i_t = 1/Q_t times realized deflation P_t/P_{t+1}; unexpected inflation lowers the realized return."
+ },
+ "14": {
+  "orig": "+ \\sum_{j=1}^{\\infty} (\\r",
+  "latex": "\\frac{\\Lambda_{t+1}}{\\Lambda_t} = \\beta \\frac{u'(c_{t+1})}{u'(c_t)}",
+  "page": 55,
+  "explanation": "Stochastic discount factor from consumption: the one-period discount factor is β times the ratio of marginal utilities u'(c_{t+1})/u'(c_t), so payoffs in bad times (high marginal utility) are valued more."
+ },
+ "15": {
+  "orig": "\\Delta_t dR_t^n = \\int_{\\",
+  "latex": "Q_t = E_t \\left( \\frac{\\Lambda_{t+1}}{\\Lambda_t} \\frac{P_t}{P_{t+1}} \\right)",
+  "page": 55,
+  "explanation": "One-period nominal bond price with risk: Q_t is the expected discounted real value of $1 next period, E_t[(Λ_{t+1}/Λ_t)(P_t/P_{t+1})]; it can include a risk premium if inflation covaries with marginal utility."
+ },
+ "16": {
+  "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+  "latex": "\\frac{B_{t-1}}{P_t} = s_t + E_t \\left( \\frac{\\Lambda_{t+1}}{\\Lambda_t} \\frac{P_t}{P_{t+1}} \\right) \\frac{B_t}{P_t}",
+  "explanation": "Flow condition (2.5) with risk: maturing real debt is paid by today's surplus plus the real revenue from selling new bonds B_t at price Q_t = E_t[(Λ_{t+1}/Λ_t)(P_t/P_{t+1})]."
+ },
+ "17": {
+  "orig": "\\frac{B_{t-1}}{P_t} = \\su",
+  "latex": "\\lim_{T \\to \\infty} E_t \\left( \\frac{\\Lambda_T}{\\Lambda_t} \\frac{B_{T-1}}{P_T} \\right) = 0",
+  "explanation": "Transversality condition with a stochastic discount factor: the discounted expected real value of debt far in the future must vanish, so debt cannot be rolled over forever without surpluses."
+ },
+ "18": {
+  "orig": "R_{t+1} = \\frac{1}{Q_t} \\",
+  "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} s_{t+j}",
+  "tag": "3.5",
+  "explanation": "Stochastically discounted valuation formula: the real value of nominal debt equals the expected present value of future primary surpluses, discounted with the stochastic discount factor Λ_{t+j}/Λ_t."
+ },
+ "19": {
+  "orig": "\\frac{\\Lambda_{t+1}}{\\Lam",
+  "latex": "\\frac{B_{t-1}}{P_t} = s_t + \\frac{Q_t B_t}{P_t} = s_t + \\frac{Q_t P_{t+1}}{P_t} \\frac{B_t}{P_{t+1}}",
+  "page": 56,
+  "explanation": "One-period flow condition rewritten to prepare for discounting at the realized return: debt due today is covered by the surplus plus revenue from selling B_t at Q_t, written in terms of next period's real value B_t/P_{t+1}."
+ },
+ "20": {
+  "orig": "Q_t = E_t \\left( \\frac{\\L",
+  "latex": "R_{t+1} = \\frac{1}{Q_t} \\frac{P_t}{P_{t+1}} = (1 + i_t) \\frac{P_t}{P_{t+1}}",
+  "page": 56,
+  "explanation": "Definition of the ex post real return on one-period government debt: R_{t+1} = (1+i_t) P_t/P_{t+1}, the nominal rate deflated by realized inflation."
+ },
+ "21": {
+  "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+  "latex": "\\frac{B_{t-1}}{P_t} = s_t + \\frac{1}{R_{t+1}} \\frac{B_t}{P_{t+1}}",
+  "page": 56,
+  "explanation": "Flow condition with the realized return: real debt today equals the surplus plus next period's real debt discounted at the ex post real return R_{t+1} on government bonds."
+ },
+ "22": {
+  "orig": "\\lim_{T \\to \\infty} E_t \\",
+  "latex": "\\frac{B_{t-1}}{P_t} = \\sum_{j=0}^{\\infty} \\left( \\prod_{k=1}^{j} \\frac{1}{R_{t+k}} \\right) s_{t+j} + \\lim_{T \\to \\infty} \\left( \\prod_{k=1}^{T} \\frac{1}{R_{t+k}} \\right) \\frac{B_{t+T-1}}{P_{t+T}}",
+  "page": 56,
+  "explanation": "Iterating the flow condition forward with realized returns: real debt equals surpluses discounted at cumulative ex post returns plus a terminal term; this holds ex post, state by state."
+ },
+ "23": {
+  "orig": "\\frac{B_{t-1}}{P_t} = \\su",
+  "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\left( \\prod_{k=1}^{j} \\frac{1}{R_{t+k}} \\right) s_{t+j}",
+  "tag": "3.6",
+  "explanation": "Present value using ex post returns: when the terminal term vanishes, real debt equals the expected sum of surpluses discounted at cumulative realized government-bond returns. It is a rearranged definition of return, valid under any probabilities."
+ },
+ "24": {
+  "orig": "R_{t+1} = \\frac{\\sum_{j=0",
+  "tag": "3.7",
+  "explanation": "Ex post real return on the whole portfolio of long-term government debt: next period's market value of the bonds held from t to t+1 over their market value at t, times realized deflation P_t/P_{t+1}."
+ },
+ "25": {
+  "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+  "latex": "\\frac{\\sum_{j=0}^{\\infty} Q_t^{(t+j)} B_{t-1}^{(t+j)}}{P_t} = s_t + \\frac{1}{R_{t+1}} \\frac{\\sum_{j=0}^{\\infty} Q_{t+1}^{(t+1+j)} B_t^{(t+1+j)}}{P_{t+1}}",
+  "page": 57,
+  "explanation": "Flow identity with long-term debt and portfolio returns: the market value of debt today equals the surplus plus next period's market value of debt discounted by the realized portfolio return R_{t+1} from (3.7)."
+ },
+ "26": {
+  "orig": "R_{t+1} = \\frac{1}{Q_t} \\",
+  "latex": "\\frac{\\sum_{j=0}^{\\infty} Q_t^{(t+j)} B_{t-1}^{(t+j)}}{P_t} = \\sum_{j=0}^{\\infty} \\left( \\prod_{k=1}^{j} \\frac{1}{R_{t+k}} \\right) s_{t+j}",
+  "tag": "3.8",
+  "page": 57,
+  "explanation": "Iterated valuation with long-term debt: the real market value of the whole maturity structure equals future surpluses discounted at cumulative realized returns on the government bond portfolio."
+ },
+ "27": {
+  "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j \\left( s_{t+j} + \\frac{i_{t+j}}{1 + i_{t+j}} \\frac{M_{t+j}}{P_{t+j}} \\right)",
+  "page": 57,
+  "explanation": "Valuation with non-interest-bearing money (section preview of (3.10)): bonds plus money are backed by surpluses plus seigniorage counted as interest saved, i/(1+i) times real money balances."
+ },
+ "28": {
+  "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+  "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j \\left( s_{t+j} + \\frac{\\Delta M_{t+j}}{P_{t+j}} \\right)",
+  "explanation": "Alternative valuation with money (section preview of (3.11)): bonds alone are backed by surpluses plus seigniorage counted as new money printed, Δ M/P."
+ },
+ "29": {
+  "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+  "latex": "B_{t-1} + M_{t-1} = P_t s_t + \\frac{1}{1 + i_t} B_t + M_t",
+  "tag": "3.9",
+  "explanation": "Flow condition with cash held overnight: maturing bonds plus last period's money are paid by the surplus, new bond sales at 1/(1+i_t), and the new money stock M_t."
+ },
+ "30": {
+  "orig": "B_{t-1} + M_{t-1} = P_t s",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} \\left( s_{t+j} + \\frac{i_{t+j}}{1 + i_{t+j}} \\frac{M_{t+j}}{P_{t+j}} \\right)",
+  "tag": "3.10",
+  "page": 58,
+  "explanation": "Valuation with money, seigniorage as interest saving: bonds plus money equal the discounted value of surpluses plus i/(1+i) times real money, the interest the government saves because money pays nothing."
+ },
+ "31": {
+  "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+  "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} \\left( s_{t+j} + \\frac{\\Delta M_{t+j}}{P_{t+j}} \\right)",
+  "tag": "3.11",
+  "page": 58,
+  "explanation": "Valuation with money, seigniorage as money printing: bonds alone equal the discounted value of surpluses plus the real value of newly printed money Δ M_t = M_t - M_{t-1}."
+ },
+ "32": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "B_{t-1} + M_{t-1} = P_t s_t + \\frac{1}{1 + i_t} B_t + \\frac{1}{1 + i_t^m} M_t",
+  "tag": "3.12",
+  "explanation": "Flow condition when money pays interest i^m: money M_t is sold at the discount price 1/(1+i_t^m), paralleling bonds, so liquid low-rate debt gets the same notation as bonds."
+ },
+ "33": {
+  "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+  "latex": "B_{t-1}(1 + i_{t-1}) + M_{t-1}(1 + i_{t-1}^m) = P_t s_t + B_t + M_t",
+  "explanation": "The same flow condition with interest quoted the conventional way: last period's bonds and money pay their interest on arrival, (1+i_{t-1})B_{t-1} and (1+i^m_{t-1})M_{t-1}, financed by surplus and new issues."
+ },
+ "34": {
+  "orig": "B_{t-1} + M_{t-1} = P_t s",
+  "hide": true
+ },
+ "35": {
+  "orig": "B_{t-1}(1 + i_{t-1}) + M_",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = s_t + \\frac{1}{1 + i_t} \\frac{B_t + M_t}{P_t} + \\frac{i_t}{1 + i_t} \\frac{M_t}{P_t}",
+  "explanation": "Footnote step toward (3.10): dividing (3.9) by P_t and regrouping, total debt B+M rolls over at the bond price 1/(1+i_t), while i/(1+i) times money is interest saved."
+ },
+ "36": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = s_t + E_t \\left( \\frac{\\Lambda_{t+1}}{\\Lambda_t} \\frac{P_t}{P_{t+1}} \\right) \\frac{B_t + M_t}{P_t} + \\frac{i_t}{1 + i_t} \\frac{M_t}{P_t}",
+  "tag": "",
+  "explanation": "Footnote step toward (3.10): replacing 1/(1+i_t) with E_t[(Λ_{t+1}/Λ_t)(P_t/P_{t+1})] gives a recursion in real total debt that iterates forward to (3.10)."
+ },
+ "37": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "\\frac{B_{t-1}}{P_t} = s_t + E_t \\left( \\frac{\\Lambda_{t+1}}{\\Lambda_t} \\frac{P_t}{P_{t+1}} \\right) \\frac{B_t}{P_t} + \\frac{M_t - M_{t-1}}{P_t}",
+  "explanation": "Footnote step toward (3.11): writing (3.9) with only bonds rolled over, so money printed this period, (M_t - M_{t-1})/P_t, acts like additional surplus; iterating gives (3.11)."
+ },
+ "38": {
+  "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} \\left[ s_{t+j} + \\frac{i_{t+j} - i_{t+j}^m}{(1 + i_{t+j})(1 + i_{t+j}^m)} \\frac{M_{t+j}}{P_{t+j}} \\right]",
+  "tag": "3.13",
+  "page": 59,
+  "explanation": "Valuation when money pays interest i^m: seigniorage is the interest spread (i - i^m)/((1+i)(1+i^m)) times real money, so it vanishes when money pays the full bond rate."
+ },
+ "39": {
+  "orig": "\\Delta_t dR_t^n = -\\int_{",
+  "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} \\left( s_{t+j} + \\frac{\\frac{1}{1+i_{t+j}^m} M_{t+j} - M_{t+j-1}}{P_{t+j}} \\right)",
+  "tag": "3.14",
+  "page": 59,
+  "explanation": "Valuation with interest-paying money, seigniorage as money creation: bonds are backed by surpluses plus net new money, M_t/(1+i^m_t) - M_{t-1}, in real terms."
+ },
+ "40": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "R_{t+1} = \\frac{B_t + M_t}{Q_t B_t + M_t} \\frac{P_t}{P_{t+1}}",
+  "explanation": "Ex post real return on the combined portfolio of bonds and money: money's low return pulls the portfolio return down, which lowers the discount rate on government debt."
+ },
+ "41": {
+  "orig": "R_{t+1} = \\frac{B_t + M_t",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = s_t + \\frac{Q_t B_t + M_t}{P_t} = s_t + \\frac{1}{R_{t+1}} \\frac{B_t + M_t}{P_{t+1}}",
+  "explanation": "Flow condition with money discounted at the portfolio return: real bonds plus money equal the surplus plus next period's real total debt discounted at R_{t+1}."
+ },
+ "42": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = \\sum_{j=0}^{\\infty} \\left( \\prod_{k=1}^{j} \\frac{1}{R_{t+k}} \\right) s_{t+j}",
+  "explanation": "Valuation with money at the ex post portfolio return: bonds plus money equal surpluses discounted at the cumulative realized return; seigniorage is folded into the low discount rate."
+ },
+ "43": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = s_t + \\frac{1}{1 + i_t} \\frac{(B_t + M_t)}{P_t} + \\left( \\frac{1}{1 + i_t^m} - \\frac{1}{1 + i_t} \\right) \\frac{M_t}{P_t}",
+  "explanation": "Footnote step toward (3.13): (3.12) rearranged so total debt rolls over at 1/(1+i_t) and the spread 1/(1+i^m) - 1/(1+i) on money acts like extra surplus."
+ },
+ "44": {
+  "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+  "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = s_t + E_t \\left( \\frac{\\Lambda_{t+1}}{\\Lambda_t} \\frac{(B_t + M_t)}{P_{t+1}} \\right) + \\left( \\frac{1}{1 + i_t^m} - \\frac{1}{1 + i_t} \\right) \\frac{M_t}{P_t}",
+  "explanation": "Footnote step toward (3.13): the same recursion with the bond price replaced by the stochastic discount factor; iterating forward gives (3.13)."
+ },
+ "45": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "B_{t-1} = P_t s_t + \\frac{1}{1 + i_t} B_t + \\frac{1}{1 + i_t^m} M_t - M_{t-1}",
+  "explanation": "Footnote step toward (3.14): (3.12) written with only bonds rolled over, so net money creation M_t/(1+i^m_t) - M_{t-1} acts like surplus."
+ },
+ "46": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "latex": "\\frac{B_{t-1}}{P_t} = s_t + E_t \\left( \\frac{\\Lambda_{t+1}}{\\Lambda_t} \\frac{B_t}{P_{t+1}} \\right) + \\frac{\\frac{1}{1+i_t^m} M_t - M_{t-1}}{P_t}",
+  "explanation": "Footnote step toward (3.14): the bond recursion in real terms with the discount factor, plus real net money creation; iterating forward gives (3.14)."
+ },
+ "47": {
+  "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+  "tag": "3.16",
+  "explanation": "Valuation at the zero bound (i = 0): money and bonds are perfect substitutes and seigniorage vanishes, but total government debt B+M still equals the present value of surpluses, so the price level remains determined."
+ },
+ "48": {
+  "orig": "\\int_{\\tau=0}^{\\infty} e^",
+  "latex": "\\rho v_{t+1} = v_t + r_{t+1}^n - \\pi_{t+1} - \\tilde{s}_{t+1} - g_{t+1}",
+  "page": 62,
+  "explanation": "Linearized debt flow (section preview of (3.17)): next period's log debt-to-GDP ratio ρ v_{t+1} equals v_t plus the nominal bond return less inflation, less the scaled surplus and GDP growth."
+ },
+ "49": {
+  "orig": "+ \\int_{\\tau=0}^{\\infty} ",
+  "latex": "v_t = \\sum_{j=1}^{\\infty} \\rho^{j-1} \\tilde{s}_{t+j} + \\sum_{j=1}^{\\infty} \\rho^{j-1} g_{t+j} - \\sum_{j=1}^{\\infty} \\rho^{j-1} r_{t+j}^n + \\sum_{j=1}^{\\infty} \\rho^{j-1} \\pi_{t+j}",
+  "page": 62,
+  "explanation": "Linearized present value (section preview of (3.19)): log debt-to-GDP equals discounted future surpluses plus growth, minus nominal returns plus inflation (i.e. minus real returns)."
+ },
+ "50": {
+  "orig": "\\frac{B_t^{(1)}}{P_t} dt ",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} - \\Delta E_{t+1} r_{t+1}^n = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j} - \\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} g_{t+1+j} + \\sum_{j=1}^{\\infty} \\rho^j \\Delta E_{t+1} r_{t+1+j}",
+  "page": 62,
+  "explanation": "Unexpected inflation identity (section preview of (3.20)): surprise inflation less the surprise bond return equals news that lowers discounted surpluses and growth, plus news that raises future real discount rates."
+ },
+ "51": {
+  "orig": "dV_t = d\\left[\\frac{\\int_",
+  "hide": true
+ },
+ "52": {
+  "orig": "= \\frac{\\int_{j=0}^{\\inft",
+  "hide": true
+ },
+ "53": {
+  "orig": "\\rho v_{t+1} = v_t + r_{t",
+  "latex": "\\Delta E_{t+1} r_{t+1}^n = -\\sum_{j=1}^{\\infty} \\omega^j \\Delta E_{t+1} r_{t+1+j}^n = -\\sum_{j=1}^{\\infty} \\omega^j \\Delta E_{t+1} (r_{t+1+j} + \\pi_{t+1+j})",
+  "page": 63,
+  "explanation": "Bond return identity (section preview of (3.21)): with a geometric maturity structure ω, a surprise fall in the bond return mirrors news of higher future nominal returns, i.e. higher real rates or inflation."
+ },
+ "54": {
+  "orig": "v_t = \\sum_{j=1}^{\\infty}",
+  "latex": "\\sum_{j=0}^{\\infty} \\omega^j \\Delta E_{t+1} \\pi_{t+1+j} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j} - \\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} g_{t+1+j} + \\sum_{j=1}^{\\infty} (\\rho^j - \\omega^j) \\Delta E_{t+1} r_{t+1+j}",
+  "page": 63,
+  "explanation": "Weighted inflation identity (section preview of (3.22)): current and future inflation news, weighted by the maturity structure ω^j, equals news about surpluses and growth plus a discount-rate term weighted by ρ^j - ω^j."
+ },
+ "55": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "latex": "\\rho v_{t+1} = v_t + r_{t+1} - g_{t+1} - \\tilde{s}_{t+1}",
+  "tag": "3.17",
+  "page": 63,
+  "explanation": "Linearized debt evolution, a Campbell-Shiller-style identity: log debt-to-GDP rises with the log real return on government bonds and falls with GDP growth g and the scaled surplus s̃; ρ = e^{r−g} is the linearization constant."
+ },
+ "56": {
+  "orig": "\\sum_{j=0}^{\\infty} \\rho^",
+  "latex": "r_{t+1} \\equiv r_{t+1}^n - \\pi_{t+1}",
+  "tag": "",
+  "page": 63,
+  "explanation": "Log real return on government bonds: the log nominal portfolio return r^n less inflation π."
+ },
+ "57": {
+  "orig": "dR_t^n = dR_t + \\frac{d(1",
+  "latex": "\\tilde{s}_{t+1} \\equiv \\frac{\\rho}{V / (Py)} \\frac{s_{t+1}}{y_{t+1}}",
+  "page": 63,
+  "explanation": "Scaled surplus: the surplus-to-GDP ratio multiplied by ρ and divided by the steady-state debt-to-GDP ratio V/(Py), so s̃ measures surpluses relative to the debt they must support."
+ },
+ "58": {
+  "orig": "\\rho v_{t+1} = v_t + r_{t",
+  "latex": "v_t = \\sum_{j=1}^{T} \\rho^{j-1} \\tilde{s}_{t+j} + \\sum_{j=1}^{T} \\rho^{j-1} g_{t+j} - \\sum_{j=1}^{T} \\rho^{j-1} r_{t+j} + \\rho^T v_{t+T}",
+  "tag": "3.18",
+  "page": 64,
+  "explanation": "Iterating (3.17) forward T periods: today's log debt-to-GDP equals discounted surpluses and growth minus discounted real returns over the next T periods, plus discounted terminal debt."
+ },
+ "59": {
+  "orig": "\\Delta E_{t+1} r_{t+1}^n ",
+  "latex": "v_t = E_t \\sum_{j=1}^{\\infty} \\rho^{j-1} \\tilde{s}_{t+j} + E_t \\sum_{j=1}^{\\infty} \\rho^{j-1} g_{t+j} - E_t \\sum_{j=1}^{\\infty} \\rho^{j-1} r_{t+j}",
+  "tag": "3.19",
+  "page": 64,
+  "explanation": "Linearized valuation identity: log debt-to-GDP equals the expected present value of future scaled surpluses plus GDP growth, less future real bond returns (discount rates); linearizing adds these effects instead of multiplying them."
+ },
+ "60": {
+  "orig": "\\sum_{j=0}^{\\infty} \\omeg",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} - \\Delta E_{t+1} r_{t+1}^n = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j} - \\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} g_{t+1+j} + \\sum_{j=1}^{\\infty} \\rho^j \\Delta E_{t+1} r_{t+1+j}",
+  "tag": "3.20",
+  "page": 65,
+  "explanation": "Unexpected inflation identity: surprise inflation less the surprise nominal bond return equals the news-driven fall in discounted surpluses and growth plus news of higher future real returns. Debt v_t is known at t, so it drops out."
+ },
+ "61": {
+  "orig": "+ \\sum_{j=1}^{\\infty} (\\r",
+  "latex": "B_t^{(t+j)} = \\omega^j B_t",
+  "page": 65,
+  "explanation": "Geometric maturity structure: the face value of debt due j periods ahead declines at rate ω^j; ω = 0 is one-period debt and ω near 1 approaches perpetuities."
+ },
+ "62": {
+  "orig": "v_t = \\sum_{j=1}^{T} \\rho",
+  "latex": "\\Delta E_{t+1} r_{t+1}^n = -\\sum_{j=1}^{\\infty} \\omega^j \\Delta E_{t+1} r_{t+1+j}^n = -\\sum_{j=1}^{\\infty} \\omega^j \\Delta E_{t+1} (r_{t+1+j} + \\pi_{t+1+j})",
+  "tag": "3.21",
+  "page": 65,
+  "explanation": "Bond return identity: a surprise fall in today's nominal bond return mirrors news of higher future nominal returns, i.e. higher future real rates or inflation, weighted by the maturity structure ω^j."
+ },
+ "63": {
+  "orig": "v_t = E_t \\sum_{j=1}^{\\in",
+  "latex": "\\sum_{j=0}^{\\infty} \\omega^j \\Delta E_{t+1} \\pi_{t+1+j} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j} - \\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} g_{t+1+j} + \\sum_{j=1}^{\\infty} (\\rho^j - \\omega^j) \\Delta E_{t+1} r_{t+1+j}",
+  "tag": "3.22",
+  "page": 65,
+  "explanation": "Weighted inflation identity, from substituting (3.21) into (3.20): a sum of current and expected future inflation news, weighted by the maturity structure ω^j, absorbs news about surpluses, growth, and discount rates."
+ },
+ "64": {
+  "orig": "\\tilde{s}_t = s_t / V,",
+  "hide": true
+ },
+ "65": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j}",
+  "tag": "",
+  "page": 66,
+  "explanation": "Special case of (3.20) and (3.22) with one-period debt (ω = 0) and constant expected returns: unexpected inflation equals minus the news about the present value of scaled surpluses."
+ },
+ "66": {
+  "orig": "\\Delta E_{t+1} r_{t+1}^n ",
+  "latex": "\\Delta E_{t+1} \\left( \\frac{P_t}{P_{t+1}} \\right) = \\Delta E_{t+1} \\sum_{j=0}^{\\infty} \\beta^j s_{t+1+j} \\bigg/ \\left( \\frac{B_t}{P_t} \\right)",
+  "tag": "",
+  "page": 66,
+  "explanation": "The nonlinear counterpart (2.13): unexpected deflation P_t/P_{t+1} equals news about the present value of surpluses divided by the real value of debt B_t/P_t, a division the linear version builds into s̃."
+ },
+ "67": {
+  "orig": "\\sum_{j=0}^{\\infty} \\omeg",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j} + \\sum_{j=1}^{\\infty} \\rho^j \\Delta E_{t+1} r_{t+1+j}.",
+  "page": 67,
+  "explanation": "One-period debt with time-varying expected returns: unexpected inflation rises with bad surplus news and with news of higher future real returns, since a higher discount rate lowers the value of government debt."
+ },
+ "68": {
+  "orig": "- \\sum_{j=0}^{\\infty} \\rh",
+  "latex": "\\sum_{j=0}^{\\infty} \\omega^j \\Delta E_{t+1} \\pi_{t+1+j} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j}.",
+  "tag": "3.23",
+  "page": 67,
+  "explanation": "Weighted inflation identity with long-term debt and constant expected returns: a fiscal shock can be absorbed by a drawn-out path of future inflation, which devalues long-term bonds as they come due, not only by a price-level jump."
+ },
+ "69": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} - \\Delta E_{t+1} r^n_{t+1} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j}",
+  "tag": "3.24",
+  "page": 68,
+  "explanation": "Inflation identity with the bond return, constant expected returns and no growth: surprise inflation less the surprise bond return equals minus surplus news."
+ },
+ "70": {
+  "orig": "\\Delta E_{t+1} \\left( \\fr",
+  "latex": "\\Delta E_{t+1} r^n_{t+1} = -\\sum_{j=1}^{\\infty} \\omega^j \\Delta E_{t+1} \\pi_{t+1+j}.",
+  "tag": "3.25",
+  "page": 68,
+  "explanation": "Bond return identity with constant real rates: news of higher future inflation (from j = 1 on) lowers long-term bond prices today, producing a negative surprise return."
+ },
+ "71": {
+  "orig": "v_t \\equiv V_t / V.",
+  "latex": "\\frac{\\sum_{j=0}^{\\infty} Q_t^{(t+j)} B_{t-1}^{(t+j)}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+  "tag": "3.26",
+  "page": 68,
+  "explanation": "Nonlinear valuation with long-term debt restated: a fall in bond prices Q_t^{(t+j)} in the numerator can balance the equation after a fiscal shock; it marks expected future inflation to market."
+ },
+ "72": {
+  "orig": "\\sum_{j=0}^{\\infty} \\omeg",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j}.",
+  "page": 69,
+  "explanation": "Unexpected inflation identity with one-period debt and a constant discount rate (from Section 2.5): only surplus news produces surprise inflation."
+ },
+ "73": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "latex": "\\sum_{j=0}^{\\infty} \\omega^j \\Delta E_{t+1} \\pi_{t+1+j} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j} = 0,",
+  "tag": "",
+  "page": 69,
+  "explanation": "Monetary policy shock with long-term debt: a rate change with no change in surpluses leaves the ω-weighted sum of inflation news at zero, so policy can only shift the timing of inflation."
+ },
+ "74": {
+  "orig": "\\Delta_t \\left( \\int_0^{\\",
+  "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\sum_{j=1}^{\\infty} \\omega^j \\Delta E_{t+1} \\pi_{t+1+j}.",
+  "tag": "3.28",
+  "page": 69,
+  "explanation": "Solving for current inflation: a persistent, unexpected rate rise that raises expected future inflation lowers inflation today by the ω-weighted amount, even with flexible prices and unchanged surpluses."
+ },
+ "75": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "latex": "V_t = \\frac{B_t}{P_t} = E_t \\int_{\\tau=t}^{\\infty} \\frac{\\Lambda_\\tau}{\\Lambda_t} s_\\tau \\, d\\tau,",
+  "page": 71,
+  "explanation": "Continuous-time valuation with short-term debt (section preview of (3.31)): the real value of debt equals the expected integral of future surpluses discounted with the stochastic discount factor."
+ },
+ "76": {
+  "orig": "\\Delta E_{t+1} r^n_{t+1} ",
+  "latex": "V_t = \\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)} B_t^{(t+j)}}{P_t} = E_t \\int_{\\tau=t}^{\\infty} \\frac{\\Lambda_\\tau}{\\Lambda_t} s_\\tau \\, d\\tau,",
+  "page": 71,
+  "explanation": "Continuous-time valuation with long-term debt (section preview): the real market value of debt across all maturities equals the discounted expected integral of surpluses."
+ },
+ "77": {
+  "orig": "\\frac{\\sum_{j=0}^{\\infty}",
+  "latex": "\\frac{M_t + B_t}{P_t} = E_t \\int_{\\tau=t}^{\\infty} \\frac{\\Lambda_\\tau}{\\Lambda_t} \\left[ s_\\tau + (i_\\tau - i_\\tau^m) \\frac{M_\\tau}{P_\\tau} \\right] d\\tau.",
+  "page": 71,
+  "explanation": "Continuous-time valuation with money (section preview): bonds plus money are backed by surpluses plus the interest spread (i - i^m) the government saves on money."
+ },
+ "78": {
+  "orig": "\\Delta_t dv_t = \\Delta_t ",
+  "latex": "\\frac{B_t}{P_t} = E_t \\int_{\\tau=t}^{\\infty} \\frac{\\Lambda_\\tau}{\\Lambda_t} \\left( s_\\tau + \\frac{dM_\\tau}{P_\\tau} \\right).",
+  "page": 71,
+  "explanation": "Continuous-time valuation with money when i^m = 0 (section preview): bonds are backed by surpluses plus newly printed money dM/P."
+ },
+ "79": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau^m}{W_t^m} s_\\tau \\, d\\tau.",
+  "page": 71,
+  "explanation": "Valuation discounted at the cumulative real return on government debt including money (section preview): W^m folds seigniorage into a low discount rate."
+ },
+ "80": {
+  "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+  "latex": "\\frac{B_t}{P_t} i_t dt = s_t dt + \\frac{dB_t}{P_t},",
+  "page": 72,
+  "explanation": "Continuous-time flow with one-period debt (section preview of (3.29)): real interest on the debt is paid by the surplus flow or by issuing more debt dB."
+ },
+ "81": {
+  "orig": "\\sum_{j=0}^{\\infty} \\omeg",
+  "latex": "\\frac{B_t^{(t)}}{P_t}\\, dt = s_t\\, dt + \\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)}\\, dB_t^{(t+j)}\\, dj}{P_t}",
+  "page": 72,
+  "explanation": "Continuous-time flow with long-term debt (section preview): real debt maturing now is paid by the surplus flow or by net sales of longer-maturity bonds at their prices Q_t^{(t+j)}."
+ },
+ "82": {
+  "orig": "Q_t dR_t^n = 1 dt + dQ_t ",
+  "latex": "\\frac{B_t}{P_t} i_t dt + \\frac{M_t}{P_t} i_t^m dt = s_t dt + \\frac{dB_t}{P_t} + \\frac{dM_t}{P_t}.",
+  "page": 72,
+  "explanation": "Continuous-time flow with money (section preview): interest on bonds and on money is paid by the surplus flow, new bonds, or new money."
+ },
+ "83": {
+  "orig": "Qrdt + Q_t(dR_t^n - rdt) ",
+  "latex": "dv_t = rv_t dt + dR_t - rdt - \\tilde{s}_t dt",
+  "page": 72,
+  "explanation": "Linearized flow identity in continuous time (section preview of (3.42)): the proportional deviation of debt v grows at r, plus the excess real return dR - r dt, less the scaled surplus."
+ },
+ "84": {
+  "orig": "Q_t(dR_t^n - rdt) + Q_t r",
+  "latex": "v_t = \\frac{V_t}{V} = \\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\tilde{s}_{t+\\tau} \\, dt - \\int_{\\tau=0}^{\\infty} e^{-r\\tau} (dR_{t+\\tau} - rdt),",
+  "page": 72,
+  "explanation": "Linearized value identity in continuous time (section preview of (3.43)): debt's deviation from steady state equals discounted future scaled surpluses less discounted future excess real returns."
+ },
+ "85": {
+  "orig": "(dR_t^n - rdt) = s_t dt -",
+  "latex": "dR_t = dR_t^n - \\pi_t dt.",
+  "page": 72,
+  "explanation": "Real return on government bonds equals the nominal return less inflation, when the price level has no jumps or diffusions."
+ },
+ "86": {
+  "orig": "q_t \\equiv Q_t / Q",
+  "latex": "\\Delta_t dR_t^n = \\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\Delta_t \\tilde{s}_{t+\\tau} \\, dt - \\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\Delta_t dR_{t+\\tau}.",
+  "page": 72,
+  "explanation": "Continuous-time unexpected bond return identity (section preview of (3.46)): with a smooth price level, a surprise bond return equals news about discounted surpluses less news about discounted future real returns."
+ },
+ "87": {
+  "orig": "\\Delta_t dq_t = \\Delta_t ",
+  "latex": "\\Delta_t dR_t^n = -\\int_{\\tau=0}^{\\infty} e^{-(r+\\omega)\\tau} \\Delta_t dR_{t+\\tau}^n = -\\int_{\\tau=0}^{\\infty} e^{-(r+\\omega)\\tau} \\Delta_t (dR_{t+\\tau} + \\pi_{t+\\tau} dt).",
+  "page": 72,
+  "explanation": "Continuous-time bond return identity (section preview of (3.50)): a surprise bond return mirrors news of future nominal returns, i.e. real returns plus inflation, discounted at r + ω."
+ },
+ "88": {
+  "orig": "\\frac{B_t}{P_t} = E_t \\in",
+  "latex": "\\int_{\\tau=0}^{\\infty} e^{-(r+\\omega)\\tau} \\Delta_t \\pi_{t+\\tau} \\, dt = -\\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\Delta_t \\tilde{s}_{t+\\tau} \\, dt + \\int_{\\tau=0}^{\\infty} \\left( e^{-r\\tau} - e^{-(r+\\omega)\\tau} \\right) \\Delta_t dR_{t+\\tau}.",
+  "page": 72,
+  "explanation": "Continuous-time weighted inflation identity (section preview of (3.51)): future inflation news, discounted at r + ω, absorbs surplus news plus a discount-rate term weighted by e^{−rτ} - e^{−(r+ω)τ}."
+ },
+ "89": {
+  "orig": "\\frac{M_t + B_t}{P_t} = E",
+  "hide": true
+ },
+ "90": {
+  "orig": "\\frac{B_t}{P_t} i_t dt + ",
+  "latex": "B_t i_t dt = P_t s_t dt + dB_t",
+  "page": 73,
+  "explanation": "Nominal flow condition with instantaneous (floating-rate) debt: interest i_t B_t dt is paid by the nominal surplus flow or by issuing more debt dB_t."
+ },
+ "91": {
+  "orig": "\\frac{B_t + M_t}{P_t} = \\",
+  "latex": "\\frac{B_t}{P_t} i_t dt = s_t dt + \\frac{dB_t}{P_t},",
+  "page": 73,
+  "explanation": "The same flow condition in real terms: real interest on the debt equals the surplus flow plus real new debt issued."
+ },
+ "92": {
+  "orig": "V_t = \\frac{B_t}{P_t} = E",
+  "latex": "d\\left(\\frac{B_t}{P_t}\\right) = \\frac{dB_t}{P_t} + B_t d\\left(\\frac{1}{P_t}\\right) = \\frac{B_t}{P_t} i_t dt - s_t dt + B_t d\\left(\\frac{1}{P_t}\\right) = \\left(\\frac{B_t}{P_t}\\right) dR_t - s_t dt",
+  "tag": "3.30",
+  "page": 73,
+  "explanation": "Evolution of the real value of debt: B/P grows at the ex post real return dR_t on government debt, less the primary surplus flow."
+ },
+ "93": {
+  "orig": "V_t = \\frac{\\int_{j=0}^{\\",
+  "latex": "dR_t = i_t dt + \\frac{d(1/P_t)}{1/P_t},",
+  "page": 73,
+  "explanation": "Ex post real return on short-term government debt: the nominal rate i_t dt plus the proportional change in the value of money, d(1/P)/(1/P), which jumps down if the price level jumps up."
+ },
+ "94": {
+  "orig": "\\frac{M_t + B_t}{P_t} = E",
+  "latex": "V_t \\equiv B_t / P_t.",
+  "tag": "",
+  "page": 73,
+  "explanation": "Real market value of government debt, V_t = B_t/P_t."
+ },
+ "95": {
+  "orig": "\\frac{B_t}{P_t} = E_t \\in",
+  "latex": "\\Lambda_t = e^{-\\delta t} u'(c_t).",
+  "page": 73,
+  "explanation": "Continuous-time stochastic discount factor from consumption: Λ_t = e^{−δt} u'(c_t), with δ the subjective discount rate."
+ },
+ "96": {
+  "orig": "\\frac{B_t + M_t}{P_t} = \\",
+  "latex": "\\frac{B_t}{P_t} = E_t \\int_{\\tau=t}^{\\infty} \\frac{\\Lambda_\\tau}{\\Lambda_t} s_\\tau \\, d\\tau.",
+  "tag": "3.31",
+  "page": 73,
+  "explanation": "Continuous-time valuation equation with short-term debt: real debt equals the expected integral of future surpluses discounted by Λ_τ/Λ_t. B_t cannot jump, so news shows up as jumps in P_t."
+ },
+ "97": {
+  "orig": "\\frac{B_t}{P_t} = \\int_{\\",
+  "latex": "\\begin{gathered} \\frac{\\Lambda_t}{\\Lambda_s} = e^{-\\int_s^t r_u du}, \\quad \\frac{B_t}{P_t} = E_t \\int_{\\tau=t}^{\\infty} e^{-\\int_t^\\tau r_u du} s_\\tau \\, d\\tau \\\\ \\frac{\\Lambda_t}{\\Lambda_s} = e^{-r(t-s)}, \\quad \\frac{B_t}{P_t} = E_t \\int_{\\tau=t}^{\\infty} e^{-r(\\tau - t)} s_\\tau \\, d\\tau \\end{gathered}",
+  "page": 74,
+  "explanation": "Risk-neutral and constant-rate special cases: with a deterministic real rate r_u the discount factor is e^{−∫r_u du}, and with a constant r real debt is the integral of surpluses discounted at e^{−r(τ−t)}."
+ },
+ "98": {
+  "orig": "\\frac{B_t + M_t}{P_t} = \\",
+  "latex": "\\frac{B_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau}{W_t} s_\\tau \\, d\\tau,",
+  "tag": "3.32",
+  "page": 74,
+  "explanation": "Valuation discounted at the ex post return: real debt equals future surpluses discounted by the cumulative real return W on government debt; it holds ex post, hence under any probabilities."
+ },
+ "99": {
+  "orig": "\\frac{B_t}{P_t} i_t dt = ",
+  "latex": "\\frac{dW_t}{W_t} = dR_t = i_t dt + \\frac{d(1/P_t)}{1/P_t},",
+  "page": 74,
+  "explanation": "Cumulative real return on nominal government debt: W grows at the nominal rate plus the proportional change in the value of money."
+ },
+ "100": {
+  "orig": "\\frac{B_t^{(1)}}{P_t} i_t",
+  "latex": "\\frac{W_t}{W_0} = e^{\\int_0^t i_u\\, du}\\, \\frac{P_0}{P_t}",
+  "tag": "",
+  "page": 74,
+  "explanation": "Integrated cumulative return: W_t/W_0 equals the accumulated nominal interest e^{∫i_u du} times the fall in the price level P_0/P_t."
+ },
+ "101": {
+  "orig": "\\frac{B_t}{P_t} i_t dt + ",
+  "latex": "B_t^{(t)}\\, dt = P_t s_t\\, dt + \\int_{j=0}^{\\infty} Q_t^{(t+j)}\\, dB_t^{(t+j)}\\, dj",
+  "page": 74,
+  "explanation": "Nominal flow condition with long-term debt in continuous time: debt coming due now, B_t^{(t)} dt, is paid by the surplus flow or by net sales dB_t^{(t+j)} of bonds of every maturity at prices Q_t^{(t+j)}."
+ },
+ "102": {
+  "orig": "dv_t = -\\tilde{s}_t dt + ",
+  "latex": "\\frac{B_t^{(t)}}{P_t}\\, dt = s_t\\, dt + \\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)}\\, dB_t^{(t+j)}\\, dj}{P_t}",
+  "page": 74,
+  "explanation": "The long-term-debt flow condition in real terms: real maturing debt equals the real surplus flow plus the real value of net new bond sales."
+ },
+ "103": {
+  "orig": "v_t = \\frac{V_t}{V} = \\in",
+  "hide": true
+ },
+ "104": {
+  "orig": "dR_t = dR_t^n - \\pi_t dt.",
+  "latex": "\\int_{j=0}^{\\infty} Q_t^{(t+j)} B_t^{(t+j)} dj,",
+  "page": 75,
+  "explanation": "Nominal market value of government debt: the integral over maturities of bond prices times quantities outstanding."
+ },
+ "105": {
+  "orig": "B_t i_t dt = P_t s_t dt +",
+  "latex": "V_t = \\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)} B_t^{(t+j)} dj}{P_t} = E_t \\int_{\\tau=t}^{\\infty} \\frac{\\Lambda_\\tau}{\\Lambda_t} s_\\tau \\, d\\tau",
+  "page": 75,
+  "explanation": "Continuous-time valuation with long-term debt: the real market value of all outstanding debt equals the expected integral of surpluses discounted with the stochastic discount factor."
+ },
+ "106": {
+  "orig": "dV_t = V_t dR_t - s_t dt,",
+  "latex": "V_t = \\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)} B_t^{(t+j)} dj}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau}{W_t} s_\\tau \\, d\\tau,",
+  "page": 75,
+  "explanation": "The same valuation discounted at W, the cumulative real return on the value-weighted portfolio of all government bonds; it holds ex post."
+ },
+ "107": {
+  "orig": "\\frac{B_t}{P_t} = E_t \\in",
+  "latex": "dR_t^{(j)} = \\frac{dQ_t^{(t+j)}}{Q_t^{(t+j)}}",
+  "page": 75,
+  "explanation": "Nominal return on a single zero-coupon bond of maturity t+j: the proportional change in its price."
+ },
+ "108": {
+  "orig": "\\frac{B_t}{P_t} i_t dt = ",
+  "latex": "dR_t^{(j)} = \\frac{d\\left(Q_t^{(t+j)}/P_t\\right)}{\\left(Q_t^{(t+j)}/P_t\\right)}",
+  "page": 75,
+  "explanation": "Real return on a single bond: the proportional change in its price measured in goods, Q_t^{(t+j)}/P_t."
+ },
+ "109": {
+  "orig": "d\\left(\\frac{B_t}{P_t}\\ri",
+  "latex": "\\frac{dW_t}{W_t} = dR_t = \\int_{j=0}^{\\infty} \\frac{d(Q_t^{(t+j)}/P_t)}{Q_t^{(t+j)}/P_t}\\, \\frac{Q_t^{(t+j)} B_t^{(t+j)}}{\\int_{k=0}^{\\infty} Q_t^{(t+k)} B_t^{(t+k)}\\, dk}\\, dj = \\frac{\\int_{j=0}^{\\infty} d\\left(\\frac{Q_t^{(t+j)}}{P_t}\\right) B_t^{(t+j)}\\, dj}{\\int_{k=0}^{\\infty} \\frac{Q_t^{(t+k)}}{P_t} B_t^{(t+k)}\\, dk}",
+  "tag": "3.37",
+  "page": 75,
+  "explanation": "Real return on the government bond portfolio: the value-weighted average of individual real bond returns, which drives the cumulative return W."
+ },
+ "110": {
+  "orig": "dR_t = i_t dt + \\frac{d(1",
+  "latex": "\\begin{aligned} dV_t &= d\\left[\\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)} B_t^{(t+j)} dj}{P_t}\\right] \\\\ &= \\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)} dB_t^{(t+j)} dj}{P_t} + \\int_{j=0}^{\\infty} d\\left(\\frac{Q_t^{(t+j)}}{P_t}\\right) B_t^{(t+j)} dj - \\frac{B_t^{(t)}}{P_t} dt \\end{aligned}",
+  "tag": "",
+  "page": 75,
+  "explanation": "Differentiating the market value of debt: it changes with net new issues, with real price changes on bonds already outstanding, and falls as maturing debt is paid off."
+ },
+ "111": {
+  "orig": "V_t \\equiv B_t / P_t.",
+  "latex": "dV_t = -s_t dt + \\int_{j=0}^{\\infty} d\\left(\\frac{Q_t^{(t+j)}}{P_t}\\right) B_t^{(t+j)} dj",
+  "page": 75,
+  "explanation": "Using the flow relation (3.34): net new issues minus maturing debt equal minus the surplus, so the market value changes by the surplus outflow plus capital gains on outstanding bonds."
+ },
+ "112": {
+  "orig": "\\Lambda_t = e^{-\\delta t}",
+  "latex": "dV_t = -s_t dt + V_t dR_t.",
+  "tag": "3.39",
+  "page": 76,
+  "explanation": "Market value of debt grows at its ex post real portfolio return, less repayment through primary surpluses."
+ },
+ "113": {
+  "orig": "\\frac{B_t}{P_t} = \\int_{\\",
+  "latex": "dV_t = -s_t dt + V(dR_t - rdt) + rV_t dt.",
+  "tag": "3.40",
+  "page": 76,
+  "explanation": "Linearizing (3.39) around a steady state with dR = r dt and s = rV: debt changes with the surplus, the excess return on steady-state debt V(dR - r dt), and interest r on current debt."
+ },
+ "114": {
+  "orig": "\\frac{dW_t}{W_t} = dR_t =",
+  "latex": "dV_t = -(s_t - s)dt + V(dR_t - rdt) + r(V_t - V)dt",
+  "page": 76,
+  "explanation": "The same linearized flow written in deviations from steady state: each term in parentheses (s_t - s, dR - r dt, V_t - V) is a deviation."
+ },
+ "115": {
+  "orig": "B_t^{(1)} dt = P_t s_t dt",
+  "latex": "\\frac{V_t}{V} = \\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\frac{s_{t+\\tau}}{V} dt - \\int_{\\tau=0}^{\\infty} e^{-r\\tau} (dR_{t+\\tau} - rdt),",
+  "tag": "3.41",
+  "page": 76,
+  "explanation": "Linearized value identity, from integrating (3.40) forward: debt relative to steady state equals discounted future surpluses (over V) less discounted future excess real returns."
+ },
+ "116": {
+  "orig": "\\frac{\\Lambda_t}{\\Lambda_",
+  "latex": "dR_t = dR_t^n + \\frac{d(1/P_t)}{1/P_t} = dR_t^n - \\frac{dP_t}{P_t} = dR_t^n - \\pi_t\\, dt.",
+  "page": 76,
+  "explanation": "Real and nominal bond returns: the real return equals the nominal return less inflation, using that the price level has no jumps or diffusions (only the inflation rate may)."
+ },
+ "117": {
+  "orig": "\\frac{\\Lambda_t}{\\Lambda_",
+  "latex": "\\tilde{s}_t = s_t / V,",
+  "page": 76,
+  "explanation": "Continuous-time scaled surplus: the surplus divided by the steady-state value of debt V."
+ },
+ "118": {
+  "orig": "\\frac{W_t}{W_0} = e^{\\int",
+  "latex": "v_t \\equiv V_t / V.",
+  "page": 76,
+  "explanation": "Debt relative to its steady-state value, v_t = V_t/V (a proportional deviation, not a log, since value can jump)."
+ },
+ "119": {
+  "orig": "V_t = \\frac{\\int_{j=0}^{\\",
+  "latex": "dv_t = -\\tilde{s}_t dt + dR_t^n - (r + \\pi_t) \\, dt + r_t v_t dt",
+  "tag": "3.42",
+  "page": 76,
+  "explanation": "Linearized flow identity: v grows at r plus the nominal return less inflation and r, less the scaled surplus; it is the continuous-time cousin of (3.17)."
+ },
+ "120": {
+  "orig": "V_t = \\frac{\\int_{j=0}^{\\",
+  "latex": "v_t = \\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\tilde{s}_{t+\\tau} \\, dt - \\int_{\\tau=0}^{\\infty} e^{-r\\tau} (dR_{t+\\tau} - rdt),",
+  "tag": "3.43",
+  "page": 76,
+  "explanation": "Linearized value identity: v equals discounted future scaled surpluses less discounted future excess real returns; the continuous-time cousin of (3.18)-(3.19)."
+ },
+ "121": {
+  "orig": "\\frac{dW_t}{W_t} = dR_t =",
+  "latex": "\\Delta_t\\, dx_t = dx_t - E_t(dx_t) = \\sigma_t\\, dz_t",
+  "page": 77,
+  "explanation": "Innovation of a process dx_t = μ_t dt + σ_t dz_t: since E_t dz = 0, the surprise part is just σ_t dz_t."
+ },
+ "122": {
+  "orig": "dV_t = -s_t dt + \\int_{j=",
+  "latex": "dy_t = \\mu_{y,t}\\, dt + \\sigma_{y,t}\\, dz_t",
+  "page": 77,
+  "explanation": "A process for conditional expectations y_t: its drift and the shock term σ dz describe how expectations of future x evolve."
+ },
+ "123": {
+  "orig": "\\int_{j=0}^{\\infty} Q_t^{",
+  "latex": "\\Delta_t(dx_{t+\\tau}) \\text{ or } \\Delta_t(x_{t+\\tau} dt) = dy_t - E_t(dy_t) = \\sigma_{y,t}\\, dz_t.",
+  "page": 77,
+  "explanation": "Innovation in expectations: the revision in expected future x equals the unexpected part of dy_t, i.e. the shock term."
+ },
+ "124": {
+  "orig": "dR_t^{(j)} = \\frac{dQ_t^{",
+  "latex": "ds_t = -\\eta s_t\\, dt + \\sigma\\, dz_t,",
+  "page": 77,
+  "explanation": "Example: the surplus follows a continuous-time AR(1), mean-reverting at rate η with shocks σ dz_t."
+ },
+ "125": {
+  "orig": "dR_t^{(j)} = \\frac{d\\left",
+  "latex": "E_t s_{t+\\tau} = e^{-\\eta\\tau} s_t",
+  "page": 77,
+  "explanation": "Expected future surplus under the AR(1): today's surplus decays at rate η, E_t s_{t+τ} = e^{−ητ} s_t."
+ },
+ "126": {
+  "orig": "dV_t = -s_t dt + V_t dR_t",
+  "latex": "\\Delta_t \\left( \\int_0^{\\infty} e^{-r\\tau} s_{t+\\tau} \\, d\\tau \\right) = \\frac{\\Delta_t s_t}{r + \\eta} = \\frac{\\sigma}{r + \\eta} dz_t.",
+  "tag": "",
+  "page": 77,
+  "explanation": "Innovation in the present value of surpluses under the AR(1): a surplus shock σ dz_t raises the present value by σ/(r + η)."
+ },
+ "127": {
+  "orig": "dV_t = -s_t dt + V(dR_t -",
+  "latex": "\\Delta_t dv_t = \\Delta_t dR_t^n.",
+  "page": 77,
+  "explanation": "With no price-level jumps or diffusions, the innovation in the value of debt equals the surprise nominal bond return."
+ },
+ "128": {
+  "orig": "\\frac{V_t}{V} = \\int_{\\ta",
+  "latex": "\\Delta_t dR_t^n = \\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\Delta_t \\tilde{s}_{t+\\tau} \\, dt - \\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\Delta_t dR_{t+\\tau}.",
+  "tag": "3.46",
+  "page": 77,
+  "explanation": "Continuous-time unexpected-return identity, cousin of (3.20): the surprise bond return equals news about discounted surpluses less news about discounted future real returns; there is no unexpected inflation term."
+ },
+ "129": {
+  "orig": "dv_t = rv_t dt + dR_t - r",
+  "latex": "Q_t = \\int_{\\tau=0}^{\\infty} e^{-\\omega\\tau} e^{-y_t\\tau}\\, d\\tau = \\frac{1}{\\omega + y_t},",
+  "page": 78,
+  "explanation": "Bond price and yield for a bond paying a geometrically declining coupon e^{−ωτ}: the yield y_t is the constant discount rate that reproduces the price, Q_t = 1/(ω + y_t)."
+ },
+ "130": {
+  "orig": "v_t = \\int_{\\tau=0}^{\\inf",
+  "latex": "dR_t^n = \\frac{1\\, dt + dQ_t - \\omega Q_t\\, dt}{Q_t} = y_t\\, dt + \\frac{dQ_t}{Q_t}.",
+  "tag": "3.47",
+  "page": 78,
+  "explanation": "Nominal return on the geometric-coupon bond: the coupon 1 dt plus the price change, less the decay ω of the bond, all over the price; equivalently the yield plus the proportional price change."
+ },
+ "131": {
+  "orig": "dV_t = -(s_t - s)dt + V(d",
+  "latex": "\\begin{gathered} Q_t dR_t^n = 1 dt + dQ_t - \\omega Q_t dt \\\\ Q_t(dR_t^n - rdt) + Q_t rdt = 1dt + dQ_t - \\omega Q_t dt \\\\ Qrdt + Q_t(dR_t^n - rdt) + (Q_t - Q) rdt = 1dt + dQ_t - \\omega Q_t dt \\\\ (dR_t^n - r\\,dt) = dq_t - (r + \\omega)(q_t - 1)\\,dt \\end{gathered}",
+  "tag": "",
+  "page": 78,
+  "explanation": "Linearizing (3.47) around a steady state with dR^n = r dt and r + ω = 1/Q: the excess return equals the proportional bond-price change dq_t less (r + ω) times the price deviation q_t - 1."
+ },
+ "132": {
+  "orig": "d\\eta_t = \\mu_\\eta dt + \\",
+  "latex": "q_t \\equiv Q_t / Q",
+  "page": 78,
+  "explanation": "Proportional deviation of the bond price from its steady-state value Q."
+ },
+ "133": {
+  "orig": "\\Delta_t(dx_{t+\\tau}) \\te",
+  "latex": "dq_t = (dR_t^n - rdt) + (\\omega + r)(q_t - 1)dt.",
+  "tag": "3.48",
+  "page": 78,
+  "explanation": "Linearized bond pricing equation: the bond price deviation changes with the excess nominal return plus (ω + r) times the current deviation."
+ },
+ "134": {
+  "orig": "\\Delta_t dR_t^n = \\int_{\\",
+  "latex": "q_t = 1 - \\int_{\\tau=0}^{\\infty} e^{-(r+\\omega)\\tau} (dR_{t+\\tau}^n - rd\\tau).",
+  "tag": "3.49",
+  "page": 78,
+  "explanation": "Integrating (3.48) forward: today's bond price deviation is minus the expected excess nominal returns discounted at r + ω, so higher expected rates mean lower bond prices."
+ },
+ "135": {
+  "orig": "ds_t = -\\eta s_t + \\sigma",
+  "latex": "\\Delta_t dq_t = \\Delta_t dR_t^n.",
+  "page": 78,
+  "explanation": "From (3.48): the surprise in the bond price equals the surprise nominal return."
+ },
+ "136": {
+  "orig": "E_t s_{t+\\tau} = e^{-\\eta",
+  "latex": "\\Delta_t dR_t^n = -\\int_{\\tau=0}^{\\infty} e^{-(r+\\omega)\\tau} \\Delta_t dR_{t+\\tau}^n = -\\int_{\\tau=0}^{\\infty} e^{-(r+\\omega)\\tau} \\Delta_t (dR_{t+\\tau} + \\pi_{t+\\tau} dt).",
+  "tag": "3.50",
+  "page": 78,
+  "explanation": "Bond return identity in continuous time: a surprise bond return mirrors news about future nominal returns (real returns plus inflation), discounted at r + ω; continuous counterpart of (3.21)."
+ },
+ "137": {
+  "orig": "E_t \\int_0^{\\infty} e^{-r",
+  "latex": "\\int_{\\tau=0}^{\\infty} e^{-(r+\\omega)\\tau} \\Delta_t \\pi_{t+\\tau} \\, dt = -\\int_{\\tau=0}^{\\infty} e^{-r\\tau} \\Delta_t \\tilde{s}_{t+\\tau} \\, dt + \\int_{\\tau=0}^{\\infty} \\left( e^{-r\\tau} - e^{-(r+\\omega)\\tau} \\right) \\Delta_t dR_{t+\\tau}.",
+  "tag": "3.51",
+  "page": 79,
+  "explanation": "Weighted inflation identity in continuous time, from (3.50) in (3.46): expected future inflation, discounted at r + ω, absorbs surplus news and discount-rate news; with ω = 0 the left side is zero and real rates do all the work."
+ },
+ "138": {
+  "orig": "dR_t^n = \\frac{1 dt + Q_t",
+  "latex": "dM_t = i_t B_t dt + i_t^m M_t dt - P_t s_t dt - dB_t.",
+  "page": 79,
+  "explanation": "Nominal flow with money: the government prints money to pay interest on bonds and on money and soaks it up with primary surpluses and new bond sales."
+ },
+ "139": {
+  "orig": "dq_t = (dR_t^n - rdt) + (",
+  "latex": "\\frac{B_t}{P_t} i_t dt + \\frac{M_t}{P_t} i_t^m dt = s_t dt + \\frac{dB_t}{P_t} + \\frac{dM_t}{P_t},",
+  "page": 79,
+  "explanation": "The money flow condition in real terms: real interest on bonds and money is financed by the surplus flow, new debt, and new money."
+ },
+ "140": {
+  "orig": "q_t = 1 - \\int_{\\tau=0}^{",
+  "latex": "\\frac{B_t}{P_t} = E_t \\int_{\\tau=t}^{\\infty} \\frac{\\Lambda_\\tau}{\\Lambda_t} \\left( s_\\tau + \\frac{dM_\\tau}{P_\\tau} \\right) d\\tau.",
+  "tag": "",
+  "page": 79,
+  "explanation": "Continuous-time valuation with non-interest-bearing money: bonds are backed by surpluses plus seigniorage from printing money, dM/P."
+ },
+ "141": {
+  "orig": "\\Delta_t dR_t^n = -\\int_{",
+  "latex": "\\frac{M_t + B_t}{P_t} = E_t \\int_{\\tau=t}^{\\infty} \\frac{\\Lambda_\\tau}{\\Lambda_t} \\left[ s_\\tau + (i_\\tau - i_\\tau^m) \\frac{M_\\tau}{P_\\tau} \\right] d\\tau.",
+  "page": 79,
+  "explanation": "Continuous-time valuation with money as interest saving: bonds plus money are backed by surpluses plus the spread (i - i^m) times real money balances."
+ },
+ "142": {
+  "orig": "Q_\\tau = \\int_{j=0}^{\\inf",
+  "latex": "\\frac{B_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau}{W_t} \\left( s_\\tau dt + \\frac{dM_\\tau}{P_\\tau} \\right)",
+  "page": 80,
+  "explanation": "Valuation with money discounted at the cumulative real return W on government bonds: bonds are backed by surpluses plus newly printed money."
+ },
+ "143": {
+  "orig": "dR_t^n = \\frac{\\Delta + e",
+  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau}{W_t} \\left[ s_\\tau + (i_\\tau - i_\\tau^m) \\frac{M_\\tau}{P_\\tau} \\right] d\\tau.",
+  "page": 80,
+  "explanation": "Same discounting at W with money counted at total debt: bonds plus money are backed by surpluses plus the interest spread saved on money."
+ },
+ "144": {
+  "orig": "\\int_{\\tau=0}^{\\infty} e^",
+  "hide": true
+ },
+ "145": {
+  "orig": "dM_t = i_t B_t dt + i_t^m",
+  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau^m}{W_t^m} s_\\tau \\, d\\tau.",
+  "page": 80,
+  "explanation": "Valuation discounted at the cumulative real return W^m on all government debt including money: seigniorage is folded into the lower discount rate, leaving only surpluses."
+ },
+ "add": [
+  {
+   "after": 125,
+   "tag": "",
+   "latex": "E_t \\int_0^{\\infty} e^{-r\\tau} s_{t+\\tau} \\, d\\tau = \\int_0^{\\infty} e^{-(r+\\eta)\\tau} s_t \\, d\\tau = \\frac{s_t}{r + \\eta}",
+   "page": 77,
+   "section": "3.6.3: Linearized Identities",
+   "explanation": "Present value of AR(1) surpluses: integrating e^{−rτ} E_t s_{t+τ} = e^{−(r+η)τ} s_t gives s_t/(r + η)."
+  },
+  {
+   "after": 129,
+   "tag": "",
+   "latex": "dR_t^n = \\frac{\\Delta + e^{-\\omega\\Delta} Q_{t+\\Delta} - Q_t}{Q_t} = \\frac{\\Delta + e^{-\\omega\\Delta}(Q_{t+\\Delta} - Q_t) - (1 - e^{-\\omega\\Delta})Q_t}{Q_t}",
+   "page": 78,
+   "section": "3.6.3: Linearized Identities",
+   "explanation": "Return on the geometric-coupon bond over a short interval Δ: the coupon Δ plus the decayed bond e^{−ωΔ} Q_{t+Δ}, relative to Q_t; taking Δ to zero gives (3.47)."
+  }
+ ]
+}

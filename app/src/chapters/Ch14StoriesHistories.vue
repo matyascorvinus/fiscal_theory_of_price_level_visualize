@@ -127,12 +127,19 @@ function drawHyper() {
     .append('text').attr('x', w / 2).attr('y', 42).attr('fill', 'var(--text-primary)')
     .attr('text-anchor', 'middle').text('Months from episode start')
 
-  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d => `10^${(+d).toFixed(0)}`))
+  // Log axis: whole powers of ten when the range spans several decades (no repeated
+  // '10^0' labels); otherwise label the actual index level (1, 2, 5, 10...).
+  const sup = (n: number) => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c] ?? c).join('')
+  const intTicks = ySc.ticks(6).filter(t => Number.isInteger(t))
+  const yAxis = yMax >= 3
+    ? d3.axisLeft(ySc).tickValues(intTicks).tickFormat(d => (+d === 0 ? '1' : `10${sup(+d)}`))
+    : d3.axisLeft(ySc).ticks(6).tickFormat(d => d3.format('.2~r')(Math.pow(10, +d)))
+  g.append('g').call(yAxis)
     .append('text').attr('transform', 'rotate(-90)').attr('x', -h / 2).attr('y', -58)
     .attr('fill', 'var(--text-primary)').attr('text-anchor', 'middle').text('Price Index (log₁₀ scale)')
 
   // Grid
-  g.append('g').selectAll('line').data(ySc.ticks(6)).enter().append('line')
+  g.append('g').selectAll('line').data(yMax >= 3 ? intTicks : ySc.ticks(6)).enter().append('line')
     .attr('x1', 0).attr('x2', w).attr('y1', d => ySc(+d)).attr('y2', d => ySc(+d))
     .attr('stroke', 'var(--border)').attr('opacity', 0.5)
 
@@ -167,8 +174,8 @@ onMounted(drawHyper)
 
 // --- Section 2: War-Parity Timeline ---
 const warSvgRef = ref<SVGSVGElement>()
-const WW = 700, WH = 360
-const wm = { top: 50, right: 30, bottom: 30, left: 60 }
+const WW = 700, WH = 400
+const wm = { top: 50, right: 30, bottom: 44, left: 60 }
 
 interface WarEvent {
   year: number
@@ -187,7 +194,7 @@ interface WarLane {
 
 const warLanes: WarLane[] = [
   {
-    name: 'US Civil War Greenback',
+    name: 'US Civil War',
     color: '#C15F3C',
     startYear: 1861, endYear: 1879,
     priceData: [
@@ -244,16 +251,17 @@ function drawWar() {
 
   const w = WW - wm.left - wm.right
   const h = WH - wm.top - wm.bottom
-  const laneH = h / 3 - 8
+  const laneGap = 24                        // room for each lane's year axis
+  const laneH = (h - 2 * laneGap) / 3
   const g = svg.append('g').attr('transform', `translate(${wm.left},${wm.top})`)
 
   // Title
   svg.append('text').attr('x', WW / 2).attr('y', 22).attr('text-anchor', 'middle')
     .attr('fill', 'var(--text-secondary)').attr('font-size', 12).attr('font-weight', '700')
-    .text('War Episodes: Fiscal Backing and Price Parity')
+    .text('War episodes: price level (start year = 1) and the return to parity')
 
   warLanes.forEach((lane, laneIdx) => {
-    const ly = laneIdx * (laneH + 12)
+    const ly = laneIdx * (laneH + laneGap)
     const lg = g.append('g').attr('transform', `translate(0,${ly})`)
 
     const xSc = d3.scaleLinear().domain([lane.startYear, lane.endYear]).range([0, w])
@@ -288,13 +296,13 @@ function drawWar() {
       .attr('fill', lane.color).attr('opacity', 0.12)
 
     // Lane label
-    lg.append('text').attr('x', -8).attr('y', laneH / 2 + 4)
+    lg.append('text').attr('x', -36).attr('y', laneH / 2)
       .attr('fill', lane.color).attr('font-size', 10).attr('font-weight', '700')
-      .attr('text-anchor', 'end').attr('transform', `rotate(-90,-8,${laneH / 2 + 4})`)
+      .attr('text-anchor', 'middle').attr('transform', `rotate(-90,-36,${laneH / 2})`)
       .text(lane.name)
 
     // Events
-    lane.events.forEach(ev => {
+    lane.events.forEach((ev, evIdx) => {
       const ex = xSc(ev.year)
       const evColor = ev.type === 'parity' ? '#4caf50' : ev.type === 'end' ? '#f3df31' : lane.color
       lg.append('line').attr('x1', ex).attr('x2', ex).attr('y1', 0).attr('y2', laneH)
@@ -302,15 +310,18 @@ function drawWar() {
       lg.append('circle').attr('cx', ex).attr('cy', 6).attr('r', 4)
         .attr('fill', evColor).attr('stroke', 'var(--bg)').attr('stroke-width', 1)
       // Tooltip-style label
-      const labelY = laneIdx === 0 ? 18 : 18
-      lg.append('text').attr('x', ex + 3).attr('y', labelY)
+      // stagger labels vertically; anchor labels near the right edge to end at the marker
+      const labelY = 18 + (evIdx % 2) * 11
+      const nearEnd = ex > w * 0.7
+      lg.append('text').attr('x', nearEnd ? ex - 4 : ex + 3).attr('y', labelY)
+        .attr('text-anchor', nearEnd ? 'end' : 'start')
         .attr('fill', evColor).attr('font-size', 8).attr('font-weight', '600')
         .text(ev.label)
     })
   })
 
   // Legend for event types
-  const legY = h + 8
+  const legY = h + 24
   const legItems = [
     { label: 'Key event', color: '#C15F3C' },
     { label: 'War ends', color: '#f3df31' },

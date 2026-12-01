@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const ACCENT = getPartColor(20)
 
@@ -81,7 +82,7 @@ function drawZLBPanel(
 ) {
   const W = el.clientWidth || 340
   const H = 280
-  const m = { top: 28, right: 12, bottom: 40, left: 50 }
+  const m = { top: 28, right: 12, bottom: 42, left: 58 }
   const iW = W - m.left - m.right
   const iH = H - m.top - m.bottom
 
@@ -105,7 +106,11 @@ function drawZLBPanel(
     .attr('text-anchor', 'middle').attr('font-size', 8.5).attr('fill', '#9a7c00').text('ZLB')
 
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickSize(3))
-  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d3.format('.3f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(ySc.tickFormat(5, '%')))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 32)
+    .attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('Period t')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -46)
+    .attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('Rate / gap (per period)')
   g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
     .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
 
@@ -189,8 +194,12 @@ function drawFiscalResolution() {
     .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', '#2e7d32').text('Fiscal stimulus')
 
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(8))
-  g.append('g').call(d3.axisLeft(ySc1).ticks(5).tickFormat(d3.format('.3f')))
-  g.append('g').attr('transform', `translate(${iW},0)`).call(d3.axisRight(ySc2).ticks(4).tickFormat(d3.format('.2f')))
+  g.append('g').call(d3.axisLeft(ySc1).ticks(5).tickFormat(ySc1.tickFormat(5, '%')))
+  g.append('g').attr('transform', `translate(${iW},0)`).call(d3.axisRight(ySc2).ticks(4).tickFormat(ySc2.tickFormat(4, '%')))
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -46)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('π, x, i')
+  g.append('text').attr('transform', 'rotate(90)').attr('x', iH / 2).attr('y', -(iW + 56))
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#2e7d32').text('Deficit (% of GDP)')
   g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc1(0)).attr('y2', ySc1(0))
     .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
 
@@ -215,7 +224,7 @@ function drawFiscalResolution() {
       .attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', 2).attr('stroke-dasharray', s.dash)
   })
 
-  const leg = svg.append('g').attr('transform', `translate(${m.left + 6},${m.top + 4})`)
+  const leg = svg.append('g').attr('transform', `translate(${m.left + iW - 124},${m.top + 4})`)
   const allSeries = [
     ...series1,
     { data: fisc, color: '#4caf50', dash: '', label: 'Fiscal deficit (right)' },
@@ -275,6 +284,11 @@ watch([stimulusSize], drawFiscalResolution)
         <SliderControl v-model="zlbDur"        :min="2"     :max="20"   :step="1"     label="ZLB duration" />
         <SliderControl v-model="fiscalStance"  :min="0"     :max="1"    :step="0.05"  label="Fiscal backing (0=passive, 1=active)" />
       </div>
+      <ParamHints :items="[
+        { sym: 'r^*', name: 'Natural rate', text: 'Real rate the economy needs during the trap. Negative values open the zero-bound problem: the left panel shows a deflation jump and output slump, the right panel inflation settling near −r*. At r* ≥ 0 the NK panel stays flat.' },
+        { sym: 'T', name: 'ZLB duration', text: 'Number of periods the nominal rate is stuck at zero (yellow band). A longer trap deepens the NK slump, since deflation builds up backward from the end date, and stretches the neo-Fisherian adjustment.' },
+        { sym: 'f', name: 'Fiscal backing', text: 'How far fiscal policy refuses to back a deflation (0 = passive, 1 = active). Higher values shrink the NK deflation jump and add a post-trap inflation bump; the neo-Fisherian panel does not depend on it.' },
+      ]" />
       <div class="dual-chart">
         <div class="viz-chart">
           <svg ref="nkSvgRef" style="width:100%; height:auto;"></svg>
@@ -317,6 +331,9 @@ watch([stimulusSize], drawFiscalResolution)
           <svg ref="fiscSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
+      <ParamHints :items="[
+        { sym: 's', name: 'Fiscal stimulus size', text: 'Deficit per period (share of GDP) during periods 5–15, unbacked by future surpluses. A larger stimulus scales up the jump in inflation and the output gap at the start of the stimulus.' },
+      ]" />
     </section>
 
     <section class="key-equations">
@@ -361,6 +378,7 @@ watch([stimulusSize], drawFiscalResolution)
 .viz-container { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
 .viz-controls { display: flex; flex-direction: column; gap: 4px; }
 .viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.dual-chart .viz-chart { flex-direction: column; }
 .legend-row { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; margin-top: 6px; }
 .leg-item { font-size: 0.8rem; }
 .info-box { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; margin-top: 12px; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; }

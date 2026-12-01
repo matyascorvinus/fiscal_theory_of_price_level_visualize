@@ -1,0 +1,84 @@
+{
+  "0": {
+    "orig": "x_t = -\\sigma(i_t - E_t \\",
+    "latex": "x_t = -\\sigma(i_t - E_t \\pi_{t+1} - u_{r,t})",
+    "explanation": "Static IS curve from Section 16.1: the output gap x_t falls when the real rate i_t - E_tπ_{t+1} exceeds the natural rate u_{r,t}; a negative u_{r,t} stands in for the 2008 desire to save."
+  },
+  "1": {
+    "orig": "\\pi_t = E_t \\pi_{t+1} + \\",
+    "explanation": "New-Keynesian Phillips curve with β = 1: inflation equals expected inflation plus κ times the output gap."
+  },
+  "2": {
+    "orig": "i_t = \\max\\left[\\pi^* + \\",
+    "explanation": "Interest-rate rule truncated at the zero bound: active (φ > 1) around the target π* when possible, but the nominal rate cannot go below zero."
+  },
+  "3": {
+    "orig": "\\max\\left[\\pi^* + \\phi\\le",
+    "latex": "\\max\\left[\\pi^* + \\phi\\left(\\pi_t - \\pi^*\\right), 0\\right] = -\\frac{1}{\\sigma\\kappa} \\pi_t + \\left(\\frac{1+\\sigma\\kappa}{\\sigma\\kappa}\\right) E_t \\pi_{t+1} + u_{r,t},",
+    "explanation": "Eliminating x_t: the rate set by the policy rule must equal the rate implied by the IS and Phillips curves, one nonlinear equation in π_t and E_tπ_{t+1}."
+  },
+  "4": {
+    "orig": "E_t \\pi_{t+1} = \\frac{1}{",
+    "latex": "E_t \\pi_{t+1} = \\frac{1}{1+\\sigma\\kappa} \\pi_t - \\frac{\\sigma\\kappa}{1+\\sigma\\kappa} u_{r,t}",
+    "explanation": "Zero-bound branch: with i = 0, expected inflation is today’s inflation scaled by 1/(1+σκ) < 1, so the deflationary steady state is stable and many equilibria converge to it."
+  },
+  "5": {
+    "orig": "E_t \\pi_{t+1} - \\pi^* = \\",
+    "latex": "E_t \\pi_{t+1} - \\pi^* = \\frac{1+\\phi\\sigma\\kappa}{1+\\sigma\\kappa} \\left(\\pi_t - \\pi^*\\right) - \\frac{\\sigma\\kappa}{1+\\sigma\\kappa} u_{r,t}",
+    "explanation": "Active branch: inflation gaps from π* are expected to grow by (1+φσκ)/(1+σκ) > 1, so the target steady state is locally determinate but unstable; other paths drift to the zero bound."
+  },
+  "6": {
+    "orig": "\\frac{dx_t}{dt} = \\sigma(",
+    "tag": "20.5",
+    "section": "20.2.2: Deflation Jump",
+    "latex": "\\frac{dx_t}{dt} = \\sigma(i_t - \\pi_t - u_{r,t})",
+    "explanation": "Continuous-time IS curve: expected output growth rises with the real rate i_t - π_t relative to the natural rate u_{r,t}."
+  },
+  "7": {
+    "orig": "\\frac{d\\pi_t}{dt} = \\rho\\",
+    "tag": "20.6",
+    "explanation": "Continuous-time Phillips curve with discount rate ρ: the drift of inflation depends on the output gap plus a cost disturbance g_t, which can stand for government spending."
+  },
+  "8": {
+    "orig": "i_t = i_t^* + \\phi(\\pi_t ",
+    "explanation": "Policy rule after the trap ends: the rate follows the chosen path i* and reacts with φ to deviations of inflation from π*. An active rule, or fiscal policy, selects one equilibrium."
+  },
+  "9": {
+    "orig": "\\pi_t = Ce^{-\\lambda^f t}",
+    "tag": "",
+    "explanation": "Forward-stable inflation paths: a free constant C times e^{-λ^f t} plus integrals of the forcing z. Each C is a different equilibrium with the same interest-rate path; picking C is equilibrium selection."
+  },
+  "10": {
+    "orig": "z_t \\equiv \\kappa\\sigma(i",
+    "explanation": "Forcing term of the solution: the gap between the interest rate and the natural rate, plus the change in the Phillips-curve disturbance g_t, scaled by κσ and κ."
+  },
+  "11": {
+    "orig": "\\lambda^f = \\frac{1}{2}\\l",
+    "latex": "\\lambda^f = \\frac{1}{2}\\left(\\sqrt{\\rho^2 + 4\\kappa\\sigma} + \\rho\\right); \\quad \\lambda^s = \\frac{1}{2}\\left(\\sqrt{\\rho^2 + 4\\kappa\\sigma} - \\rho\\right),",
+    "explanation": "The two roots of the continuous-time model, set by ρ, κ and σ. They govern how fast inflation converges in each component of the solution."
+  },
+  "12": {
+    "orig": "\\kappa x_t = -\\kappa g_t ",
+    "explanation": "Output-gap path implied by the inflation solution through the Phillips curve. The new-Keynesian choice of C produces a deflation jump at t = 0 and a large output gap during the trap."
+  },
+  "13": {
+    "orig": "\\frac{d\\pi_t}{dt} = \\rho\\",
+    "section": "20.2.5: Magical Multipliers and Bastiat Banished",
+    "explanation": "The Phillips curve (20.6) restated with the disturbance g_t, which the multiplier analysis reads as government spending or a deliberate cost increase."
+  },
+  "14": {
+    "orig": "x_t = -\\int_{s=0}^\\infty ",
+    "latex": "x_t = -\\int_{s=0}^\\infty \\frac{dx_{t+s}}{ds} ds = -\\int_0^\\infty \\sigma(i_{t+s} - u_{r,t+s} - \\pi_{t+s}) ds.",
+    "explanation": "Solving the IS curve (20.5) forward: today’s output gap is minus the integral of future real-rate gaps, so expected future inflation, not current inflation, is what stimulates output."
+  },
+  "15": {
+    "orig": "x_t = ME_t x_{t+1} - \\sig",
+    "tag": "",
+    "section": "20.2.6: Literature and Patches",
+    "explanation": "Gabaix’s behavioral IS curve: inattention discounts expected future output by M < 1, which moves the model toward stable, old-Keynesian dynamics."
+  },
+  "16": {
+    "orig": "\\pi_t = M^f \\beta E_t \\pi",
+    "explanation": "Gabaix’s behavioral Phillips curve: firms discount expected inflation by M^f < 1. With M and M^f low enough, the zero-bound puzzles disappear."
+  }
+}

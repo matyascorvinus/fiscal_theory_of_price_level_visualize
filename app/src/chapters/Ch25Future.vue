@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
@@ -200,11 +200,14 @@ function drawMap() {
     )
 
   nodeSel.append('circle')
+    .attr('class', 'node-circle')
     .attr('r', d => d.size)
     .attr('fill', d => d.color)
     .attr('fill-opacity', d => selectedNode.value === null || selectedNode.value === d.id ? 0.82 : 0.3)
-    .attr('stroke', '#fff').attr('stroke-width', 1.8)
+    .attr('stroke', 'var(--surface)').attr('stroke-width', 1.8)
 
+  // Labels are wider than the smaller circles, so white-on-circle text spilled onto the
+  // light background and vanished. Use theme text with a background-colored halo instead.
   nodeSel.each(function(d) {
     const gEl = d3.select(this)
     const lines = d.label.split('\n')
@@ -215,7 +218,9 @@ function drawMap() {
         .attr('dy', `${(i - (lines.length - 1) / 2) * 13}px`)
         .attr('font-size', 9.5)
         .attr('font-weight', '700')
-        .attr('fill', '#fff')
+        .attr('fill', 'var(--text-primary)')
+        .attr('stroke', 'var(--surface)').attr('stroke-width', 3).attr('stroke-linejoin', 'round')
+        .attr('paint-order', 'stroke')
         .attr('pointer-events', 'none')
     })
   })
@@ -226,6 +231,12 @@ function drawMap() {
     .force('center', d3.forceCenter(W / 2, H / 2))
     .force('collide', d3.forceCollide<ForceNode>().radius(d => d.size + 18))
     .on('tick', () => {
+      // keep every node (and its label) inside the visible map
+      simNodes.forEach(d => {
+        const pad = d.size + 30
+        d.x = Math.max(pad, Math.min(W - pad, d.x ?? W / 2))
+        d.y = Math.max(d.size + 8, Math.min(H - d.size - 8, d.y ?? H / 2))
+      })
       linkSel
         .attr('x1', (d: any) => d.source.x).attr('y1', (d: any) => d.source.y)
         .attr('x2', (d: any) => d.target.x).attr('y2', (d: any) => d.target.y)
@@ -234,6 +245,12 @@ function drawMap() {
 }
 
 onMounted(drawMap)
+// Dim unselected nodes when one is selected (previously only applied at first draw).
+watch(selectedNode, sel => {
+  if (!mapSvgRef.value) return
+  d3.select(mapSvgRef.value).selectAll<SVGCircleElement, ForceNode>('circle.node-circle')
+    .attr('fill-opacity', d => sel === null || sel === d.id ? 0.82 : 0.3)
+})
 </script>
 
 <template>

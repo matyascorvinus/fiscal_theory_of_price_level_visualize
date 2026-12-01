@@ -1,0 +1,252 @@
+{
+  "0": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "explanation": "Fisher equation as previewed at the start of the chapter: with a constant real rate (normalized to zero) and flexible prices, the nominal rate equals expected inflation."
+  },
+  "1": {
+    "orig": "i_t = \\phi \\pi_t + u_t",
+    "explanation": "Policy rule as previewed: the central bank moves the interest rate by φ times inflation, plus a monetary policy disturbance uₜ."
+  },
+  "2": {
+    "orig": "E_t \\pi_{t+1} = \\phi \\pi_",
+    "tag": "16.4",
+    "explanation": "Single equilibrium condition (16.4), after eliminating iₜ from (16.1)-(16.2) and ignoring the fiscal equation: with φ > 1, expected inflation moves away from all but one starting value."
+  },
+  "3": {
+    "orig": "\\pi_{t+1} = \\phi \\pi_t + ",
+    "tag": "16.5",
+    "explanation": "All equilibria of the simple model (16.5): any initial inflation π₀ and any mean-zero sunspot δₜ₊₁ satisfy private behavior, so inflation is indeterminate until something selects one path."
+  },
+  "4": {
+    "orig": "\\pi_t = -\\sum_{j=0}^{\\inf",
+    "tag": "16.6",
+    "explanation": "Unique locally bounded equilibrium (16.6): solving (16.4) forward with φ > 1 and ruling out explosions, inflation is minus the discounted sum of expected future policy disturbances."
+  },
+  "5": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "tag": "16.1",
+    "explanation": "Fisher equation (16.1), the same equation as (2.16) of the fiscal theory model: the nominal rate sets expected inflation one for one."
+  },
+  "6": {
+    "orig": "i_t = \\phi \\pi_t + u_t",
+    "tag": "16.2",
+    "explanation": "Monetary policy rule (16.2): the interest rate reacts to inflation with coefficient φ (the Taylor principle is φ > 1) plus a disturbance uₜ."
+  },
+  "7": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "tag": "16.3",
+    "explanation": "Unexpected inflation equals minus the shock to the present value of surpluses (16.3). New-Keynesian models make fiscal policy passive, so surpluses adjust to whatever unexpected inflation the policy rule selects."
+  },
+  "8": {
+    "orig": "i_t = -\\frac{\\eta}{\\phi -",
+    "tag": "16.10",
+    "explanation": "Interest-rate response to an AR(1) disturbance (16.10): the observed rate is proportional to uₜ with coefficient −η/(φ−η), so a positive \"tightening\" disturbance actually lowers the interest rate."
+  },
+  "9": {
+    "orig": "\\pi_t = -\\frac{u_t}{\\phi ",
+    "explanation": "Inflation response to an AR(1) disturbance: summing (16.6) gives inflation proportional to the current disturbance, falling by 1/(φ−η) per unit of uₜ."
+  },
+  "10": {
+    "orig": "\\pi_0 = -\\frac{u_0}{\\phi ",
+    "explanation": "The same solution as an equilibrium-selection choice: the φ > 1 criterion picks the initial inflation π₀ and the sunspot shocks δₜ₊₁ as fixed multiples of the policy shocks."
+  },
+  "11": {
+    "orig": "\\pi_{t+1} = \\eta \\pi_t - ",
+    "tag": "16.9",
+    "explanation": "Equilibrium inflation dynamics (16.9): inflation follows the same AR(1) as the disturbance, jumping by −εᵢ/(φ−η) on the date a policy shock hits."
+  },
+  "12": {
+    "orig": "u_t = \\eta u_{t-1} + \\var",
+    "explanation": "AR(1) monetary policy disturbance with persistence η and innovation εᵢ,ₜ."
+  },
+  "13": {
+    "orig": "i_t = \\phi_p \\left( p_t -",
+    "tag": "",
+    "explanation": "Wicksellian price-level rule: the interest rate responds to the gap between the (log) price level pₜ and a target p*, plus a disturbance."
+  },
+  "14": {
+    "orig": "i_t = i_t^* + \\phi ( \\pi_",
+    "tag": "16.12",
+    "explanation": "King (2000) form of the policy rule (16.12): interest-rate policy i*ₜ sets expected inflation, while φ(πₜ − π*ₜ) is an equilibrium-selection threat that is never visible in equilibrium."
+  },
+  "15": {
+    "orig": "E_t \\left( p_{t+1} - p^* ",
+    "explanation": "Price-level rule substituted into the Fisher equation (16.1), in logs: the expected change in the price level equals the rule's interest rate."
+  },
+  "16": {
+    "orig": "E_t \\left( p_{t+1} - p^* ",
+    "explanation": "Rearranged: the expected price-level gap grows by the factor 1 + φₚ each period, so with φₚ > 0 every path but one explodes."
+  },
+  "17": {
+    "orig": "u_t = i_t^* - \\phi \\pi_t^",
+    "tag": "16.13",
+    "explanation": "Translating between the two forms of the rule (16.13): the disturbance equals the interest-rate target minus φ times the inflation target, with i*ₜ = Eₜπ*ₜ₊₁."
+  },
+  "18": {
+    "orig": "E_t \\left( \\pi_{t+1} - \\p",
+    "tag": "",
+    "explanation": "Equilibrium condition in target form: eliminating iₜ from (16.12) and (16.1), deviations of inflation from target grow by φ, so with φ > 1 the only nonexplosive equilibrium is πₜ = π*ₜ."
+  },
+  "19": {
+    "orig": "\\pi_t^* = -\\sum_{j=0}^{\\i",
+    "explanation": "Going the other way: the inflation target is the forward sum of expected disturbances, as in (16.6), and the interest-rate target is next period's expected inflation target."
+  },
+  "20": {
+    "orig": "i_t = \\theta \\pi_t^* + \\p",
+    "tag": "",
+    "explanation": "Rule whose interest-rate target itself reacts to the inflation target with coefficient θ: θ describes interest-rate policy seen in equilibrium, while φ only describes off-equilibrium threats."
+  },
+  "21": {
+    "orig": "\\pi_t = -\\frac{1}{\\phi - ",
+    "section": "16.1: The Simplest Model",
+    "explanation": "AR(1) responses previewed: inflation and the interest rate are both proportional to the policy disturbance, and both fall when uₜ rises."
+  },
+  "22": {
+    "orig": "i_t = \\eta \\pi_t",
+    "explanation": "Equilibrium relation between the interest rate and inflation with an AR(1) disturbance: a regression of iₜ on πₜ measures the shock persistence η, not the policy parameter φ."
+  },
+  "23": {
+    "orig": "\\pi_{t+1} = \\eta \\pi_t + ",
+    "tag": "",
+    "explanation": "What the data show, part 1: inflation is an AR(1) whose innovation επ is unexpected inflation; the policy parameter φ appears nowhere."
+  },
+  "24": {
+    "orig": "i_t = \\eta \\pi_t",
+    "explanation": "What the data show, part 2: the interest rate is η times inflation, again with no trace of φ."
+  },
+  "25": {
+    "orig": "\\varepsilon_{\\pi,t+1} = -",
+    "explanation": "What the data show, part 3: unexpected inflation is matched one for one by a surplus shock of opposite sign, so observed {i, π, s} dynamics are the same for any φ."
+  },
+  "26": {
+    "orig": "i_t = i_t^* + \\phi ( \\pi_",
+    "explanation": "The * form (16.12) restated to show nonidentification: φ multiplies only πₜ − π*ₜ, which is zero in equilibrium, so equilibrium data carry no variation to measure it."
+  },
+  "27": {
+    "orig": "\\pi_{t+1} = \\theta \\pi_t ",
+    "explanation": "Fiscal theory equilibrium (2.25) restated: with rule iₜ = θπₜ + uₜ, expected inflation follows the rule and unexpected inflation is set by the fiscal shock ε_Σ."
+  },
+  "28": {
+    "orig": "\\pi_{t+1} = \\eta \\pi_t - ",
+    "explanation": "New-Keynesian equilibrium (16.9) restated for comparison: with θ = η and a fiscal shock ε_Σ = εᵢ/(φ−η), the fiscal theory model produces exactly the same time series (observational equivalence)."
+  },
+  "29": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "explanation": "Fisher equation, first line of the general specification that nests the active-money and active-fiscal regimes."
+  },
+  "30": {
+    "orig": "E_t \\pi_{t+1} = \\phi E_t ",
+    "section": "16.7: Responses",
+    "latex": "E_1 \\pi_{t+1} = \\phi E_1 \\pi_t + E_1 u_t",
+    "explanation": "Dynamics of the alternative equilibria seen from date 1: expected inflation grows by the factor φ, so any π₁ other than the selected one explodes (the gray lines of Figure 16.1)."
+  },
+  "31": {
+    "orig": "u_1 = -\\phi \\pi_1^* = -\\p",
+    "section": "16.7: Responses",
+    "explanation": "Open-mouth operation in conventional form: raising the inflation target for one period (π*₁ = 1) with no interest-rate change is the one-time disturbance u₁ = −φ with persistence η = 0."
+  },
+  "32": {
+    "orig": "p_t = p^* - \\sum_{j=0}^{\\",
+    "section": "16.1: The Simplest Model",
+    "explanation": "Unique locally bounded price level under the Wicksellian rule: solving forward, the price level equals its target p* minus a discounted sum of expected disturbances."
+  },
+  "33": {
+    "orig": "\\rho v_{t+1}^* = v_t^* - ",
+    "latex": "\\rho v_{t+1}^* = v_t^* - \\Delta E_{t+1} \\pi_{t+1}^* - \\tilde{s}_{t+1}",
+    "explanation": "Linearized debt accumulation in the observed equilibrium: the value of debt v rises with negative unexpected inflation and falls with the surplus s̃. Active money (φ) or active fiscal policy (γ) only explains why unexpected inflation here is unique."
+  },
+  "34": {
+    "orig": "\\frac{1}{1+i_t} = \\beta E",
+    "tag": "16.25",
+    "explanation": "Nonlinear Fisher equation (16.25), the consumer's first-order condition with a constant real rate r: the price of a nominal bond equals the discounted expected real value of a dollar next period."
+  },
+  "35": {
+    "orig": "s_t = \\frac{r}{1+r} \\frac",
+    "tag": "16.30",
+    "explanation": "Passive fiscal rule (16.30): surpluses pay exactly the real interest on outstanding real debt, so real debt stays constant at any price level and the valuation equation holds automatically."
+  },
+  "36": {
+    "orig": "\\frac{B_t}{1+i_t} + P_t s",
+    "explanation": "Flow budget constraint: proceeds of new debt sales Bₜ/(1+iₜ) plus nominal surpluses Pₜsₜ pay off maturing debt Bₜ₋₁."
+  },
+  "37": {
+    "orig": "\\frac{B_t}{P_{t+1}} = (1+",
+    "tag": "",
+    "explanation": "Real debt dynamics: using 1+iₜ = (1+r)Pₜ₊₁/Pₜ, real debt grows at the real rate r after subtracting the surplus; with rule (16.30) it stays constant."
+  },
+  "38": {
+    "orig": "\\rho v_{t+1} = v_t - \\Del",
+    "hide": true
+  },
+  "39": {
+    "orig": "\\rho v_{t+1} = v_t - \\Del",
+    "section": "16.6: Observational Equivalence",
+    "latex": "\\rho v_{t+1} = v_t - \\Delta E_{t+1} \\pi_{t+1} - \\tilde{s}_{t+1}",
+    "explanation": "Linearized debt accumulation in the general specification: the real value of debt v rises with negative unexpected inflation and falls with the surplus s̃."
+  },
+  "40": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "tag": "",
+    "section": "16.6: Observational Equivalence",
+    "explanation": "Unexpected inflation equals minus the shock to the present value of surpluses: the fiscal line of the general specification."
+  },
+  "41": {
+    "orig": "i_t = \\theta \\pi_t^* + \\p",
+    "tag": "",
+    "explanation": "Full rule when interest-rate policy follows i*ₜ = θπ*ₜ + uₜ: θ governs the observed comovement of rates and inflation, φ only the threat. Measuring φ by regression implicitly assumes θ = φ."
+  },
+  "42": {
+    "orig": "i_t = i_t^* + \\phi ( \\pi_",
+    "section": "16.6: Observational Equivalence",
+    "explanation": "Monetary policy line of the general specification: interest-rate target plus the equilibrium-selection response φ(πₜ − π*ₜ)."
+  },
+  "43": {
+    "orig": "\\tilde{n}_{t+1} = \\alpha ",
+    "tag": "",
+    "section": "16.6: Observational Equivalence",
+    "latex": "\\tilde{s}_{t+1} = \\alpha v_t^* + \\gamma ( v_t - v_t^* ) + u_{s,t+1}",
+    "explanation": "Fiscal rule in * notation, parallel to the monetary rule: surpluses repay target debt with coefficient α, while γ(vₜ − v*ₜ) is a fiscal response that operates only off equilibrium."
+  },
+  "44": {
+    "orig": "\\tilde{n}_{t+1} = \\alpha ",
+    "section": "16.6: Observational Equivalence",
+    "latex": "\\tilde{s}_{t+1} = \\alpha v_t + u_{s,t+1}",
+    "explanation": "What is observed in equilibrium (v = v*): surpluses respond to debt with coefficient α, so the fiscal parameter γ is as unidentified as φ."
+  },
+  "45": {
+    "orig": "E_1 \\pi_{t+1} = -\\frac{1}",
+    "section": "16.7: Responses",
+    "explanation": "Alternative equilibria plotted as gray lines in Figure 16.1: expected inflation equals the selected path plus the initial deviation of π₁ from it, amplified by powers of φ, so every π₁ but one explodes."
+  },
+  "46": {
+    "orig": "\\frac{B_{t-1}}{P_t} = \\su",
+    "tag": "16.26",
+    "section": "16.8: AFull Model and the Lower Bound",
+    "explanation": "Government debt valuation equation (16.26): in the full model, passive fiscal policy adjusts surpluses so that it holds at whatever price level the policy rule selects."
+  },
+  "47": {
+    "orig": "1 + i_t = \\Pi_{t+1} \\frac",
+    "explanation": "Fisher equation with money in the utility function (16.31): the nominal rate equals gross inflation times the growth in marginal utility, which now depends on real balances M/P."
+  },
+  "48": {
+    "orig": "\\Pi_{t+1} = \\Phi(\\Pi_t) \\",
+    "explanation": "Inflation dynamics with residual money demand: substituting the policy rule and money demand M/P = L(y, i) into (16.31), inflation follows Φ(Πₜ) scaled by a ratio of marginal utilities, which changes how the explosive paths behave."
+  },
+  "49": {
+    "orig": "1 + i_t = (1+r) \\Phi(\\Pi_",
+    "tag": "",
+    "explanation": "Nonlinear interest-rate rule: the gross nominal rate is (1+r) times a function Φ of gross inflation Πₜ = Pₜ/Pₜ₋₁. A slope Φ' > 1 at the target is the nonlinear Taylor principle."
+  },
+  "50": {
+    "orig": "\\Pi_{t+1} = \\beta (1+i_t)",
+    "explanation": "Perfect-foresight Fisher equation: gross inflation equals β times the gross nominal rate, so the bound i ≥ 0 rules out Πₜ₊₁ < β."
+  },
+  "51": {
+    "orig": "s_t = \\gamma b_t + \\theta",
+    "explanation": "Sims's surplus rule: real surpluses respond to real debt with coefficient γ and, possibly only slightly, to inflation with coefficient θ."
+  },
+  "52": {
+    "orig": "b_{t+1} = Rb_t - s_t = (R",
+    "explanation": "Debt accumulation under that rule: if inflation explodes as φᵗπ₀, the θ term makes debt explode too, violating transversality, so only π₀ = 0 survives — a little fiscal theory selects the equilibrium."
+  }
+}

@@ -35,7 +35,7 @@ const MILESTONES: Milestone[] = [
   {
     id: 'friedman1963', year: 1963, author: 'Friedman & Schwartz', title: 'Monetary History',
     description: '"Inflation is always and everywhere a monetary phenomenon." The foundation that FTPL will later challenge.',
-    color: '#C15F3C', type: 'foundational',
+    color: '#888', type: 'foundational',
   },
   {
     id: 'sargent1981', year: 1981, author: 'Sargent & Wallace', title: 'Unpleasant Monetarist Arithmetic',
@@ -121,12 +121,26 @@ function drawTimeline() {
       .text(String(decade))
   })
 
-  // Nodes: alternate above/below spine
+  // Nodes: greedy lane assignment so that author labels never overlap. Lanes alternate
+  // above/below the spine at increasing distance; each node takes the first lane whose
+  // previous label ends to its left (fixed ±90/110 offsets overlapped, e.g. Sims 1994 / Cochrane 1998).
+  const LANES = [-75, 75, -112, 112, -150, 150]
+  const laneRight = LANES.map(() => -Infinity)
+  const laneOf = MILESTONES.map((ms, idx) => {
+    const cx = xSc(ms.year)
+    const half = Math.max(ms.author.length * 5.4 + 8, 30) / 2
+    const order = idx % 2 === 0 ? [0, 1, 2, 3, 4, 5] : [1, 0, 3, 2, 5, 4]
+    let lane = order.find(k => cx - half > laneRight[k] + 4)
+    if (lane === undefined) lane = order.reduce((a, k) => laneRight[k] < laneRight[a] ? k : a, order[0])
+    laneRight[lane] = cx + half
+    return lane
+  })
+
   MILESTONES.forEach((ms, idx) => {
-    const above = idx % 2 === 0
+    const above = LANES[laneOf[idx]] < 0
     const cx = xSc(ms.year)
     const cy = spineY
-    const ry = above ? spineY - 90 - (idx % 4 === 0 ? 20 : 0) : spineY + 90 + (idx % 4 === 2 ? 20 : 0)
+    const ry = spineY + LANES[laneOf[idx]]
     const isSelected = selectedNode.value === ms.id
 
     // Connector line
@@ -136,7 +150,7 @@ function drawTimeline() {
     // Circle
     const circle = g.append('circle').attr('cx', cx).attr('cy', ry).attr('r', isSelected ? 9 : 6)
       .attr('fill', ms.color).attr('fill-opacity', isSelected ? 0.9 : 0.7)
-      .attr('stroke', '#fff').attr('stroke-width', 1.5).attr('cursor', 'pointer')
+      .attr('stroke', 'var(--surface)').attr('stroke-width', 1.5).attr('cursor', 'pointer')
 
     // Label
     g.append('text').attr('x', cx).attr('y', above ? ry - 12 : ry + 18)
@@ -192,7 +206,7 @@ onMounted(drawTimeline)
       <p class="prose">
         Key milestones in the development of monetary and fiscal theory, 1911–2023.
         Click any node to expand its description. Nodes alternate above and below the timeline spine.
-        Colored by contribution type: orange = FTPL foundational, cyan = empirical, yellow = critique, grey = pre-FTPL.
+        Colored by contribution type: purple = FTPL foundational, cyan = empirical, yellow = critique, grey = pre-FTPL.
       </p>
       <VizEquation :latex="'\\underbrace{MV = PY}_{\\text{Fisher 1911}} \\;\\longrightarrow\\; \\underbrace{\\text{IS-LM}}_{\\text{Hicks 1937}} \\;\\longrightarrow\\; \\underbrace{\\dfrac{B_{t-1}}{P_t} = \\mathbb{E}_t\\!\\sum \\beta^j s_{t+j}}_{\\text{FTPL 1991}}'" label="Intellectual Lineage" />
       <div class="viz-chart timeline-chart">
@@ -207,7 +221,7 @@ onMounted(drawTimeline)
               <div class="detail-header">
                 <span class="detail-year" :style="{ color: ms.color }">{{ ms.year }}</span>
                 <span class="detail-author">{{ ms.author }}</span>
-                <span class="detail-type detail-type--{{ ms.type }}">{{ ms.type }}</span>
+                <span class="detail-type">{{ ms.type }}</span>
               </div>
               <h3 class="detail-title">{{ ms.title }}</h3>
               <p class="detail-desc">{{ ms.description }}</p>

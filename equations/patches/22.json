@@ -1,0 +1,71 @@
+{
+  "0": {
+    "orig": "i_t = i_t^* + \\phi\\,(\\pi_",
+    "tag": "22.1",
+    "explanation": "Monetary policy rule: the interest rate follows its equilibrium path i* plus φ times inflation’s deviation from the equilibrium path π*. In equilibrium π = π*, so φ describes only off-equilibrium threats."
+  },
+  "1": {
+    "orig": "\\tilde{s}_{t+1} = a v_t^*",
+    "tag": "22.1",
+    "latex": "\\tilde{s}_{t+1} = \\alpha v_t^* + \\gamma\\,(v_t - v_t^*) + u_{s,t+1}",
+    "explanation": "Fiscal policy rule: surpluses respond with α to the equilibrium value of debt v* and with γ to deviations from it. γ > 0 validates any inflation (passive fiscal); γ = 0 does not (active fiscal)."
+  },
+  "2": {
+    "orig": "\\rho v_{t+1} = v_t + i_t ",
+    "tag": "22.2",
+    "explanation": "Linearized evolution of the real value of debt: next period’s value is today’s plus the nominal rate minus inflation minus the surplus. Iterating forward gives the valuation equation."
+  },
+  "3": {
+    "orig": "M_t V_t = P_t y_t",
+    "explanation": "Money demand from Section 19.1: in the active-money regime, the quantity of money M sets the price level through MV = Py."
+  },
+  "4": {
+    "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+    "explanation": "Valuation equation with money and bonds: total nominal liabilities over the price level equal the present value of surpluses. In the active-fiscal regime it sets P and money is supplied passively."
+  },
+  "5": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "explanation": "Discount-factor theorem applied to debt: absent arbitrage, some discount factor Λ always reconciles the value of debt with the surplus stream, so present-value ‘puzzles’ cannot test fiscal theory."
+  },
+  "6": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "tag": "22.3",
+    "explanation": "Frictionless Fisher equation: the nominal interest rate equals expected inflation (real rate normalized to zero)."
+  },
+  "7": {
+    "orig": "i_t = \\phi \\pi_t + u_{it}",
+    "tag": "22.4",
+    "explanation": "Leeper’s interest-rate rule: φ > 1 is active, φ < 1 passive. Regressing i on π to estimate φ is the natural, but flawed, regime test."
+  },
+  "8": {
+    "orig": "s_{t+1} = \\gamma\\, y_t + ",
+    "tag": "22.5",
+    "latex": "s_{t+1} = \\gamma\\, v_t + u_{s,t+1}",
+    "explanation": "Leeper’s fiscal rule: surpluses respond to the value of debt with γ; γ > 0 is passive, γ = 0 active. Surplus-on-debt regressions estimate this coefficient."
+  },
+  "9": {
+    "orig": "\\rho v_{t+1} = v_t + i_t ",
+    "tag": "22.6",
+    "explanation": "Debt evolution in Leeper’s model, as in (22.2). With γ = 0 only one value of unexpected inflation keeps debt from exploding."
+  },
+  "10": {
+    "orig": "\\rho v_{t+1}^e = v_t^e - ",
+    "explanation": "Debt evolution in unexpected terms: revisions to the value of debt come from surprise inflation ΔE_{t+1}π_{t+1} and surplus shocks."
+  },
+  "11": {
+    "orig": "\\rho v_{t+1} = v_t + i_t ",
+    "explanation": "Debt evolution equation (22.2), repeated for the identification argument."
+  },
+  "12": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "explanation": "Fisher equation (22.3), repeated: the interest rate equals expected inflation."
+  },
+  "13": {
+    "orig": "i_t = \\theta\\, \\pi_t^* + ",
+    "explanation": "Monetary rule rewritten to separate policy from equilibrium selection: θ is the response to the equilibrium inflation path π*, φ the response to deviations from it. Equilibrium data identify θ but not φ."
+  },
+  "14": {
+    "orig": "\\rho v_{t+1}^e = v_t^e - ",
+    "hide": true
+  }
+}

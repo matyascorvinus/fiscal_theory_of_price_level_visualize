@@ -7,6 +7,7 @@ import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const ACCENT = getPartColor(19)
 
@@ -50,7 +51,7 @@ function drawDemand() {
 
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(d3.format('.2f')))
-  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d3.format('.1f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(ySc.tickFormat(5)))
   g.append('text').attr('x', iW / 2).attr('y', iH + 38)
     .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Nominal rate i')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
@@ -82,26 +83,31 @@ function drawLaffer() {
   // Seigniorage = mu / (1+mu) * m(mu + r)
   const muRange = d3.range(0.001, 1.0, 0.01)
   const r = realRateM.value
+  const SEIG_CAP = 5
   const seignData = muRange.map(mu => {
     const nom  = mu + r
     const md   = moneyDemand(nom, elasticity.value, demandForm.value)
     const seig = (mu / (1 + mu)) * md
-    return { mu, seig: Math.min(seig, 5) }
+    return { mu, seig: Math.min(seig, SEIG_CAP), raw: seig }
   })
+  // With m = i^{-ε}, ε > 1 and r ≈ 0, money demand explodes as i → 0, so revenue
+  // is unbounded near μ = 0 and the "peak" is an artifact of the cap.
+  const offScale = seignData.some(d => d.raw > SEIG_CAP)
 
-  const peakIdx = seignData.reduce((best, d, i) => d.seig > seignData[best].seig ? i : best, 0)
+  const peakIdx = seignData.reduce((best, d, i) => d.raw > seignData[best].raw ? i : best, 0)
   const peak    = seignData[peakIdx]
+  const noInteriorPeak = peakIdx === seignData.length - 1
 
   const xSc = d3.scaleLinear().domain([0, 1]).range([0, iW])
   const ySc = d3.scaleLinear().domain([0, Math.max(0.1, d3.max(seignData, d => d.seig)! * 1.15)]).range([iH, 0])
 
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(d3.format('.1f')))
-  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(d3.format('.2f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(5).tickFormat(ySc.tickFormat(5)))
   g.append('text').attr('x', iW / 2).attr('y', iH + 38)
     .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Money growth μ')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
-    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Seigniorage')
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Seigniorage (real, per unit output)')
 
   // Fill area under curve
   g.append('path')
@@ -115,15 +121,20 @@ function drawLaffer() {
     .attr('d', d3.line<{ mu: number; seig: number }>().x(d => xSc(d.mu)).y(d => ySc(d.seig)))
     .attr('fill', 'none').attr('stroke', ACCENT).attr('stroke-width', 2.4)
 
-  // Peak marker
-  g.append('circle').attr('cx', xSc(peak.mu)).attr('cy', ySc(peak.seig)).attr('r', 5)
-    .attr('fill', '#fff').attr('stroke', ACCENT).attr('stroke-width', 2)
-  g.append('text').attr('x', xSc(peak.mu) + 7).attr('y', ySc(peak.seig) - 4)
-    .attr('font-size', 9.5).attr('fill', ACCENT)
-    .text(peakIdx === seignData.length - 1
-      ? 'no interior peak on μ ≤ 1 (demand too inelastic)'
-      : `peak μ*=${peak.mu.toFixed(2)}`)
-    .attr('text-anchor', peakIdx === seignData.length - 1 ? 'end' : 'start')
+  // Peak marker (suppressed when revenue is off-scale: then there is no meaningful peak)
+  if (offScale) {
+    g.append('text').attr('x', iW).attr('y', 12)
+      .attr('text-anchor', 'end').attr('font-size', 9.5).attr('fill', ACCENT)
+      .text('revenue unbounded as μ + r → 0 (curve capped)')
+  } else {
+    const rightSide = xSc(peak.mu) > iW * 0.6
+    g.append('circle').attr('cx', xSc(peak.mu)).attr('cy', ySc(peak.seig)).attr('r', 5)
+      .attr('fill', 'var(--surface)').attr('stroke', ACCENT).attr('stroke-width', 2)
+    g.append('text').attr('x', xSc(peak.mu) + (rightSide ? -8 : 8)).attr('y', ySc(peak.seig) - 8)
+      .attr('font-size', 9.5).attr('fill', ACCENT)
+      .attr('text-anchor', rightSide ? 'end' : 'start')
+      .text(noInteriorPeak ? 'no interior peak on μ ≤ 1 (demand too inelastic)' : `peak μ* = ${peak.mu.toFixed(2)}`)
+  }
 
   svg.append('text').attr('x', W / 2).attr('y', 14)
     .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', '600')
@@ -220,9 +231,13 @@ function drawSargentWallace() {
   }
 
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(8))
-  g.append('g').call(d3.axisLeft(ySc1).ticks(5).tickFormat(d3.format('.2f')))
+  g.append('g').call(d3.axisLeft(ySc1).ticks(5).tickFormat(ySc1.tickFormat(5, '%')))
   g.append('g').attr('transform', `translate(${iW},0)`)
-    .call(d3.axisRight(ySc2).ticks(5).tickFormat(d3.format('.2f')))
+    .call(d3.axisRight(ySc2).ticks(5).tickFormat(ySc2.tickFormat(5, '%')))
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', ACCENT).text('Inflation π')
+  g.append('text').attr('transform', 'rotate(90)').attr('x', iH / 2).attr('y', -(iW + 52))
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#26c6da').text('Real debt / GDP')
 
   g.append('text').attr('x', iW / 2).attr('y', iH + 36)
     .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('Period t')
@@ -298,6 +313,10 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
           <svg ref="laffSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
+      <ParamHints :items="[
+        { sym: '\\varepsilon', name: 'Money demand elasticity', text: 'How strongly real money holdings fall as the nominal rate rises (m = i^-ε, or e^-εi in the Cagan form). Higher ε makes the demand curve steeper and moves the seigniorage peak to lower money growth.' },
+        { sym: 'r', name: 'Real interest rate', text: 'Sets the nominal rate i = μ + r at which money growth μ is taxed. A higher r lowers money demand at every μ, shrinking seigniorage; with r near 0 and ε > 1 revenue explodes as μ → 0.' },
+      ]" />
     </section>
 
     <section class="viz-section">
@@ -326,6 +345,11 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
           <svg ref="swSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
+      <ParamHints :items="[
+        { sym: 'd', name: 'Primary deficit', text: 'Deficit per period, as a share of GDP, that real (indexed) debt must finance at r = 3%. A larger d makes debt pile up faster, so in Scenario B forced monetization comes sooner and is bigger.' },
+        { sym: '\\mu', name: 'Money growth', text: 'Money growth and hence inflation in Scenario A; Scenario B runs at 40% of it until debt forces more. Higher μ raises seigniorage, slowing debt growth, until the Laffer peak.' },
+        { sym: '\\varepsilon_s', name: 'Seigniorage elasticity', text: 'Semi-elasticity of money demand in seigniorage = μ/(1+μ)·e^(-ε(μ+r)). Higher values shrink the money base as inflation rises, so printing raises less revenue and debt grows faster.' },
+      ]" />
     </section>
 
     <section class="key-equations">

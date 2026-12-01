@@ -1,0 +1,403 @@
+{
+  "0": {
+    "orig": "M_t V_t = P_t y_t,",
+    "tag": "19.1",
+    "explanation": "Money demand, the quantity equation: money M_t times velocity V_t equals nominal income P_t y_t. With money supply fixed, it pins down the price level, the monetarist alternative to the debt valuation equation."
+  },
+  "1": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "tag": "19.2",
+    "explanation": "Government debt valuation equation with non-interest-bearing money: the real value of nominal bonds equals the present value, discounted with Λ, of surpluses plus seigniorage, the real value of newly printed money M_{t+j} - M_{t+j-1}."
+  },
+  "2": {
+    "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+    "tag": "19.3",
+    "explanation": "Equivalent form of (19.2) that counts money as government debt: bonds plus money, in real terms, equal the present value of surpluses plus the interest the government saves on money, i/(1+i) times real balances."
+  },
+  "3": {
+    "orig": "M_t = P_t Y V^{-\\alpha i_",
+    "explanation": "Simple example of interest-elastic money demand in levels: real balances M/P relative to fixed output Y fall exponentially with the nominal interest rate i_t, with constant parameters V and α."
+  },
+  "4": {
+    "orig": "m_t - p_t - y = -\\alpha i",
+    "latex": "m_t - p_t - y = -\\alpha v\\, i_t,",
+    "explanation": "The same money demand in logs (lower case = logs, v = log V): log real balances relative to output fall linearly with the nominal interest rate."
+  },
+  "5": {
+    "orig": "i_t = r + E_t m_{t+1} = r",
+    "latex": "i_t = r + E_t \\pi_{t+1} = r + E_t p_{t+1} - p_t.",
+    "explanation": "Fisher equation with a constant real rate r: the nominal rate equals r plus expected inflation, the expected change in the log price level."
+  },
+  "6": {
+    "orig": "m_t - p_t - y = -\\alpha v",
+    "explanation": "Substituting the Fisher equation into log money demand: today’s real balances depend on the expected price level next period, so money demand links p_t to E_t p_{t+1}."
+  },
+  "7": {
+    "orig": "E_t p_{t+1} = \\frac{1 + \\",
+    "tag": "19.5",
+    "explanation": "Money demand plus the Fisher equation, solved for E_t p_{t+1}: an expectational difference equation for the log price level driven by money m_t. The coefficient (1+αv)/(αv) on p_t exceeds one, so it is unstable forward."
+  },
+  "8": {
+    "orig": "p = m - y + \\alpha v r,",
+    "tag": "19.6",
+    "explanation": "Steady-state log price level when money is constant: prices move one for one with money and are higher when the real rate r is higher, since a higher nominal rate lowers money demand."
+  },
+  "9": {
+    "orig": "E_t p_{t+1} - p = \\theta ",
+    "tag": "19.7",
+    "explanation": "(19.5) in deviations from the steady state: the expected price-level gap grows by the factor θ > 1 each period, so any initial price level other than p starts an explosive path."
+  },
+  "10": {
+    "orig": "\\theta \\equiv \\frac{1 + \\",
+    "tag": "",
+    "explanation": "Definition of the root θ. Because it exceeds one, the price-level dynamics explode forward, the same structure as an active interest-rate rule in the new-Keynesian model."
+  },
+  "11": {
+    "orig": "(p_{t+1} - p) = \\theta \\l",
+    "explanation": "(19.7) with expectational errors: the realized price gap equals θ times last period’s gap plus a surprise δ_{t+1}. The model requires only E_t δ_{t+1} = 0, so the surprise is otherwise unrestricted."
+  },
+  "12": {
+    "orig": "p_t - p = \\theta^t \\left(",
+    "tag": "",
+    "explanation": "Full set of equilibria: any initial price level p_0 and any sequence of mean-zero surprises δ is consistent with money demand. All but p_0 = p with no surprises are explosive ‘speculative hyperinflations’ or deflations."
+  },
+  "13": {
+    "orig": "E_t p_{t+1} = \\theta p_t ",
+    "explanation": "(19.5) rewritten with θ: the expected future price level in terms of today’s price level and the money fundamental m_t - y + αvr, which is the steady-state price level."
+  },
+  "14": {
+    "orig": "p_t = \\left(1 - \\frac{1}{",
+    "explanation": "Rearranging for p_t: today’s price level is a weighted average of current money fundamentals and the expected future price level, the form that is iterated forward in (19.8)."
+  },
+  "15": {
+    "orig": "p_t = \\left(1 - \\frac{1}{",
+    "latex": "p_t = \\left(1 - \\frac{1}{\\theta}\\right) E_t \\sum_{j=0}^{\\infty} \\frac{1}{\\theta^j} (m_{t+j} - y + \\alpha v r) + \\lim_{j \\to \\infty} \\frac{1}{\\theta^j} E_t\\, p_{t+j}.",
+    "explanation": "Forward solution: the price level is a discounted average of expected future money supplies plus a limit term. Setting the limit term to zero picks the bounded equilibrium, but nothing in the monetarist model forces it to zero."
+  },
+  "16": {
+    "orig": "\\frac{B_{-1}}{P_0} = \\sum",
+    "tag": "",
+    "explanation": "How fiscal theory removes the indeterminacy: with perfect foresight and active fiscal policy, (19.2) fixes the initial price level P_0 so that the real value of initial debt B_{-1} equals the present value of surpluses."
+  },
+  "17": {
+    "orig": "\\frac{B_t}{P_t} \\Delta E_",
+    "explanation": "Stochastic case: news about the present value of surpluses, ΔE_{t+1}, sets unexpected inflation (the surprise in P_t/P_{t+1}), selecting one of the many monetarist equilibria."
+  },
+  "18": {
+    "orig": "\\frac{B_t}{P_t} E_t \\left",
+    "explanation": "Expected-value counterpart: with expected inflation set by money through (19.7), this condition determines how many nominal bonds B_t the government sells, so bond sales are not an independent policy lever."
+  },
+  "19": {
+    "orig": "\\max E \\sum_{t=0}^{\\infty",
+    "tag": "19.9",
+    "explanation": "Money-in-utility objective: the household maximizes expected discounted utility of consumption c_t and real money balances M_t/P_t, which stand in for the transaction services money provides."
+  },
+  "20": {
+    "orig": "B_{t-1} + M_{t-1} + P_t(y",
+    "tag": "19.10",
+    "explanation": "Household flow budget constraint: bonds and money carried in, plus the endowment net of consumption, pay for new bonds at price Q_t, new money balances, and taxes P_t s_t."
+  },
+  "21": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "tag": "19.11",
+    "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} \\left( \\frac{M_{t+j} - M_{t+j-1}}{P_{t+j}} + s_{t+j} + c_{t+j} - y_{t+j} \\right)",
+    "explanation": "Household present-value budget constraint, money-printing form: real bonds equal the discounted value of seigniorage plus taxes and consumption net of the endowment. In equilibrium c = y it becomes the valuation equation (19.2)."
+  },
+  "22": {
+    "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+    "tag": "19.12",
+    "latex": "\\frac{B_{t-1} + M_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} \\left( \\frac{i_{t+j}}{1 + i_{t+j}} \\frac{M_{t+j}}{P_{t+j}} + s_{t+j} + c_{t+j} - y_{t+j} \\right).",
+    "explanation": "The same constraint in interest-cost form: bonds plus money equal the discounted value of the interest forgone on money, i/(1+i) times real balances, plus taxes and consumption net of the endowment."
+  },
+  "23": {
+    "orig": "\\frac{u_m(y_t, M_t/P_t)}{",
+    "section": "19.3.1: First-Order Conditions and Money Demand",
+    "explanation": "Money demand from the first-order conditions: the marginal rate of substitution between real money and consumption equals i/(1+i), the opportunity cost of holding a dollar rather than a bond."
+  },
+  "24": {
+    "orig": "M_t = P_t L(y_t, i_t).",
+    "explanation": "Money demand function: nominal money equals the price level times a liquidity-preference function L that rises with income y_t and falls with the nominal rate i_t."
+  },
+  "25": {
+    "orig": "\\beta^t u_c \\left( y_t, \\",
+    "tag": "",
+    "explanation": "First-order condition for consumption: discounted marginal utility of consumption equals the state price Λ_t, the multiplier on the present-value budget constraint."
+  },
+  "26": {
+    "orig": "\\beta^t u_m \\left( y_t, \\",
+    "tag": "",
+    "explanation": "First-order condition for money: discounted marginal utility of real balances equals the state price times i/(1+i), the interest cost of holding money instead of bonds."
+  },
+  "27": {
+    "orig": "\\frac{\\Lambda_{t+1}}{\\Lam",
+    "explanation": "Stochastic discount factor: the ratio of state prices equals β times the ratio of marginal utilities of consumption, the standard asset-pricing kernel."
+  },
+  "28": {
+    "orig": "Q_t = \\frac{1}{1 + i_t} =",
+    "tag": "19.15",
+    "explanation": "Bond-pricing equation: the nominal bond price 1/(1+i_t) is the expected discounted real payoff P_t/P_{t+1} of a dollar next period."
+  },
+  "29": {
+    "orig": "\\frac{u_m(y_t, M_t/P_t)}{",
+    "tag": "19.16",
+    "explanation": "Dividing the two first-order conditions: the marginal rate of substitution of money for consumption equals the opportunity cost i/(1+i). This is money demand."
+  },
+  "30": {
+    "orig": "M_t = P_t L(y_t, i_t).",
+    "explanation": "(19.16) restated as an interest-elastic liquidity-preference function: a higher nominal rate means lower real money holdings."
+  },
+  "31": {
+    "orig": "1 = \\frac{u_m}{u_c}(t) + ",
+    "explanation": "Return on money: a dollar yields its convenience yield u_m/u_c today plus its discounted real value next period. Money’s low real return P_t/P_{t+1} is made up by this liquidity dividend."
+  },
+  "32": {
+    "orig": "\\frac{u_c(t)}{P_t} = E_t ",
+    "explanation": "Asset-pricing view of money: the cost of a dollar today, u_c/P_t, equals the discounted stream of its marginal liquidity services u_m/P plus its discounted value at the horizon."
+  },
+  "33": {
+    "orig": "\\frac{u_m(t)}{u_c(t)} = 1",
+    "tag": "19.17",
+    "section": "19.3.2: Equilibrium and Multiple Equilibria",
+    "explanation": "Substituting the bond price (19.15) into money demand (19.16): the marginal utility of money is one minus the discounted real return on money, a difference equation for the price level given money."
+  },
+  "34": {
+    "orig": "\\frac{1}{1+i_t} = \\frac{P",
+    "section": "19.3.2: Equilibrium and Multiple Equilibria",
+    "latex": "\\frac{1}{1+i_t} = \\beta \\frac{P_t}{P_{t+1}}.",
+    "explanation": "Bond price with constant output and perfect foresight: the nominal discount factor equals β times the real return on money, P_t/P_{t+1}."
+  },
+  "35": {
+    "orig": "\\frac{u_m\\left(\\frac{M_t}",
+    "tag": "19.18",
+    "section": "19.3.2: Equilibrium and Multiple Equilibria",
+    "explanation": "With separable utility, (19.17) becomes a nonlinear difference equation in real money balances M_t/P_t, given the money growth path M_t/M_{t+1}."
+  },
+  "36": {
+    "orig": "\\frac{u_m\\left(\\frac{M_t}",
+    "section": "19.3.2: Equilibrium and Multiple Equilibria",
+    "explanation": "Steady state of (19.18) with constant money growth μ: the marginal utility of money equals the constant wedge 1 - β/(1+μ), so real balances are constant."
+  },
+  "37": {
+    "orig": "\\frac{M_{t+1}}{M_t} = 1 +",
+    "tag": "19.19",
+    "section": "19.3.2: Equilibrium and Multiple Equilibria",
+    "explanation": "Inflationary steady state: prices grow at the rate of money growth, so inflation equals μ. This is the right-hand steady state in Figure 19.1."
+  },
+  "38": {
+    "orig": "\\frac{P_{t+1}}{P_t} = \\be",
+    "tag": "",
+    "explanation": "Second, deflationary steady state: at a zero nominal rate, money and bonds are perfect substitutes and pay the same return, so the price level falls by the factor β each period."
+  },
+  "39": {
+    "orig": "\\pi_{t+1} \\approx -\\delta",
+    "tag": "",
+    "explanation": "The same steady state with β = 1/(1+δ): inflation is about minus the discount rate δ, the slight deflation that gives a positive real return at a zero nominal rate."
+  },
+  "40": {
+    "orig": "\\lim_{m \\to \\infty} u_m(m",
+    "explanation": "Marginal utility of money vanishes only as real balances become infinite. Then the zero-rate steady state is a limit the economy drifts toward slowly."
+  },
+  "41": {
+    "orig": "u_m(m) = 0, \\; m \\geq m_{",
+    "tag": "",
+    "explanation": "Satiation: above a finite level m_sat extra money provides no services, so the economy can reach a zero interest rate in finite time and stay there with money demand a correspondence."
+  },
+  "42": {
+    "orig": "u\\left(c_t, \\frac{M_t}{P_",
+    "explanation": "Example separable utility with curvature γ and money weight θ, used to compute the price-level dynamics of Figure 19.1."
+  },
+  "43": {
+    "orig": "M_t = P_t y \\left( \\frac{",
+    "explanation": "Money demand for the example utility, from (19.16): real balances relative to output fall with the opportunity cost i/(1+i), with elasticity 1/γ."
+  },
+  "44": {
+    "orig": "\\theta \\left( \\frac{M_t}{",
+    "tag": "19.21",
+    "explanation": "Difference equation (19.18) for the example: the marginal utility of real balances relative to output links today’s real balances to next period’s, given money growth M_t/M_{t+1}."
+  },
+  "45": {
+    "orig": "\\theta \\left( \\frac{P_t y",
+    "tag": "19.22",
+    "latex": "\\theta \\left( \\frac{P y}{M} \\right)^{\\gamma} = 1 - \\frac{1}{(1 + \\delta)(1 + \\mu)} \\approx \\delta + \\mu.",
+    "explanation": "Inflationary steady state for the example: steady inverse velocity Py/M solves this condition. Faster money growth μ or a higher discount rate δ means less real money held."
+  },
+  "46": {
+    "orig": "\\left( \\frac{P_{t+1} y}{M",
+    "tag": "19.23",
+    "latex": "\\frac{P_{t+1} y}{M_{t+1}} = \\frac{P_t y}{M_t}\\, \\frac{1 - \\theta \\left( \\frac{P y}{M} \\right)^{\\gamma}}{1 - \\theta \\left( \\frac{P_t y}{M_t} \\right)^{\\gamma}}",
+    "explanation": "(19.21) rewritten using the steady state Py/M: next period’s inverse velocity as a function of today’s, the curve in Figure 19.1. Its slope exceeds one at Py/M, so that steady state is unstable and nearby paths drift away."
+  },
+  "47": {
+    "orig": "\\frac{P_{t+1}}{P_t} = (1 ",
+    "latex": "\\frac{P_{t+1}}{P_t} = (1 + \\mu) \\frac{1 - \\theta \\left( \\frac{P y}{M} \\right)^\\gamma}{1 - \\theta \\left( \\frac{P_t y}{M_t} \\right)^\\gamma}",
+    "explanation": "(19.23) written as gross inflation: money growth times a ratio that falls as real money balances grow, so inflation declines along paths that start below the steady-state price level."
+  },
+  "48": {
+    "orig": "\\lim_{P_t y/M_t \\to 0} \\f",
+    "explanation": "Limit of (19.23) as real balances grow without bound (P_t y/M_t → 0): inflation tends to 1/(1+δ), deflation at the discount rate. This zero-rate steady state is stable."
+  },
+  "49": {
+    "orig": "\\max E \\sum_{t=0}^{\\infty",
+    "tag": "",
+    "section": "19.5.1: Setup",
+    "explanation": "Cash-in-advance household objective: expected discounted utility of consumption alone; money matters only through the cash constraint."
+  },
+  "50": {
+    "orig": "P_t c_t \\leq M_t^s V.",
+    "tag": "",
+    "section": "19.5.1: Setup",
+    "latex": "P_t c_t \\leq M_t^d V.",
+    "explanation": "Cash-in-advance constraint: purchases P_t c_t cannot exceed the money M^d_t the shopper takes from the asset market, times velocity V."
+  },
+  "51": {
+    "orig": "M_t = M_t^s + P_t(y_t - c",
+    "tag": "19.25",
+    "section": "19.5.1: Setup",
+    "latex": "M_t = M_t^d + P_t(y_t - c_t).",
+    "explanation": "Money held overnight: cash left over from shopping plus the worker’s receipts P_t y_t. Having to hold it overnight is what makes money costly; the frictionless model drops this constraint."
+  },
+  "52": {
+    "orig": "M_t \\geq 0.",
+    "section": "19.5.1: Setup",
+    "explanation": "Households cannot issue money, so overnight money holdings are nonnegative. This rules out arbitrage between zero-interest money and interest-bearing bonds."
+  },
+  "53": {
+    "orig": "B_{t-1} + M_{t-1} + P_t(y",
+    "tag": "19.27",
+    "explanation": "Household flow budget constraint of the cash-in-advance model: money and bonds brought in plus goods-market sales net of purchases pay for new bonds, overnight money, and taxes."
+  },
+  "54": {
+    "orig": "\\lim_{T \\to \\infty} E_t \\",
+    "tag": "19.28",
+    "explanation": "Transversality condition: the discounted real value of money plus bonds must vanish in the limit, which turns the flow constraints into a present-value budget constraint."
+  },
+  "55": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "tag": "19.29",
+    "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} \\left( \\frac{M_{t+j} - M_{t+j-1}}{P_{t+j}} + s_{t+j} + c_{t+j} - y_{t+j} \\right)",
+    "explanation": "Present-value budget constraint treating the inflation tax as dilution: real bonds equal the discounted value of money creation plus taxes and consumption net of the endowment."
+  },
+  "56": {
+    "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+    "tag": "19.30",
+    "explanation": "Present-value budget constraint treating the inflation tax as an interest cost: bonds plus money equal the discounted value of interest forgone on overnight money plus taxes and consumption net of the endowment."
+  },
+  "57": {
+    "orig": "\\beta^t \\frac{u'(y_{t+j})",
+    "tag": "19.31",
+    "section": "19.5.2: Monetary Model",
+    "latex": "\\beta^j \\frac{u'(y_{t+j})}{u'(y_t)} = \\frac{\\Lambda_{t+j}}{\\Lambda_t}.",
+    "explanation": "Marginal rate of substitution equals the stochastic discount factor. With this timing, money creates no distortion in asset prices."
+  },
+  "58": {
+    "orig": "Q_t = \\beta E_t \\left[ \\f",
+    "tag": "19.32",
+    "section": "19.5.2: Monetary Model",
+    "explanation": "Nominal bond price: the expected real return P_t/P_{t+1} discounted with the consumption-based discount factor."
+  },
+  "59": {
+    "orig": "\\frac{\\Lambda_{t+1}}{\\Lam",
+    "section": "19.5.2: Monetary Model",
+    "latex": "\\frac{\\Lambda_{t+j}}{\\Lambda_t} = \\beta^j, \\; Q = \\beta,",
+    "explanation": "With a constant endowment the discount factor is simply β^j, and with a constant price level the bond price is β."
+  },
+  "60": {
+    "orig": "M_t V = P_t c_t = P_t y_t",
+    "tag": "19.33",
+    "section": "19.5.2: Monetary Model",
+    "explanation": "Binding cash constraint: with a positive interest rate nobody holds idle cash, so money times velocity equals nominal spending, the quantity equation with fixed V."
+  },
+  "61": {
+    "orig": "\\frac{B_{t-1}}{P_t} = \\su",
+    "tag": "19.34",
+    "explanation": "Government debt valuation equation of the cash-in-advance model, seigniorage form: real bonds equal the present value of surpluses plus money creation. It comes from household optimization and market clearing, not a government budget constraint."
+  },
+  "62": {
+    "orig": "\\frac{B_{t-1} + M_{t-1}}{",
+    "tag": "19.35",
+    "explanation": "Equivalent interest-cost form of (19.34): bonds plus money equal the present value of surpluses plus the interest saved on money. Together with (19.33) it determines the price level."
+  },
+  "63": {
+    "orig": "\\beta \\frac{u'(y_{t+j})}{",
+    "tag": "19.36",
+    "section": "19.5.4: Frictionless Model",
+    "latex": "\\beta^j \\frac{u'(y_{t+j})}{u'(y_t)} = \\frac{\\Lambda_{t+j}}{\\Lambda_t}.",
+    "explanation": "Frictionless model, fact 1: the marginal rate of substitution still equals the discount factor, because dropping the overnight cash requirement leaves intertemporal choice unchanged."
+  },
+  "64": {
+    "orig": "M_t = 0.",
+    "tag": "19.37",
+    "section": "19.5.4: Frictionless Model",
+    "explanation": "Frictionless model, fact 2: with a positive nominal rate households hold no money overnight. This money demand holds at any price level, so it cannot determine P."
+  },
+  "65": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "tag": "19.38",
+    "section": "19.5.4: Frictionless Model",
+    "explanation": "Frictionless valuation equation: with no money held, the real value of nominal bonds equals the present value of surpluses. This alone determines the price level."
+  },
+  "66": {
+    "orig": "\\frac{\\Lambda_{t+1}}{\\Lam",
+    "section": "19.5.4: Frictionless Model",
+    "explanation": "Constant-endowment example: the one-period discount factor is constant at β."
+  },
+  "67": {
+    "orig": "P_t = P = (1 - \\beta) \\fr",
+    "tag": "",
+    "explanation": "Price level in the constant example: (19.38) gives B/P = s/(1-β), so P = (1-β)B/s, constant and positive with no money at all."
+  },
+  "68": {
+    "orig": "M_t V = P_t y",
+    "tag": "19.39",
+    "section": "19.6: Unpleasant Arithmetic and Fiscal Theory",
+    "explanation": "Sargent and Wallace’s money demand: money times velocity equals nominal income, so money supply sets the price level."
+  },
+  "69": {
+    "orig": "b_{t-1} = \\sum_{j=0}^{\\in",
+    "tag": "19.40",
+    "section": "19.6: Unpleasant Arithmetic and Fiscal Theory",
+    "explanation": "Sargent-Wallace valuation equation with real (indexed) debt b: debt equals the present value of surpluses plus seigniorage, so less money growth now requires more later unless surpluses change."
+  },
+  "70": {
+    "orig": "MV(i) = Py.",
+    "tag": "19.41",
+    "section": "19.7: Seigniorage and Hyperinflation",
+    "explanation": "Interest-elastic money demand for the seigniorage analysis: velocity V rises with the nominal rate."
+  },
+  "71": {
+    "orig": "\\frac{-s}{y} = \\frac{1}{P",
+    "tag": "",
+    "section": "19.7: Seigniorage and Hyperinflation",
+    "explanation": "Deficit financed by printing money: the deficit -s as a share of GDP equals the real value of newly created money, (dM/dt)/(Py)."
+  },
+  "72": {
+    "orig": "\\frac{dM}{dt} V(i) = \\fra",
+    "section": "19.7: Seigniorage and Hyperinflation",
+    "explanation": "Differentiating MV = Py with respect to time in a steady state with constant velocity: money growth must match the growth of nominal income."
+  },
+  "73": {
+    "orig": "\\left( \\frac{1}{Py} \\frac",
+    "section": "19.7: Seigniorage and Hyperinflation",
+    "explanation": "Dividing by Py: seigniorage per unit of GDP times velocity equals inflation π plus real growth g."
+  },
+  "74": {
+    "orig": "\\frac{-s}{y} = \\frac{\\pi ",
+    "tag": "",
+    "section": "19.7: Seigniorage and Hyperinflation",
+    "explanation": "Seigniorage revenue as a share of GDP: (π+g)/V(r+π). Higher inflation raises the tax rate but also raises velocity, shrinking the tax base: a seigniorage Laffer curve."
+  },
+  "75": {
+    "orig": "\\frac{d \\log(-s)}{d \\log ",
+    "explanation": "Elasticity of seigniorage with respect to inflation: revenue rises with π only while the elasticity of velocity is below about one. Past that point more money printing yields less revenue, the path to hyperinflation."
+  },
+  "add": [
+    {
+      "after": 2,
+      "tag": "",
+      "latex": "M_t V(i_t) = P_t y_t",
+      "page": 428,
+      "section": "19.2: Interest Elastic Money Demand and Multiple Equilibria",
+      "explanation": "Interest-elastic money demand: velocity V rises with the nominal rate i (V′(i) > 0) because a higher opportunity cost makes people economize on cash. Since i depends on expected inflation, the quantity equation becomes a difference equation for prices."
+    }
+  ]
+}

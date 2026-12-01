@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const ACCENT = getPartColor(21)
 
@@ -101,13 +102,15 @@ function drawTimeline() {
     .attr('fill', 'none').attr('stroke', '#26c6da').attr('stroke-width', 2).attr('stroke-dasharray', '5,3')
 
   // Event annotations
-  EVENTS.slice(0, 3).forEach(ev => {
+  // Each event gets its own label tier: Dec 2020 and Mar 2021 are only 3 months apart,
+  // and on narrow screens same-height labels ran into each other.
+  EVENTS.slice(0, 3).forEach((ev, k) => {
     const xPos = xSc(ev.date)
     g.append('line').attr('x1', xPos).attr('x2', xPos).attr('y1', 0).attr('y2', iH)
       .attr('stroke', '#888').attr('stroke-width', 0.9).attr('stroke-dasharray', '3,3')
     ev.label.split('\n').forEach((line, i) => {
-      g.append('text').attr('x', xPos + 3).attr('y', iH * 0.08 + i * 12)
-        .attr('font-size', 9).attr('fill', '#666').text(line)
+      g.append('text').attr('x', xPos + 3).attr('y', 10 + k * 28 + i * 11)
+        .attr('font-size', 9).attr('fill', 'var(--text-tertiary)').text(line)
     })
   })
 
@@ -153,7 +156,7 @@ function drawDecomposition() {
   if (!el) return
   const W = el.clientWidth || 760
   const H = 360
-  const m = { top: 30, right: 30, bottom: 60, left: 56 }
+  const m = { top: 52, right: 30, bottom: 60, left: 56 }
   const iW = W - m.left - m.right
   const iH = H - m.top - m.bottom
 
@@ -161,9 +164,11 @@ function drawDecomposition() {
   svg.attr('viewBox', `0 0 ${W} ${H}`)
   svg.selectAll('*').remove()
 
-  const fw = fiscalWeight.value
-  const mw = monetaryWeight.value
-  const sw = supplyWeight.value
+  // All three weights at zero would divide by zero: fall back to an equal split.
+  const allZero = fiscalWeight.value + monetaryWeight.value + supplyWeight.value <= 0
+  const fw = allZero ? 1 : fiscalWeight.value
+  const mw = allZero ? 1 : monetaryWeight.value
+  const sw = allZero ? 1 : supplyWeight.value
   const total = fw + mw + sw
 
   const data = CPI_QUARTERLY.map(d => ({
@@ -184,6 +189,8 @@ function drawDecomposition() {
     .call(d3.axisBottom(xSc))
     .selectAll('text').attr('transform', 'rotate(-40)').attr('text-anchor', 'end').attr('font-size', 9)
   g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d => `${d}%`))
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -40)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)').text('CPI inflation, YoY %')
 
   const colors = [ACCENT, '#26c6da', '#f3df31']
   const keys   = ['fiscal', 'monetary', 'supply'] as const
@@ -207,18 +214,20 @@ function drawDecomposition() {
     .attr('d', d3.line<typeof data[0]>()
       .x(d => xSc(d.q)! + xSc.bandwidth() / 2)
       .y(d => ySc(d.total)))
-    .attr('fill', 'none').attr('stroke', '#fff').attr('stroke-width', 1.5).attr('stroke-dasharray', '3,2').attr('opacity', 0.7)
+    .attr('fill', 'none').attr('stroke', 'var(--text-primary)').attr('stroke-width', 1.5).attr('stroke-dasharray', '3,2').attr('opacity', 0.7)
 
-  g.append('text').attr('x', iW / 2).attr('y', -14)
+  svg.append('text').attr('x', W / 2).attr('y', 16)
     .attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', '700')
-    .attr('fill', 'var(--text-primary)').text('Inflation Decomposition (FTPL View)')
+    .attr('fill', 'var(--text-primary)')
+    .text(allZero ? 'Illustrative attribution (all weights 0: equal split shown)' : 'Illustrative attribution of actual CPI inflation')
 
-  // Legend
-  const leg = svg.append('g').attr('transform', `translate(${m.left + 10},12)`)
+  // Legend (own row below the title so the two never overlap)
+  const step = Math.min(150, (W - m.left - 10) / 3)
+  const leg = svg.append('g').attr('transform', `translate(${m.left + 4},28)`)
   const labels = [`Fiscal (${(fw * 100 / total).toFixed(0)}%)`, `Monetary (${(mw * 100 / total).toFixed(0)}%)`, `Supply (${(sw * 100 / total).toFixed(0)}%)`]
   labels.forEach((label, i) => {
-    leg.append('rect').attr('x', i * 160).attr('y', 0).attr('width', 14).attr('height', 10).attr('fill', colors[i]).attr('opacity', 0.85)
-    leg.append('text').attr('x', i * 160 + 18).attr('y', 9).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text(label)
+    leg.append('rect').attr('x', i * step).attr('y', 0).attr('width', 14).attr('height', 10).attr('fill', colors[i]).attr('opacity', 0.85)
+    leg.append('text').attr('x', i * step + 18).attr('y', 9).attr('font-size', 10).attr('fill', 'var(--text-secondary)').text(label)
   })
 }
 
@@ -248,7 +257,8 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
       <p class="prose">
         Cumulative fiscal transfers (area, left axis) vs. annualized M2 growth (dashed, right axis).
         Key policy events — CARES Act, December 2020 stimulus, American Rescue Plan — annotated.
-        The fiscal shock preceded and drove the M2 surge under FTPL logic.
+        The fiscal shock preceded and drove the M2 surge under FTPL logic. Both series are stylized
+        monthly paths that trace the broad contours of the episode, not official data.
       </p>
       <VizEquation :latex="'\\Delta \\ln P_t \\approx \\Delta \\ln B_{t-1} - \\Delta \\ln \\!\\left(\\mathbb{E}_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}\\right)'" label="COVID Fiscal Shock" />
       <div class="viz-chart wide">
@@ -259,9 +269,10 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
     <section class="viz-section">
       <h2 class="viz-title">Inflation Decomposition: Fiscal vs. Monetary vs. Supply</h2>
       <p class="prose">
-        Stacked bars decompose CPI inflation (YoY %) into three channels under the FTPL interpretation.
-        Adjust the attribution weights — the fiscal channel dominates in the FTPL view because
-        transfer-driven demand is the primary inflationary force.
+        Bar heights are actual CPI inflation (YoY %, quarterly averages); the split into three channels
+        is set entirely by the weights you choose, so it illustrates an attribution rather than estimating one.
+        In the FTPL view the fiscal channel dominates because transfer-driven demand is the primary
+        inflationary force.
       </p>
       <div class="viz-container">
         <div class="viz-controls">
@@ -278,6 +289,11 @@ watch([fiscalWeight, monetaryWeight, supplyWeight], drawDecomposition)
           <svg ref="decompSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
+      <ParamHints :items="[
+        { sym: 'w_f', name: 'Fiscal weight', text: 'Relative share of each quarter\'s inflation assigned to fiscal transfers and deficits. Raising it enlarges the bottom (fiscal) segment of every bar; the bar heights (actual CPI) never change.' },
+        { sym: 'w_m', name: 'Monetary weight', text: 'Relative share assigned to monetary accommodation (low rates, M2 growth). Weights are normalized by their sum, so raising this one shrinks the other two segments.' },
+        { sym: 'w_s', name: 'Supply weight', text: 'Relative share assigned to supply-chain and energy cost shocks (yellow segment). If all three weights are zero, the chart falls back to an equal split.' },
+      ]" />
     </section>
 
     <section class="key-equations">

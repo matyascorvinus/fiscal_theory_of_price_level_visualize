@@ -1,0 +1,26 @@
+{
+  "0": {
+    "orig": "i_t = \\theta \\pi_t + \\phi",
+    "tag": "24.1",
+    "latex": "i_t = \\theta \\pi_t^* + \\phi(\\pi_t - \\pi_t^*) + u_{i,t}",
+    "explanation": "Generalized monetary rule: θ is the response to equilibrium inflation π* (the policy actually seen in data), φ the off-equilibrium response that selects the equilibrium. Separating them lets fiscal theory describe the whole sample."
+  },
+  "1": {
+    "orig": "\\tilde{s}_{t+1} = \\alpha ",
+    "tag": "24.2",
+    "latex": "\\tilde{s}_{t+1} = \\alpha v_t^* + \\gamma(v_t - v_t^*) + u_{s,t+1}",
+    "explanation": "Generalized fiscal rule: α is the surplus response to the equilibrium value of debt (repaying past borrowing), γ the off-equilibrium response that validates arbitrary inflation. Imposing α = γ is what lets models ‘test’ regimes, and it makes active-fiscal fits poor."
+  },
+  "2": {
+    "orig": "\\pi_t = \\beta E_t \\pi_{t+",
+    "explanation": "New-Keynesian Phillips curve of the three-equation model. In estimated models most inflation variance comes from its shock ε_π, not from expected inflation or the output gap."
+  },
+  "3": {
+    "orig": "\\tau_t = \\gamma b_{t-1} +",
+    "explanation": "Tax rule in Beck-Friis and Willems: taxes τ respond to lagged debt with γ. The paper compares spending multipliers when the interest-rate and tax rules give the active role to money versus to fiscal policy."
+  },
+  "4": {
+    "orig": "g_t = \\eta g_{t-1} + \\var",
+    "explanation": "Government spending follows an AR(1) with persistence η; its shock is the experiment whose multiplier differs across the active-money and active-fiscal regimes."
+  }
+}

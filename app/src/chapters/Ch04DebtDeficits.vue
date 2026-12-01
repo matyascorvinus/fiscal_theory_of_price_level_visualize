@@ -7,6 +7,8 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
+import { useSeededRNG } from '../composables/useSeededRNG'
 
 const accentColor = getPartColor(4)
 
@@ -14,6 +16,15 @@ const accentColor = getPartColor(4)
 
 const svg1Ref = ref<SVGSVGElement>()
 const yearRange = ref<[number, number]>([1947, 2023])
+const MIN_SPAN = 3
+function setStartYear(v: number) {
+  const end = Math.max(yearRange.value[1], Math.min(2023, v + MIN_SPAN))
+  yearRange.value = [Math.min(v, end - MIN_SPAN), end]
+}
+function setEndYear(v: number) {
+  const start = Math.min(yearRange.value[0], Math.max(1947, v - MIN_SPAN))
+  yearRange.value = [start, Math.max(v, start + MIN_SPAN)]
+}
 
 // Synthetic data matching broad US fiscal patterns
 function generateFiscalData() {
@@ -54,11 +65,12 @@ function generateFiscalData() {
     return -2.5
   }
 
+  const rng = useSeededRNG(1947)   // same noise on every visit
   for (let y = 1947; y <= 2023; y++) {
     data.push({
       year: y,
-      debt: Math.max(0, debtPath(y) + (Math.random() - 0.5) * 1.5),
-      surplus: surplusPath(y) + (Math.random() - 0.5) * 0.3,
+      debt: Math.max(0, debtPath(y) + (rng.next() - 0.5) * 1.5),
+      surplus: surplusPath(y) + (rng.next() - 0.5) * 0.3,
     })
   }
   return data
@@ -89,9 +101,12 @@ function drawChart1() {
 
   const g = svg.append('g').attr('transform', `translate(${M.left},${M.top})`)
 
+  const y0 = data[0].year, y1 = data[data.length - 1].year
   const xScale = d3.scaleLinear()
-    .domain([data[0].year, data[data.length - 1].year])
+    .domain([y0 - 0.5, y1 + 0.5])
     .range([0, iW])
+  // Whole years only: a short window would otherwise get 2020.5 etc., printed as repeated years
+  const yearTicks = d3.ticks(y0, y1, Math.min(8, y1 - y0 + 1)).filter(Number.isInteger)
 
   const debtExtent = d3.extent(data, d => d.debt) as [number, number]
   const yDebt = d3.scaleLinear().domain([0, Math.ceil(debtExtent[1] / 10) * 10 + 10]).range([iH, 0])
@@ -107,7 +122,7 @@ function drawChart1() {
   g.select('.grid .domain').remove()
 
   // Bar chart for surplus (right axis)
-  const barW = Math.max(1, iW / data.length - 0.5)
+  const barW = Math.max(1, (iW / (data.length + 1)) * 0.9)
   const zero = ySurplus(0)
 
   g.selectAll('.surplus-bar')
@@ -136,7 +151,7 @@ function drawChart1() {
 
   // X Axis
   g.append('g').attr('transform', `translate(0,${iH})`)
-    .call(d3.axisBottom(xScale).ticks(8).tickFormat(d3.format('d')))
+    .call(d3.axisBottom(xScale).tickValues(yearTicks).tickFormat(d3.format('d')))
     .selectAll('text').attr('fill', '#9b97a0').attr('font-size', '11px')
   g.select('.domain').attr('stroke', '#2a2d3e')
 
@@ -159,7 +174,7 @@ function drawChart1() {
   g.append('text').attr('transform', 'rotate(-90)')
     .attr('y', iW + 60).attr('x', -iH / 2)
     .attr('text-anchor', 'middle').attr('fill', '#9b97a0').attr('font-size', '12px')
-    .text('Primary Surplus / GDP (%)')
+    .text('Surplus / GDP (%)')
 
   // Legend
   const leg = g.append('g').attr('transform', `translate(${iW - 220}, -20)`)
@@ -286,7 +301,10 @@ function drawChart2() {
   g.append('text').attr('transform', 'rotate(-90)')
     .attr('y', -52).attr('x', -iH / 2)
     .attr('text-anchor', 'middle').attr('fill', '#9b97a0').attr('font-size', '12px')
-    .text('Unexpected Inflation (pp)')
+    .text('Unexpected inflation (pp)')
+  g.append('text').attr('x', 0).attr('y', -12)
+    .attr('fill', '#9b97a0').attr('font-size', '11px').attr('font-style', 'italic')
+    .text('Illustrative magnitudes, not estimates')
 
   // Legend
   const legX = iW + 16
@@ -350,9 +368,9 @@ onUnmounted(() => resizeObs?.disconnect())
       <h2>U.S. Debt &amp; Surplus History (1947–2023)</h2>
       <p class="prose" style="margin-bottom:16px;">
         <span style="color:var(--text-secondary)">
-          Stylized synthetic series (hand-built to mimic broad U.S. patterns, with random noise — not actual data).
-          The orange line tracks the federal debt-to-GDP ratio; bars show the surplus (green)
-          or deficit (red). Post-WWII debt reduction, the Reagan-era rise, the 1990s surpluses, and
+          Stylized synthetic series (hand-built to mimic broad U.S. patterns, with small fixed noise — not actual data).
+          The orange line tracks the federal debt-to-GDP ratio; bars show the total surplus (green)
+          or deficit (red), including interest costs. Post-WWII debt reduction, the Reagan-era rise, the 1990s surpluses, and
           the post-2008 and COVID-era surges are all visible.
         </span>
       </p>
@@ -365,18 +383,22 @@ onUnmounted(() => resizeObs?.disconnect())
             <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:200px;">
               <span style="font-size:0.75rem; color:var(--text-tertiary);">Start</span>
               <input type="range" min="1947" max="2020" step="1" :value="yearRange[0]"
-                @input="yearRange = [parseInt(($event.target as HTMLInputElement).value), yearRange[1]]"
+                @input="setStartYear(parseInt(($event.target as HTMLInputElement).value))"
                 style="flex:1; accent-color:var(--accent);" />
               <span style="font-size:0.8rem; font-family:monospace; color:var(--accent); min-width:36px;">{{ yearRange[0] }}</span>
             </div>
             <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:200px;">
               <span style="font-size:0.75rem; color:var(--text-tertiary);">End</span>
               <input type="range" min="1950" max="2023" step="1" :value="yearRange[1]"
-                @input="yearRange = [yearRange[0], parseInt(($event.target as HTMLInputElement).value)]"
+                @input="setEndYear(parseInt(($event.target as HTMLInputElement).value))"
                 style="flex:1; accent-color:var(--accent);" />
               <span style="font-size:0.8rem; font-family:monospace; color:var(--accent); min-width:36px;">{{ yearRange[1] }}</span>
             </div>
           </div>
+          <ParamHints :items="[
+            { sym: 't_0', name: 'Window start', text: 'First year plotted. Starting after 1975 hides the long postwar paydown of WWII debt, which steady primary surpluses helped achieve.' },
+            { sym: 't_1', name: 'Window end', text: 'Last year plotted. Narrow windows zoom in on single episodes, such as the 1990s surpluses that pushed debt down or the 2008 and 2020 deficits that pushed it up.' },
+          ]" />
         </div>
         <div class="viz-chart">
           <svg ref="svg1Ref" style="width:100%; height:auto;"></svg>
@@ -392,8 +414,10 @@ onUnmounted(() => resizeObs?.disconnect())
           Unexpected inflation can be decomposed: π<sub>t</sub> ≈ −Σ<sub>j</sub>ρ<sup>j</sup>Δs̃<sub>t+j</sub>
           + Σρ<sup>j</sup>Δr<sub>t+j</sub> − Σρ<sup>j</sup>Δg<sub>t+j</sub>.
           Each bar is that term's contribution to unexpected inflation, so the bars sum to the dashed total.
-          Adjust the relative weights of each news component to see how different shocks
-          drive inflation across historical episodes.
+          The episode totals are illustrative numbers, not estimates; the sliders only split each
+          total among the three sources. Cochrane's VAR (Table 4.2) finds that a 1% inflation shock
+          comes with roughly 1% discount-rate news and 0.5% growth news, and almost no news about
+          the surplus-to-GDP ratio.
         </span>
       </p>
       <VizEquation :latex="'-\\hat{\\pi}_t = \\underbrace{\\Delta \\tilde{s}_t}_{\\text{surplus news}} - \\underbrace{\\Delta r_t}_{\\text{discount rate}} + \\underbrace{\\Delta g_t}_{\\text{growth}}'" label="Decomposition" />
@@ -406,6 +430,11 @@ onUnmounted(() => resizeObs?.disconnect())
             label="Discount rate news weight (+Δr)" style="flex:1; min-width:180px;" />
           <SliderControl v-model="growthShare" :min="0" :max="1" :step="0.05"
             label="Growth news weight (−Δg)" style="flex:1; min-width:180px;" />
+          <ParamHints :items="[
+            { sym: '\\tilde s', name: 'Surplus news', text: 'Relative weight on revisions to future surplus-to-GDP ratios. Lower expected surpluses lower the present value backing the debt and raise inflation (cyan bars).' },
+            { sym: 'r', name: 'Discount-rate news', text: 'Relative weight on revisions to expected real returns on government debt. A higher discount rate lowers the value of the same surpluses, an inflationary force (red bars).' },
+            { sym: 'g', name: 'Growth news', text: 'Relative weight on revisions to output growth. Lower growth shrinks future surpluses for a given surplus-to-GDP ratio and raises inflation (yellow bars). The three weights are normalized to sum to one.' },
+          ]" />
         </div>
         <div style="font-size:0.8rem; color:var(--text-tertiary); padding:0 16px 12px;">
           Normalized shares: Δs={{ (normalized.s * 100).toFixed(0) }}%,

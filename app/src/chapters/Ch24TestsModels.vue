@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const ACCENT = getPartColor(24)
 
@@ -55,7 +56,8 @@ function drawVAR() {
   const H = 360
   const nCols = 3
   const pW = W / nCols
-  const m  = { top: 28, right: 10, bottom: 36, left: 46 }
+  // top margin leaves a separate row for the header so it does not collide with panel titles
+  const m  = { top: 48, right: 10, bottom: 36, left: 50 }
   const pH = H
 
   const svg = d3.select(el)
@@ -86,7 +88,7 @@ function drawVAR() {
     const ySc = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([H2, 0])
 
     g.append('g').attr('transform', `translate(0,${H2})`).call(d3.axisBottom(xSc).ticks(5).tickSize(3))
-    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(d3.format('.3f')))
+    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(ySc.tickFormat(4, '%')))
     g.append('text').attr('x', iW / 2).attr('y', H2 + 28)
       .attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('Horizon h')
 
@@ -113,7 +115,7 @@ function drawVAR() {
   const schemeLabel = idScheme.value === 'cholesky' ? 'Cholesky identification' : 'Sign restrictions'
   svg.append('text').attr('x', W / 2).attr('y', 16)
     .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', 'var(--text-secondary)')
-    .text(`VAR(${varLags.value}), ${schemeLabel} — response to +1% surplus shock`)
+    .text(`Stylized VAR(${varLags.value}), ${schemeLabel} — response to +1% surplus shock`)
 }
 
 // ── Viz 2: Exchange Rate Fiscal Model ──────────────────────────────────────
@@ -133,7 +135,7 @@ function generateFXData(period: number, seed = 42): FXPoint[] {
     { c: 'IT', r: 'advanced' as const },   { c: 'ES', r: 'advanced' as const },
     { c: 'BR', r: 'emerging' as const },   { c: 'MX', r: 'emerging' as const },
     { c: 'IN', r: 'emerging' as const },   { c: 'ZA', r: 'emerging' as const },
-    { c: 'TU', r: 'emerging' as const },   { c: 'AR', r: 'emerging' as const },
+    { c: 'TR', r: 'emerging' as const },   { c: 'AR', r: 'emerging' as const },
     { c: 'PL', r: 'emerging' as const },   { c: 'KR', r: 'advanced' as const },
     { c: 'AU', r: 'advanced' as const },   { c: 'NZ', r: 'advanced' as const },
     { c: 'SE', r: 'advanced' as const },   { c: 'NO', r: 'advanced' as const },
@@ -175,11 +177,11 @@ function drawFX() {
 
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
   g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(d3.format('.1%')))
-  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d3.format('.3f')))
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(ySc.tickFormat(6, '%')))
   g.append('text').attr('x', iW / 2).attr('y', iH + 40)
     .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Fiscal Surplus News (%GDP)')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -48)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Currency Appreciation')
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Currency appreciation (%)')
   g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
     .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
   g.append('line').attr('x1', xSc(0)).attr('x2', xSc(0)).attr('y1', 0).attr('y2', iH)
@@ -257,7 +259,8 @@ watch([samplePeriod], drawFX)
     <section class="viz-section">
       <h2 class="viz-title">VAR Surplus Test Dashboard</h2>
       <p class="prose">
-        Impulse response functions from a three-variable VAR (surplus, debt, inflation).
+        Stylized impulse responses of a three-variable VAR (surplus, debt, inflation): the shapes
+        are generated in the code to illustrate the FTPL predictions, not estimated from data.
         A positive surplus shock should reduce debt and lower inflation under FTPL.
         Confidence bands widen with longer lag length. Toggle between Cholesky and sign
         restrictions identification to see robustness of the results.
@@ -274,7 +277,7 @@ watch([samplePeriod], drawFX)
             </div>
           </div>
           <div class="info-box">
-            Shaded bands: 68% confidence intervals. Longer lags increase uncertainty (wider bands).
+            Shaded bands: illustrative 68% bands. Longer lags increase uncertainty (wider bands).
             Sign restrictions impose FTPL-consistent signs — compare to unrestricted Cholesky.
           </div>
         </div>
@@ -282,6 +285,9 @@ watch([samplePeriod], drawFX)
           <svg ref="varSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
+      <ParamHints :items="[
+        { sym: 'p', name: 'VAR lag length', text: 'Number of lags of surplus, debt and inflation in each equation. In this stylized dashboard more lags make the responses die out faster, and above 4 lags the bands widen sharply, mimicking the cost of estimating more parameters.' },
+      ]" />
     </section>
 
     <section class="viz-section">
@@ -302,7 +308,7 @@ watch([samplePeriod], drawFX)
             <button :class="['period-btn', samplePeriod === 2 ? 'active' : '']" @click="samplePeriod = 2">Post-2010</button>
           </div>
           <div class="info-box" style="margin-top:12px;">
-            Orange: advanced economies. Cyan: emerging markets.
+            Purple: advanced economies. Cyan: emerging markets.
             Regression line and ±1 SE band shown.
             Synthetic illustration: the slope and noise for each sample period are assumed in the code, not estimated from data.
           </div>

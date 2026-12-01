@@ -1,0 +1,72 @@
+{
+  "0": {
+    "orig": "\\frac{B_{t-1}}{P_t} = \\ti",
+    "tag": "10.2",
+    "latex": "\\frac{B_{t-1}}{P_t} = \\hat{b}_{t-1} \\hat{s}_t + \\beta E_t \\left( \\frac{B_t}{P_{t+1}} \\right) - \\hat{q}_t \\left( \\hat{b}_t - \\hat{b}_{t-1} \\right).",
+    "explanation": "Flow condition for a central bank that trades real assets: money printed to redeem maturing nominal debt is soaked up by the dividends on its b̂ shares of real assets, by sales of new nominal debt Bₜ, and by sales of assets at price q̂ₜ (minus sign because b̂ is an asset, B a liability)."
+  },
+  "1": {
+    "orig": "\\frac{B_{t-1}}{P_t} = b_t",
+    "explanation": "Pot-of-assets price level: the real value of the central bank's maturing nominal liabilities Bₜ₋₁ must equal the real value bₜ of the real assets backing them, so a fall in asset value raises Pₜ."
+  },
+  "2": {
+    "orig": "\\frac{B_{t-1}}{P_t} = \\ti",
+    "tag": "10.3",
+    "latex": "\\frac{B_{t-1}}{P_t} = \\hat{b}_{t-1} E_t \\sum_{j=0}^{\\infty} \\beta^j \\hat{s}_{t+j} = \\hat{b}_{t-1} \\left( \\hat{s}_t + \\hat{q}_t \\right).",
+    "explanation": "Valuation with asset trading: the real value of central bank money equals the present value of dividends on the asset portfolio it holds, b̂ₜ₋₁(ŝₜ + q̂ₜ). Buying more assets at market prices raises both sides equally, so balance-sheet size does not move the price level."
+  },
+  "3": {
+    "orig": "\\frac{N}{P_t} = E_t \\sum_",
+    "explanation": "Shares as money: with N farm shares used as money and Pₜ shares per potato, the goods-market value of all shares, N/Pₜ, equals the present value of the farm's real output, which pins down the price level."
+  },
+  "4": {
+    "orig": "x_t = -\\sigma(i_t - E_t \\",
+    "hide": true
+  },
+  "5": {
+    "orig": "\\tilde{q}_t = E_t \\sum_{j",
+    "tag": "10.1",
+    "latex": "\\hat{q}_t = E_t \\sum_{j=1}^{\\infty} \\beta^j \\hat{s}_{t+j}",
+    "explanation": "Ex-dividend real price of one share of the central bank's asset portfolio: the discounted value of future real dividends ŝ from next period on."
+  },
+  "6": {
+    "orig": "\\pi_t = E_t \\pi_{t+1} + \\",
+    "hide": true
+  },
+  "7": {
+    "orig": "i_t = \\max\\left[\\pi^* + \\",
+    "hide": true
+  },
+  "8": {
+    "orig": "\\max\\left[\\pi^* + \\phi\\le",
+    "hide": true
+  },
+  "9": {
+    "orig": "E_t \\pi_{t+1} = \\frac{1}{",
+    "hide": true
+  },
+  "10": {
+    "orig": "\\frac{1+y}{y} \\frac{1}{P_",
+    "tag": "10.7",
+    "explanation": "Indexed-perpetuity numeraire: a dollar is defined as y/(1+y) perpetuities paying one real unit forever, so a perpetuity costs (1+y)/y dollars; its real value (1+y)/(y Pₜ) must equal its real present value (1+r)/r, which determines Pₜ (Pₜ = 1 when y = r)."
+  },
+  "11": {
+    "orig": "E_t \\sum_{j=0}^{\\infty} \\",
+    "tag": "",
+    "explanation": "Real value of one farm share: dividends paid in shares, Pₜ₊ⱼsₜ₊ⱼ/N per share, are worth 1/Pₜ₊ⱼ potatoes each, so the share is worth 1/N of the present value of potato sales."
+  },
+  "12": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "explanation": "Government debt valuation equation, recalled to contrast with a separate central bank: general debt and the present value of surpluses swing widely together, while a central bank balance sheet can carve out a stable, observable backing for money."
+  },
+  "add": [
+    {
+      "after": 1,
+      "tag": "",
+      "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+      "page": 287,
+      "section": "10.1.1: Nominal Debt and Real Assets",
+      "explanation": "The usual valuation equation, reinterpreted: when the central bank's real assets pay a real dividend stream sₜ (worth Pₜ sₜ dollars), the real value of its nominal liabilities equals the present value of that stream, even though the assets only pay cash."
+    }
+  ]
+}

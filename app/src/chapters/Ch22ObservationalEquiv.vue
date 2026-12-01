@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const ACCENT = getPartColor(22)
 
@@ -41,11 +42,15 @@ function drawIRF() {
   const el = irfSvgRef.value
   if (!el) return
   const W = el.clientWidth || 740
-  const H = 400
+  const H = 440
   const nRows = 2, nCols = 2
-  const pH = (H - 40) / nRows
+  // Layout: 44px header, two rows of panels, 18px footer. Within each row slot the panel title
+  // sits at the top and the caption under the x-axis, so row-2 titles no longer collide with
+  // row-1 captions.
+  const headerH = 44, footerH = 18
+  const pH = (H - headerH - footerH) / nRows
   const pW = W / nCols
-  const m  = { top: 14, right: 8, bottom: 34, left: 46 }
+  const m  = { top: 20, right: 10, bottom: 34, left: 46 }
 
   const svg = d3.select(el)
   svg.attr('viewBox', `0 0 ${W} ${H}`)
@@ -66,8 +71,8 @@ function drawIRF() {
   const mainColor = isAF ? colorAF : colorPF
 
   const captions = {
-    AF: ['Fiscal shock → inflation', 'Surplus falls, later partly recovers (exogenous)', 'Debt temporarily rises', 'CB accommodates: rate follows'],
-    PF: ['MP shock → inflation', 'Later surpluses rise to repay debt', 'Debt rises then falls (passive fiscal)', 'CB raises rate to fight inflation'],
+    AF: ['Fiscal shock → inflation', 'Surplus falls, then recovers', 'Debt temporarily rises', 'CB accommodates: rate follows'],
+    PF: ['MP shock → inflation', 'Later surpluses repay debt', 'Debt rises, then is repaid', 'CB raises rate vs. inflation'],
   }
 
   const T = pi.length
@@ -76,7 +81,7 @@ function drawIRF() {
     const col = idx % nCols
     const row = Math.floor(idx / nCols)
     const ox = col * pW + m.left
-    const oy = row * pH + m.top + (row === 0 ? 32 : 4)
+    const oy = headerH + row * pH + m.top
     const iW = pW - m.left - m.right
     const iH = pH - m.top - m.bottom
 
@@ -88,7 +93,7 @@ function drawIRF() {
     const ySc  = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).range([iH, 0])
 
     g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(5).tickSize(3))
-    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(d3.format('.3f')))
+    g.append('g').call(d3.axisLeft(ySc).ticks(4).tickFormat(ySc.tickFormat(4)))
     g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', ySc(0)).attr('y2', ySc(0))
       .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 0.7).attr('stroke-dasharray', '2,2')
 
@@ -96,28 +101,32 @@ function drawIRF() {
       .attr('d', d3.line<number>().x((_, i) => xSc(i)).y(d => ySc(d)))
       .attr('fill', 'none').attr('stroke', mainColor).attr('stroke-width', 2.2)
 
-    g.append('text').attr('x', iW / 2).attr('y', -5)
+    g.append('text').attr('x', iW / 2).attr('y', -8)
       .attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', '600')
       .attr('fill', 'var(--text-primary)').text(panel.label)
 
     // Caption changes by regime
     const cap = isAF ? captions.AF[idx] : captions.PF[idx]
-    g.append('text').attr('x', iW / 2).attr('y', iH + 28)
+    g.append('text').attr('x', iW / 2).attr('y', iH + 26)
       .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', mainColor)
       .text(cap)
   })
 
   // Header
-  const headerText = isAF
-    ? 'Active Fiscal / Passive Monetary — Fiscal shocks drive inflation, CB accommodates'
-    : 'Passive Fiscal / Active Monetary — MP determines inflation, fiscal adjusts'
-  svg.append('text').attr('x', W / 2).attr('y', 20)
+  // Two short lines instead of one long one, which was clipped on narrow screens.
+  const headerText = isAF ? 'Active Fiscal / Passive Monetary' : 'Passive Fiscal / Active Monetary'
+  const subText = isAF ? 'Fiscal shocks drive inflation; the central bank accommodates'
+    : 'Monetary policy determines inflation; fiscal policy adjusts'
+  svg.append('text').attr('x', W / 2).attr('y', 16)
     .attr('text-anchor', 'middle').attr('font-size', 11.5).attr('font-weight', '700')
     .attr('fill', mainColor).text(headerText)
+  svg.append('text').attr('x', W / 2).attr('y', 31)
+    .attr('text-anchor', 'middle').attr('font-size', 9.5)
+    .attr('fill', 'var(--text-secondary)').text(subText)
 
   svg.append('text').attr('x', W / 2).attr('y', H - 4)
     .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', 'var(--text-tertiary)')
-    .text('Same IRF shapes — structurally different interpretations. Toggle regime to compare.')
+    .text('Same IRF shapes, different structural interpretations.')
 }
 
 // ── Viz 2: Regime Test (Bohn Test) ──────────────────────────────────────────
@@ -136,8 +145,10 @@ function generateBohnData(T: number, noise: number, seed = 99) {
   const s: number[] = []
   for (let t = 0; t < T; t++) {
     const bi = b[t]
-    // True data generation: mild positive response + noise
-    const st = 0.03 * bi + 0.01 + rand() * noise
+    // True data generation: mild positive response + noise. The intercept makes debt
+    // mean-revert to b = 0.5 (b' = 1.02 b - s = 0.99 b + 0.005); with a positive intercept
+    // debt drifted to the b = 0 floor and long samples piled up there.
+    const st = 0.03 * bi - 0.005 + rand() * noise
     s.push(st)
     b.push(Math.max(0, bi * 1.02 - st + rand() * 0.02))
   }
@@ -148,8 +159,8 @@ function drawBohnTest() {
   const el = bohnSvgRef.value
   if (!el) return
   const W = el.clientWidth || 520
-  const H = 380
-  const m = { top: 30, right: 30, bottom: 54, left: 60 }
+  const H = 392
+  const m = { top: 30, right: 30, bottom: 66, left: 60 }
   const iW = W - m.left - m.right
   const iH = H - m.top - m.bottom
 
@@ -168,12 +179,12 @@ function drawBohnTest() {
   const ySc = d3.scaleLinear().domain([yExt[0] - yPad, yExt[1] + yPad]).range([iH, 0])
 
   const g = svg.append('g').attr('transform', `translate(${m.left},${m.top})`)
-  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(d3.format('.2f')))
-  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(d3.format('.3f')))
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(xSc).ticks(6).tickFormat(xSc.tickFormat(6)))
+  g.append('g').call(d3.axisLeft(ySc).ticks(6).tickFormat(ySc.tickFormat(6)))
   g.append('text').attr('x', iW / 2).attr('y', iH + 42)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Debt/GDP b_{t-1}')
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Lagged debt / GDP, b(t−1)')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -48)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Primary Surplus s_t')
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Primary surplus / GDP, s(t)')
 
   // Scatter points
   g.selectAll('circle').data(b.map((bi, i) => ({ b: bi, s: s[i] }))).join('circle')
@@ -290,6 +301,10 @@ watch([dataLength, noiseLevel], drawBohnTest)
           <svg ref="bohnSvgRef" style="width:100%; height:auto;"></svg>
         </div>
       </div>
+      <ParamHints :items="[
+        { sym: 'T', name: 'Sample length', text: 'Number of simulated years of surplus and debt data. Longer samples pin the OLS slope down near the true response of 0.03, but the slope still says nothing about the regime parameter γ.' },
+        { sym: '\\sigma', name: 'Noise level', text: 'Size of the yearly surplus shock (uniform on ±σ). More noise scatters the points vertically and makes the estimated slope jump around, especially in short samples.' },
+      ]" />
     </section>
 
     <section class="key-equations">

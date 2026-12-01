@@ -8,6 +8,7 @@ import { useAnimation } from '../composables/useAnimation'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 const color = getPartColor(11)
 
@@ -67,17 +68,17 @@ function drawOMO() {
     money: lerp(before.cb.money, after.value.cb.money, t),
   }
 
-  function drawStack(x: number, items: { label: string; value: number; color: string }[], title: string) {
-    g.append('text').attr('x', x + colW / 2).attr('y', -10)
+  function drawStack(x: number, items: { label: string; value: number; color: string }[], title: string, width = colW) {
+    g.append('text').attr('x', x + width / 2).attr('y', -10)
       .attr('fill', 'var(--text-secondary)').attr('font-size', 12).attr('font-weight', '700')
       .attr('text-anchor', 'middle').text(title)
     let yOff = 0
     items.forEach(item => {
       const h = (item.value / 1.2) * maxH
-      g.append('rect').attr('x', x).attr('y', maxH - yOff - h).attr('width', colW).attr('height', h)
+      g.append('rect').attr('x', x).attr('y', maxH - yOff - h).attr('width', width).attr('height', h)
         .attr('fill', item.color).attr('opacity', 0.75).attr('rx', 4)
       if (h > 18) {
-        g.append('text').attr('x', x + colW / 2).attr('y', maxH - yOff - h / 2 + 4)
+        g.append('text').attr('x', x + width / 2).attr('y', maxH - yOff - h / 2 + 4)
           .attr('fill', '#fff').attr('font-size', 11).attr('font-weight', '600')
           .attr('text-anchor', 'middle').text(`${item.label}: ${item.value.toFixed(2)}`)
       }
@@ -91,10 +92,15 @@ function drawOMO() {
     { label: 'Other', value: pvt.other, color: '#6b6774' },
   ], 'Private Sector')
 
+  // Central bank: assets and liabilities side by side (stacking them would add an
+  // asset to a liability, and at large OMOs overflowed the top of the chart)
+  const halfW = colW / 2 - 5
   drawStack(colW + 40, [
     { label: 'Bonds', value: cb.bonds, color: '#26c6da' },
-    { label: 'Money issued', value: cb.money, color: '#C15F3C' },
-  ], 'Central Bank')
+  ], 'CB assets', halfW)
+  drawStack(colW + 40 + halfW + 10, [
+    { label: 'Money', value: cb.money, color: '#C15F3C' },
+  ], 'CB liabilities', halfW)
 
   // Total wealth arrow
   const pvtTotal = pvt.bonds + pvt.money + pvt.other
@@ -180,6 +186,9 @@ const frameworkInfo = {
         <div class="viz-controls">
           <SliderControl v-model="omoSize" :min="0.01" :max="0.50" :step="0.01" label="OMO size (bonds → money)" unit="" />
         </div>
+        <ParamHints :items="[
+          { sym: '\\Delta M = -\\Delta B', name: 'Open market purchase size', text: 'Bonds (share of GDP) the central bank buys from the public, paying with newly created money. Press Animate: private bonds shrink and money grows by the same amount, so private net wealth and total government debt M + B (and hence the price level) are unchanged.' },
+        ]" />
 
         <div style="display:flex;gap:10px;align-items:center;margin-bottom:14px;">
           <button

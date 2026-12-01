@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, watch } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
 import SliderControl from '../components/SliderControl.vue'
-import PhasePortrait from '../components/PhasePortrait.vue'
+import ParamHints from '../components/ParamHints.vue'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
 
@@ -16,16 +16,22 @@ const contourOn  = ref(true)
 
 // Bond price: Q(j) = (1 + r + slope*j)^(-j)
 function bondPrice(j: number, r: number, slope: number): number {
-  const effectiveR = Math.max(0.001, r + slope * j)
+  const effectiveR = Math.max(0, r + slope * j)
   return Math.pow(1 + effectiveR, -j)
 }
+
+// Grid shared by the heatmap and the yield slider (0% .. 12% in 0.5% steps)
+const Y_STEP = 0.005
+const yields = d3.range(0, 25).map(i => +(i * Y_STEP).toFixed(3))
+const maturities = d3.range(1, 31)           // 1..30 years
 
 function drawHeatmap() {
   const el = heatSvgRef.value
   if (!el) return
-  const W = el.clientWidth || 680
+  // Keep a readable minimum geometry; the viewBox scales it down on narrow screens.
+  const W = Math.max(el.clientWidth || 680, 520)
   const H = 380
-  const margin = { top: 30, right: 80, bottom: 55, left: 65 }
+  const margin = { top: 30, right: 70, bottom: 50, left: 62 }
   const iW = W - margin.left - margin.right
   const iH = H - margin.top - margin.bottom
 
@@ -34,168 +40,255 @@ function drawHeatmap() {
   svg.selectAll('*').remove()
   const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
 
-  // Grid: maturity j 1..30, yield r 0..0.1
-  const maturities = d3.range(1, 31)           // 1..30
-  const yields = d3.range(0, 0.105, 0.005)     // 0..0.10 step 0.005
-
   const x = d3.scaleBand().domain(maturities.map(String)).range([0, iW]).padding(0)
   const y = d3.scaleBand().domain(yields.map(d => d.toFixed(3))).range([iH, 0]).padding(0)
+  // Continuous pixel position of a yield (cell k is centred on k * Y_STEP)
+  const yPix = (r: number) => iH - (r / Y_STEP + 0.5) * y.bandwidth()
+  const xMid = (j: number) => x(String(j))! + x.bandwidth() / 2
 
-  // Build data grid
   const cells: { j: number; r: number; q: number }[] = []
   for (const j of maturities) {
-    for (const r of yields) {
-      cells.push({ j, r, q: bondPrice(j, r, termSlope.value) })
-    }
+    for (const r of yields) cells.push({ j, r, q: bondPrice(j, r, termSlope.value) })
   }
 
   const colorScale = d3.scaleSequential(d3.interpolateViridis).domain([0, 1])
 
-  // Draw cells
   g.selectAll('rect.cell').data(cells).join('rect').attr('class', 'cell')
     .attr('x', d => x(String(d.j))!)
     .attr('y', d => y(d.r.toFixed(3))!)
     .attr('width', x.bandwidth())
     .attr('height', y.bandwidth())
     .attr('fill', d => colorScale(d.q))
-    .append('title').text(d => `Maturity ${d.j}, Yield ${(d.r * 100).toFixed(1)}%: Q = ${d.q.toFixed(3)}`)
+    .append('title').text(d => `Maturity ${d.j} yr, yield ${(d.r * 100).toFixed(1)}%: Q = ${d.q.toFixed(3)}`)
 
-  // Highlight current yield level
+  // Highlight the current yield level (slider moves on the same 0.5% grid)
   const closestY = yields.reduce((a, b) => Math.abs(b - yieldLevel.value) < Math.abs(a - yieldLevel.value) ? b : a)
-  const hy = y(closestY.toFixed(3))!
   g.append('rect')
-    .attr('x', 0).attr('y', hy)
+    .attr('x', 0).attr('y', y(closestY.toFixed(3))!)
     .attr('width', iW).attr('height', y.bandwidth())
     .attr('fill', 'none').attr('stroke', '#f3df31').attr('stroke-width', 2)
 
-  // Contour overlay (simplified: draw iso-price lines as text annotations)
+  // Iso-price contours: solve q = (1 + r + κj)^(-j) for r at each maturity
   if (contourOn.value) {
-    [0.9, 0.7, 0.5, 0.3, 0.1].forEach(qTarget => {
-      // Find approximate (j, r) pairs where Q ≈ qTarget
+    const rMax = yields[yields.length - 1]
+    ;[0.9, 0.7, 0.5, 0.3, 0.1].forEach(qTarget => {
       const lineData: { j: number; r: number }[] = []
       for (const j of maturities) {
-        // Solve: qTarget = (1 + r + slope*j)^(-j)  →  r = qTarget^(-1/j) - 1 - slope*j
         const rSol = Math.pow(qTarget, -1 / j) - 1 - termSlope.value * j
-        if (rSol >= 0 && rSol <= 0.1) {
-          lineData.push({ j, r: rSol })
-        }
+        if (rSol >= 0 && rSol <= rMax) lineData.push({ j, r: rSol })
       }
       if (lineData.length < 2) return
-      const xC = (d: { j: number }) => x(String(d.j))! + x.bandwidth() / 2
-      const yC = (d: { r: number }) => y(
-        yields.reduce((a, b) => Math.abs(b - d.r) < Math.abs(a - d.r) ? b : a).toFixed(3)
-      )! + y.bandwidth() / 2
-
       g.append('path').datum(lineData)
-        .attr('d', d3.line<{ j: number; r: number }>().x(xC).y(yC as any))
-        .attr('fill', 'none').attr('stroke', 'rgba(255,255,255,0.55)').attr('stroke-width', 1.2)
+        .attr('d', d3.line<{ j: number; r: number }>().x(d => xMid(d.j)).y(d => yPix(d.r)))
+        .attr('fill', 'none').attr('stroke', 'rgba(255,255,255,0.6)').attr('stroke-width', 1.2)
         .attr('stroke-dasharray', '4,3')
-
-      const last = lineData.at(-1)
-      if (last) {
-        g.append('text').attr('x', xC(last) + 4).attr('y', (yC(last) as number) + 3)
-          .attr('font-size', 9).attr('fill', 'rgba(255,255,255,0.8)').text(`Q=${qTarget}`)
-      }
+      // Label at the middle of the contour, with a dark halo so it reads on any cell colour
+      const mid = lineData[Math.floor(lineData.length / 2)]
+      g.append('text').attr('x', xMid(mid.j) + 4).attr('y', yPix(mid.r) - 4)
+        .attr('font-size', 10).attr('fill', '#fff')
+        .attr('stroke', 'rgba(0,0,0,0.65)').attr('stroke-width', 3).attr('paint-order', 'stroke')
+        .text(`Q = ${qTarget}`)
     })
   }
 
   // Axes
-  const tickMat = maturities.filter(j => j % 5 === 0)
   g.append('g').attr('transform', `translate(0,${iH})`).call(
-    d3.axisBottom(x).tickValues(tickMat.map(String))
+    d3.axisBottom(x).tickValues(['1', ...maturities.filter(j => j % 5 === 0).map(String)])
   )
   g.append('g').call(
     d3.axisLeft(y).tickValues(yields.filter((_, i) => i % 4 === 0).map(d => d.toFixed(3)))
       .tickFormat(d => `${(+d * 100).toFixed(0)}%`)
   )
 
-  // Axis labels
-  g.append('text').attr('x', iW / 2).attr('y', iH + 42)
+  g.append('text').attr('x', iW / 2).attr('y', iH + 40)
     .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Maturity j (years)')
-  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -50)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Yield Level r')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -46)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Short-end yield r')
 
-  // Color legend bar
+  // Colour legend
   const legendW = 12
-  const legendH = iH
-  const legendX = iW + 20
+  const legendX = iW + 16
   const defs = svg.append('defs')
-  const grad = defs.append('linearGradient').attr('id', 'heatGrad').attr('x1', '0').attr('x2', '0').attr('y1', '0').attr('y2', '1')
+  const grad = defs.append('linearGradient').attr('id', 'ch3HeatGrad').attr('x1', '0').attr('x2', '0').attr('y1', '0').attr('y2', '1')
   d3.range(0, 1.05, 0.1).forEach(t => {
     grad.append('stop').attr('offset', `${t * 100}%`).attr('stop-color', colorScale(1 - t))
   })
-  g.append('rect').attr('x', legendX).attr('y', 0).attr('width', legendW).attr('height', legendH)
-    .attr('fill', 'url(#heatGrad)').attr('rx', 2)
+  g.append('rect').attr('x', legendX).attr('y', 0).attr('width', legendW).attr('height', iH)
+    .attr('fill', 'url(#ch3HeatGrad)').attr('rx', 2)
   g.append('g').attr('transform', `translate(${legendX + legendW}, 0)`)
-    .call(d3.axisRight(d3.scaleLinear().domain([1, 0]).range([0, legendH])).ticks(5).tickFormat(d3.format('.1f')))
+    .call(d3.axisRight(d3.scaleLinear().domain([1, 0]).range([0, iH])).ticks(5).tickFormat(d3.format('.1f')))
   g.append('text').attr('x', legendX + legendW / 2).attr('y', -8)
-    .attr('text-anchor', 'middle').attr('font-size', 9).attr('fill', 'var(--text-secondary)').text('Q(j)')
+    .attr('text-anchor', 'middle').attr('font-size', 10).attr('fill', 'var(--text-secondary)').text('Q(j)')
 
-  // Current yield annotation
-  g.append('text').attr('x', iW / 2).attr('y', -10)
+  g.append('text').attr('x', iW / 2).attr('y', -12)
     .attr('text-anchor', 'middle').attr('font-size', 11).attr('font-weight', '700').attr('fill', '#f3df31')
-    .text(`Current yield level: r = ${(yieldLevel.value * 100).toFixed(1)}%  |  Term slope: ${(termSlope.value * 100).toFixed(2)}%/yr`)
+    .text(`r = ${(yieldLevel.value * 100).toFixed(1)}%  ·  term slope κ = ${(termSlope.value * 100).toFixed(2)} pp per year`)
 }
 
 // ── Viz 2: Continuous-Time FTPL Phase Portrait ───────────────────────────────
+const phaseSvgRef = ref<SVGSVGElement>()
 const rRate   = ref(0.04)   // real interest rate
 const gRate   = ref(0.02)   // growth rate
-const phi     = ref(0.3)    // fiscal rule: ṡ = -φ(b - b*)
+const phi     = ref(0.3)    // fiscal rule: ṡ = φ(b - b*)
 const bStar   = ref(2.0)    // debt target b*
 
 // ODE: ḃ = (r-g)b - s,   ṡ = φ(b - b*)  (surpluses rise when debt exceeds target)
 // Nullclines:
-//   ḃ=0: s = (r-g)b  → upward sloping line in (b,s) plane
+//   ḃ=0: s = (r-g)b  → line through the origin in the (b,s) plane
 //   ṡ=0: b = b*       → vertical line at b*
 // Steady state: b=b*, s=(r-g)*b*
 // Jacobian [[r-g, -1], [φ, 0]]: trace = r-g, det = φ.
 // Asymptotically stable iff trace < 0 and det > 0, i.e. φ > 0 and r < g.
 const isStable = computed(() => phi.value > 0 && rRate.value - gRate.value < 0)
 
-const steadyState = computed(() => [{
-  x: bStar.value,
-  y: (rRate.value - gRate.value) * bStar.value,
-  stable: isStable.value,
-}])
+const X_DOM: [number, number] = [0, 5]
+const TRAJ_COLORS = ['#e8925c', '#4caf50', '#ab47bc', '#26c6da']
+const STARTS = [
+  { b: 1.2, s: 0.1 }, { b: 3.2, s: 0.15 }, { b: 1.5, s: 0.2 }, { b: 2.8, s: 0.02 },
+]
 
-const bNullcline = computed(() => {
-  const rg = rRate.value - gRate.value
-  return [{ x: 0, y: 0 }, { x: 5, y: rg * 5 }]
-})
-
-const sNullcline = computed(() => [
-  { x: bStar.value, y: -0.5 },
-  { x: bStar.value, y: 0.8 },
-])
-
-// Generate trajectories from different (b, s) starting points
+// Integrate with RK4 (explicit Euler would spuriously inflate the oscillation).
+// Horizon: up to 150 years, but at most 3 cycles so fast spirals stay legible.
 const trajectories = computed(() => {
   const rg = rRate.value - gRate.value
-  const dt = 0.02
-  const N  = 400
-  const starts = [
-    { b: 1.2, s: 0.1 }, { b: 3.2, s: 0.15 }, { b: 1.5, s: 0.2 }, { b: 2.8, s: 0.02 },
-  ]
-  return starts.map(({ b: b0, s: s0 }) => {
-    const pts: { x: number; y: number }[] = []
+  const f = phi.value
+  const bs = bStar.value
+  const disc = f - (rg * rg) / 4
+  const T = disc > 0 ? Math.min(150, 3 * (2 * Math.PI) / Math.sqrt(disc)) : 150
+  const dt = 0.05
+  const N = Math.ceil(T / dt)
+  const deriv = (b: number, s: number) => [rg * b - s, f * (b - bs)]
+  return STARTS.map(({ b: b0, s: s0 }) => {
+    const pts: { x: number; y: number }[] = [{ x: b0, y: s0 }]
     let b = b0, s = s0
     for (let i = 0; i < N; i++) {
-      if (b < -0.5 || b > 6 || s < -0.5 || s > 0.8) break
-      pts.push({ x: b, y: s })
-      const db = rg * b - s
-      const ds = phi.value * (b - bStar.value)
-      b += dt * db
-      s += dt * ds
+      const [k1b, k1s] = deriv(b, s)
+      const [k2b, k2s] = deriv(b + dt / 2 * k1b, s + dt / 2 * k1s)
+      const [k3b, k3s] = deriv(b + dt / 2 * k2b, s + dt / 2 * k2s)
+      const [k4b, k4s] = deriv(b + dt * k3b, s + dt * k3s)
+      b += dt / 6 * (k1b + 2 * k2b + 2 * k3b + k4b)
+      s += dt / 6 * (k1s + 2 * k2s + 2 * k3s + k4s)
+      if (i % 4 === 3) pts.push({ x: b, y: s })
+      // stop well outside the plotted window (the clip path hides the overshoot)
+      if (b < -3 || b > 8 || s < -1.5 || s > 2) break
     }
     return pts
   })
 })
 
+function drawPhase() {
+  const el = phaseSvgRef.value
+  if (!el) return
+  const W = Math.max(el.clientWidth || 520, 440)
+  const H = 400
+  const margin = { top: 26, right: 20, bottom: 48, left: 58 }
+  const iW = W - margin.left - margin.right
+  const iH = H - margin.top - margin.bottom
+
+  const svg = d3.select(el)
+  svg.attr('viewBox', `0 0 ${W} ${H}`)
+  svg.selectAll('*').remove()
+  const defs = svg.append('defs')
+  defs.append('clipPath').attr('id', 'ch3PhaseClip')
+    .append('rect').attr('width', iW).attr('height', iH)
+  TRAJ_COLORS.forEach((c, i) => {
+    defs.append('marker').attr('id', `ch3Arrow${i}`).attr('viewBox', '0 0 10 10')
+      .attr('refX', 8).attr('refY', 5).attr('markerWidth', 7).attr('markerHeight', 7)
+      .attr('orient', 'auto-start-reverse')
+      .append('path').attr('d', 'M0,0 L10,5 L0,10 z').attr('fill', c)
+  })
+
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
+  // Surplus axis adapts to the orbits (which scale with √φ), within [-1.5, 1.5]
+  const visible = trajectories.value.flat().filter(p => p.x >= X_DOM[0] && p.x <= X_DOM[1])
+  const sLo = Math.max(-1.5, Math.min(-0.2, d3.min(visible, p => p.y) ?? 0))
+  const sHi = Math.min(1.5, Math.max(0.6, d3.max(visible, p => p.y) ?? 0))
+  const x = d3.scaleLinear().domain(X_DOM).range([0, iW])
+  const y = d3.scaleLinear().domain([sLo, sHi]).range([iH, 0]).nice()
+  const yDom = y.domain()
+
+  // Grid + axes
+  g.append('g').attr('stroke', 'var(--border)').attr('stroke-opacity', 0.5)
+    .selectAll('line').data(y.ticks(8)).join('line')
+    .attr('x1', 0).attr('x2', iW).attr('y1', d => y(d)).attr('y2', d => y(d))
+  g.append('line').attr('x1', 0).attr('x2', iW).attr('y1', y(0)).attr('y2', y(0))
+    .attr('stroke', 'var(--text-tertiary)').attr('stroke-width', 1)
+  g.append('g').attr('transform', `translate(0,${iH})`).call(d3.axisBottom(x).ticks(6))
+  g.append('g').call(d3.axisLeft(y).ticks(8).tickFormat(d3.format('.1f')))
+  g.append('text').attr('x', iW / 2).attr('y', iH + 40).attr('text-anchor', 'middle')
+    .attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Real debt b (ratio to GDP)')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -44)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)')
+    .text('Primary surplus s (ratio to GDP)')
+
+  const plot = g.append('g').attr('clip-path', 'url(#ch3PhaseClip)')
+  const rg = rRate.value - gRate.value
+  const sStar = rg * bStar.value
+
+  // Nullclines
+  plot.append('line')
+    .attr('x1', x(X_DOM[0])).attr('y1', y(rg * X_DOM[0])).attr('x2', x(X_DOM[1])).attr('y2', y(rg * X_DOM[1]))
+    .attr('stroke', '#e57373').attr('stroke-width', 2).attr('stroke-dasharray', '6,4')
+  plot.append('line')
+    .attr('x1', x(bStar.value)).attr('x2', x(bStar.value)).attr('y1', 0).attr('y2', iH)
+    .attr('stroke', '#64b5f6').attr('stroke-width', 2).attr('stroke-dasharray', '6,4')
+  // Nullcline labels (kept inside the plot)
+  const sAtRight = rg * X_DOM[1]
+  const lblY = Math.min(Math.max(y(sAtRight) - 6, 12), iH - 6)
+  const halo = (t: d3.Selection<SVGTextElement, unknown, null, undefined>) =>
+    t.attr('stroke', 'var(--surface)').attr('stroke-width', 3).attr('paint-order', 'stroke')
+  plot.append('text').attr('x', iW - 4).attr('y', lblY).attr('text-anchor', 'end')
+    .attr('font-size', 11).attr('fill', '#e57373').text('ḃ = 0').call(halo)
+  const nearRight = x(bStar.value) > iW - 50
+  plot.append('text').attr('x', x(bStar.value) + (nearRight ? -5 : 5)).attr('y', 14)
+    .attr('text-anchor', nearRight ? 'end' : 'start')
+    .attr('font-size', 11).attr('fill', '#64b5f6').text('ṡ = 0').call(halo)
+
+  // Trajectories with start dots and direction arrows
+  const line = d3.line<{ x: number; y: number }>().x(d => x(d.x)).y(d => y(d.y))
+  trajectories.value.forEach((traj, i) => {
+    const c = TRAJ_COLORS[i % TRAJ_COLORS.length]
+    plot.append('path').datum(traj).attr('d', line)
+      .attr('fill', 'none').attr('stroke', c).attr('stroke-width', 1.6).attr('opacity', 0.9)
+      .attr('marker-end', `url(#ch3Arrow${i})`)
+    plot.append('circle').attr('cx', x(traj[0].x)).attr('cy', y(traj[0].y)).attr('r', 3.5)
+      .attr('fill', 'var(--surface)').attr('stroke', c).attr('stroke-width', 1.6)
+  })
+
+  // Steady state (clamped into view with a note if it lies outside the window)
+  const ssInside = sStar >= yDom[0] && sStar <= yDom[1]
+  if (ssInside) {
+    g.append('circle').attr('cx', x(bStar.value)).attr('cy', y(sStar)).attr('r', 6)
+      .attr('fill', isStable.value ? '#4caf50' : '#e57373').attr('stroke', '#fff').attr('stroke-width', 2)
+  }
+
+  // Regime note
+  const note = phi.value === 0
+    ? 'φ = 0: surpluses never respond, debt drifts along ḃ = (r−g)b − s'
+    : isStable.value
+      ? 'Stable: paths spiral into (b*, s*)'
+      : Math.abs(rg) < 1e-9
+        ? 'r = g: closed orbits around (b*, s*), no convergence'
+        : 'Unstable (r > g): paths spiral away from (b*, s*)'
+  g.append('text').attr('x', 0).attr('y', -9).attr('font-size', 11).attr('font-weight', 600)
+    .attr('fill', isStable.value ? '#4caf50' : '#e57373')
+    .text(note + (ssInside ? '' : `  (s* = ${sStar.toFixed(2)} is off-chart)`))
+}
+
+let resizeObs: ResizeObserver | null = null
 onMounted(() => {
   drawHeatmap()
+  drawPhase()
+  resizeObs = new ResizeObserver(() => { drawHeatmap(); drawPhase() })
+  const hp = heatSvgRef.value?.parentElement
+  const pp = phaseSvgRef.value?.parentElement
+  if (hp) resizeObs.observe(hp)
+  if (pp) resizeObs.observe(pp)
 })
+onBeforeUnmount(() => resizeObs?.disconnect())
 
 watch([yieldLevel, termSlope, contourOn], drawHeatmap)
+watch([rRate, gRate, phi, bStar], drawPhase)
 </script>
 
 <template>
@@ -208,7 +301,7 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
         dynamics. Bond prices encode fiscal sustainability; phase portraits reveal stability regimes.
       </p>
       <ChapterKeyIntuitions :items="[
-        'Long-term bonds introduce bond price Q^(n): a fiscal shock first moves bond prices, then gradually passes through to inflation — speed depends on debt maturity.',
+        'Long-term bonds introduce maturity-specific bond prices Q(j): a fiscal shock first moves bond prices, then gradually passes through to inflation — speed depends on debt maturity.',
         'Linearized valuation identity: unexpected inflation = news about future surpluses + discount rates + growth, paralleling the Campbell-Shiller decomposition for stocks.',
         'Continuous-time dynamics enable phase portrait analysis — stable manifolds correspond to sustainable fiscal paths, unstable ones to hyperinflation or default.',
         'The FTPL framework works for any debt maturity structure; maturity only shapes the speed and path of fiscal-to-inflation transmission, not the long-run result.',
@@ -219,17 +312,17 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
     <section class="viz-section">
       <h2 class="viz-title">Long-Term Debt Valuation Surface — Q(j, r)</h2>
       <p class="prose">
-        The heatmap shows bond price Q(j) = (1 + r + κj)^{−j} across maturities j (x-axis) and
-        short-end yield levels r (y-axis), where κ is the term-premium slope (with κ = 0 this is
-        (1 + r)^{−j}). Dashed contour lines trace iso-price curves.
-        The yellow highlight marks the current yield level.
+        The heatmap shows the price of a zero-coupon bond paying $1 in j years,
+        Q(j) = (1 + r + κj)<sup>−j</sup>, across maturities j (x-axis) and short-end yield levels r
+        (y-axis), where κ is the term-premium slope (with κ = 0 this is (1 + r)<sup>−j</sup>).
+        Dashed contour lines trace iso-price curves. The yellow band marks the current yield level.
       </p>
       <VizEquation :latex="'Q^{(j)} = \\dfrac{1}{(1+r+\\kappa j)^{j}}'" label="Bond Price" />
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="yieldLevel" :min="0.001" :max="0.12"  :step="0.005" label="Yield Level r" />
-          <SliderControl v-model="termSlope"  :min="0"     :max="0.015" :step="0.001" label="Term Premium Slope κ" unit="/yr" />
+          <SliderControl v-model="yieldLevel" :min="0" :max="0.12"  :step="0.005" label="Yield Level r" />
+          <SliderControl v-model="termSlope"  :min="0" :max="0.015" :step="0.001" label="Term Premium Slope κ" unit="/yr" />
 
           <label class="toggle-row">
             <input type="checkbox" v-model="contourOn" />
@@ -255,6 +348,10 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
         <div class="viz-chart">
           <svg ref="heatSvgRef" style="width:100%; height:auto;"></svg>
         </div>
+        <ParamHints class="hints-span" :items="[
+          { sym: 'r', name: 'Short-end yield', text: 'The discount rate applied to every maturity before the term premium. Raising r moves the yellow band up and lowers every bond price; long maturities fall most because the rate compounds j times.' },
+          { sym: '\\kappa', name: 'Term-premium slope', text: 'Extra yield per year of maturity, so a j-year bond is discounted at r + κj. A steeper slope makes long bonds much cheaper while 1-year bonds barely move, shifting the iso-price contours toward shorter maturities.' },
+        ]" />
       </div>
     </section>
 
@@ -307,24 +404,21 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
         </div>
 
         <div class="viz-chart">
-          <PhasePortrait
-            :width="480" :height="400"
-            xLabel="Real Debt b"
-            yLabel="Primary Surplus s"
-            :nullclines="[bNullcline, sNullcline]"
-            :trajectories="trajectories"
-            :steady-states="steadyState"
-            :xDomain="[0, 5]"
-            :yDomain="[-0.1, 0.6]"
-          />
+          <svg ref="phaseSvgRef" style="width:100%; height:auto;"></svg>
           <p class="chart-caption">
-            Orange trajectories from four initial conditions.
-            Red dashed: ḃ=0 nullcline. Blue dashed: ṡ=0 nullcline.
+            Four paths start at the hollow dots; arrows show the direction of motion (up to 150 years,
+            at most three cycles). Red dashed: ḃ = 0 nullcline. Blue dashed: ṡ = 0 nullcline.
             With only this integral rule the system is stable only if r &lt; g; when r &gt; g debt
             explodes, which is why surpluses must respond to the level of debt strongly enough
             (in Cochrane's terms, for the valuation equation to hold without a price-level adjustment).
           </p>
         </div>
+        <ParamHints class="hints-span" :items="[
+          { sym: 'r', name: 'Real interest rate', text: 'Rate at which existing debt compounds in ḃ = (r − g)b − s. Pushing r above g makes debt feed on itself: the steady state turns unstable and paths spiral outward.' },
+          { sym: 'g', name: 'Growth rate', text: 'GDP growth erodes the debt-to-GDP ratio. With g above r the term (r − g)b pulls debt back, and with φ > 0 paths spiral into the steady state.' },
+          { sym: '\\phi', name: 'Fiscal-rule response', text: 'How fast surpluses rise while debt is above target, ṡ = φ(b − b*). Larger φ makes the cycles faster; φ = 0 means surpluses never respond. On its own this rule cannot stabilize debt when r > g.' },
+          { sym: 'b^*', name: 'Debt target', text: 'The debt-to-GDP level the rule aims for. It shifts the vertical ṡ = 0 line and slides the steady state (b*, (r − g)b*) along the ḃ = 0 line.' },
+        ]" />
       </div>
     </section>
 
@@ -365,9 +459,10 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
 .chapter-page { padding: 32px 40px 60px; }
 .viz-section { margin: 40px 0; }
 .viz-title { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; color: var(--text-primary); }
-.viz-container { display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
+.viz-container { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 24px; align-items: start; margin-top: 16px; }
 .viz-controls { display: flex; flex-direction: column; gap: 10px; }
-.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.hints-span { grid-column: 1 / -1; margin: 0; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; display: block; min-width: 0; }
 
 .toggle-row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; }
 
@@ -399,7 +494,10 @@ watch([yieldLevel, termSlope, contourOn], drawHeatmap)
 .key-equations { margin: 40px 0 24px; }
 .key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
 
+@media (max-width: 1100px) {
+  .viz-container { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 700px) {
-  .viz-container { grid-template-columns: 1fr; }
+  .chapter-page { padding: 24px 16px 48px; }
 }
 </style>

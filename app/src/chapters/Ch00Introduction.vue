@@ -7,6 +7,8 @@ import SliderControl from '../components/SliderControl.vue'
 import { chapters, partColors, getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
+import { useSeededRNG } from '../composables/useSeededRNG'
 
 // ── Book Map ─────────────────────────────────────────────────────────────────
 const mapSvgRef = ref<SVGSVGElement>()
@@ -68,12 +70,20 @@ function drawMap() {
   ]
 
   type NodeDatum = d3.SimulationNodeDatum & { id: number; part: string }
+  const rng = useSeededRNG(7)   // same layout on every visit
   const nodes: NodeDatum[] = chapters.map(ch => ({
     id: ch.id,
     part: ch.part,
-    x: W / 2 + (Math.random() - 0.5) * 100,
-    y: H / 2 + (Math.random() - 0.5) * 100,
+    x: W / 2 + (rng.next() - 0.5) * 100,
+    y: H / 2 + (rng.next() - 0.5) * 100,
   }))
+  // Keep every node (and its label) inside the viewBox; the legend occupies the top-left corner.
+  const PAD = 20
+  const clampNode = (d: NodeDatum) => {
+    d.x = Math.max(PAD, Math.min(W - PAD, d.x ?? W / 2))
+    d.y = Math.max(PAD, Math.min(H - PAD, d.y ?? H / 2))
+    if (d.x < 120 && d.y < 110) d.x = 120   // stay clear of the part legend
+  }
 
   const nodeById = new Map(nodes.map(n => [n.id, n]))
   const links = edges
@@ -156,6 +166,7 @@ function drawMap() {
     .force('x', d3.forceX(W / 2).strength(0.05))
     .force('y', d3.forceY(H / 2).strength(0.05))
     .on('tick', () => {
+      nodes.forEach(clampNode)
       linkSel
         .attr('x1', d => (d.source as any).x).attr('y1', d => (d.source as any).y)
         .attr('x2', d => (d.target as any).x).attr('y2', d => (d.target as any).y)
@@ -168,7 +179,7 @@ function drawBars() {
   const el = barSvgRef.value
   if (!el) return
   const W = 580, H = 280
-  const margin = { top: 16, right: 24, bottom: 44, left: 52 }
+  const margin = { top: 16, right: 58, bottom: 44, left: 52 }
   const iW = W - margin.left - margin.right
   const iH = H - margin.top - margin.bottom
 
@@ -208,6 +219,10 @@ function drawBars() {
 
   // Cumulative PV line
   const y2 = d3.scaleLinear().domain([0, presentValue.value * 1.08]).range([iH, 0])
+  g.append('g').attr('transform', `translate(${iW},0)`).call(d3.axisRight(y2).ticks(5))
+    .selectAll('text').attr('fill', '#26c6da').attr('font-size', 9)
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', iW + 50)
+    .attr('text-anchor', 'middle').attr('font-size', 11).attr('fill', '#26c6da').text('Cumulative PV')
   g.append('path').datum(data)
     .attr('d', d3.line<{ j: number; cumPV: number }>()
       .x(d => x(String(d.j))! + x.bandwidth() / 2)
@@ -235,7 +250,7 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
         the book's architecture, and how fiscal surpluses determine the price level.
       </p>
       <ChapterKeyIntuitions :items="[
-        'The price level is determined by the government\'s budget constraint, not just the central bank\'s money supply — debt holders own equity claims on future fiscal surpluses.',
+        'The price level is set by the valuation of government debt, not by the central bank\'s money supply alone — nominal debt is like equity, a claim on future fiscal surpluses. The valuation equation is an equilibrium condition, not a budget constraint.',
         'FTPL core identity: B_{t−1}/P_t = E_t Σ β^j s_{t+j}. The real value of government debt equals the present value of all future primary surpluses.',
         'Two regimes: active fiscal / passive monetary (FTPL determines P) vs. passive fiscal / active monetary (Taylor rule determines P). Which regime holds is a policy choice.',
         'The book\'s architecture: Part I builds the core theory from two-period to continuous-time; Parts II–V apply it to policy, history, models, and empirical evidence.',
@@ -290,12 +305,18 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
           <svg ref="barSvgRef"></svg>
           <p class="caption">
             Bars: discounted surplus β<sup>j</sup>·s per period.
-            Cyan line: cumulative present value.
+            Cyan line: cumulative present value (right axis).
             The chart truncates the infinite sum at T periods; the omitted tail is
             β<sup>T</sup>·s/(1−β) for a constant surplus, small when β<sup>T</sup> is small.
           </p>
         </div>
       </div>
+      <ParamHints :items="[
+        { sym: 'B', name: 'Nominal debt', text: 'Dollars of government debt coming due. Surpluses are real, so doubling B with the same surplus stream doubles the price level P; the bars do not move.' },
+        { sym: 's', name: 'Surplus per period', text: 'The real primary surplus, held constant every period. A higher s raises every bar and the present value, so P = B / PV falls in proportion.' },
+        { sym: '\\beta', name: 'Discount factor', text: 'How much a unit of surplus next period is worth today. A higher β makes later bars taller and raises the present value, lowering P; a lower β (higher real rate) is inflationary.' },
+        { sym: 'T', name: 'Horizon shown', text: 'Number of periods summed. The theory uses the infinite sum; a short T leaves out the tail and overstates P, while near β = 1 many periods are needed to approach the full value.' },
+      ]" />
     </section>
 
     <!-- Key Equations -->
@@ -397,7 +418,8 @@ watch([debtB, surplusS, betaDisc, periodsT], drawBars)
   margin-top: 6px;
 }
 
-@media (max-width: 700px) {
+/* Stack controls above the chart when the content column is too narrow (e.g. iPad with sidebar) */
+@media (max-width: 1000px) {
   .identity-layout { grid-template-columns: 1fr; }
 }
 </style>

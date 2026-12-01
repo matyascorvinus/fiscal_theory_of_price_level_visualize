@@ -1,0 +1,262 @@
+{
+  "0": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "explanation": "Chapter headline: with an infinite horizon, the real value of nominal debt outstanding at the start of period t equals the expected present value of all current and future real primary surpluses."
+  },
+  "1": {
+    "orig": "\\max E \\sum_{t=0}^{\\infty",
+    "explanation": "Preferences of the representative household: it maximizes expected discounted utility of consumption with discount factor β; with a constant endowment, this fixes the real interest rate at R = 1/β."
+  },
+  "2": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "explanation": "Section summary: the government debt valuation equation in the intertemporal model. The price level P_t adjusts so that the real value of maturing debt equals the present value of surpluses."
+  },
+  "3": {
+    "orig": "M_{t-1} + B_{t-1} = P_t s",
+    "explanation": "Government budget constraint, following the money: maturing money and bonds are paid with newly printed money, which is soaked up by the nominal surplus, money held overnight M_t, and sales of new bonds at price Q_t."
+  },
+  "4": {
+    "orig": "M_{t-1} + B_{t-1} + P_t Y",
+    "tag": "2.2",
+    "explanation": "Household budget constraint, the mirror image of (2.1): money and maturing bonds plus nominal income P_t Y pay for consumption, net taxes, new money holdings and new bond purchases."
+  },
+  "5": {
+    "orig": "Q_t = \\frac{1}{1+i_t} = \\",
+    "tag": "2.3",
+    "explanation": "Bond pricing from the household first-order condition: the one-period bond price equals β (= 1/R) times expected P_t/P_{t+1}. Equivalently the nominal rate is the real rate plus expected inflation."
+  },
+  "6": {
+    "orig": "\\frac{B_{t-1}}{P_t} = E_t",
+    "hide": true
+  },
+  "7": {
+    "orig": "B_{t-1} = P_t s_t + Q_t B",
+    "tag": "2.4",
+    "explanation": "Flow equilibrium condition: with a positive interest rate nobody holds money overnight, so maturing debt is paid by the nominal surplus plus revenue from new bond sales."
+  },
+  "8": {
+    "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+    "tag": "2.5",
+    "latex": "\\frac{B_{t-1}}{P_t} = s_t + \\beta E_t \\left( \\frac{B_t}{P_{t+1}} \\right).",
+    "explanation": "Substituting the bond price (2.3) into (2.4) and dividing by P_t: the real value of maturing debt equals today's surplus plus the discounted expected real value of the debt rolled into next period."
+  },
+  "9": {
+    "orig": "\\lim_{T \\to \\infty} E_t \\",
+    "tag": "2.6",
+    "explanation": "Household transversality condition: the discounted real value of debt held far in the future must go to zero. It replaces the \"last day\" of the two-period model and lets (2.5) be iterated forward."
+  },
+  "10": {
+    "orig": "P_t s_t = \\tau_t \\left( P",
+    "tag": "",
+    "explanation": "Surpluses as a proportional income tax τ_t on the endowment less an indexed real transfer x_t. Because tax rate and transfers do not respond to P_t, the price level drops out of the right-hand side of (2.7)."
+  },
+  "11": {
+    "orig": "B_{t-1} = P_t s_t + Q_t B",
+    "tag": "2.9",
+    "explanation": "The flow condition (2.4) again, read as a rollover: most of the payment to today's bondholders comes from new bondholders buying Q_t B_t. If the rollover fails, only the current surplus is left, as in the one-period model."
+  },
+  "12": {
+    "orig": "\\frac{B_{t-1}}{P_t} \\cong",
+    "explanation": "The flow condition in real terms, used to describe inflation as a run: P_t rises when the real revenue from new bond sales will not cover maturing debt at the old price level, because investors doubt the next rollover."
+  },
+  "13": {
+    "orig": "\\frac{B_{t-1}}{P_t} = \\su",
+    "hide": true
+  },
+  "14": {
+    "orig": "B_{t-1} = P_t s_t + Q_t B",
+    "tag": "2.10",
+    "explanation": "Flow budget constraint with money: dollars printed to retire debt are soaked up by the surplus, by bond sales, or are left outstanding overnight as M_t. A too-low price level leaves extra money that people try to spend."
+  },
+  "15": {
+    "orig": "\\frac{Q_t B_t}{P_t} = E_t",
+    "tag": "2.11",
+    "explanation": "Real revenue from bond sales equals the present value of surpluses from t+1 on, by intertemporal optimization and the transversality condition. Bond sales therefore soak up only as much money as future surpluses justify."
+  },
+  "16": {
+    "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+    "section": "2.3: Equilibrium Formation",
+    "page": 28,
+    "explanation": "Combining (2.10) and (2.11): if money is left overnight (M_t > 0), the real value of maturing debt exceeds the present value of surpluses. Households spend the excess money, bidding the price level up."
+  },
+  "17": {
+    "orig": "\\frac{B_t}{P_{t+1}} = E_{",
+    "tag": "2.12",
+    "explanation": "The valuation equation shifted one period forward, the starting point for splitting inflation into expected and unexpected parts: debt B_t sold at t is valued at P_{t+1} by surpluses from t+1 on."
+  },
+  "18": {
+    "orig": "\\frac{B_t}{P_t} \\Delta E_",
+    "tag": "2.13",
+    "explanation": "Fiscal policy sets unexpected inflation: multiplying (2.12) by P_t and taking innovations, the surprise in P_t/P_{t+1}, scaled by the real value of debt, equals the revision in the present value of surpluses."
+  },
+  "19": {
+    "orig": "\\frac{B_t}{P_t} \\cdot \\fr",
+    "hide": true
+  },
+  "20": {
+    "orig": "\\frac{B_t}{P_t} \\Delta E_",
+    "tag": "2.14",
+    "latex": "\\frac{B_t}{P_t} E_t \\left( \\frac{P_t}{P_{t+1}} \\right) = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+1+j}.",
+    "explanation": "Taking expectations of (2.12) times P_t: the real value of debt sold at t, times expected deflation P_t/P_{t+1}, equals the expected present value of surpluses from t+1 on."
+  },
+  "21": {
+    "orig": "Q_t = \\frac{1}{1+i_t} = \\",
+    "explanation": "The one-period bond price in terms of the nominal rate: Q_t = 1/(1+i_t) = β E_t(P_t/P_{t+1}). Multiplying (2.14) by β turns it into a statement about bond revenue."
+  },
+  "22": {
+    "orig": "\\frac{B_t}{P_t} \\cdot \\fr",
+    "explanation": "Monetary policy and expected inflation: real revenue from bond sales equals the present value of surpluses from t+1 on. Selling more B_t with unchanged surpluses lowers the bond price and raises i_t and expected inflation one for one (a unit-elastic demand curve)."
+  },
+  "23": {
+    "orig": "\\frac{1}{1+i_t} \\cdot \\fr",
+    "latex": "\\frac{1}{1+i_t} = \\beta E_t\\left(\\frac{P_t}{P_{t+1}}\\right).",
+    "explanation": "With an interest rate target the government fixes i_t and sells whatever debt is demanded; this Fisher relation then determines expected inflation E_t(P_t/P_{t+1})."
+  },
+  "24": {
+    "orig": "i_t \\approx r + E_t \\pi_{",
+    "explanation": "Section summary: the linearized Fisher equation. The interest rate target sets expected inflation, nominal rate = real rate r + expected inflation, while fiscal news sets unexpected inflation."
+  },
+  "25": {
+    "orig": "\\frac{1}{1+i_t} = E_t \\le",
+    "tag": "",
+    "explanation": "Bond pricing restated with R = 1/β: the nominal bond price equals the expected real return P_t/P_{t+1} discounted at the real rate. Linearizing it gives (2.16)."
+  },
+  "26": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "hide": true
+  },
+  "27": {
+    "orig": "i_t \\approx r + E_t \\pi_{",
+    "tag": "2.16",
+    "explanation": "Linearized Fisher equation: the nominal rate equals the real rate r plus expected inflation. Treating variables as deviations from steady state drops r, so the interest rate target directly sets expected inflation."
+  },
+  "28": {
+    "orig": "V_t = B_t / P_t,",
+    "explanation": "Notation: V_t is the real value of nominal debt, used to scale the surplus (written with a tilde) when linearizing (2.13)."
+  },
+  "29": {
+    "orig": "\\frac{B_t}{P_t} \\cdot \\fr",
+    "explanation": "Recovering the quantity of debt from (2.15): given the interest rate target and expected surpluses, this pins down how many bonds B_t are sold. It has no further implications for inflation."
+  },
+  "30": {
+    "orig": "\\pi_{t+1} = i_t - \\vareps",
+    "tag": "2.19",
+    "latex": "\\pi_{t+1} = i_t - \\varepsilon_{\\Sigma s,t+1}.",
+    "explanation": "Full solution of the simplest fiscal theory of monetary policy: inflation equals last period's interest rate (expected inflation) minus the fiscal shock to the present value of surpluses. A rate rise raises inflation one period later; a fiscal loosening gives a one-time price jump."
+  },
+  "31": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "explanation": "The Fisher relation with r dropped, used with (2.17) to solve the model: expected inflation equals the interest rate set one period earlier."
+  },
+  "32": {
+    "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+    "hide": true
+  },
+  "33": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "explanation": "Linearized Fisher relation in the monetary-fiscal interaction example: if fiscal policy defends price level targets p*, a higher interest rate must lower today's price level p_t, so higher rates lower inflation immediately."
+  },
+  "34": {
+    "orig": "i_t = E_t \\pi_{t+1}",
+    "tag": "2.20",
+    "explanation": "First equation of the model with an interest rate rule: the Fisher relation (with r = 0) says the interest rate set at t equals expected inflation for t+1."
+  },
+  "35": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "tag": "2.21",
+    "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\varepsilon_{\\Sigma s,t+1}",
+    "explanation": "Second equation: unexpected inflation equals minus the shock to the present value of surpluses. Fiscal policy alone sets the initial surprise; monetary policy shapes what follows."
+  },
+  "36": {
+    "orig": "i_t = \\theta \\pi_t + u_t",
+    "tag": "2.22",
+    "explanation": "Taylor-type interest rate rule: the central bank moves the nominal rate by θ times inflation, plus a monetary policy disturbance u_t."
+  },
+  "37": {
+    "orig": "u_t = \\eta u_{t-1} + \\var",
+    "tag": "2.23",
+    "explanation": "The monetary policy disturbance is an AR(1) with persistence η: if the central bank deviates from its rule this period, it likely keeps deviating, driven by unexpected shocks ε_i."
+  },
+  "38": {
+    "orig": "E_t \\pi_{t+1} = \\theta \\p",
+    "explanation": "Eliminating the interest rate from (2.20) and (2.22): expected inflation follows the rule, θ times current inflation plus the disturbance."
+  },
+  "39": {
+    "orig": "u_t = \\eta u_{t-1} + \\var",
+    "hide": true
+  },
+  "40": {
+    "orig": "\\pi_{t+1} = \\theta \\pi_t ",
+    "hide": true
+  },
+  "41": {
+    "orig": "\\pi_{t+1} = \\theta \\pi_t ",
+    "tag": "",
+    "latex": "\\pi_{t+1} = \\theta \\pi_t + u_t - \\varepsilon_{\\Sigma s,t+1}.",
+    "explanation": "Equilibrium inflation process: inflation is an AR(1) in θ driven by the monetary disturbance u_t and the fiscal shock. With θ > 0 a fiscal shock produces drawn-out inflation rather than a one-time jump."
+  },
+  "42": {
+    "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+    "hide": true
+  },
+  "43": {
+    "orig": "\\frac{B_{t-1}}{P_{t-1}} =",
+    "tag": "2.26",
+    "latex": "\\frac{B_{t-1}}{P_t} = s_t + \\frac{1}{1+i_t} \\cdot \\frac{B_t}{P_t} = s_t + E_t \\sum_{j=1}^{\\infty} \\beta^j s_{t+j}.",
+    "explanation": "Debt valuation equation written with the revenue from new debt: the second term, real revenue from bond sales, directly measures how much investors expect future surpluses to rise. A deficit financed this way causes no inflation."
+  },
+  "44": {
+    "orig": "\\Delta E_{t+1} \\equiv E_{",
+    "explanation": "Notation: the innovation operator, the change in expectations between t and t+1. Taking innovations of the valuation equation separates surprise inflation from expected inflation."
+  },
+  "45": {
+    "orig": "\\frac{B_{t-1}}{P_t} = s_t",
+    "explanation": "The flow condition (2.15) as Treasury accountants use it: given the bond price Q_t set by the central bank, it tells how much face value B_t must be sold to roll over debt and cover the deficit, producing a flat supply curve of debt."
+  },
+  "46": {
+    "orig": "\\frac{B_t}{P_t} E_t \\left",
+    "tag": "2.13",
+    "latex": "\\frac{B_t}{P_t} \\Delta E_{t+1} \\left( \\frac{P_t}{P_{t+1}} \\right) = \\Delta E_{t+1} \\sum_{j=0}^{\\infty} \\beta^j s_{t+1+j}",
+    "explanation": "Fiscal stimulus, route one, restating (2.13): only news of lower present-value surpluses creates unexpected inflation. Current deficits matched by future surpluses do not."
+  },
+  "47": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "tag": "2.15",
+    "latex": "\\frac{B_t}{P_t} \\cdot \\frac{1}{1+i_t} = \\frac{B_t}{P_t} \\cdot \\frac{1}{R} E_t \\left( \\frac{P_t}{P_{t+1}} \\right) = E_t \\sum_{j=1}^{\\infty} \\beta^j s_{t+j}.",
+    "explanation": "Fiscal stimulus, route two, restating (2.15): nominal debt sold without higher future surpluses raises the interest rate and expected inflation rather than raising revenue."
+  },
+  "add": [
+    {
+      "after": 9,
+      "tag": "2.7",
+      "page": 23,
+      "section": "2.1: The Intertemporal Model",
+      "latex": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}.",
+      "explanation": "Iterating (2.5) forward with the transversality condition: the real value of nominal debt equals the present value of primary surpluses. Debt is predetermined and the right side does not depend on P_t, so the price level adjusts, like a stock price."
+    },
+    {
+      "after": 9,
+      "tag": "2.8",
+      "page": 23,
+      "section": "2.1: The Intertemporal Model",
+      "latex": "\\frac{B_{t-1}}{P_t} = \\sum_{j=0}^{\\infty} \\beta^j (c_{t+j} - y + s_{t+j}).",
+      "explanation": "Household present-value budget constraint: if government debt is worth more than the present value of surpluses, households hold extra wealth and try to consume more than the endowment, which is aggregate demand."
+    },
+    {
+      "after": 15,
+      "tag": "",
+      "page": 28,
+      "section": "2.3: Equilibrium Formation",
+      "latex": "\\frac{B_{t-1}}{P_t} = s_t + \\frac{Q_t B_t}{P_t} + \\lim_{T \\to \\infty} E_t \\beta^T \\frac{B_{t+T}}{P_{t+T+1}}",
+      "explanation": "Flow condition iterated once with the terminal term kept: if consumers hoard bonds forever, the limit term is positive, bond sales soak up too much money, and the transversality condition is violated. Spending that wealth pushes the price level up."
+    },
+    {
+      "after": 28,
+      "tag": "2.17",
+      "page": 35,
+      "section": "2.5: The Fiscal Theory of Monetary Policy",
+      "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\Delta E_{t+1} \\sum_{j=0}^{\\infty} \\beta^j \\tilde{s}_{t+1+j} = -\\varepsilon_{\\Sigma s,t+1}",
+      "explanation": "Linearized (2.13): unexpected inflation equals minus the revision in the present value of surpluses scaled by the value of debt. The last equality defines the fiscal shock ε_Σs."
+    }
+  ]
+}

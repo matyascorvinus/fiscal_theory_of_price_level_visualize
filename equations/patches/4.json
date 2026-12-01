@@ -1,0 +1,342 @@
+{
+  "0": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "tag": "4.2",
+    "latex": "\\Delta E_{t+1} \\pi_{t+1} = -\\Delta E_{t+1} \\sum_{j=0}^{\\infty} \\rho^j \\tilde{s}_{t+1+j} = -\\sum_{j=0}^{\\infty} a_j \\rho^j \\varepsilon_{t+1} = -a(\\rho) \\varepsilon_{t+1}.",
+    "explanation": "Unexpected inflation equals minus the revision in the discounted sum of surpluses, which for a moving-average surplus is the weighted sum a(ρ) of its coefficients times the shock. a(ρ) measures how much of a deficit shock is inflated away."
+  },
+  "1": {
+    "orig": "\\tilde{\\imath}_{t+1} = \\r",
+    "tag": "4.3",
+    "latex": "\\tilde{s}_{t+1} = \\eta \\tilde{s}_t + \\varepsilon_{t+1}; \\quad a(L) = \\frac{1}{1 - \\eta L}",
+    "explanation": "The AR(1) surplus process with persistence η, common in the literature: a deficit today forecasts further deficits, so its moving-average coefficients are all positive."
+  },
+  "2": {
+    "orig": "\\frac{B_t}{P_t} \\Delta E_",
+    "latex": "\\frac{B_t}{P_t} \\Delta E_{t+1} \\left( \\frac{P_t}{P_{t+1}} \\right) = \\Delta E_{t+1} \\sum_{j=0}^{\\infty} \\beta^j s_{t+1+j} = a(\\beta) \\varepsilon_{t+1}.",
+    "explanation": "Exact (nonlinear) analogue of (4.2) with a constant real rate: unexpected deflation times the real value of debt equals the revision in the present value of surpluses, a(β) times the shock."
+  },
+  "3": {
+    "orig": "a(\\rho) = \\frac{1}{1 - \\r",
+    "tag": "",
+    "explanation": "For the AR(1), the discounted sum of moving-average coefficients is 1/(1 - ρ η), a number greater than one: every deficit is more than fully inflated away."
+  },
+  "4": {
+    "orig": "v_t = E_t \\left( \\tilde{s",
+    "section": "4.2.2: Surpluses and Debt",
+    "explanation": "The linearized value of debt v_t is the expected discounted sum of future scaled surpluses, which can be written recursively as next period's surplus plus the discounted value of debt next period."
+  },
+  "5": {
+    "orig": "\\rho \\Delta E_{t+1} v_{t+",
+    "tag": "4.7",
+    "section": "4.2.2: Surpluses and Debt",
+    "explanation": "Innovations of the debt flow identity: the surprise in next period's value of debt equals minus surprise inflation minus the surplus surprise, i.e. [a(ρ) - 1] times the shock. With a(ρ) < 1 a deficit raises the value of debt, as in the data."
+  },
+  "6": {
+    "orig": "\\rho v_{t+1} = v_t + \\til",
+    "section": "4.2.2: Surpluses and Debt",
+    "latex": "\\rho v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde{s}_{t+1}",
+    "explanation": "Linearized debt accumulation with one-period debt: the value of debt grows with the nominal rate i_t, is eroded by inflation, and is paid down by the surplus."
+  },
+  "7": {
+    "orig": "s_t = \\sum_{j=0}^{\\infty}",
+    "hide": true
+  },
+  "8": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "hide": true
+  },
+  "9": {
+    "orig": "\\tilde{s}_{t+1} = \\vareps",
+    "hide": true
+  },
+  "10": {
+    "orig": "a(\\rho) = (1 - \\theta \\rh",
+    "hide": true
+  },
+  "11": {
+    "orig": "= \\Delta E_{t+1} s_{t+1} ",
+    "hide": true
+  },
+  "12": {
+    "orig": "\\frac{B_t}{P_t} \\Delta E_",
+    "latex": "\\frac{B_t}{P_t} \\Delta E_{t+1} \\left( \\frac{P_t}{P_{t+1}} \\right) = \\Delta E_{t+1} s_{t+1} + \\Delta E_{t+1} \\frac{Q_{t+1} B_{t+1}}{P_{t+1}}",
+    "explanation": "Innovations of the exact flow identity: surprise deflation of the debt equals the surplus surprise plus the surprise in real revenue from selling new debt at the end of t+1. Revenue rises if deficits come with promises of later surpluses."
+  },
+  "13": {
+    "orig": "\\frac{B_t}{P_{t+1}} = s_{",
+    "hide": true
+  },
+  "14": {
+    "orig": "\\frac{B_t}{P_{t+1}} = s_{",
+    "hide": true
+  },
+  "15": {
+    "orig": "v_t - \\pi_{t+1} = \\tilde{",
+    "hide": true
+  },
+  "16": {
+    "orig": "-\\Delta E_{t+1} \\pi_{t+1}",
+    "tag": "",
+    "explanation": "Linearized version of the same decomposition, a rearranged (4.7): a deficit is financed either by unexpected inflation or by a rise in the value of debt (borrowing), depending on a(ρ)."
+  },
+  "17": {
+    "orig": "= \\varepsilon_{t+1} + \\le",
+    "explanation": "Exact-model sum of the terms: the unexpected return on the debt equals the surplus shock plus the revision in later surpluses, a(β) times the shock in total. With a(β) = 0 deficits are fully borrowed and debt is safe in real terms."
+  },
+  "18": {
+    "orig": "r_{t+1} = \\tilde{\\imath}_",
+    "explanation": "One-period real return on government debt split into a price change (ρ v_{t+1} - v_t) and a dividend (the surplus), from the debt accumulation identity."
+  },
+  "19": {
+    "orig": "\\Delta E_{t+1} r_{t+1} = ",
+    "explanation": "Innovation in the real bond return: news about the value of debt plus news about the current surplus. With an s-shaped surplus the two offset, so bonds are nearly risk free."
+  },
+  "20": {
+    "orig": "\\tilde{s}_{t+1} = a_v v_t",
+    "hide": true
+  },
+  "21": {
+    "orig": "= \\Delta E_{t+1} \\tilde{s",
+    "hide": true
+  },
+  "22": {
+    "orig": "= \\varepsilon_{t+1} + \\le",
+    "hide": true
+  },
+  "23": {
+    "orig": "\\Delta E_{t+1} r_{t+1} = ",
+    "hide": true
+  },
+  "24": {
+    "orig": "a_s(\\rho) + a_d(\\rho) = a",
+    "hide": true
+  },
+  "25": {
+    "orig": "\\pi_t = a_\\pi (L)' \\varep",
+    "explanation": "Vector moving-average representation: inflation is a linear function a_π(L) of current and past shocks in the shock vector ε, generalizing the scalar surplus process (4.1)."
+  },
+  "26": {
+    "orig": "\\tilde{s}_t = a_s (L)' \\v",
+    "explanation": "Likewise the scaled surplus loads on current and past shocks through a_s(L). With several series written this way the inflation identities can be expressed through weighted sums of the a(L) coefficients."
+  },
+  "27": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "hide": true
+  },
+  "28": {
+    "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
+    "explanation": "Benchmark special case: with no growth and constant expected returns, unexpected inflation equals minus the weighted sum of surplus moving-average coefficients times the shock vector, the vector version of (4.2)."
+  },
+  "29": {
+    "orig": "\\hat{\\rho} v_{t+1} = v_t ",
+    "explanation": "Linearized debt flow identity (3.17) with growth, used to infer the surplus from data: the value of debt grows with the nominal bond return and is reduced by inflation, consumption growth g and the surplus."
+  },
+  "30": {
+    "orig": "\\Delta E_{t+1} r_{t+1} = ",
+    "hide": true
+  },
+  "31": {
+    "orig": "\\frac{Q_t B_t}{P_t} = E_t",
+    "hide": true
+  },
+  "32": {
+    "orig": "= E_t \\left[ \\beta \\frac{",
+    "hide": true
+  },
+  "33": {
+    "orig": "\\pi_t = a_\\pi(L)' \\vareps",
+    "hide": true
+  },
+  "34": {
+    "orig": "\\tilde{s}_t = a_s(L)' \\va",
+    "hide": true
+  },
+  "35": {
+    "orig": "\\sum_{j=0}^{\\infty} \\omeg",
+    "tag": "4.14",
+    "explanation": "Unexpected-inflation identity estimated with the VAR: the weighted sum of current and future inflation surprises equals minus news about surpluses, minus news about growth, plus news about real discount rates. The weights ω^j reflect the maturity of the debt."
+  },
+  "36": {
+    "orig": "\\Delta E_t \\pi_t - \\Delta",
+    "tag": "4.15",
+    "latex": "\\Delta E_t \\pi_t - \\Delta E_t r_t^n = -\\sum_{j=0}^{\\infty} \\Delta E_t \\tilde{s}_{t+j} - \\sum_{j=0}^{\\infty} \\Delta E_t g_{t+j} + \\sum_{j=1}^{\\infty} \\Delta E_t r_{t+j}",
+    "explanation": "Mark-to-market version: a fiscal shock is absorbed either by unexpected inflation today or by a fall in the nominal return on government bonds (long-term bond prices)."
+  },
+  "37": {
+    "orig": "\\Delta E_t r_t^n = -\\sum_",
+    "tag": "4.16",
+    "latex": "\\Delta E_t r_t^n = -\\sum_{j=1}^{\\infty} \\omega^j \\Delta E_t r_{t+j} - \\sum_{j=1}^{\\infty} \\omega^j \\Delta E_t \\pi_{t+j}.",
+    "explanation": "Bond return decomposition: an unexpected fall in the nominal bond return reflects higher expected future real returns or higher expected future inflation, weighted by ω^j."
+  },
+  "38": {
+    "orig": "\\varepsilon_{z,t+1} = b_{",
+    "explanation": "Building a recession shock: each VAR shock is regressed on the inflation and growth shocks, so other variables move by their average amounts when inflation and consumption growth both fall 1%."
+  },
+  "39": {
+    "orig": "\\varepsilon_1 = -\\begin{b",
+    "hide": true
+  },
+  "40": {
+    "orig": "\\Delta \\tilde{E}_{t+1} r_",
+    "hide": true
+  },
+  "41": {
+    "orig": "\\Delta \\tilde{E}_{t+1} r_",
+    "hide": true
+  },
+  "42": {
+    "orig": "\\varepsilon_{z,t+1} = b_z",
+    "hide": true
+  },
+  "43": {
+    "orig": "\\Delta E_t \\sum_{j=0}^{\\i",
+    "explanation": "Definition of the surplus shock: a 1% unexpected decline in the sum of current and future scaled surpluses plus growth. Other variables move by their average amounts given that news."
+  },
+  "44": {
+    "orig": "\\Delta E_t \\sum_{j=0}^{\\i",
+    "explanation": "Definition of the discount-rate shock: a 1% unexpected decline in the weighted sum of future real returns on government debt, again letting other VAR shocks take their average values."
+  },
+  "45": {
+    "orig": "\\varepsilon_1 = -\\begin{b",
+    "explanation": "The surplus-shock response starts from the vector of regression coefficients (with a minus sign, for a decline), so all VAR shocks move by their average amounts conditional on that news."
+  },
+  "add": [
+    {
+      "after": -1,
+      "tag": "4.1",
+      "page": 85,
+      "section": "4.2: The Surplus Process-Stylized Facts",
+      "latex": "\\tilde{s}_t = \\sum_{j=0}^{\\infty} a_j \\varepsilon_{t-j} = a(L) \\varepsilon_t.",
+      "explanation": "Any stationary surplus process written in moving-average form: today's scaled surplus is a weighted sum of current and past shocks. This does not assume surpluses are exogenous; it is the equilibrium surplus process."
+    },
+    {
+      "after": 3,
+      "tag": "",
+      "page": 86,
+      "section": "4.2: The Surplus Process-Stylized Facts",
+      "latex": "\\tilde{s}_{t+1} = \\varepsilon_{t+1} - \\theta \\varepsilon_t = (1 - \\theta L) \\varepsilon_{t+1}.",
+      "explanation": "MA(1) example: a deficit shock today is partly repaid by a surplus θ next period. It spans the cases from i.i.d. surpluses (θ = 0) to full repayment with interest (θ = 1/ρ)."
+    },
+    {
+      "after": 3,
+      "tag": "",
+      "page": 86,
+      "section": "4.2: The Surplus Process-Stylized Facts",
+      "latex": "a(\\rho) = (1 - \\theta \\rho).",
+      "explanation": "For the MA(1), a(ρ) = 1 - θ ρ: full repayment θ = 1/ρ gives a(ρ) = 0 and no inflation, partial repayment gives a small positive a(ρ)."
+    },
+    {
+      "after": 3,
+      "tag": "4.2",
+      "page": 86,
+      "section": "4.2.1: Inflation Volatility and Correlation with Deficits",
+      "latex": "\\Delta E_{t+1} \\pi_{t+1} = -a(\\rho) \\Delta E_{t+1} \\tilde{s}_{t+1}",
+      "explanation": "(4.2) restated: unexpected inflation is a(ρ) times the surplus shock. An AR(1) with a(ρ) near 2 implies roughly 11% inflation volatility and a strong deficit-inflation correlation, neither of which appears in the data."
+    },
+    {
+      "after": 10,
+      "tag": "",
+      "page": 90,
+      "section": "4.2.3: Financing Deficits-Revenue or Inflation?",
+      "latex": "\\frac{B_t}{P_{t+1}} = s_{t+1} + \\frac{Q_{t+1} B_{t+1}}{P_{t+1}}",
+      "explanation": "Exact flow identity at t+1: maturing debt, valued at the new price level, is paid by the surplus plus the real revenue from selling new debt B_{t+1}."
+    },
+    {
+      "after": 12,
+      "tag": "",
+      "page": 90,
+      "section": "4.2.3: Financing Deficits-Revenue or Inflation?",
+      "latex": "= \\Delta E_{t+1} s_{t+1} + \\beta \\Delta E_{t+1} \\left( \\sum_{j=0}^{\\infty} \\beta^j s_{t+2+j} \\right)",
+      "explanation": "Continuing: the revenue from new debt equals the discounted value of all later surpluses, so a deficit financed by credible promises of later surpluses needs no inflation."
+    },
+    {
+      "after": 19,
+      "tag": "",
+      "page": 92,
+      "section": "4.2.4: The Mean and Risk of Government Bond Returns",
+      "latex": "= \\Delta E_{t+1} \\tilde{s}_{t+1} + \\rho \\Delta E_{t+1} \\left( \\sum_{j=0}^{\\infty} \\rho^j \\tilde{s}_{t+2+j} \\right)",
+      "explanation": "Continuing: the value-of-debt news equals the revision in the discounted sum of surpluses from t+2 on."
+    },
+    {
+      "after": 19,
+      "tag": "",
+      "page": 92,
+      "section": "4.2.4: The Mean and Risk of Government Bond Returns",
+      "latex": "= \\varepsilon_{t+1} + \\left[ a(\\rho) - 1 \\right] \\varepsilon_{t+1}.",
+      "explanation": "In moving-average terms the return surprise is the surplus shock plus [a(ρ) - 1] times the shock. With full repayment, a(ρ) = 0, the two cancel and the real return is risk free."
+    },
+    {
+      "after": 19,
+      "tag": "",
+      "page": 92,
+      "section": "4.2.4: The Mean and Risk of Government Bond Returns",
+      "latex": "\\Delta E_{t+1} r_{t+1} = \\Delta E_{t+1} (\\tilde{\\imath}_t - \\pi_{t+1}) = -\\Delta E_{t+1} \\pi_{t+1} = a(\\rho) \\varepsilon_{t+1}.",
+      "explanation": "With one-period debt the nominal rate is known in advance, so the real return surprise is just minus surprise inflation, a(ρ) times the shock. Large a(ρ) means volatile, risky bonds."
+    },
+    {
+      "after": 19,
+      "tag": "",
+      "page": 92,
+      "section": "4.2.4: The Mean and Risk of Government Bond Returns",
+      "latex": "\\frac{Q_t B_t}{P_t} = E_t \\left[ \\beta \\frac{u'(c_{t+1})}{u'(c_t)} s_{t+1} \\right] + E_t \\left[ \\sum_{j=2}^{\\infty} \\beta^j \\frac{u'(c_{t+j})}{u'(c_t)} s_{t+j} \\right]",
+      "explanation": "Exact end-of-period value of debt with a stochastic discount factor: next period's surplus plus all later surpluses, each weighted by marginal-utility growth. Procyclical surpluses alone would make debt risky."
+    },
+    {
+      "after": 19,
+      "tag": "",
+      "page": 92,
+      "section": "4.2.4: The Mean and Risk of Government Bond Returns",
+      "latex": "= E_t \\left[ \\beta \\frac{u'(c_{t+1})}{u'(c_t)} s_{t+1} \\right] + E_t \\left[ \\beta \\frac{u'(c_{t+1})}{u'(c_t)} \\frac{Q_{t+1} B_{t+1}}{P_{t+1}} \\right]",
+      "explanation": "Recursive form: next surplus plus next period's value of debt. With an s-shaped surplus, when surpluses fall in a recession the value of debt rises, so overall risk and the mean return can be low."
+    },
+    {
+      "after": 28,
+      "tag": "",
+      "page": 97,
+      "section": "4.2.7: AGeneralization",
+      "latex": "\\Delta E_{t+1} r_{t+1} = \\Delta E_{t+1} \\sum_{j=1}^{\\infty} \\rho^{j-1} \\Delta d_{t+j} - \\Delta E_{t+1} \\sum_{j=2}^{\\infty} \\rho^{j-1} r_{t+j}",
+      "explanation": "Campbell-Ammer decomposition for a stock: an unexpected return reflects news about current and future dividend growth minus news about future returns (discount rates)."
+    },
+    {
+      "after": 28,
+      "tag": "",
+      "page": 97,
+      "section": "4.2.7: AGeneralization",
+      "latex": "\\Delta E_{t+1} r_{t+1} = \\left[ a_d(\\rho) - [a_r(\\rho) - a_r(0)] \\right]' \\varepsilon_{t+1}.",
+      "explanation": "The same decomposition in moving-average coefficients: the return surprise is the weighted dividend-growth response minus the weighted response of future returns. a_d(ρ) = 0 is the Hansen-Roberds-Sargent condition generalized."
+    },
+    {
+      "after": 29,
+      "tag": "",
+      "page": 99,
+      "section": "4.3: Surplus Process Estimates",
+      "latex": "v_t = E\\left(\\sum_{j=0}^{\\infty} \\rho^j \\tilde{s}_{t+1+j} \\,\\middle|\\, \\Omega_t\\right)",
+      "explanation": "Present value relation using everyone's full information Ω_t, with a constant interest rate: the value of debt equals the expected discounted sum of future surpluses."
+    },
+    {
+      "after": 29,
+      "tag": "",
+      "page": 99,
+      "section": "4.3: Surplus Process Estimates",
+      "latex": "v_t = E\\left(\\sum_{j=0}^{\\infty} \\rho^j \\tilde{s}_{t+1+j} \\,\\middle|\\, I_t\\right)",
+      "explanation": "Conditioning down to the econometrician's VAR information I_t is valid only if v_t itself is in the VAR. Leaving debt out gives a falsely large a(ρ), as the AR(1) estimate does."
+    },
+    {
+      "after": 37,
+      "tag": "4.17",
+      "page": 103,
+      "section": "4.4: The Roots of Inflation",
+      "latex": "x_{t+1} = A x_t + \\varepsilon_{t+1}",
+      "explanation": "The first-order VAR in surplus, debt, inflation, growth, bond return and interest rates. Impulse responses from A give every term of the inflation decompositions."
+    },
+    {
+      "after": 44,
+      "tag": "",
+      "page": 111,
+      "section": "4.4.2: Surplus and Discount-Rate Shocks",
+      "latex": "\\varepsilon_{z,t+1} = b_z \\times (a_s + a_g)' (I - A)^{-1} \\varepsilon_{t+1} + u_{z,t+1}.",
+      "explanation": "Constructing the surplus shock: each VAR shock is regressed on the implied news in the sum of surpluses and growth, (a_s + a_g)'(I - A)^{-1} ε, so other variables move by their average amounts given that news."
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
+import ParamHints from '../components/ParamHints.vue'
 
 // ── Viz 1: Present-Value Surplus Identity ────────────────────────────────────
 const pvSvgRef = ref<SVGSVGElement>()
@@ -53,7 +54,7 @@ function drawPV() {
   if (!el) return
   const W = el.clientWidth || 680
   const H = 340
-  const margin = { top: 24, right: 50, bottom: 55, left: 65 }
+  const margin = { top: 24, right: 64, bottom: 55, left: 65 }
   const iW = W - margin.left - margin.right
   const iH = H - margin.top - margin.bottom
 
@@ -73,9 +74,9 @@ function drawPV() {
   g.append('g').attr('transform', `translate(0,${iH})`).call(
     d3.axisBottom(x).tickValues(data.filter(d => d.j % tickStep === 0).map(d => String(d.j)))
   )
-  g.append('g').call(d3.axisLeft(y).ticks(5))
+  g.append('g').call(d3.axisLeft(y).ticks(5).tickFormat(y.tickFormat(5)))
   g.append('g').attr('transform', `translate(${iW},0)`).call(
-    d3.axisRight(y2).ticks(5).tickFormat(d3.format('.2f'))
+    d3.axisRight(y2).ticks(5).tickFormat(y2.tickFormat(5))
   )
 
   // Axis labels
@@ -83,11 +84,11 @@ function drawPV() {
     .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', 'var(--text-secondary)').text('Period j')
   g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', -50)
     .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', '#C15F3C').text('β^j · s_j (PV per period)')
-  g.append('text').attr('transform', 'rotate(90)').attr('x', iH / 2).attr('y', -iW - 42)
-    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', '#26c6da').text('Cumulative PV →')
+  g.append('text').attr('transform', 'rotate(-90)').attr('x', -iH / 2).attr('y', iW + 56)
+    .attr('text-anchor', 'middle').attr('font-size', 12).attr('fill', '#26c6da').text('Cumulative PV')
 
-  // Stacked-style bars colored by magnitude
-  const colorScale = d3.scaleSequential(d3.interpolateOranges).domain([yMax, 0])
+  // Bars colored by magnitude: larger discounted surplus = deeper orange
+  const colorScale = d3.scaleSequential((t: number) => d3.interpolateOranges(0.35 + 0.6 * t)).domain([0, yMax])
 
   g.selectAll('rect.bar').data(data).join('rect').attr('class', 'bar')
     .attr('x', d => x(String(d.j))!)
@@ -204,6 +205,11 @@ function drawAnim() {
   const svg = d3.select(el)
   svg.attr('viewBox', `0 0 ${W} ${H}`)
   svg.selectAll('*').remove()
+  svg.append('defs').append('marker')
+    .attr('id', 'arrow-anim').attr('viewBox', '0 -4 8 8')
+    .attr('refX', 6).attr('refY', 0).attr('markerWidth', 6).attr('markerHeight', 6)
+    .attr('orient', 'auto')
+    .append('path').attr('d', 'M0,-3L8,0L0,3').attr('fill', '#4caf50')
   const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`)
 
   const x = d3.scaleBand().domain(data.map(d => String(d.j))).range([0, iW]).padding(0.1)
@@ -228,7 +234,6 @@ function drawAnim() {
     .attr('height', d => iH - y(d.s))
     .attr('fill', d => (step >= 1 && d.j >= shockT.value) ? '#4caf50' : '#C15F3C')
     .attr('opacity', 0.8).attr('rx', 2)
-    .attr('transition', 'all 0.4s ease')
 
   // PV annotation
   const pvLabel = step >= 2 ? pv1 : pv0
@@ -302,7 +307,12 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
         <div class="viz-controls">
           <SliderControl v-model="debtB"   :min="0.5" :max="8"    :step="0.1"   label="Nominal Debt B" />
           <SliderControl v-model="beta"    :min="0.9" :max="0.999" :step="0.005" label="Discount Factor β" />
-          <SliderControl v-model="periods" :min="5"   :max="50"   :step="1"     label="Periods T" />
+          <SliderControl v-model="periods" :min="5"   :max="50"   :step="1"     label="Periods T" :decimals="0" />
+          <ParamHints :items="[
+            { sym: 'B_{t-1}', name: 'Nominal debt', text: 'Dollars of maturing government debt. The surplus bars are real, so they do not move; the price level P = B / PV rises in proportion to B.' },
+            { sym: '\\beta', name: 'Discount factor', text: 'Equal to 1/R, the inverse gross real interest rate. A higher β shrinks discounting, lifts the later bars and the cumulative PV, and lowers P. A higher real rate (lower β) devalues the surplus stream and raises P.' },
+            { sym: 'T', name: 'Horizon shown', text: 'Number of periods summed in the chart. The model sums to infinity; a short T leaves out the tail and overstates P, especially when β is near one.' },
+          ]" />
 
           <div class="result-card">
             <div class="result-row">
@@ -337,10 +347,16 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
 
       <div class="viz-container">
         <div class="viz-controls">
-          <SliderControl v-model="shockT"    :min="1"   :max="15"  :step="1"    label="Revision starts at period j" />
-          <SliderControl v-model="shockSize" :min="0.1" :max="1.5"  :step="0.1"  label="Shock Size Δs" />
+          <SliderControl v-model="shockT"    :min="1"   :max="15"  :step="1"    label="Revision starts at period j" :decimals="0" />
+          <SliderControl v-model="shockSize" :min="0.1" :max="1.5"  :step="0.1"  label="Shock Size Δs" :decimals="1" />
           <SliderControl v-model="debtB"     :min="0.5" :max="8"   :step="0.1"  label="Nominal Debt B" />
           <SliderControl v-model="beta"      :min="0.9" :max="0.999" :step="0.005" label="Discount Factor β" />
+          <ParamHints :items="[
+            { sym: 'j', name: 'Revision start', text: 'First period whose surplus is revised up. News about distant surpluses is discounted by β^j, so a later start moves the price level less, but it still moves P today, not when the surpluses arrive.' },
+            { sym: '\\Delta s', name: 'Size of the news', text: 'How much each surplus from period j on is raised. A bigger revision raises PV(s) more and makes the price level jump down further at the moment of the announcement.' },
+            { sym: 'B_{t-1}', name: 'Nominal debt', text: 'Maturing debt; it scales both the old and the new price level, P = B / PV(s), leaving the percentage jump unchanged.' },
+            { sym: '\\beta', name: 'Discount factor', text: 'Sets how much the future revision is worth today. With β near one, news about far-off surpluses moves P almost as much as news about the near term.' },
+          ]" />
 
           <div class="step-label-box">
             <div class="step-number">Step {{ animStep + 1 }} / {{ ANIM_STEPS }}</div>
@@ -407,7 +423,7 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
 .viz-title { font-size: 1.2rem; font-weight: 700; margin: 0 0 8px; color: var(--text-primary); }
 .viz-container { display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: start; margin-top: 16px; }
 .viz-controls { display: flex; flex-direction: column; gap: 8px; }
-.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; }
+.viz-chart { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 12px; flex-direction: column; align-items: stretch; }
 
 .result-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-top: 4px; }
 .result-row { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px solid var(--border); }
@@ -430,7 +446,8 @@ watch([animStep, shockT, shockSize, debtB, beta], drawAnim)
 .key-equations { margin: 40px 0 24px; }
 .key-equations h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 12px; }
 
-@media (max-width: 700px) {
+/* Stack controls above charts when the content column is too narrow (e.g. iPad with sidebar) */
+@media (max-width: 1000px) {
   .viz-container { grid-template-columns: 1fr; }
 }
 </style>
