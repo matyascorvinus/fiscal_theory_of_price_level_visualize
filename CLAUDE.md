@@ -82,6 +82,18 @@ and fail the GitHub Pages deploy), then builds. Pushing to `main` deploys to Git
 - Use the book's notation (e.g. θ_{iπ} for the interest-rate-rule coefficient, η for shock persistence, ρ for the linearization constant), one symbol per parameter
   across chart, cards, sliders and prose.
 
+## Practice questions and Online Appendix notes
+
+- `src/data/practice/<ch>.json` → `PracticeQuestions` (kinds `try` / `derive` / `think`, each with `answer`,
+  optional `hint`). Written for this site — the book has no exercises. Numbers in `try` answers must match what
+  the chapter's charts compute.
+- `src/data/appendix/<ch>.json` → `AppendixNotes`: one worked derivation per result the book defers to
+  Cochrane's Online Appendix (`section`, `title`, `bookRef`, `derivation`). Our own derivations — never copy
+  Cochrane's appendix; the component links to his official one.
+- Prose fields use `$...$` / `$$...$$` math and blank-line paragraphs (`utils/prose.ts`). Generate the JSON
+  with Python raw strings + `json.dump`; `node scripts/check_study.mjs` (part of `npm run build`)
+  KaTeX-validates every segment and rejects control characters from lost backslashes.
+
 ## Textbook Structure
 
 | Part | Chapters | Theme |
