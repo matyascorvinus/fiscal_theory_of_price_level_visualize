@@ -314,7 +314,7 @@
   "latex": "\\rho v_{t+1} = v_t + r_{t+1} - g_{t+1} - \\tilde{s}_{t+1}",
   "tag": "3.17",
   "page": 63,
-  "explanation": "Linearized debt evolution, a Campbell-Shiller-style identity: log debt-to-GDP rises with the log real return on government bonds and falls with GDP growth g and the scaled surplus s̃; ρ = e^{r−g} is the linearization constant."
+  "explanation": "Linearized debt evolution, a Campbell-Shiller-style identity: log debt-to-GDP rises with the log real return on government bonds and falls with GDP growth g and the scaled surplus s̃; ρ = e^{−(r−g)} < 1 is the linearization constant."
  },
  "56": {
   "orig": "\\sum_{j=0}^{\\infty} \\rho^",
