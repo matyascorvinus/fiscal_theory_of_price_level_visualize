@@ -468,7 +468,7 @@
  },
  "79": {
   "orig": "\\Delta E_{t+1} \\pi_{t+1} ",
-  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau^m}{W_t^m} s_\\tau \\, d\\tau.",
+  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_t^m}{W_\\tau^m} s_\\tau \\, d\\tau.",
   "page": 71,
   "explanation": "Valuation discounted at the cumulative real return on government debt including money (section preview): W^m folds seigniorage into a low discount rate."
  },
@@ -583,7 +583,7 @@
  },
  "98": {
   "orig": "\\frac{B_t + M_t}{P_t} = \\",
-  "latex": "\\frac{B_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau}{W_t} s_\\tau \\, d\\tau,",
+  "latex": "\\frac{B_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_t}{W_\\tau} s_\\tau \\, d\\tau,",
   "tag": "3.32",
   "page": 74,
   "explanation": "Valuation discounted at the ex post return: real debt equals future surpluses discounted by the cumulative real return W on government debt; it holds ex post, hence under any probabilities."
@@ -631,7 +631,7 @@
  },
  "106": {
   "orig": "dV_t = V_t dR_t - s_t dt,",
-  "latex": "V_t = \\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)} B_t^{(t+j)} dj}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau}{W_t} s_\\tau \\, d\\tau,",
+  "latex": "V_t = \\frac{\\int_{j=0}^{\\infty} Q_t^{(t+j)} B_t^{(t+j)} dj}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_t}{W_\\tau} s_\\tau \\, d\\tau,",
   "page": 75,
   "explanation": "The same valuation discounted at W, the cumulative real return on the value-weighted portfolio of all government bonds; it holds ex post."
  },
@@ -863,13 +863,13 @@
  },
  "142": {
   "orig": "Q_\\tau = \\int_{j=0}^{\\inf",
-  "latex": "\\frac{B_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau}{W_t} \\left( s_\\tau dt + \\frac{dM_\\tau}{P_\\tau} \\right)",
+  "latex": "\\frac{B_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_t}{W_\\tau} \\left( s_\\tau dt + \\frac{dM_\\tau}{P_\\tau} \\right)",
   "page": 80,
   "explanation": "Valuation with money discounted at the cumulative real return W on government bonds: bonds are backed by surpluses plus newly printed money."
  },
  "143": {
   "orig": "dR_t^n = \\frac{\\Delta + e",
-  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau}{W_t} \\left[ s_\\tau + (i_\\tau - i_\\tau^m) \\frac{M_\\tau}{P_\\tau} \\right] d\\tau.",
+  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_t}{W_\\tau} \\left[ s_\\tau + (i_\\tau - i_\\tau^m) \\frac{M_\\tau}{P_\\tau} \\right] d\\tau.",
   "page": 80,
   "explanation": "Same discounting at W with money counted at total debt: bonds plus money are backed by surpluses plus the interest spread saved on money."
  },
@@ -879,7 +879,7 @@
  },
  "145": {
   "orig": "dM_t = i_t B_t dt + i_t^m",
-  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_\\tau^m}{W_t^m} s_\\tau \\, d\\tau.",
+  "latex": "\\frac{B_t + M_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_t^m}{W_\\tau^m} s_\\tau \\, d\\tau.",
   "page": 80,
   "explanation": "Valuation discounted at the cumulative real return W^m on all government debt including money: seigniorage is folded into the lower discount rate, leaving only surpluses."
  },
