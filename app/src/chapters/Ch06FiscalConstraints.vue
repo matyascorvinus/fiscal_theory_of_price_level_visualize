@@ -3,6 +3,8 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
@@ -480,6 +482,8 @@ onUnmounted(() => ro?.disconnect())
       />
     </section>
 
+    <AppendixNotes :chapter="6" />
+    <PracticeQuestions :chapter="6" />
     <EquationDrawer :chapter="6" />
   </div>
 </template>

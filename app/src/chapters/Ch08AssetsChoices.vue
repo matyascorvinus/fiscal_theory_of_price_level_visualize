@@ -3,6 +3,8 @@ import { ref, computed, watch, onMounted } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import PhasePortrait from '../components/PhasePortrait.vue'
 import { getPartColor } from '../theme/anthropic'
@@ -344,6 +346,8 @@ const pegNullclines = computed(() => {
       />
     </div>
 
+    <AppendixNotes :chapter="8" />
+    <PracticeQuestions :chapter="8" />
     <EquationDrawer :chapter="8" />
   </div>
 </template>

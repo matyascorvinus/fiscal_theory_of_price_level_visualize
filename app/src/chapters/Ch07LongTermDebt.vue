@@ -3,6 +3,8 @@ import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import { getPartColor } from '../theme/anthropic'
@@ -583,6 +585,8 @@ onUnmounted(() => { ro?.disconnect(); stopQEAnim() })
       />
     </section>
 
+    <AppendixNotes :chapter="7" />
+    <PracticeQuestions :chapter="7" />
     <EquationDrawer :chapter="7" />
   </div>
 </template>

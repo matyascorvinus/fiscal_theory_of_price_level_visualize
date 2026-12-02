@@ -3,6 +3,8 @@ import { ref, computed, watch, onMounted } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { useAnimation } from '../composables/useAnimation'
 import { getPartColor } from '../theme/anthropic'
@@ -327,6 +329,8 @@ const frameworkInfo = {
       />
     </div>
 
+    <AppendixNotes :chapter="11" />
+    <PracticeQuestions :chapter="11" />
     <EquationDrawer :chapter="11" />
   </div>
 </template>

@@ -3,6 +3,8 @@ import { ref, onMounted, watch } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
@@ -398,6 +400,8 @@ watch(selectedNode, sel => {
       />
     </section>
 
+    <AppendixNotes :chapter="25" />
+    <PracticeQuestions :chapter="25" />
     <EquationDrawer :chapter="25" />
   </div>
 </template>

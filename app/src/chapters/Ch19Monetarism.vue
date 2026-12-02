@@ -4,6 +4,8 @@ import * as d3 from 'd3'
 import VizEquation from '../components/VizEquation.vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
@@ -404,6 +406,8 @@ watch([initDeficit, moneyGrowth, seignElast, scenario], drawSargentWallace)
       />
     </section>
 
+    <AppendixNotes :chapter="19" />
+    <PracticeQuestions :chapter="19" />
     <EquationDrawer :chapter="19" />
   </div>
 </template>

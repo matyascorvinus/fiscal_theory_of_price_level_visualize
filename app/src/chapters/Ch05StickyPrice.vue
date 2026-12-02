@@ -4,6 +4,8 @@ import * as d3 from 'd3'
 import katex from 'katex'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import { useAnimation } from '../composables/useAnimation'
@@ -552,6 +554,8 @@ onUnmounted(() => { ro?.disconnect(); stopAnim() })
       />
     </section>
 
+    <AppendixNotes :chapter="5" />
+    <PracticeQuestions :chapter="5" />
     <EquationDrawer :chapter="5" />
   </div>
 </template>

@@ -4,6 +4,8 @@ import * as d3 from 'd3'
 import VizEquation from '../components/VizEquation.vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
@@ -348,6 +350,8 @@ watch([naturalRate, phiPiZLB, zlbDuration], drawZLB)
       />
     </section>
 
+    <AppendixNotes :chapter="16" />
+    <PracticeQuestions :chapter="16" />
     <EquationDrawer :chapter="16" />
   </div>
 </template>

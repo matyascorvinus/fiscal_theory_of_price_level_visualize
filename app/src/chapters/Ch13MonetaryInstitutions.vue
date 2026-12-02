@@ -3,6 +3,8 @@ import { ref, computed, watch, onMounted } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import StepAnimator from '../components/StepAnimator.vue'
 import ConvergenceMonitor from '../components/ConvergenceMonitor.vue'
@@ -376,6 +378,8 @@ onMounted(drawFriedman)
       />
     </div>
 
+    <AppendixNotes :chapter="13" />
+    <PracticeQuestions :chapter="13" />
     <EquationDrawer :chapter="13" />
   </div>
 </template>

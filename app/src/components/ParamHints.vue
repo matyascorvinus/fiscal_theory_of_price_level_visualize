@@ -8,20 +8,14 @@
 // so write '\\kappa' in templates). `eq` names the model equation the parameter enters, and must
 // be one of the equations displayed above the chart.
 import katex from 'katex'
+import { proseHtml } from '../utils/prose'
 
 defineProps<{
   items: { sym: string; name: string; text: string; eq?: string }[]
 }>()
 
 const tex = (s: string) => katex.renderToString(s, { throwOnError: false, displayMode: false })
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-
-// Prose with $...$ math segments → HTML
-function prose(s: string) {
-  return s.split(/(\$[^$]+\$)/g)
-    .map(part => part.startsWith('$') && part.endsWith('$') && part.length > 2 ? tex(part.slice(1, -1)) : esc(part))
-    .join('')
-}
+const prose = (s: string) => proseHtml(s)
 </script>
 
 <template>

@@ -3,6 +3,8 @@ import { ref, onMounted } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
@@ -318,6 +320,8 @@ onMounted(drawTimeline)
       />
     </section>
 
+    <AppendixNotes :chapter="23" />
+    <PracticeQuestions :chapter="23" />
     <EquationDrawer :chapter="23" />
   </div>
 </template>

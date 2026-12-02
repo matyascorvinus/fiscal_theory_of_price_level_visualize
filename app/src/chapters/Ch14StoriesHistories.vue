@@ -3,6 +3,8 @@ import { ref, watch, onMounted } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 import VizEquation from '../components/VizEquation.vue'
@@ -457,6 +459,8 @@ onMounted(drawWar)
       />
     </div>
 
+    <AppendixNotes :chapter="14" />
+    <PracticeQuestions :chapter="14" />
     <EquationDrawer :chapter="14" />
   </div>
 </template>

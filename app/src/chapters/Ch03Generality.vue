@@ -3,6 +3,8 @@ import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import ParamHints from '../components/ParamHints.vue'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
@@ -464,6 +466,8 @@ watch([rRate, gRate, thetaSb, bStar], drawPhase)
       />
     </section>
 
+    <AppendixNotes :chapter="3" />
+    <PracticeQuestions :chapter="3" />
     <EquationDrawer :chapter="3" />
   </div>
 </template>

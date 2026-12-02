@@ -3,6 +3,8 @@ import { ref } from 'vue'
 import VizEquation from '../components/VizEquation.vue'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
 
@@ -320,6 +322,8 @@ const viewColors = {
       />
     </div>
 
+    <AppendixNotes :chapter="15" />
+    <PracticeQuestions :chapter="15" />
     <EquationDrawer :chapter="15" />
   </div>
 </template>

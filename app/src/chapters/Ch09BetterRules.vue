@@ -3,6 +3,8 @@ import { ref, computed, watch, onMounted } from 'vue'
 import * as d3 from 'd3'
 import EquationCard from '../components/EquationCard.vue'
 import EquationDrawer from '../components/EquationDrawer.vue'
+import AppendixNotes from '../components/AppendixNotes.vue'
+import PracticeQuestions from '../components/PracticeQuestions.vue'
 import SliderControl from '../components/SliderControl.vue'
 import { getPartColor } from '../theme/anthropic'
 import ChapterKeyIntuitions from '../components/ChapterKeyIntuitions.vue'
@@ -362,6 +364,8 @@ const currentSpread = computed(() => spreadFn(debtGDP.value, surplusCommit.value
       />
     </div>
 
+    <AppendixNotes :chapter="9" />
+    <PracticeQuestions :chapter="9" />
     <EquationDrawer :chapter="9" />
   </div>
 </template>
