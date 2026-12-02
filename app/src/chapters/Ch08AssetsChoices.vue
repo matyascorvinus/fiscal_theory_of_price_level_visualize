@@ -209,8 +209,10 @@ const pegNullclines = computed(() => {
           through an immediate price-level jump; indexed and foreign-currency debt cannot be
           inflated away, so surpluses must rise later or the government defaults (§8.1).
           The chart uses the book's frictionless one-period-debt model: the whole present value of the
-          surplus cut moves the price level on impact and it stays there. The jump uses a linear (log)
-          approximation, so large shocks or high indexed shares exaggerate it.
+          surplus cut moves the price level on impact and it stays there. The bars plot the first-order
+          jump, PV of the cut ÷ nominal debt. The exact jump, −ln(1 − PV ÷ nominal debt), is always larger
+          (about 0.51 instead of 0.40 at the default settings) and unbounded once the cut reaches the nominal
+          debt, so for large shocks or high indexed shares the chart understates it.
         </p>
       </div>
       <VizEquation label="Model plotted below" :latex="'\\begin{aligned} \\dfrac{B_{t-1}}{P_t} + b_{t-1} &= E_t \\textstyle\\sum_{j=0}^{\\infty} \\beta^j s_{t+j} && \\text{valuation (8.3)} \\\\ \\dfrac{B_{-1}}{P_{-1}} = (1-\\alpha)\\, v, \\quad b_{-1} &= \\alpha\\, v && \\text{debt split} \\\\ \\Delta E_0\\, s_j &= -\\Delta s\\, \\eta_s^{j}, \\quad \\eta_s = 0.6,\\ \\beta = 0.97 && \\text{surplus cut at } t=0 \\\\ \\Delta \\ln P_0 &= \\dfrac{\\Delta s/(1-\\beta\\eta_s)}{(1-\\alpha)\\, v} && \\text{nominal debt (log-linear)} \\\\ \\Delta \\ln P &= 0 && \\text{indexed (8.1), foreign (8.2)} \\end{aligned}'" />
