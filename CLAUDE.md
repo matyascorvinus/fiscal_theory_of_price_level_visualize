@@ -94,6 +94,12 @@ and fail the GitHub Pages deploy), then builds. Pushing to `main` deploys to Git
   with Python raw strings + `json.dump`; `node scripts/check_study.mjs` (part of `npm run build`)
   KaTeX-validates every segment and rejects control characters from lost backslashes.
 
+- **Online Appendix page** (`chapters/AppOnlineAppendix.vue`, id 26, Part VI, route `/ch/online-appendix`): follows
+  the appendix outline in `src/data/appendix/toc.json` (sections, our titles/summaries, `notes` refs into the
+  chapter note files). Appendix-only notes live in `src/data/appendix/a*.json` with `section` = a toc id.
+  Interactive models are `src/appendix/*.vue`, registered by part in `src/appendix/index.ts`; practice questions are
+  `src/data/practice/26.json`. Same rule: our own derivations and models, never Cochrane's text.
+
 ## Textbook Structure
 
 | Part | Chapters | Theme |
@@ -103,3 +109,4 @@ and fail the GitHub Pages deploy), then builds. Pushing to `main` deploys to Git
 | III  | 11–15    | Monetary policy, institutions, stories, philosophy |
 | IV   | 16–21    | New Keynesian, sticky prices, monetarism, zero bound, COVID |
 | V    | 22–25    | Equivalence, identification, empirical, future |
+| VI   | App.     | Online Appendix companion (not a book chapter) |
