@@ -174,9 +174,10 @@
  },
  "35": {
   "orig": "\\kappa x_{t+1} = \\frac{\\s",
-  "explanation": "Output solution: combining the Phillips curve with (5.5), output is also a two-sided moving average of past and expected future interest rates plus past expectational shocks, each scaled by (1 − βλ_2^{−1}).",
+  "explanation": "Output solution: applying the Phillips curve to (5.5), output is also a two-sided moving average of past and expected future interest rates plus past expectational shocks. Past rates and past shocks are scaled by (1 − β/λ₁), expected future rates by (1 − β/λ₂).",
   "page": 119,
-  "section": "5.1.1: An Analytical Solution"
+  "section": "5.1.1: An Analytical Solution",
+  "latex": "\\kappa x_{t+1} = \\frac{\\sigma\\kappa}{\\lambda_1 - \\lambda_2} \\left[ \\left(1 - \\beta\\lambda_1^{-1}\\right) \\sum_{j=0}^{\\infty} \\lambda_1^{-j} i_{t-j} + \\left(1 - \\beta\\lambda_2^{-1}\\right) \\sum_{j=1}^{\\infty} \\lambda_2^{j} E_{t+1} i_{t+j} + \\left(1 - \\beta\\lambda_1^{-1}\\right) \\sum_{j=0}^{\\infty} \\lambda_1^{-j} \\delta_{t+1-j} \\right]"
  },
  "36": {
   "orig": "\\pi_t = \\beta E_t \\pi_{t+",
