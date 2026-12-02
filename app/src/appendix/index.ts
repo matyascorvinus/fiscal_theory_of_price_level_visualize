@@ -10,5 +10,7 @@ export const appendixViz: Record<string, { title: string; component: () => Promi
     { title: 'Recovering an s-shaped surplus process: surpluses alone vs a VAR with debt', component: () => import('./AppxSurplusIdentification.vue') },
   ],
   A3: [],
-  A4: [],
+  A4: [
+    { title: 'CES money demand and nonseparable intertemporal substitution', component: () => import('./AppxCesMoney.vue') },
+  ],
 }

@@ -148,7 +148,7 @@ function draw() {
     const cv = now.value
     inner.append('line').attr('x1', x(p.cur)).attr('x2', x(p.cur)).attr('y1', 0).attr('y2', iH)
       .attr('stroke', '#e8e6e3').attr('stroke-opacity', 0.35).attr('stroke-dasharray', '3,3')
-    for (const s of SERIES) {
+    for (const s of [...SERIES].reverse()) {   // exact dot on top
       inner.append('circle').attr('cx', x(p.cur)).attr('cy', y(cv[s.key])).attr('r', 4)
         .attr('fill', s.color).attr('stroke', '#201d18').attr('stroke-width', 2)
     }

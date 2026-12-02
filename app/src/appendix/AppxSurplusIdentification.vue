@@ -126,7 +126,7 @@ function draw() {
   const W = narrow ? PW : 2 * PW + GAP
   const H = narrow ? 2 * PH + GAP : PH
   const Mg = { top: 30, right: 14, bottom: 38, left: 48 }
-  const iW = PW - Mg.left - Mg.right, iH = PH - Mg.top - Mg.bottom
+  const iH = PH - Mg.top - Mg.bottom
 
   const svg = d3.select(el)
   svg.selectAll('*').remove()
@@ -144,6 +144,8 @@ function draw() {
     g.append('text').attr('x', PW / 2).attr('y', 18).attr('text-anchor', 'middle')
       .attr('fill', '#e8e6e3').attr('font-size', 11.5).attr('font-weight', 600).text(p.title)
     const inner = g.append('g').attr('transform', `translate(${Mg.left},${Mg.top})`)
+    // the present-value panel keeps a right gutter for the limit labels
+    const iW = PW - Mg.left - (p.lim ? 56 : Mg.right)
 
     const all = [...p.tr, ...p.st, ...p.vr, ...(p.lim ?? [])]
     let lo = Math.min(0, d3.min(all) ?? 0), hi = Math.max(0, d3.max(all) ?? 0)
@@ -170,16 +172,22 @@ function draw() {
 
     if (p.lim) {
       const labels: [number, string, string][] = [[p.lim[0], C_TRUE, `a(ρ) = ${f(p.lim[0])}`], [p.lim[1], C_STAR, `a*(ρ) = ${f(p.lim[1])}`]]
-      const close = Math.abs(y(p.lim[0]) - y(p.lim[1])) < 12
+      // label centres at the limits' heights, pushed apart so the two-line labels never overlap
+      const ys = labels.map(([v]) => y(v))
+      const order = ys[0] <= ys[1] ? [0, 1] : [1, 0]
+      const gap = 26
+      if (ys[order[1]] - ys[order[0]] < gap) {
+        const mid = (ys[0] + ys[1]) / 2
+        ys[order[0]] = mid - gap / 2; ys[order[1]] = mid + gap / 2
+      }
       labels.forEach(([v, col, txt], q) => {
         inner.append('line').attr('x1', 0).attr('x2', iW).attr('y1', y(v)).attr('y2', y(v))
           .attr('stroke', col).attr('stroke-opacity', 0.55).attr('stroke-dasharray', '2,4')
-        if (close && q === 1) return
-        const above = y(v) > 16
-        inner.append('text').attr('x', 18).attr('y', above ? y(v) - 4 : y(v) + 12).attr('text-anchor', 'start')
-          .attr('fill', '#e8e6e3').attr('font-size', 10).attr('paint-order', 'stroke')
-          .attr('stroke', '#201d18').attr('stroke-width', 3).attr('stroke-linejoin', 'round')
-          .text(close ? `${txt} (both)` : txt)
+        const yc = Math.max(4, Math.min(iH + 6, ys[q]))
+        const [name, val] = txt.split(' = ')
+        const t = inner.append('text').attr('x', iW + 6).attr('y', yc - 2).attr('fill', '#e8e6e3').attr('font-size', 9.5)
+        t.append('tspan').attr('x', iW + 6).text(name)
+        t.append('tspan').attr('x', iW + 6).attr('dy', 11).text('= ' + val)
       })
     }
 
