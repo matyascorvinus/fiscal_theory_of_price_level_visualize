@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "Set $\\Delta M = -\\Delta B^{\\text{pub}}$ (OMO size) to $0.30$ and press Animate OMO. Read the private-sector bonds, money and net wealth, and the central bank's bonds and money, once the animation finishes. Which number in the valuation equation changed?",
+   "answer": "After the operation the private sector holds bonds $0.30$ (down from $0.60$), money $0.50$ (up from $0.20$) and other assets $0.20$, so net wealth is still $1.00$. The central bank holds bonds $0.60$ against money $0.50$; both rose by $0.30$.\n\nNone of the inputs to the valuation equation changed: the public holds $M + B^{\\text{pub}} = 0.80$ of government liabilities before and after, and surpluses are unchanged. With money paying the same interest as bonds ($i^m = i$) the seigniorage term in (11.1) is zero, so the price level is unchanged. In the book's image, the Fed swapped your red m&ms for green ones; your diet is the same."
+  },
+  {
+   "kind": "derive",
+   "q": "Start from (11.1), $\\frac{B_{t-1} + M_{t-1}}{P_t} = E_t\\sum_{j\\ge0}\\beta^j\\left(s_{t+j} + \\frac{i_{t+j} - i^m_{t+j}}{1+i_{t+j}}\\frac{M_{t+j}}{P_{t+j}}\\right)$. (a) Show that an open market operation has no effect on $P_t$ when $i^m = i$. (b) With $i^m \\lt i$, suppose an operation permanently raises real money holdings $m = M/P$ by $\\Delta m$ at constant $i$ and $i^m$. By how much does the right-hand side rise, and in which direction does $P_t$ move?",
+   "answer": "(a) An open market purchase at $t$ raises $M_t$ and lowers $B_t$ one for one, leaving $B_t + M_t$ unchanged; next period's left-hand side therefore depends only on the total. If $i^m = i$ the seigniorage term is zero, and the right-hand side is just the present value of surpluses, which the operation does not change. Nothing in the equation moves.\n\n(b) With a constant spread the seigniorage term rises by $\\frac{i - i^m}{1+i}\\Delta m$ every period, so the right-hand side rises by\n$$\\sum_{j\\ge0}\\beta^j\\frac{i-i^m}{1+i}\\Delta m = \\frac{i - i^m}{(1+i)(1-\\beta)}\\Delta m.$$\nA higher present value of what backs the debt, with $B_{t-1} + M_{t-1}$ given, lowers $P_t$: the extra non-interest-bearing money is a cheap way to borrow. The effect is proportional to the spread $i - i^m$, which is small when money pays interest, so the book calls it second order (§11.2). Holding $i$ and $i^m$ constant while $m$ rises also needs money demand (11.2) to accommodate it, e.g. through velocity."
+  },
+  {
+   "kind": "think",
+   "q": "Monetarism and the fiscal theory both use the two equations (11.1) and (11.2). Which equation determines the price level in each view, and what does \"passive\" money mean in the fiscal theory? How does interest on money ($i^m$) widen what \"passive\" can mean (§11.1–11.2)?",
+   "answer": "In monetarism, control of $M$ and money demand $M_tV = P_ty_t$ set $P_t$, and surpluses must adjust so that (11.1) holds at that price level: fiscal policy is passive. In the fiscal theory, (11.1) sets $P_t$ given surpluses, and the split of debt between $M$ and $B$ must adjust to satisfy money demand (11.2): money is passive.\n\nWith money demand $M_tV(i_t - i^m_t) = P_ty_t$, the central bank need not supply whatever quantity of money is demanded. It can instead let the spread $i - i^m$ move, so velocity absorbs a change in $M$ with no effect on anything else. The price of money, not only its quantity, can be the passive margin."
+  },
+  {
+   "kind": "think",
+   "q": "The 1913 Federal Reserve Act told the Fed to \"furnish an elastic currency,\" and §11.4 argues a central bank may offer a flat supply of reserves against Treasury debt. Why does classic doctrine see these as dangers to the price level, and why does the fiscal theory not?",
+   "answer": "In the monetarist view the price level comes from a limited supply of money meeting money demand. If the bank supplies whatever money is demanded, a rising price level raises money demand, the bank supplies more money, and any $P$ is consistent with the policy: the price level is unanchored.\n\nIn the fiscal theory the price level is set by total government liabilities relative to surpluses (directly, or through an interest-rate target), and the split between reserves and Treasury securities is irrelevant to first order. An elastic currency, or a standing offer to swap Treasurys for reserves, is then exactly the passive money the fiscal regime needs, implemented mechanically without the bank having to measure money demand."
+  },
+  {
+   "kind": "think",
+   "q": "Under a real bills policy the central bank gives new money to anyone who brings in high-quality private short-term debt. Why does the fiscal theory say the price level stays determined, and why does §11.5 call this force for price stability strong?",
+   "answer": "Each new dollar issued against a real bill adds to government liabilities on the left of the valuation equation, but it also adds an asset, the bill and its stream of private payments, to the backing on the right. Money and backing grow together, so the money created by the \"needs of trade\" does not dilute the claim of existing money. The force is strong because real bills are salable: if people no longer want the money, they can buy the bills back, and the bank soaks up the money without having to raise taxes or borrow against future surpluses. The classic objection, that $M$ chases $Py$ without limit, applies only if the price level comes from the quantity of money."
+  }
+ ]
+}

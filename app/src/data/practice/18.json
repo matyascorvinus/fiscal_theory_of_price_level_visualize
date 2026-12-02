@@ -1,0 +1,34 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "Set $g$ (learning gain) to $0.05$, $0.10$ and $0.50$ in turn and step the animation. For each, about how many steps does the adaptive forecast take to fall from its $5\\%$ start to half that, $2.5\\%$? Compare with the noiseless prediction $5\\% \\times (1 - 0.7g)^t$.",
+   "answer": "About 20 steps for $g = 0.05$ (the forecast is about $2.49\\%$ at step 20), about 10 steps for $g = 0.10$ (about $2.39\\%$ at step 10), and 1 to 2 steps for $g = 0.50$, after which the forecast chases the noise around zero. The noiseless half-lives are $\\ln 0.5/\\ln(1 - 0.7g) \\approx 19.5$, $9.6$ and $1.6$ periods.\n\nThe forecast follows $\\pi^e_t = (1-0.7g)\\pi^e_{t-1} + g\\varepsilon_{t-1}$, so a small gain means slow learning with little noise, and a large gain fast learning that reacts to every shock. The rational forecast (right panel) is at the model value from the start. This is a stylized one-equation economy, not a model from the book."
+  },
+  {
+   "kind": "derive",
+   "q": "The old-Keynesian model of Chapter 17 with the rate pegged ($\\phi = 0$, so $i_t = \\bar\\imath$) gives $\\pi_t = (1+\\sigma\\kappa)\\pi_{t-1} - \\sigma\\kappa\\,\\bar\\imath$, from (17.10). Find its steady state and the law of motion of deviations. With $\\sigma\\kappa = 0.15$, start inflation $1$ point below the steady state: how far below is it after 10 periods? Why does §18.2 count this against adaptive expectations?",
+   "answer": "The steady state solves $\\bar\\pi = (1+\\sigma\\kappa)\\bar\\pi - \\sigma\\kappa\\bar\\imath$, i.e. $\\bar\\pi = \\bar\\imath$ (with the real rate normalized to zero). Deviations $d_t = \\pi_t - \\bar\\imath$ follow\n$$d_t = (1+\\sigma\\kappa)d_{t-1} = 1.15\\, d_{t-1},$$\nso $d_{10} = 1.15^{10}\\, d_0 \\approx 4.05\\, d_0$: inflation is about $4$ points below the steady state after 10 periods, and the gap keeps growing.\n\nAt the zero bound the rate is effectively pegged, so this model predicts a deflation spiral. Yet with rates stuck at zero for years in the United States, longer in Europe and a quarter century in Japan, inflation stayed quiet and no spiral emerged. That empirical failure is the book's first reason not to retreat to adaptive expectations."
+  },
+  {
+   "kind": "derive",
+   "q": "The book's footnote to §18.1 uses the permanent-income model $c_t = rk_t + r\\beta\\sum_{j\\ge0}\\beta^jE_ty_{t+j}$ with $\\beta = 1/(1+r)$. If income follows $y_t = \\eta y_{t-1} + \\varepsilon_t$, derive the marginal propensity to consume out of current income. Evaluate it for $\\eta = 1$ and $\\eta = 0$. What does this say about using a fixed consumption function for policy analysis?",
+   "answer": "With $E_ty_{t+j} = \\eta^jy_t$,\n$$c_t = rk_t + r\\beta\\sum_{j\\ge0}(\\beta\\eta)^jy_t = rk_t + \\frac{r\\beta}{1-\\beta\\eta}y_t = rk_t + \\frac{r}{1+r-\\eta}y_t,$$\nusing $\\beta = 1/(1+r)$. For permanent income shocks, $\\eta = 1$, the propensity is $r/r = 1$; for purely transitory ones, $\\eta = 0$, it is $r/(1+r)$, close to zero. The consumption-function coefficient is a \"mongrel\": it mixes preferences with the persistence of income. A policy that changes that persistence, say by smoothing recessions, changes the coefficient, so a model that treats it as structural gives wrong policy answers. That is the Lucas critique that undid IS-LM models and motivated the new-Keynesian program."
+  },
+  {
+   "kind": "think",
+   "q": "In the standard narrative, too-low interest rates let inflation rise in the 1970s and persistently high rates under Volcker brought it down. Why does §18.1 say the new-Keynesian model does not deliver this story?",
+   "answer": "The new-Keynesian model is Fisherian: higher interest rates sustained over time raise inflation, at least eventually. It produces a negative response of inflation to interest rates only for particular transitory interest-rate movements. In the model the too-low rates of the 1970s should, if anything, have lowered inflation, and the 1980s disinflation would have to be read as a sequence of transitory interest-rate shocks rather than a persistent, dogged policy of high rates. The story belongs to old-Keynesian and monetarist adaptive-expectations models, in which the Taylor principle stabilizes an unstable economy, not to the new-Keynesian model, in which it destabilizes a stable one to select an equilibrium."
+  },
+  {
+   "kind": "think",
+   "q": "Give three of the book's reasons why the gap between new-Keynesian equations and old-Keynesian intuition went unnoticed for so long (§18.1).",
+   "answer": "Among the reasons the book gives: (1) the new-Keynesian program set out to put IS-LM intuition on rigorous foundations, and one tends to find what one is looking for; (2) a rigorous model embodying IS-LM intuition would be enormously useful to policy makers and central banks, so it was hard to let go, and researchers wrote new-Keynesian equations with old-Keynesian introductions; (3) the equations look alike, and the timing difference, $\\pi_{t+1}$ in place of $\\pi_{t-1}$, is easy to miss; (4) the literature started with complex sticky-price models in which stability and determinacy hide in the eigenvalues of large matrices, rather than with the frictionless model where they are obvious; (5) instability and indeterminacy are subtle, different concepts that took a long time to separate. The King (2000) way of writing the rule, $i_t = i^*_t + \\phi(\\pi_t - \\pi^*_t)$, made the selection role visible only later."
+  },
+  {
+   "kind": "think",
+   "q": "What does §18.3 conclude about active interest-rate rules with passive fiscal policy as a theory of inflation, and what \"easy fix\" does it propose? How much of the new-Keynesian program survives?",
+   "answer": "Active interest-rate rules with globally passive fiscal policy are not a coherent, complete theory of inflation or the price level: central banks do not threaten to blow up the economy, the threat is not identified, and nominal explosions are not ruled out by economics. These models also give a theory of inflation rather than of the price level. The fix is to replace the selection threat $\\phi(\\pi_t - \\pi^*_t)$ with the government debt valuation equation, really restoring the fiscal equation already in the models' footnotes. Because of observational equivalence, the rest of the new-Keynesian DSGE structure (microfounded IS and Phillips curves, estimation, the rich dynamics) can be kept, with equilibria selected in a different way. Taking seriously the large fiscal adjustments that \"passive\" policy requires is part of the fix."
+  }
+ ]
+}

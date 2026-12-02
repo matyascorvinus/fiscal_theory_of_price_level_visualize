@@ -1,0 +1,34 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "In the Taylor Rule Explorer keep $r^* = 0.02$, $\\pi^* = 0.02$, $\\phi_x = 0.50$. Compare $\\phi_\\pi = 1.50$ and $\\phi_\\pi = 0.80$. Where does each rule cross the Fisher line, and roughly what nominal rate does each prescribe when inflation is $6\\%$ (solid line)? Which rule lies above the Fisher line there?",
+   "answer": "Both rules cross the Fisher line at the dot $(\\pi^* = 2.0\\%, i = 4.0\\%)$: the crossing is at $\\pi = \\pi^*$ whatever $\\phi_\\pi$. At $\\pi = 6\\%$ the rule gives $i = 0.04 + \\phi_\\pi(0.06 - 0.02)$: $10\\%$ for $\\phi_\\pi = 1.5$ and about $7.2\\%$ for $\\phi_\\pi = 0.8$, while the Fisher line gives $r^* + \\pi = 8\\%$. The active rule (green) lies above the Fisher line for inflation above target, the passive rule (red) below it.\n\nIn the new-Keynesian model with passive fiscal policy the steep rule makes all but one path explode, which is how it selects an equilibrium. The fiscal theory says the flat rule, or even a peg, can also give determinate and stable inflation if fiscal policy is active (§12.2). The chart only draws the lines; it does not solve a model."
+  },
+  {
+   "kind": "try",
+   "q": "In the peg chart, set $\\bar\\imath$ (peg level) $= 0.04$ and $\\eta_s$ (surplus persistence) $= 0.70$. Read the inflation response at period 0 and where it settles. Then set $\\bar\\imath = 0$. What changes, and what does this say about Friedman's warning that a peg is unstable?",
+   "answer": "With $\\bar\\imath = 4\\%$ inflation starts at about $1.94\\%$ and settles at about $0.91\\%$, which is $\\bar\\imath - r$ with $r = 1/0.97 - 1 \\approx 3.09\\%$. With $\\bar\\imath = 0$ the whole inflation path shifts down by 4 points: it starts near $-2.06\\%$ and settles at $-r \\approx -3.09\\%$. The shape is identical, because the shock enters only as a deviation from $\\bar\\pi = \\bar\\imath - r$.\n\nUnder rational expectations a peg is stable: inflation converges to $\\bar\\imath - r$ on its own, and a peg at zero simply produces mild deflation, which delivers the positive real rate (§12.1). The fiscal theory adds determinacy: the surplus shock pins down the unexpected part. Friedman's spiral comes from adaptive expectations, not from this model."
+  },
+  {
+   "kind": "try",
+   "q": "Keep $\\bar\\imath = 0.04$ and raise $\\eta_s$ from $0.70$ to $0.95$. How do the size of the inflation jump (above its $0.91\\%$ resting level), the output-gap jump and the speed of decay change? Why?",
+   "answer": "The inflation deviation at period 0 rises from about $1.03\\%$ to about $4.23\\%$, and the output gap from about $2.29\\%$ to about $9.36\\%$. The decay speed is the same: deviations shrink by the factor $\\lambda \\approx 0.689$ each period in both cases.\n\nThe jump is set by the debt valuation equation: a 1% surplus shortfall with persistence $\\eta_s$ lowers the present value of surpluses by $1/(1-\\beta\\eta_s)$, about $12.7$ at $\\eta_s = 0.95$ against $3.1$ at $0.70$, so the jump is about $4.1$ times larger. The decay rate $\\lambda$ is the stable root of $\\beta\\lambda^2 - (1+\\beta+\\sigma\\kappa)\\lambda + 1 = 0$, which depends only on price stickiness and the IS slope, not on fiscal persistence."
+  },
+  {
+   "kind": "derive",
+   "q": "Take the simplest model of §12.2: $i_t = E_t\\pi_{t+1}$ (constant real rate, in deviations), the rule $i_t = \\phi\\pi_t$, and the fiscal-theory condition that unexpected inflation equals minus surplus news, $\\Delta E_{t+1}\\pi_{t+1} = -\\varepsilon_{\\Sigma,t+1}$. Derive the law of motion of inflation. Show that $\\phi \\lt 1$ gives stable, determinate inflation and that $\\phi \\gt 1$ gives determinate but unstable inflation. What does a peg ($\\phi = 0$) do?",
+   "answer": "Combining the Fisher equation and the rule, $E_t\\pi_{t+1} = \\phi\\pi_t$. Adding the unexpected part,\n$$\\pi_{t+1} = E_t\\pi_{t+1} + \\Delta E_{t+1}\\pi_{t+1} = \\phi\\pi_t - \\varepsilon_{\\Sigma,t+1}.$$\nEvery term is pinned down, so inflation is determinate for any $\\phi$: the fiscal shock selects unexpected inflation. After a shock, expected inflation follows $E_t\\pi_{t+j} = \\phi^j\\pi_t$. With $\\phi \\lt 1$ it decays back to steady state: stable. With $\\phi \\gt 1$ the same fiscal shock sets off an inflation that grows without bound: determinate but unstable, which is why the simple fiscal-theory model wants a passive rule. Under a peg, $\\phi = 0$, inflation jumps by $-\\varepsilon_{\\Sigma,t+1}$ for one period and expected inflation is back at the peg's value immediately."
+  },
+  {
+   "kind": "think",
+   "q": "Regressions sometimes find that interest rates rose more than one for one with inflation, as in the early 1980s. Does that contradict the fiscal-theory claim that the response should be passive? Give the book's reasons (§12.2).",
+   "answer": "Not necessarily. First, the regression evidence is not clear-cut. Second, in new-Keynesian models the greater-than-one response is an off-equilibrium threat that never shows up in equilibrium data, so regressions of observed rates on observed inflation should find a coefficient below one even when the threat is active. Third, what matters for stability and determinacy is the number of eigenvalues of the whole system above or below one, the $\\phi$ in $E_t\\pi_{t+1} = \\phi\\pi_t$, not the coefficient of the interest rate on inflation. In the simplest model the two coincide, but in richer models the dynamics can be stable while the rate responds more than one for one. So a well-run active-fiscal, passive-money regime can display Taylor-rule-like regressions."
+  },
+  {
+   "kind": "think",
+   "q": "The book says a peg \"can\" be stable, determinate and quiet. Why only \"can\"? And even where a peg works, why might it not be the best policy (§12.1)?",
+   "answer": "The peg needs fiscal policy to go with it. A stable, determinate, quiet peg requires active and well-behaved fiscal policy: a country with unsustainable deficits cannot just lower interest rates and expect inflation to follow, and a country with volatile surpluses or discount rates will see volatile unexpected inflation under a peg.\n\nPossible is not optimal. Under a peg, movements in the real interest rate, for example from changes in the marginal product of capital, must show up as changes in expected inflation. With sticky prices that adds output and employment volatility. A central bank that could track the natural rate, and move the nominal rate with it or with output and inflation, could produce quieter outcomes, though a bank that mismeasures the natural rate could make things worse."
+  }
+ ]
+}

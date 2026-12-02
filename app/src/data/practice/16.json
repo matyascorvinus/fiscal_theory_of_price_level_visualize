@@ -1,0 +1,34 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "In the Equilibrium Selection chart set $\\phi$ (response to inflation) $= 1.5$, $\\eta_s$ (deficit persistence) $= 0.80$, $\\varepsilon_s$ (deficit shock size) $= 0.02$. Read the initial inflation on the solid path and how fast it decays. Then set $\\phi = 0.8$. What changes for the solid path and for the dashed paths?",
+   "answer": "In both cases the solid path starts at about $2.4\\%$: $\\Delta E_0\\pi_0 = \\varepsilon_s/[b(1-\\beta\\eta_s)] = 0.02/(4 \\times 0.208) \\approx 2.40\\%$. This jump comes from the fiscal shock alone and does not depend on $\\phi$.\n\nWith $\\phi = 1.5$ the observed path decays at the interest-rate policy's $\\theta = 0.7$ (to about $0.07\\%$ after 10 periods), because $\\phi$ multiplies $\\pi_t - \\pi^*_t = 0$ in equilibrium; the dashed alternatives explode like $1.5^t$ (about 58 times their initial gap after 10 periods) and leave the chart. With $\\phi = 0.8$ the rule is just $i_t = 0.8\\pi_t$, so the path decays at $0.8$ (about $0.26\\%$ after 10 periods), and the dashed alternatives converge to it: the model alone is stable but indeterminate, and the valuation equation picks the solid path."
+  },
+  {
+   "kind": "try",
+   "q": "Keep $\\phi = 1.5$ and $\\varepsilon_s = 0.02$, and lower $\\eta_s$ from $0.80$ to $0$. How much does the initial inflation fall, and why does the decay rate not change?",
+   "answer": "Initial inflation falls from about $2.40\\%$ to $0.50\\%$. With $\\eta_s = 0$ the deficit lasts one period, so the present-value loss is just $\\varepsilon_s = 2\\%$ of quarterly output, and dividing by debt of $b = 4$ quarters gives $0.5\\%$. With $\\eta_s = 0.8$ the present value is $1/(1 - 0.99 \\times 0.8) \\approx 4.8$ times larger. In (16.3) the fiscal shock sets only unexpected inflation, $\\Delta E_0\\pi_0 = -\\varepsilon_{\\Sigma,0}$. What happens afterwards is expected inflation, set by interest-rate policy through $i_t = E_t\\pi_{t+1}$, here $E_t\\pi_{t+1} = 0.7\\pi_t$, whatever the shock's persistence."
+  },
+  {
+   "kind": "try",
+   "q": "In the stylized Lower Bound chart, set $r^*$ (natural rate) $= -0.02$ and $\\phi$ (stylized policy response) $= 1.5$. Compare $T_{ZLB} = 8$ and $T_{ZLB} = 16$. Read inflation and the output gap at period 0. Why is deflation at $t = 0$ deeper with the longer spell even though the initial output gap is the same?",
+   "answer": "The output gap at $t = 0$ is $-2.25\\%$ in both cases ($1.5 \\times 2\\% \\times 0.75$), but inflation at $t = 0$ is about $-0.62\\%$ with $T_{ZLB} = 8$ and about $-1.48\\%$ with $T_{ZLB} = 16$.\n\nThe Phillips curve $\\pi_t = \\beta\\pi_{t+1} + \\kappa x_t$ is forward-looking. Solving it forward, $\\pi_0 = \\kappa\\sum_{j=0}^{T-1}\\beta^j x_j + \\beta^{T}\\pi_{T}$: inflation today reflects the whole expected path of future output gaps. A longer spell adds more periods of negative gaps to that sum. This is a stylized illustration built from the displayed equations, not a solution of the full model, and it contains no fiscal policy."
+  },
+  {
+   "kind": "derive",
+   "q": "§16.1 also considers a Wicksellian rule that responds to the price level, $i_t = \\phi_p(p_t - p^*) + u_t$, with the Fisher equation in logs $i_t = E_tp_{t+1} - p_t$ (constant real rate set to zero). Derive the equation for $E_t(p_{t+1} - p^*)$. For which $\\phi_p$ is there a unique locally bounded price level? With $u_t = \\eta u_{t-1} + \\varepsilon_{i,t}$, find it.",
+   "answer": "Substituting the rule into the Fisher equation,\n$$E_t(p_{t+1} - p^*) - (p_t - p^*) = \\phi_p(p_t - p^*) + u_t \\quad\\Rightarrow\\quad E_t(p_{t+1} - p^*) = (1+\\phi_p)(p_t - p^*) + u_t.$$\nThis has the same form as (16.4) with $1 + \\phi_p$ in place of $\\phi$. If $\\phi_p \\gt 0$, the root $1 + \\phi_p$ exceeds one, every path but one explodes, and ruling out explosions gives a unique locally bounded price level (any positive response to the price level suffices). Solving forward,\n$$p_t - p^* = -\\sum_{j=0}^{\\infty}\\frac{E_t u_{t+j}}{(1+\\phi_p)^{j+1}} = -\\frac{u_t}{1+\\phi_p-\\eta}$$\nfor an AR(1) disturbance. The same caveats apply as for inflation: determinacy rests on a rule against nominal explosions."
+  },
+  {
+   "kind": "derive",
+   "q": "In the simplest model with $\\phi \\gt 1$ and an AR(1) disturbance, equilibrium inflation is $\\pi_t = -u_t/(\\phi - \\eta)$. Show that in equilibrium $i_t = \\eta\\pi_t$ exactly. What does an OLS regression of $i_t$ on $\\pi_t$ estimate, and why can no instrument recover $\\phi$ (§16.5)?",
+   "answer": "From the Fisher equation and the AR(1),\n$$i_t = E_t\\pi_{t+1} = -\\frac{E_t u_{t+1}}{\\phi-\\eta} = -\\frac{\\eta u_t}{\\phi-\\eta} = \\eta\\pi_t,$$\nwith no error. (Equivalently, $i_t = \\phi\\pi_t + u_t$ with $u_t = -(\\phi-\\eta)\\pi_t$.) A regression of $i_t$ on $\\pi_t$ therefore returns $\\eta$, not $\\phi$: the regressor and the disturbance are perfectly negatively correlated. The observable dynamics, $\\pi_{t+1} = \\eta\\pi_t + \\varepsilon_{\\pi,t+1}$ and $i_t = \\eta\\pi_t$, are the same for every $\\phi$, so the likelihood does not involve $\\phi$ and no instrument can help. In the form $i_t = i^*_t + \\phi(\\pi_t - \\pi^*_t)$, $\\phi$ multiplies a term that is zero in equilibrium."
+  },
+  {
+   "kind": "think",
+   "q": "Both readings of the model pick one path by having something jump to avoid an explosion. Why does the book accept the fiscal theory's version but not the new-Keynesian rule against explosive inflation (§16.3)?",
+   "answer": "In the fiscal theory the price level jumps so that the real value of debt, $B_{t-1}/P_t$, equals the present value of surpluses; a different price level would make real government debt grow without bound, which the consumer's transversality condition rules out. There is also an economic mechanism: if the price level is too low, government bonds feel like net wealth and people spend, pushing prices up. The new-Keynesian selection rules out paths such as $\\pi_t = \\phi^t\\pi_0$ that explode in nominal terms only. No transversality condition or other part of standard economics forbids a nominal explosion, and hyperinflations have happened. Ruling them out is an extra restriction added to the definition of equilibrium, with no force pushing the economy to the chosen path."
+  }
+ ]
+}

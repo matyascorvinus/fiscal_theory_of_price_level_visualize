@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "In the inside-money multiplier set $\\text{rr}$ (reserve ratio) to $0.10$ and step forward to Round 10. Read \"Deposits so far\" and the multiplier. Repeat with $\\text{rr} = 0.20$. How far is each from its limit, and what role does classic doctrine give this multiplier?",
+   "answer": "At $\\text{rr} = 0.10$, after Round 10 (eleven rounds of deposits) deposits so far are $6.86$, against a limit of $1/\\text{rr} = 10$: the remaining gap is $(0.9)^{11} \\approx 31\\%$ of the limit. At $\\text{rr} = 0.20$, deposits so far are $4.57$ against a limit of $5$, a gap of $(0.8)^{11} \\approx 9\\%$. A lower ratio means a bigger multiplier and slower convergence.\n\nIn classic doctrine the price level comes from total money, base plus inside money, meeting money demand, so the reserve requirement caps inside money and matters for the price level (§13.1). In the fiscal theory surpluses back only government liabilities, so the price level is determined however much inside money banks create; reserve requirements remain useful for financial stability. This chart is the textbook multiplier, not a model in the book."
+  },
+  {
+   "kind": "try",
+   "q": "In the Friedman rule chart, read the loss at $i = 4\\%$ for $\\eta$ (money-demand elasticity) $= 0.50$ and for $\\eta = 2.00$. Where is the loss smallest in both cases? Why could classic doctrine not adopt this optimum while the fiscal theory can?",
+   "answer": "The annotation reads $0.0004$ at $\\eta = 0.50$ and $0.0016$ at $\\eta = 2.00$, from $\\tfrac12\\eta i^2$ with $i = 0.04$. The loss is zero at $i = 0$ for every $\\eta$. The curve is a stylized quadratic, not a model from the book.\n\nAt $i = 0$, or when money pays the same interest as bonds, money and bonds are perfect substitutes, money demand becomes a correspondence and $MV = Py$ can no longer pin down $P$. Classic doctrine therefore had to keep money artificially scarce. In the fiscal theory, with $i^m = i$ the seigniorage term drops out and $(B_t + M_t)/P_t = E_t\\sum_j \\beta^j s_{t+j}$ still sets the price level, so the economy can be satiated in liquidity (§13.3)."
+  },
+  {
+   "kind": "derive",
+   "q": "Under classic doctrine, write money demand as $(M_b + M_i)V = Py$ (§13.1) and suppose banks lend out deposits up to a reserve requirement, so total money is $M_b/\\text{rr}$ (the textbook multiplier). Solve for $P$. What happens to this theory of the price level as $\\text{rr} \\to 0$, as when the Fed eliminated reserve requirements in March 2020? Why does inside money not enter the fiscal theory's valuation equation?",
+   "answer": "With $M_b + M_i = M_b/\\text{rr}$,\n$$P = \\frac{M_bV}{\\text{rr}\\, y}.$$\nThe price level depends on the reserve ratio as much as on the base. As $\\text{rr} \\to 0$ the multiplier $1/\\text{rr}$ is unbounded, and this theory no longer pins down $P$ unless something else limits inside money. In January 2020 required reserves were already far below actual reserves, so the requirement was not binding even before it was abolished.\n\nIn the fiscal theory, surpluses repay only holders of government debt. A checking account is a bank's promise to pay government money, and every such inside claim has a private issuer; the deposit liability is matched by the loan asset. Inside money nets to zero across the private sector and adds nothing to the government liabilities on the left of the valuation equation, just as put-call \"synthetic shares\" do not dilute a company's stock."
+  },
+  {
+   "kind": "derive",
+   "q": "§13.2 argues velocity becomes endogenous when holding money is cheap. With velocity $V = 10$ and a nominal rate of $2\\%$, compute the interest cost of holding money as a share of income. If the money supply rises $10\\%$ and people simply hold it, what does that cost them, as a share of income?",
+   "answer": "Money holdings are $M/(Py) = 1/V = 0.1$ of income, and the forgone interest on them is\n$$i\\cdot\\frac{M}{Py} = 0.02 \\times 0.1 = 0.2\\%\\ \\text{of income.}$$\nHolding $10\\%$ more money costs $0.02 \\times 0.01 = 0.02\\%$ of income, and since money has benefits too the net cost of not readjusting is smaller still. With costs that small people have little reason to spend the extra money quickly, so velocity absorbs it, at least for a long time. That undermines $MV = Py$ precisely as interest costs fall and money becomes a smaller share of transactions."
+  },
+  {
+   "kind": "think",
+   "q": "§13.5 claims the price level is well defined in an economy with no monetary frictions, and even with no dollars at all. What gives the dollar its value then, and why does the book prefer a theory that works at this \"limit point\"?",
+   "answer": "The government denominates its debt and taxes in dollars. The right to be relieved of one dollar of tax liability is valuable even if nobody holds dollar bills, so the dollar can be a pure unit of account while transactions use maturing bonds, foreign currency, stock transfers or electronic netting. The valuation equation for nominal government debt then sets the price level with no liquidity, transactions or other money demand. A theory that holds at the frictionless limit point is more reliable for economies moving toward it, where money is a tiny and shrinking share of transactions, than a theory that relies on the last dollar of money demand: the tail does not wag the dog. Frictions can then be added on top, as elsewhere in economics."
+  }
+ ]
+}

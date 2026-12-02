@@ -1,0 +1,24 @@
+{
+ "questions": [
+  {
+   "kind": "think",
+   "q": "Why does the book find it esthetically important that the fiscal theory determines the price level in a frictionless model, with frictions added later as needed? How does that compare with monetarism and new-Keynesian models?",
+   "answer": "Everywhere else in economics we start from a simple supply-and-demand, frictionless benchmark and add frictions to match dynamics. Monetary economics has not been able to: monetarism needs a monetary friction, a special demand for money and a restricted supply, at its foundation, and new-Keynesian models need equilibrium-selection devices on top of their equations. The fiscal theory determines the price level from the valuation of government debt with no frictions at all (§13.5), so sticky prices, liquidity demands and so on become refinements rather than the foundation. Simple theories that fit the facts tend to last; theories that need epicycles seldom do."
+  },
+  {
+   "kind": "think",
+   "q": "What does the book mean by calling the fiscal theory \"more Chicago than Chicago\"? Name the financial arrangements it allows that a monetarist price level could not survive (compare Chapter 13).",
+   "answer": "The Chicago tradition favours simple supply-and-demand explanations and free markets, yet monetarism requires financial repression to keep $MV = Py$ working: limits on inside money, non-interest-bearing money, deliberately illiquid bonds, restrictions on financial innovation, and staying away from zero interest rates. The fiscal theory determines the price level without any of these. It allows interest-paying money, unlimited inside money, liquid and electronically transferable government debt, free financial innovation, liquidity satiation and the Friedman-optimal quantity of money. It offers a free-market monetary theory that the Chicago monetarists might have liked had it existed in their time."
+  },
+  {
+   "kind": "think",
+   "q": "Chapter 15 argues theories prosper by being useful as well as by being right. How did Keynesianism, monetarism and new-Keynesian models each serve the debates of their day, and what does that imply for how this book presents the fiscal theory?",
+   "answer": "Keynesianism offered a single fix for depressions, aggregate demand management, without central planning or the end of private property. Monetarism let free-market economists argue against activist Keynesian policy in its own terms, with the money supply as the culprit. New-Keynesian models speak to what central bankers actually do, setting interest rates, and give them advice. A theory that answers \"control the money supply\" to a central banker asking about interest rates is not useful to them. So the book spends much of its length on interest-rate targets and on how fiscal theory can complete new-Keynesian models, keeping their structure and methods while fixing their equilibrium selection, so that it is useful to the current debate."
+  },
+  {
+   "kind": "think",
+   "q": "The book calls esthetics \"secondary concerns.\" What does it name as the primary case for the fiscal theory, and what would count as a true test?",
+   "answer": "The primary case is that the theory holds together logically, is consistent with the facts of our monetary and financial institutions (interest-paying reserves, abundant inside money, electronic payments), and describes events, above all the long quiet zero-bound period, in a way that monetarism and old and new Keynesianism do not without ex post patches. The book's test is usefulness in events: if a surge of clearly fiscal inflation breaks out and the theory's insights help address it, the case becomes clearer. Esthetics and philosophy cannot make a theory right; they only help explain why we should take a simple, coherent theory seriously."
+  }
+ ]
+}

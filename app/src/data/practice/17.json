@@ -1,0 +1,34 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "In the IRF comparison set $\\phi$ (response to inflation) $= 1.5$. Move $\\eta$ (disturbance persistence) up from $0.60$ to $0.80$ and watch the New-K (solid) interest-rate response at period 0. At what persistence does it change sign, and what is inflation doing there?",
+   "answer": "The period-0 rate response is about $+0.24\\%$ at $\\eta = 0.60$, about $+0.01\\%$ at $\\eta = 0.68$, about $-0.02\\%$ at $\\eta = 0.69$ and about $-0.53\\%$ at $\\eta = 0.80$. It changes sign between $0.68$ and $0.69$ (the exact value is $\\eta \\approx 0.683$). There inflation still falls on impact, by about $0.66\\%$, with the output gap near $-1.44\\%$.\n\nThis is the \"open mouth\" case of §17.4.3: output and inflation move with no actual movement of the interest rate, because $\\phi\\pi_t$ and $u_{i,t}$ exactly offset. It happens when $\\eta = (1-\\beta\\eta)(1-\\eta)/(\\sigma\\kappa)$ (Online Appendix eq. (A1.87); see the note above). With more persistent disturbances the rate and inflation fall together; with less persistent ones the rate rises while inflation falls."
+  },
+  {
+   "kind": "try",
+   "q": "Keep $\\phi = 1.5$ and compare $\\eta = 0.99$ with $\\eta = 0.10$. Read the New-K inflation and interest-rate responses at period 0. Which case looks like the textbook \"raise rates, lower inflation,\" and which is Fisherian?",
+   "answer": "With $\\eta = 0.99$, inflation falls about $1.96\\%$ and the interest rate falls about $1.93\\%$ on impact: rate and inflation move down together, nearly one for one, the Fisherian (near super-Fisherian) case of §17.4.3. With $\\eta = 0.10$, inflation falls only about $0.15\\%$ while the rate rises about $0.78\\%$, the textbook pattern.\n\nThe book warns against reading too much into this: once we leave the AR(1) assumption, the sign of the inflation jump on announcement is a matter of equilibrium-selection policy, which can be paired with any persistence of interest-rate policy."
+  },
+  {
+   "kind": "try",
+   "q": "Set $\\eta = 0.70$ and compare the old-Keynesian (dashed) inflation response for $\\phi = 1.5$ and $\\phi = 0.80$ over the 24 periods shown. What happens with $\\phi = 0.80$, and which coefficient in (17.10) explains it? Is the new-Keynesian solid path at $\\phi = 0.80$ the only equilibrium?",
+   "answer": "With $\\phi = 1.5$ the dashed inflation path bottoms out near $-0.29\\%$ around period 5 and then returns toward zero (about $-0.11\\%$ at period 23). With $\\phi = 0.80$ it keeps falling, to about $-0.77\\%$ at period 23, even though the disturbance itself has nearly died out: a slow deflation spiral. In (17.10) the coefficient on lagged inflation is $(1+\\sigma\\kappa)/(1+\\sigma\\kappa\\phi)$: with $\\sigma\\kappa = 0.15$ it is about $0.939$ at $\\phi = 1.5$ and about $1.027$ at $\\phi = 0.8$. Under adaptive expectations the model is determinate (inflation is backward-looking) but unstable unless $\\phi \\gt 1$; the Taylor principle stabilizes it.\n\nThe new-Keynesian model reverses this. With $\\phi = 0.8$ it is stable but indeterminate: the solid line is the bounded minimum-state-variable solution, but other bounded equilibria exist, and something else, such as active fiscal policy, must select among them."
+  },
+  {
+   "kind": "try",
+   "q": "In the determinacy chart, with $\\beta$ (discount factor) $= 0.99$ and $\\kappa$ (Phillips slope) $= 0.10$, find the smallest $\\phi_\\pi$ that is determinate when $\\phi_x = 0.5$. Now set $\\beta = 0.90$. How does the boundary move, and why does an output-gap response help so little at realistic $\\beta$?",
+   "answer": "The boundary is $\\phi_\\pi = 1 - \\frac{1-\\beta}{\\kappa}\\phi_x$. With $\\beta = 0.99$, $\\kappa = 0.10$ and $\\phi_x = 0.5$ it is $\\phi_\\pi = 0.95$. With $\\beta = 0.90$ the slope $(1-\\beta)/\\kappa$ is $1$, so the boundary is $\\phi_\\pi = 1 - \\phi_x$, i.e. $0.5$ at $\\phi_x = 0.5$, and the shaded region extends much further left.\n\nThe output gap enters through the long-run Phillips curve: in a steady state $\\pi = \\kappa x/(1-\\beta)$, so a response to $x$ is like a response of $(1-\\beta)/\\kappa$ times as much to inflation. With $\\beta$ near one that factor is small. As §17.5.2 says, determinacy is a property of the whole system's eigenvalues, not of $\\phi$ alone."
+  },
+  {
+   "kind": "derive",
+   "q": "Using the simplified IS curve (17.3) $x_t = -\\sigma(i_t - \\pi^e_t)$, the Phillips curve (17.4) $\\pi_t = \\pi^e_t + \\kappa x_t$ and the rule $i_t = \\phi\\pi_t + u_{i,t}$, derive (17.10) under adaptive expectations $\\pi^e_t = \\pi_{t-1}$ and (17.11) under rational expectations $\\pi^e_t = E_t\\pi_{t+1}$. Show that the same condition $\\phi \\gt 1$ stabilizes one model and destabilizes the other.",
+   "answer": "Substituting the IS curve and the rule into the Phillips curve,\n$$\\pi_t = \\pi^e_t - \\sigma\\kappa(\\phi\\pi_t + u_{i,t} - \\pi^e_t) \\quad\\Rightarrow\\quad (1+\\sigma\\kappa\\phi)\\pi_t = (1+\\sigma\\kappa)\\pi^e_t - \\sigma\\kappa u_{i,t}.$$\nAdaptive, $\\pi^e_t = \\pi_{t-1}$:\n$$\\pi_t = \\frac{1+\\sigma\\kappa}{1+\\sigma\\kappa\\phi}\\pi_{t-1} - \\frac{\\sigma\\kappa}{1+\\sigma\\kappa\\phi}u_{i,t}, \\tag{17.10}$$\na backward-looking equation with a unique solution given the past (determinate); the root is below one, so it is stable, exactly when $\\phi \\gt 1$.\n\nRational, $\\pi^e_t = E_t\\pi_{t+1}$:\n$$E_t\\pi_{t+1} = \\frac{1+\\sigma\\kappa\\phi}{1+\\sigma\\kappa}\\pi_t + \\frac{\\sigma\\kappa}{1+\\sigma\\kappa}u_{i,t}. \\tag{17.11}$$\nNow the root is the inverse of the old one. With $\\phi \\lt 1$ it is below one: stable, but any initial $\\pi_t$ works (indeterminate). With $\\phi \\gt 1$ all paths but one explode, which is how the new-Keynesian model selects an equilibrium. One subscript reverses both stability and determinacy."
+  },
+  {
+   "kind": "think",
+   "q": "§17.5.2 writes the rule as $i_t = i^*_t + \\phi(\\pi_t - \\pi^*_t)$. Why does $\\phi$ not affect the observed equilibrium paths of interest rates, inflation and output in the full model, and why does the book say the Taylor principle is destabilizing there rather than stabilizing?",
+   "answer": "Deviations of any alternative equilibrium from the $*$ equilibrium follow the same model without disturbances, and $\\phi$ appears only in the deviation equation $\\tilde\\imath_t = \\phi\\tilde\\pi_t$ (17.32), which reads $0 = 0$ in equilibrium. The observed path $\\{i^*_t, \\pi^*_t, x^*_t\\}$, including any Taylor-rule-like correlations it displays, is interest-rate policy; $\\phi$ is equilibrium-selection policy, a threat about what would happen off the equilibrium path. Its job is to produce two explosive eigenvalues, so that every alternative path explodes and is ruled out, not to make the economy revert after shocks. Because the model is Fisherian, higher rates in response to inflation raise future inflation, so the threat works by destabilizing."
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "In the Core Identity Explorer, keep $B_{t-1} = 3.0$, $s = 0.500$ and $\\beta = 0.950$. Set $T$ (periods summed) to 20 and then to 60, and read PV(surpluses) and the price level each time. What price level does the full infinite sum imply, and why does the chart's truncated sum overstate it?",
+   "hint": "For a constant surplus the infinite sum is $\\sum_{j\\ge 0}\\beta^j s = s/(1-\\beta)$.",
+   "answer": "At $T = 20$ the readouts show PV $= 6.415$ and $P = 0.468$. At $T = 60$ they show PV $= 9.539$ and $P = 0.314$. The valuation equation (2.7) sums over all future periods. For a constant surplus that sum is $s/(1-\\beta) = 0.5/0.05 = 10$, so $P_t = 3/10 = 0.300$.\n\nA truncated sum leaves out the tail $\\beta^T s/(1-\\beta)$. That tail is $0.95^{20}\\cdot 10 \\approx 3.58$ at $T = 20$ and $0.95^{60}\\cdot 10 \\approx 0.46$ at $T = 60$. Leaving out surpluses understates the debt's backing, so the computed price level is too high. In the theory, debt is a claim on all future surpluses, not just the first $T$."
+  },
+  {
+   "kind": "try",
+   "q": "Go back to $T = 20$, with $s = 0.500$ and $\\beta = 0.950$. Double the nominal debt from $B_{t-1} = 3.0$ to $6.0$. What happens to the bars, to PV(surpluses), to the price level and to the readout Real Debt $B/P$? Interpret.",
+   "answer": "The bars and PV ($6.415$) do not move, because surpluses are real and nothing about them changed. The price level doubles, from $0.468$ to $0.935$, and real debt $B/P$ stays at $6.415$, equal to PV.\n\nDoubling nominal debt with no change in surpluses is like a share split (§1.4). There are twice as many dollar claims on the same real stream, so each dollar buys half as many goods: $P$ doubles. Whatever the sliders say, the readout $B/P$ always equals PV. That is the valuation equation at work: the price level is the variable that moves to make it hold."
+  },
+  {
+   "kind": "try",
+   "q": "Set $T = 60$, $B_{t-1} = 3.0$ and $s = 0.500$, and lower $\\beta$ from $0.950$ to $0.900$. How do PV and $P$ change? What does this say about real interest rates and inflation?",
+   "answer": "PV falls from $9.539$ to $4.991$ and $P$ rises from $0.314$ to $0.601$, nearly doubling. With the full infinite sum, $s/(1-\\beta)$ falls from 10 to 5 as $1-\\beta$ doubles from $0.05$ to $0.10$, so $P$ goes exactly from $0.300$ to $0.600$.\n\nA lower $\\beta$ means a higher real interest rate $R = 1/\\beta$, here from about 5.3% to 11.1%. The surpluses are the same, but they are worth less today, so the price level rises. As §1.3 says, a higher discount rate can cause inflation with no change in surpluses. Chapter 4 finds that news about discount rates is the main source of U.S. inflation shocks."
+  },
+  {
+   "kind": "derive",
+   "q": "For a constant surplus $s$, find a closed form for the explorer's truncated present value $\\sum_{j=0}^{T-1}\\beta^j s$ and for the ratio of the chart's price level $P_T$ to the true price level $P_\\infty$. How large must $T$ be for $P_T$ to come within 5% of $P_\\infty$ when $\\beta = 0.95$? When $\\beta = 0.99$?",
+   "answer": "Let $S_T = \\sum_{j=0}^{T-1}\\beta^j$. Then $\\beta S_T = \\sum_{j=1}^{T}\\beta^j$. Subtract the second sum from the first; every term cancels except the first and the last:\n$$S_T - \\beta S_T = 1 - \\beta^T \\quad\\Longrightarrow\\quad \\sum_{j=0}^{T-1}\\beta^j s = \\frac{s\\,(1-\\beta^T)}{1-\\beta}.$$\nAs $T \\to \\infty$, $\\beta^T \\to 0$ and the sum tends to $s/(1-\\beta)$. With $P_T = B_{t-1}(1-\\beta)/\\big(s(1-\\beta^T)\\big)$ and $P_\\infty = B_{t-1}(1-\\beta)/s$,\n$$\\frac{P_T}{P_\\infty} = \\frac{1}{1-\\beta^T}.$$\nThe ratio is at most $1.05$ when $\\beta^T \\le 1/21$, that is, when $T \\ge \\ln(1/21)/\\ln\\beta$.\n\nFor $\\beta = 0.95$ the bound is $T \\ge 59.4$, so $T = 60$ is enough (the ratio is $1.048$), which is the slider's maximum. For $\\beta = 0.99$ you need $T \\ge 303$, far past the slider. When $\\beta$ is near one, the distant future carries most of the present value."
+  },
+  {
+   "kind": "think",
+   "q": "The Introduction names three alternatives to the fiscal theory of the price level. What are they, and why does Cochrane argue that none fits current monetary institutions?",
+   "answer": "The first is explicit backing, such as a promise of gold for each dollar. No modern currency works this way, and Cochrane treats it as a special case of the fiscal theory, because the government must have or obtain the gold. The second is a limited supply of money that people must hold for transactions ($MV = Py$). Transactions need less and less money, and central banks do not control money supplies. The third says inflation is controlled by an interest-rate target that moves more than one for one with inflation (the Taylor principle). It is contradicted by long zero-bound episodes in which interest rates did not move and inflation stayed stable.\n\nThe fiscal theory needs no money demand and no frictions. Money is valued as a claim on primary surpluses, the way a stock is valued by its dividends, and the theory works with interest-rate targets, which is how central banks operate today. That is the basis for Cochrane's claim that it is the only simple, coherent theory of inflation consistent with current institutions. The rest of the book defends that claim."
+  },
+  {
+   "kind": "think",
+   "q": "The Introduction's simple story says money has value because the government accepts it for taxes. How does that story connect to the identity on this page? Why is $P_t$ in the denominator, and why is the equation not a budget constraint the government has to satisfy?",
+   "answer": "Taxes net of transfers, the primary surplus $s$, soak up dollars. If you have to come up with dollars to pay taxes, dollars are worth something to you. The identity values the outstanding dollar claims $B_{t-1}$ at the present value of those real surpluses. The price level is quoted in dollars per good, so one dollar is worth $1/P_t$ goods. 'Price per share times number of shares equals the present value of dividends' then reads $B_{t-1}\\cdot(1/P_t) = E_t\\sum_j\\beta^j s_{t+j}$ (§2.2).\n\nThe identity is an equilibrium condition, not a budget constraint. A budget constraint holds at any price. This equation holds only at the price level that clears the market for government debt. If $P_t$ were too low, people would hold debt worth more than the surpluses behind it, try to spend the excess and bid prices up (§1.8, §2.3)."
+  }
+ ]
+}

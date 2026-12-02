@@ -1,0 +1,34 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "In the flow diagram, start from $\\Delta M$ (money creation) $= 0.30$, $\\Delta B$ (bond issuance) $= 0.50$, $T$ (tax revenue) $= 0.40$. Then move to $\\Delta M = 0.60$, $\\Delta B = 0.20$, leaving $T$ alone. What happens to the middle node, and what does the fiscal theory say happens to the price level?",
+   "answer": "The middle node (outlays $G + iB$) reads 120 units in both cases: $0.30 + 0.50 + 0.40 = 0.60 + 0.20 + 0.40 = 1.20$. Only the split of the financing between new money and new bonds changed.\n\nIn the fiscal theory money and bonds are both nominal government liabilities, and the valuation equation has their sum on the left, $(M_{t-1} + B_{t-1})/P_t = E_t \\sum_j \\beta^j s_{t+j}$. Swapping bond finance for money finance, with the same surpluses (the same $T$ and $G$), leaves $M + B$ and the right-hand side unchanged, so to first order the price level is unchanged (§11.1). A monetarist reading $MV = Py$ would instead predict that the extra money raises $P$. The diagram is a stylized flow identity in arbitrary units; it does not solve for $P$."
+  },
+  {
+   "kind": "try",
+   "q": "In the central bank T-account, start from the default balance sheet ($B^{CB} = 0.40$, $R^* = 0.15$, $L = 0.10$, $M = 0.30$, $\\text{Res} = 0.25$) and read the equity. Now carry out a quantitative-easing purchase: raise $B^{CB}$ to $0.60$ and pay for it by raising $\\text{Res}$ to $0.45$. What happens to equity, and why does §10.1.1 say purchases like this do not affect the price level?",
+   "answer": "Equity starts at $0.65 - 0.55 = 0.100$. After the purchase assets are $0.85$ and liabilities $0.75$, so equity is still $0.100$: both sides grew by $0.20$.\n\nIn the pot-of-assets model the central bank can buy and sell assets at market prices without changing price-level determination. A purchase adds new liabilities, but it adds assets of exactly the same value behind them, so the value of nominal debt still equals the value of the original portfolio, eq. (10.3). In (10.2) the extra money issued for the purchase (the last term) is matched by extra nominal debt that the larger asset holding supports (the middle term). The balance sheet can expand passively to meet liquidity demand."
+  },
+  {
+   "kind": "try",
+   "q": "Back at the default balance sheet, suppose the bonds the bank holds lose value: lower $B^{CB}$ from $0.40$ to $0.20$ with nothing else changed. What equity does the chart report? Does the book expect such a mark-to-market loss to cause inflation in today's central banks?",
+   "answer": "Equity becomes $0.45 - 0.55 = -0.100$, and the readout turns red (negative equity, fiscal recapitalization may be needed).\n\nThe book notes that large mark-to-market swings in central bank portfolios have had no visible effect on inflation (§10.1.2). Its explanation is that central bank and treasury balance sheets are not really separate: gains are rebated to the treasury and big enough losses would be covered by recapitalization, an implicit equity tranche or credit backstop. What backs the money is then the whole government's surpluses, not the bank's reported equity. Only in a truly walled-off pot-of-assets bank, where $B_{t-1}/P_t = b_t$, would a fall in the real value of its assets raise the price level."
+  },
+  {
+   "kind": "derive",
+   "q": "The central bank holds $\\hat b_{t-1}$ shares of a real asset with dividend $\\hat s_t$ and ex-dividend price $\\hat q_t = E_t \\sum_{j \\ge 1} \\beta^j \\hat s_{t+j}$ (10.1). Its flow condition is (10.2): $B_{t-1}/P_t = \\hat b_{t-1}\\hat s_t + \\beta E_t(B_t/P_{t+1}) - \\hat q_t(\\hat b_t - \\hat b_{t-1})$. Derive the valuation equation (10.3), $B_{t-1}/P_t = \\hat b_{t-1}(\\hat s_t + \\hat q_t)$.",
+   "answer": "Define the gap between the value of the bank's liabilities and its assets,\n$$V_t \\equiv \\frac{B_{t-1}}{P_t} - \\hat b_{t-1}(\\hat s_t + \\hat q_t).$$\nSubtract $\\hat b_{t-1}(\\hat s_t + \\hat q_t)$ from both sides of (10.2). The $\\hat b_{t-1}\\hat s_t$ terms cancel, and $-\\hat q_t(\\hat b_t - \\hat b_{t-1}) - \\hat b_{t-1}\\hat q_t = -\\hat q_t \\hat b_t$:\n$$V_t = \\beta E_t\\left(\\frac{B_t}{P_{t+1}}\\right) - \\hat q_t \\hat b_t.$$\nFrom (10.1), $\\hat q_t = \\beta E_t(\\hat s_{t+1} + \\hat q_{t+1})$, and $\\hat b_t$ is known at $t$, so\n$$V_t = \\beta E_t\\left[\\frac{B_t}{P_{t+1}} - \\hat b_t(\\hat s_{t+1} + \\hat q_{t+1})\\right] = \\beta E_t V_{t+1}.$$\nIterating, $V_t = \\beta^T E_t V_{t+T}$. A nonzero $V_t$ would make the gap grow at the interest rate forever, which the transversality condition rules out, so $V_t = 0$. That is (10.3), and since $\\hat s_t + \\hat q_t = E_t\\sum_{j\\ge0}\\beta^j \\hat s_{t+j}$ the nominal debt is worth the present value of the original portfolio's dividends. The size of the portfolio $\\hat b_t$ chosen later does not matter."
+  },
+  {
+   "kind": "derive",
+   "q": "In the \"shares as money\" example of §10.1.3, a dollar is defined as $y/(1+y)$ indexed perpetuities, each paying $P_t$ dollars (enough to buy one unit of goods) every period, and the real rate is constant with $\\beta = 1/(1+r)$. Use (10.7) to find the price level. What is $P_t$ when $r = 2\\%$ and the bank chooses $y = 1\\%$? When $y = r$?",
+   "answer": "A perpetuity is worth $(1+y)/y$ dollars by definition of the dollar, so its real value is $\\frac{1+y}{y}\\frac{1}{P_t}$. It pays $P_{t+j}$ dollars, i.e. one unit of goods, each period, so its real value is also\n$$E_t\\sum_{j=0}^\\infty \\beta^j \\frac{P_{t+j}}{P_{t+j}} = \\frac{1}{1-\\beta} = \\frac{1+r}{r}.$$\nSetting them equal, as in (10.7),\n$$\\frac{1+y}{y}\\frac{1}{P_t} = \\frac{1+r}{r} \\quad\\Rightarrow\\quad P_t = \\frac{r(1+y)}{y(1+r)}.$$\nWith $r = 0.02$ and $y = 0.01$: $P_t = 0.02 \\times 1.01/(0.01 \\times 1.02) \\approx 1.98$. With $y = r$, $P_t = 1$. The price level is determined even though the asset only pays more financial claims, which is the point of the example."
+  },
+  {
+   "kind": "think",
+   "q": "Why does §10.1 insist that a central bank whose money is backed by a pot of assets must hold real assets, or at least assets whose value does not fall one for one with the price level? What changes if all its assets are nominal government bonds?",
+   "answer": "The price level is determined by the equation that sets the real value of the bank's nominal liabilities, $B_{t-1}/P_t$, equal to the real value of its assets. If the assets are nominal too, a higher $P_t$ lowers both sides in the same proportion, so the equation holds at any price level and determines nothing. Nominal assets can support a money whose numeraire is set elsewhere (by a gold standard, a peg, or $MV = Py$), but they cannot define the numeraire. Real assets break the symmetry: their value does not fall with $P_t$, so only one price level equates the two sides, and the more the two sides differ as functions of $P_t$, the stronger the force toward that price level."
+  }
+ ]
+}

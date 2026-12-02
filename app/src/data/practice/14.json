@@ -1,0 +1,29 @@
+{
+ "questions": [
+  {
+   "kind": "derive",
+   "q": "Redo the book's helicopter arithmetic (§14.1). Each household holds 100,000 dollars of Treasury bonds and 1,000 dollars of cash, earns 100,000 dollars a year, and wants cash equal to 1% of income. The government drops 1,000 dollars of cash per household, with no change in surpluses. By how much does the price level rise according to the fiscal theory, and according to $MV = Py$? What must happen to surpluses in the monetarist answer?",
+   "answer": "Fiscal theory: total nominal liabilities per household go from $100{,}000 + 1{,}000 = 101{,}000$ to $102{,}000$ with the same surpluses behind them, so\n$$\\frac{P'}{P} = \\frac{102{,}000}{101{,}000} \\approx 1.0099,$$\na rise of about $1\\%$: the debt has been diluted by $1\\%$.\n\nMonetarism: cash doubles from 1,000 to 2,000 and people want cash equal to $1\\%$ of nominal income, so nominal income, and with fixed real output the price level, must double: a $100\\%$ rise. That doubling halves the real value of the 100,000 of Treasury savings. For (11.1) to hold, fiscal policy must be passive: the present value of surpluses has to fall by half of the debt, about 50,000 dollars per household in today's terms."
+  },
+  {
+   "kind": "derive",
+   "q": "Greenbacks paid no interest and promised eventual redemption in gold at par. Suppose their gold price is the present value of that promise: $G_t = 100\\, p_t (1+r)^{-T_t}$ gold dollars per 100 greenback dollars, where $p_t$ is the probability of redemption at par, $T_t$ the expected years until redemption, and $r = 5\\%$. If redemption were certain ($p = 1$), what expected waiting time do prices of 60 (spring 1863), 80 (after Gettysburg and Vicksburg) and 40 (June 1864) imply? Alternatively, holding $T$ fixed, by how much must $p$ rise to move the price from 60 to 80?",
+   "answer": "With $p = 1$, $T = \\ln(100/G)/\\ln 1.05$:\n$$G = 60:\\ T \\approx 10.5\\ \\text{years};\\qquad G = 80:\\ T \\approx 4.6;\\qquad G = 40:\\ T \\approx 18.8.$$\nHolding $T$ fixed instead, $G$ is proportional to $p$, so moving from 60 to 80 requires $p$ to rise by a third; if redemption were expected in 2 years, for example, from about $0.66$ to about $0.88$.\n\nEither way, battlefield news moved the expected repayment, the present value of the government's future ability to redeem, while the quantity of greenbacks hardly changed overnight. This is the \"pricing\" view Mitchell and Hall and Sargent describe (§14.4): the currency's value tracks fiscal backing, not the supply of the medium of exchange. The formula is a stylized illustration of that logic, not an estimate."
+  },
+  {
+   "kind": "think",
+   "q": "Every hyperinflation came with massive money printing. Why does §14.2 argue this does not show that money causes inflation? What would likely happen if the central bank of a hyperinflating country simply refused to print?",
+   "answer": "In hyperinflations governments print money to finance intractable deficits, so money growth and the expansion of total government debt with no surpluses in sight go together. No hyperinflation has come from central bank mistakes in a country with healthy finances. If the central bank refused to print and the government paid its bills with short-term bonds instead, people would still try to unload government paper for goods, foreign currency or real assets, and the inflation would most likely continue. A shortage of means of payment pushes people to foreign currency, barter or credit. At best the refusal might force a fiscal reform, which is what actually ends the inflation."
+  },
+  {
+   "kind": "think",
+   "q": "In Sargent's \"Ends of Four Big Inflations,\" the central banks' note circulation kept growing rapidly after prices stabilized, and output and employment rose. How does the fiscal theory explain both facts, and why does Sargent stress a change in regime rather than a change in policy (§14.3)?",
+   "answer": "The inflations ended when the long-run fiscal problem was solved: budgets reformed, reparations cut or rescheduled, and a credible commitment, such as restored convertibility, signalled that surpluses would back the currency. Once inflation stopped, the cost of holding money fell, people held money for weeks rather than hours, and real money demand rose; the extra notes met that demand without inflation. With expectations reset at once there was no need for a long period of monetary stringency, and so no Phillips-curve recession.\n\nExpectations about the present value of future surpluses move only if people believe the change is durable. Announcements and reversible actions by today's politicians rarely do that; a change in regime, binding institutions and commitments, does. Promises not to finance deficits without solving the underlying fiscal problem have failed many times."
+  },
+  {
+   "kind": "think",
+   "q": "In the \"Fed burglars\" thought experiment the Fed drops 1,000 dollars of cash in your yard while taking 1,000 dollars of Treasury bills from your safe. Why might that change your spending by nothing, and what then explains the power of Friedman's helicopter parable (§14.1)?",
+   "answer": "The combined operation is an open market purchase: it changes the composition of your government claims, not their total, and leaves expected surpluses unchanged, so to first order there is no wealth effect and no reason to spend more. A plain helicopter drop raises total nominal debt with no promise of future surpluses; the fiscal theory predicts that it raises the price level too. The parable quietly moves from that wealth effect to a claim about composition, more money relative to bonds. Its power comes from how it communicates fiscal expectations: cash thrown from the sky says clearly that no taxes will follow to soak it up. A drop of cash with a note announcing equal tax increases next week would, in the fiscal theory, have no effect on the price level."
+  }
+ ]
+}

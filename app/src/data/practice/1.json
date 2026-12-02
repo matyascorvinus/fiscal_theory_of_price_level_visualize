@@ -1,0 +1,40 @@
+{
+ "questions": [
+  {
+   "kind": "try",
+   "q": "In the price-level chart, start from the defaults $B_0 = 2.0$ and $s_1 = 1.00$, then raise $B_0$ to $4.0$. What happens to $P^*$ and to real debt $B_0/P^*$? Which corporate-finance event is this like?",
+   "answer": "$P^*$ doubles from $2.000$ to $4.000$, and real debt $B_0/P^*$ stays at $1.000$, equal to $s_1$. On the chart, the hyperbola $B_0/P$ stretches to the right and meets the unchanged surplus line at twice the price.\n\nThe government now promises twice as many dollars with no extra surplus to soak them up, so each dollar buys half as much. §1.4 compares this to a share split: a 2-for-1 split doubles the number of shares, leaves dividends unchanged and halves the price per share. Here the 'price per share' is $1/P_1$."
+  },
+  {
+   "kind": "try",
+   "q": "Keep $B_0 = 2.0$ and set $s_1$ to $2.00$, then to $0.50$, reading $P^*$ each time. Then set $B_0 = 3.0$ and $s_1 = 1.50$. What do you find, and what does it tell you about selling debt together with a promise of higher surpluses?",
+   "hint": "Equation (1.1): $B_0/P_1 = s_1$.",
+   "answer": "$s_1 = 2.00$ gives $P^* = 1.000$ and $s_1 = 0.50$ gives $P^* = 4.000$. The price level moves inversely to the surplus, $P_1 = B_0/s_1$. With $B_0 = 3.0$ and $s_1 = 1.50$, $P^* = 2.000$, the same as the default, because only the ratio of debt to surplus matters.\n\nSelling 50% more debt while promising 50% more surplus is like an equity issue, not a share split (§1.5). The price level at time 1 does not change. At time 0 the extra bonds raise real revenue $\\beta E_0(s_1)$, which can fund a deficit or lower $P_0$."
+  },
+  {
+   "kind": "try",
+   "q": "The policy map is a stylized index, not a simulation. Start at its defaults (fiscal activeness index 0.30, monetary activeness index 0.70) and read the regime card. Then set the monetary index to 0.30, and finally set the fiscal index to 0.80. Use the fiscal rule shown above the map to explain each card.",
+   "answer": "The defaults show 'Passive Fiscal / Active Monetary'. Lowering the monetary index gives 'Passive Fiscal / Passive Monetary' (indeterminate). Raising the fiscal index then gives 'Active Fiscal / Passive Monetary', the fiscal-theory region.\n\nPassive fiscal policy is $\\gamma = 1$ in the rule, so $s_1 = B_0/P_1$ for any $P_1$ (1.16). Then $P_1$ cancels from $B_0/P_1 = s_1$, and every price level satisfies the valuation equation. Something else has to pin down the price level: a peg, a gold standard, $MV = Py$, or the equilibrium selection of new-Keynesian models (§1.8). If monetary policy is passive too, nothing does.\n\nActive fiscal policy is $\\gamma = 0$, as in (1.13): the surplus does not move with $P_1$, so $B_0/P_1 = s_1$ has exactly one solution, the intersection in the price-level chart. The 0.5 cutoffs are only a drawing device. The book's distinction is $\\gamma = 0$ versus $\\gamma = 1$ here, or any $\\gamma > 0$ in the intertemporal model."
+  },
+  {
+   "kind": "derive",
+   "q": "Table 1.1's 'borrow' strategy lowers $s_0$ by $\\Delta s_0 < 0$ and raises $s_1$ by $-R\\,\\Delta s_0$, where $R = 1/\\beta$. Using (1.5) and (1.6), show that $P_0$ does not change, find how much $B_0$ must rise to leave $P_1$ unchanged, and show that the real value of debt sold at time 0 rises by exactly the deficit.",
+   "answer": "Start from (1.5), $B_{-1}/P_0 = s_0 + \\beta E_0(s_1)$. The right-hand side changes by\n$$\\Delta s_0 + \\beta\\,(-R\\,\\Delta s_0) = \\Delta s_0 - \\Delta s_0 = 0,$$\nbecause $\\beta R = 1$. $B_{-1}$ is given, so $P_0$ does not change.\n\nFrom (1.6), $B_0/P_1 = s_1$. To hold $P_1$ fixed with the new surplus $s_1 - R\\,\\Delta s_0$, nominal debt must rise in the same proportion:\n$$\\frac{B_0 + \\Delta B_0}{P_1} = s_1 - R\\,\\Delta s_0 \\quad\\Longrightarrow\\quad \\frac{\\Delta B_0}{B_0} = \\frac{-R\\,\\Delta s_0}{s_1}.$$\n\nThe real value of debt sold at time 0 is $Q_0 B_0/P_0 = \\beta E_0(P_0/P_1)\\,B_0/P_0 = \\beta E_0(s_1)$, using (1.3) and (1.6). It changes by $\\beta(-R\\,\\Delta s_0) = -\\Delta s_0 > 0$, so the bond sale raises exactly the revenue lost to the deficit. The deficit is financed by borrowing, with no inflation at either date."
+  },
+  {
+   "kind": "derive",
+   "q": "Suppose fiscal policy follows the price-level-target rule (1.13), $s_1 = B_0/P_1^*$, there is no uncertainty, and the central bank raises the interest rate $i_0$ without changing that rule or $s_0$. Using (1.9) and (1.8), show what happens to $P_0$, $P_1$, $B_0$ and $s_1$. Compare the result with the case of fixed surpluses.",
+   "answer": "With (1.13), $B_0/P_1 = s_1 = B_0/P_1^*$ gives $P_1 = P_1^*$, whatever $B_0$ is. The bond-pricing equation (1.9) then reads\n$$\\frac{1}{1+i_0} = \\beta\\,\\frac{P_0}{P_1^*} \\quad\\Longrightarrow\\quad P_0 = \\frac{P_1^*}{\\beta\\,(1+i_0)},$$\nso a higher $i_0$ lowers $P_0$ and leaves $P_1$ alone. Substituting (1.9) into the time-0 condition (1.8) gives $B_{-1}/P_0 = s_0 + \\beta B_0/P_1^*$, so\n$$B_0 = \\frac{P_1^*}{\\beta}\\Big(\\frac{B_{-1}}{P_0} - s_0\\Big).$$\nA lower $P_0$ raises $B_{-1}/P_0$, so the government sells more debt, and the rule raises $s_1 = B_0/P_1^*$. The interest-rate rise brings a future fiscal tightening with it.\n\nWith $s_0$ and $s_1$ fixed instead, (1.5) pins down $P_0$, and a higher $i_0$ raises expected inflation by lowering $E_0(1/P_1)$: the Fisherian result of §1.4. The same interest-rate move has the opposite effect on current inflation. The effect of monetary policy depends on the fiscal rule (§1.7)."
+  },
+  {
+   "kind": "think",
+   "q": "A critic says: '$B_0/P_1 = s_1$ is just the government's budget constraint. Solve it for the surplus the government must raise, given $P_1$.' Using §1.8, explain what is wrong with this reading, and why a household cannot demand that the price level adjust to fit its debts.",
+   "answer": "The budget constraint, which holds at every price, is (1.15): $B_0 = P_1 s_1 + M_1$. Dollars paid to bondholders are either soaked up by net taxes or left outstanding as money $M_1$, and no budget constraint forces the government to soak up every dollar. Equation (1.14), $B_0/P_1 = s_1$, follows only once we add the consumers' demand $M_1 = 0$: nobody wants to hold money after the last day. So it is an equilibrium, market-clearing condition. Like supply equal to demand for potatoes, it need not hold at an off-equilibrium price; the price moves until it does.\n\nA household owes dollars in a currency it does not issue, so it must repay at the given price level or default. Nominal government debt is like corporate equity, whose price adjusts to satisfy a valuation equation. Real or foreign-currency debt is like a mortgage."
+  },
+  {
+   "kind": "think",
+   "q": "Someone regresses the time-1 surplus on the real value of debt, $s_1 = a + \\gamma\\,(B_0/P_1) + u_1$, finds $\\gamma \\approx 1$, and concludes that fiscal policy is passive. Using §1.9, explain why this does not follow. Why does §1.8 also argue that a proportional income tax naturally produces an active policy?",
+   "answer": "Under the active rule (1.13), $s_1 = B_0/P_1^*$, the surplus responds one for one to nominal debt $B_0$. In equilibrium $P_1 = P_1^*$, so the data show $s_1 = B_0/P_1$ and the regression finds $\\gamma = 1$. Active policy only requires that the government ignore the part of debt's value that comes from unexpected inflation away from the target, $B_0/P_1 - B_0/P_1^*$, and that part never appears in equilibrium data. The coefficient that separates the regimes is not identified: without further assumptions the two regimes are observationally equivalent.\n\nWith a proportional income tax, $P_1 s_1 = \\tau P_1 y_1$, so the real surplus $s_1 = \\tau y_1$ does not depend on $P_1$, and policy is active. To be passive, the tax rate would have to follow $\\tau_1 = B_0/(P_1 y_1)$, cutting taxes or raising real transfers when prices rise and doing the reverse when they fall. That is the opposite of how tax codes and governments actually respond to inflation."
+  }
+ ]
+}
