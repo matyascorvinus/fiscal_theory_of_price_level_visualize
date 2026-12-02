@@ -30,7 +30,7 @@ function checkProse(where, s) {
 for (const kind of ['practice', 'appendix']) {
   const dir = path.join(dataDir, kind)
   if (!fs.existsSync(dir)) continue
-  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json')).sort((a, b) => parseInt(a) - parseInt(b))) {
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json') && f !== 'toc.json').sort((a, b) => parseInt(a) - parseInt(b))) {
     const ch = f.replace('.json', '')
     let data
     try { data = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')) }
@@ -54,6 +54,34 @@ for (const kind of ['practice', 'appendix']) {
       counts.appendix[ch] = ns.length
     }
   }
+}
+
+// Online Appendix page outline: prose must render, note refs must exist, sections unique
+const tocPath = path.join(dataDir, 'appendix', 'toc.json')
+if (fs.existsSync(tocPath)) {
+  const toc = JSON.parse(fs.readFileSync(tocPath, 'utf8'))
+  const ids = new Set()
+  for (const part of toc.parts ?? []) {
+    checkProse(`toc ${part.id}.blurb`, part.blurb)
+    for (const s of part.sections ?? []) {
+      if (ids.has(s.id)) errors.push(`toc: duplicate section ${s.id}`)
+      ids.add(s.id)
+      checkProse(`toc ${s.id}.title`, s.title)
+      checkProse(`toc ${s.id}.summary`, s.summary)
+      for (const [file, i] of s.notes ?? []) {
+        const fp = path.join(dataDir, 'appendix', `${file}.json`)
+        const ns = fs.existsSync(fp) ? JSON.parse(fs.readFileSync(fp, 'utf8')).notes : null
+        if (!ns || !ns[i]) errors.push(`toc ${s.id}: note ref ${file}#${i} does not exist`)
+      }
+    }
+  }
+  // appendix-only notes (a*.json) must name an outline section
+  for (const f of fs.readdirSync(path.join(dataDir, 'appendix')).filter(f => /^a.*\.json$/.test(f))) {
+    for (const n of JSON.parse(fs.readFileSync(path.join(dataDir, 'appendix', f), 'utf8')).notes ?? []) {
+      if (!ids.has(n.section)) errors.push(`appendix/${f}: section "${n.section}" is not in toc.json`)
+    }
+  }
+  console.log(`appendix page outline: ${ids.size} sections`)
 }
 
 const sum = o => Object.values(o).reduce((a, b) => a + b, 0)

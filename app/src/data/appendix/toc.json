@@ -1,0 +1,421 @@
+{
+ "parts": [
+  {
+   "id": "A1",
+   "title": "Algebra and extensions",
+   "blurb": "The algebra the book's chapters skip: the transversality condition, the linearized identities, maturity structure, continuous time, and how to solve the sticky-price models.",
+   "sections": [
+    {
+     "id": "A1.1",
+     "title": "The transversality condition",
+     "summary": "Why the infinite-horizon valuation equation holds: no-Ponzi on one side, household optimization on the other.",
+     "chapters": [
+      2
+     ],
+     "notes": [
+      [
+       "2",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A1.2",
+     "title": "Deriving the linearized identities",
+     "summary": "The linearized debt-flow identity (3.17), the constant $\\rho = e^{-(r-g)}$, and how the scaled surplus $\\tilde s$ arises.",
+     "chapters": [
+      3
+     ],
+     "notes": [
+      [
+       "3",
+       0
+      ],
+      [
+       "3",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "A1.3.1",
+     "title": "Geometric maturity: exact formulas",
+     "summary": "Exact price-level and yield responses when debt has a geometric maturity structure.",
+     "chapters": [
+      3,
+      7
+     ],
+     "notes": [
+      [
+       "3",
+       2
+      ],
+      [
+       "7",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A1.3.2",
+     "title": "Geometric maturity: linearizations",
+     "summary": "The bond-return identity behind (3.21) and (5.21), and why the coefficient is approximately $\\omega$.",
+     "chapters": [
+      3,
+      5
+     ],
+     "notes": [
+      [
+       "3",
+       3
+      ],
+      [
+       "5",
+       2
+      ]
+     ]
+    },
+    {
+     "id": "A1.4",
+     "title": "Flow and present value in continuous time",
+     "summary": "From the continuous-time flow condition to the valuation equations, with short-term debt, long-term debt and money.",
+     "chapters": [
+      3
+     ],
+     "notes": [
+      [
+       "3",
+       4
+      ],
+      [
+       "3",
+       5
+      ],
+      [
+       "3",
+       6
+      ]
+     ]
+    },
+    {
+     "id": "A1.5.1",
+     "title": "Sticky prices: analytical solution",
+     "summary": "Inflation as a two-sided moving average of interest rates, the roots $\\lambda_1, \\lambda_2$, and the output solution.",
+     "chapters": [
+      5
+     ],
+     "notes": [
+      [
+       "5",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A1.5.2",
+     "title": "Sticky prices: matrix solution",
+     "summary": "Solving the whole system by eigenvalues: one unstable root for each expectational error.",
+     "chapters": [
+      5
+     ],
+     "notes": [
+      [
+       "5",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "A1.5.3",
+     "title": "Sticky prices: state-variable method",
+     "summary": "Guess-and-verify (minimum state variable) solutions, here for the fiscal-theory version of the model.",
+     "chapters": [
+      16
+     ],
+     "notes": [
+      [
+       "16",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A1.5.5",
+     "title": "Sticky prices: policy rules",
+     "summary": "Adding interest-rate and fiscal rules to the sticky-price fiscal model.",
+     "chapters": [
+      5
+     ],
+     "notes": []
+    },
+    {
+     "id": "A1.6.1",
+     "title": "New-Keynesian model: matrix method",
+     "summary": "Eigenvalues of the three-equation model and the determinacy condition behind (17.32).",
+     "chapters": [
+      17
+     ],
+     "notes": [
+      [
+       "17",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "A1.6.2",
+     "title": "New-Keynesian model: undetermined coefficients",
+     "summary": "AR(1) responses of the three-equation model and the persistence at which the interest-rate response changes sign.",
+     "chapters": [
+      17
+     ],
+     "notes": [
+      [
+       "17",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A1.6.3",
+     "title": "New-Keynesian model: lag operators",
+     "summary": "The same solution by factoring the lag polynomial.",
+     "chapters": [
+      17
+     ],
+     "notes": []
+    },
+    {
+     "id": "A1.7",
+     "title": "Continuous-time sticky price models",
+     "summary": "The continuous-time analytical and matrix solutions used in Chapters 5 and 20.",
+     "chapters": [
+      5,
+      20
+     ],
+     "notes": [
+      [
+       "5",
+       3
+      ],
+      [
+       "5",
+       4
+      ],
+      [
+       "20",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A1.8",
+     "title": "Future sales",
+     "summary": "How expected future bond sales move today's price level, with and without outstanding long-term debt.",
+     "chapters": [
+      7
+     ],
+     "notes": [
+      [
+       "7",
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A2",
+   "title": "How not to test fiscal theory",
+   "blurb": "Time-series lessons for testing present-value relations, and why many tests of the fiscal theory are uninformative.",
+   "sections": [
+    {
+     "id": "A2.1.1",
+     "title": "Beware the ARMA(1,1)",
+     "summary": "Why a fitted ARMA(1,1) surplus process can misstate the present value of surpluses.",
+     "chapters": [
+      4
+     ],
+     "notes": []
+    },
+    {
+     "id": "A2.1.2",
+     "title": "Cointegrating vectors and slow-moving forecasters",
+     "summary": "Why the forecasting VAR should include the value of debt and other slow-moving variables.",
+     "chapters": [
+      4
+     ],
+     "notes": []
+    },
+    {
+     "id": "A2.1.3",
+     "title": "Beware the non-invertible representation",
+     "summary": "Surplus processes whose moving average has a root inside the unit circle cannot be recovered from surpluses alone.",
+     "chapters": [
+      4,
+      23
+     ],
+     "notes": [
+      [
+       "23",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A2.1.4",
+     "title": "An MA(1) example",
+     "summary": "A worked case where surpluses alone give the wrong present value, and debt in the VAR fixes it.",
+     "chapters": [
+      4
+     ],
+     "notes": [
+      [
+       "4",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A2.2",
+     "title": "So how do we test present-value relations?",
+     "summary": "What a present-value test can and cannot tell us, and why point nulls are pointless.",
+     "chapters": [
+      4
+     ],
+     "notes": []
+    },
+    {
+     "id": "A2.3",
+     "title": "What can and cannot be tested",
+     "summary": "A summary of the testable and untestable content of the fiscal theory.",
+     "chapters": [
+      22,
+      24
+     ],
+     "notes": []
+    },
+    {
+     "id": "A2.4",
+     "title": "An alternative surplus process",
+     "summary": "An s-shaped surplus process built from a transitory and a persistent AR(1).",
+     "chapters": [
+      5
+     ],
+     "notes": [
+      [
+       "5",
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A3",
+   "title": "Pruning multiple monetary equilibria",
+   "blurb": "Monetarist models have multiple equilibria too. How the literature tried to rule out the deflationary and inflationary ones, and why the fixes are fiscal.",
+   "sections": [
+    {
+     "id": "A3.1",
+     "title": "Pruning deflationary equilibria",
+     "summary": "Ruling out deflationary paths by the transversality condition is active fiscal policy.",
+     "chapters": [
+      19
+     ],
+     "notes": [
+      [
+       "19",
+       1
+      ]
+     ]
+    },
+    {
+     "id": "A3.2.1",
+     "title": "Timing in the inflationary equilibria",
+     "summary": "How the timing convention for money holdings shapes the speculative inflationary paths.",
+     "chapters": [
+      19
+     ],
+     "notes": []
+    },
+    {
+     "id": "A3.2.2",
+     "title": "The Obstfeld–Rogoff fix",
+     "summary": "Why a gold backstop against speculative hyperinflation is a fiscal commitment, and must be one-sided.",
+     "chapters": [
+      19
+     ],
+     "notes": [
+      [
+       "19",
+       2
+      ]
+     ]
+    },
+    {
+     "id": "A3.2.4",
+     "title": "Nonseparable utility",
+     "summary": "With nonseparable utility the inflationary steady state can be stable, adding indeterminacy.",
+     "chapters": [
+      19
+     ],
+     "notes": [
+      [
+       "19",
+       0
+      ]
+     ]
+    },
+    {
+     "id": "A3.3",
+     "title": "Uniqueness in cash-in-advance models",
+     "summary": "Why an interest-rate peg is determinate in Woodford's cash-and-credit model: fixed real transfers are active fiscal policy.",
+     "chapters": [
+      19
+     ],
+     "notes": [
+      [
+       "19",
+       3
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "A4",
+   "title": "Money in the utility function in continuous time",
+   "blurb": "A CES money-in-utility model: money demand, intertemporal substitution, and the Hamiltonian approach.",
+   "sections": [
+    {
+     "id": "A4.1.1",
+     "title": "CES money demand",
+     "summary": "Money demand from CES utility over consumption and money.",
+     "chapters": [
+      19
+     ],
+     "notes": []
+    },
+    {
+     "id": "A4.1.2",
+     "title": "Intertemporal substitution",
+     "summary": "How the interest rate enters the consumption Euler equation when money and consumption are not separable.",
+     "chapters": [
+      19
+     ],
+     "notes": []
+    },
+    {
+     "id": "A4.1.3",
+     "title": "A Hamiltonian approach",
+     "summary": "The same first-order conditions from the continuous-time Hamiltonian.",
+     "chapters": [
+      19
+     ],
+     "notes": []
+    }
+   ]
+  }
+ ]
+}

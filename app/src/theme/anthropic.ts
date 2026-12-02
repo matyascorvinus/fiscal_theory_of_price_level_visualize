@@ -28,6 +28,7 @@ export const partColors: Record<string, string> = {
   'Part III': colors.yellow,
   'Part IV':  colors.green,
   'Part V':   colors.magenta,
+  'Part VI':  colors.blue,
 }
 
 export interface ChapterMeta {
@@ -66,6 +67,8 @@ export const chapters: ChapterMeta[] = [
   { id: 23, slug: 'past-present',       title: 'Past and Present',               part: 'Part V',   route: '/ch/past-present',       prereqs: [] },
   { id: 24, slug: 'tests-models',       title: 'Tests, Models, Applications',    part: 'Part V',   route: '/ch/tests-models',       prereqs: [4, 22] },
   { id: 25, slug: 'future',             title: 'The Future',                     part: 'Part V',   route: '/ch/future',             prereqs: [] },
+  // Not a book chapter: companion page for Cochrane's Online Appendix (our own derivations + link)
+  { id: 26, slug: 'online-appendix',    title: 'Online Appendix',                part: 'Part VI',  route: '/ch/online-appendix',    prereqs: [] },
 ]
 
 export function getPartForChapter(chId: number): string {

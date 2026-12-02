@@ -12,7 +12,7 @@ const componentMap: Record<string, string> = {
   15: 'Ch15Esthetics', 16: 'Ch16NewKeynesian', 17: 'Ch17KeynesianSticky',
   18: 'Ch18HistoryImplications', 19: 'Ch19Monetarism', 20: 'Ch20ZeroBound',
   21: 'Ch21CovidInflation', 22: 'Ch22ObservationalEquiv', 23: 'Ch23PastPresent',
-  24: 'Ch24TestsModels', 25: 'Ch25Future',
+  24: 'Ch24TestsModels', 25: 'Ch25Future', 26: 'AppOnlineAppendix',
 }
 
 const routes: RouteRecordRaw[] = [

@@ -46,7 +46,7 @@ function isActive(chRoute: string) {
             class="nav-item"
             :class="{ active: isActive(ch.route) }"
           >
-            <span class="ch-num">{{ ch.id === 0 ? 'Intro' : `Ch.${ch.id}` }}</span>
+            <span class="ch-num">{{ ch.id === 0 ? 'Intro' : ch.id === 26 ? 'App.' : `Ch.${ch.id}` }}</span>
             <span class="ch-title">{{ ch.title }}</span>
           </router-link>
         </template>
@@ -62,7 +62,7 @@ function isActive(chRoute: string) {
           :title="ch.title"
           :style="{ color: isActive(ch.route) ? 'var(--accent)' : partColors[ch.part] }"
         >
-          {{ ch.id }}
+          {{ ch.id === 26 ? 'A' : ch.id }}
         </router-link>
       </nav>
     </aside>

@@ -66,7 +66,7 @@ function drawMap() {
 
   type NodeDatum = d3.SimulationNodeDatum & { id: number; part: string }
   const rng = useSeededRNG(7)   // same layout on every visit
-  const nodes: NodeDatum[] = chapters.map(ch => ({
+  const nodes: NodeDatum[] = chapters.filter(ch => ch.id <= 25).map(ch => ({
     id: ch.id,
     part: ch.part,
     x: W / 2 + (rng.next() - 0.5) * 100,
