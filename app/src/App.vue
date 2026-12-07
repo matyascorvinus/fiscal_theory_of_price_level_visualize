@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { chapters, partColors } from './theme/anthropic'
+import NotationHelper from './components/NotationHelper.vue'
 
 const route = useRoute()
 const sidebarOpen = ref(true)
@@ -74,6 +75,8 @@ function isActive(chRoute: string) {
         </transition>
       </router-view>
     </main>
+
+    <NotationHelper />
   </div>
 </template>
 
