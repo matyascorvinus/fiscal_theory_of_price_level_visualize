@@ -84,6 +84,25 @@ if (fs.existsSync(tocPath)) {
   console.log(`appendix page outline: ${ids.size} sections`)
 }
 
+// Notation helper glossary: every symbol, equation and $...$ prose segment must render; ids unique
+const notationPath = path.join(dataDir, 'notation.json')
+if (fs.existsSync(notationPath)) {
+  const syms = JSON.parse(fs.readFileSync(notationPath, 'utf8')).symbols ?? []
+  const ids = new Set(syms.map(e => e.id))
+  if (ids.size !== syms.length) errors.push('notation.json: duplicate ids')
+  const renders = (where, src) => {
+    try { katex.renderToString(src, { throwOnError: true, strict: 'ignore' }) }
+    catch (e) { errors.push(`${where}: KaTeX error in "${String(src).slice(0, 50)}"`) }
+  }
+  for (const e of syms) {
+    for (const t of [e.tex, ...(e.texForms ?? []), ...(e.eq ? [e.eq] : [])]) renders(`notation ${e.id}`, t)
+    checkProse(`notation ${e.id}.meaning`, e.meaning)
+    for (const n of e.notes ?? []) checkProse(`notation ${e.id}.note`, n.text)
+    for (const r of e.related ?? []) if (!ids.has(r)) errors.push(`notation ${e.id}: related id "${r}" missing`)
+  }
+  console.log(`notation glossary: ${syms.length} symbols`)
+}
+
 const sum = o => Object.values(o).reduce((a, b) => a + b, 0)
 console.log(`practice: ${sum(counts.practice)} questions in ${Object.keys(counts.practice).length} chapters ${JSON.stringify(counts.practice)}`)
 console.log(`appendix: ${sum(counts.appendix)} notes in ${Object.keys(counts.appendix).length} chapters ${JSON.stringify(counts.appendix)}`)

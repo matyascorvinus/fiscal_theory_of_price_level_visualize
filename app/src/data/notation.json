@@ -1,0 +1,4911 @@
+{
+ "symbols": [
+  {
+   "id": "P",
+   "tex": "P_t",
+   "texForms": [
+    "P_{t+1}",
+    "P_0",
+    "P_1"
+   ],
+   "name": "price level",
+   "aliases": [
+    "price level",
+    "p_t",
+    "capital p",
+    "dollars per good",
+    "cpi"
+   ],
+   "category": "price-level",
+   "meaning": "How many dollars one unit of goods costs at date $t$. In the fiscal theory it is the variable that adjusts so that the real value of nominal debt, $B_{t-1}/P_t$, equals the present value of real primary surpluses.",
+   "eq": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}.",
+   "eqRef": "(2.7)",
+   "chapters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "related": [
+    "p_log",
+    "B",
+    "s",
+    "pi",
+    "P_star"
+   ]
+  },
+  {
+   "id": "p_log",
+   "tex": "p_t",
+   "texForms": [
+    "p_{t+1}",
+    "p"
+   ],
+   "name": "log price level",
+   "aliases": [
+    "log price level",
+    "p",
+    "log p",
+    "little p"
+   ],
+   "category": "price-level",
+   "meaning": "The logarithm of the price level, $p_t = \\log P_t$, or its percent deviation from a steady state. Its change from one date to the next is inflation.",
+   "eq": "dp_t = \\pi_t\\,dt",
+   "eqRef": "(5.87)",
+   "chapters": [
+    5,
+    16,
+    19
+   ],
+   "notes": [
+    {
+     "chapters": [
+      6
+     ],
+     "text": "In the asset-pricing comparison of Chapter 6, $p_t$ is a stock price, the present value of dividends $d_t$."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "In the Cagan-style monetarist model of Chapter 19, $p$ without a subscript is the steady-state log price level, $p = m - y + \\alpha v r$ (19.6)."
+    },
+    {
+     "chapters": [
+      24
+     ],
+     "text": "The Chapter 24 slider $p$ is something else: a stylized VAR lag length, not a price."
+    }
+   ],
+   "related": [
+    "P",
+    "pi",
+    "m_log"
+   ]
+  },
+  {
+   "id": "P_star",
+   "tex": "P_t^*",
+   "texForms": [
+    "P^*_t",
+    "P^*",
+    "P_1^*"
+   ],
+   "name": "price-level target",
+   "aliases": [
+    "price level target",
+    "p star",
+    "p*",
+    "target price level",
+    "p_t star"
+   ],
+   "category": "price-level",
+   "meaning": "A price level the government or central bank aims for. A star marks a target or equilibrium value; with fiscal backing, a government can make $P_t^*$ the equilibrium by promising surpluses that value debt at that price level.",
+   "eq": "\\frac{B_{t-1}}{P_t^*} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+   "eqRef": "(8.2)",
+   "chapters": [
+    1,
+    6,
+    8,
+    9,
+    25
+   ],
+   "notes": [
+    {
+     "chapters": [
+      1
+     ],
+     "text": "In Chapter 1 the stylized fiscal rule $s_1 = \\alpha\\,B_0/P_1^* + \\gamma(B_0/P_1 - B_0/P_1^*)$ uses $P_1^*$ as the price level the surplus plan is built around."
+    },
+    {
+     "chapters": [
+      9
+     ],
+     "text": "Chapter 9 builds rules around $P_t^*$, e.g. a surplus that responds to the price-level gap, $s_{p,t} = \\theta_P(P_t - P_t^*)$ (9.13)."
+    }
+   ],
+   "related": [
+    "P",
+    "pi_star",
+    "theta_P",
+    "star"
+   ]
+  },
+  {
+   "id": "Pi_gross",
+   "tex": "\\Pi_t",
+   "texForms": [
+    "\\Pi_{t+1}"
+   ],
+   "name": "gross inflation rate",
+   "aliases": [
+    "gross inflation",
+    "capital pi",
+    "Π",
+    "pi gross",
+    "big pi"
+   ],
+   "category": "price-level",
+   "meaning": "Inflation measured as a ratio, $\\Pi_t = P_t/P_{t-1}$, so 3 percent inflation is $\\Pi = 1.03$. Used where the model is kept nonlinear instead of logged.",
+   "eq": "1 + i_t = \\Pi_{t+1} \\frac{u_c(y, M_t / P_t)}{\\beta u_c(y, M_{t+1} / P_{t+1})} = \\Pi_{t+1}(1 + r_t)",
+   "eqRef": "(16.31)",
+   "chapters": [
+    16
+   ],
+   "notes": [
+    {
+     "chapters": [
+      4
+     ],
+     "text": "In the Chapter 4 decomposition chart, $\\Pi_e$ is the site’s label for the total unexpected inflation of an episode, split into surplus, growth and discount-rate news."
+    }
+   ],
+   "related": [
+    "pi",
+    "Phi"
+   ]
+  },
+  {
+   "id": "pi",
+   "tex": "\\pi_t",
+   "texForms": [
+    "\\pi_{t+1}",
+    "\\pi_0"
+   ],
+   "name": "inflation rate",
+   "aliases": [
+    "inflation",
+    "pi",
+    "π",
+    "π_t",
+    "inflation rate",
+    "log inflation"
+   ],
+   "category": "price-level",
+   "meaning": "The net (or log) inflation rate, roughly $\\log(P_t/P_{t-1})$. Following the book, $\\pi_{t+1}$ is the inflation between $t$ and $t+1$; in sticky-price chapters $\\pi_t$ is also the deviation of inflation from its steady state.",
+   "eq": "\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t",
+   "eqRef": "(5.2)",
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    12,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26
+   ],
+   "related": [
+    "P",
+    "Pi_gross",
+    "pi_e",
+    "pi_star",
+    "i",
+    "x"
+   ]
+  },
+  {
+   "id": "pi_e",
+   "tex": "\\pi^e_t",
+   "texForms": [
+    "\\pi_t^e",
+    "\\pi^e"
+   ],
+   "name": "expected inflation",
+   "aliases": [
+    "expected inflation",
+    "pi e",
+    "inflation expectations",
+    "π^e",
+    "πe",
+    "adaptive expectations"
+   ],
+   "category": "price-level",
+   "meaning": "What people expect inflation to be. With rational expectations it equals $E_t\\pi_{t+1}$; Chapter 17’s old-Keynesian model instead lets it adapt to past inflation, e.g. $\\pi^e_t = \\pi_{t-1}$.",
+   "eq": "\\pi_t = \\pi_t^e + \\kappa x_t",
+   "eqRef": "(17.2)",
+   "chapters": [
+    17,
+    18
+   ],
+   "notes": [
+    {
+     "chapters": [
+      18
+     ],
+     "text": "Chapter 18’s learning chart updates expectations by a gain $g$: $\\pi^e_t = \\pi^e_{t-1} + g(\\pi_{t-1} - \\pi^e_{t-1})$."
+    }
+   ],
+   "related": [
+    "pi",
+    "E_t",
+    "g"
+   ]
+  },
+  {
+   "id": "pi_star",
+   "tex": "\\pi^*",
+   "texForms": [
+    "\\pi^*_t",
+    "\\pi_t^*",
+    "\\pi_{t+1}^*"
+   ],
+   "name": "inflation target",
+   "aliases": [
+    "inflation target",
+    "pi star",
+    "π*",
+    "pi*",
+    "target inflation"
+   ],
+   "category": "price-level",
+   "meaning": "The inflation rate policy aims for. In the book’s new-Keynesian rules $i_t = i_t^* + \\phi(\\pi_t - \\pi_t^*)$, $\\pi_t^*$ is the equilibrium path the central bank wants, and $\\phi$ only governs what would happen off that path.",
+   "eq": "i_t = i_t^* + \\phi ( \\pi_t - \\pi_t^* )",
+   "eqRef": "(16.12)",
+   "chapters": [
+    1,
+    9,
+    12,
+    16,
+    17,
+    18,
+    20,
+    22,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      5
+     ],
+     "text": "In Chapter 5, $\\pi^*$ also appears inside the latent-debt equation (5.55): the inflation path selected by fiscal policy."
+    },
+    {
+     "chapters": [
+      12
+     ],
+     "text": "Chapter 12’s Taylor-rule chart uses $\\pi^*$ as the steady inflation target in $i_t = r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_x x_t$."
+    },
+    {
+     "chapters": [
+      17
+     ],
+     "text": "In §17’s equilibrium-selection discussion, starred variables ($x^*_t$, $\\pi^*_t$, $i^*_t$) are the equilibrium the central bank wants to select (17.23)–(17.27)."
+    }
+   ],
+   "related": [
+    "i_star",
+    "phi",
+    "P_star",
+    "star"
+   ]
+  },
+  {
+   "id": "pi_bar",
+   "tex": "\\bar\\pi",
+   "name": "steady-state inflation under a peg",
+   "aliases": [
+    "pi bar",
+    "steady state inflation",
+    "long run inflation",
+    "π̄"
+   ],
+   "category": "price-level",
+   "meaning": "The inflation rate an economy settles at when the nominal rate is held at a fixed level: by the Fisher relation, $\\bar\\pi = \\bar\\imath - r$.",
+   "eq": "i_t = \\bar\\imath,\\quad \\bar\\pi = \\bar\\imath - r",
+   "chapters": [
+    12,
+    18
+   ],
+   "related": [
+    "i_bar",
+    "r",
+    "pi"
+   ]
+  },
+  {
+   "id": "B",
+   "tex": "B_{t-1}",
+   "texForms": [
+    "B_t",
+    "B_0",
+    "B_{-1}"
+   ],
+   "name": "nominal debt (face value)",
+   "aliases": [
+    "nominal debt",
+    "government debt",
+    "b_{t-1}",
+    "capital b",
+    "bonds",
+    "face value",
+    "b0"
+   ],
+   "category": "debt",
+   "meaning": "The dollar face value of government bonds. $B_{t-1}$ is the debt sold at $t-1$ that comes due at $t$, so $B_{t-1}/P_t$ is the real claim the government must meet with surpluses (or new borrowing backed by later surpluses). Without a maturity superscript it means one-period debt or the total stock.",
+   "eq": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}.",
+   "eqRef": "(2.7)",
+   "chapters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    14,
+    15,
+    16,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "related": [
+    "B_maturity",
+    "P",
+    "s",
+    "b_real",
+    "V"
+   ]
+  },
+  {
+   "id": "B_maturity",
+   "tex": "B_t^{(t+j)}",
+   "texForms": [
+    "B_{t-1}^{(t+j)}",
+    "B_{t-1}^{(t)}",
+    "B^{(j)}",
+    "B_0^{(j)}",
+    "B_{-1}^{(j)}"
+   ],
+   "name": "nominal debt by maturity",
+   "aliases": [
+    "debt by maturity",
+    "maturity structure",
+    "b superscript",
+    "zero coupon debt",
+    "b_t^(t+j)"
+   ],
+   "category": "debt",
+   "meaning": "Face value of zero-coupon debt outstanding at the end of $t$ that pays one dollar each at date $t+j$. $B_{t-1}^{(t)}$ is the part coming due today. Summing $Q_t^{(t+j)}B_{t-1}^{(t+j)}$ over $j$ gives the market value of the whole debt.",
+   "eq": "\\frac{\\sum_{j=0}^{\\infty} Q_t^{(t+j)} B_{t-1}^{(t+j)}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+   "eqRef": "(3.3)",
+   "chapters": [
+    3,
+    7,
+    26
+   ],
+   "related": [
+    "B",
+    "Q",
+    "omega",
+    "W_weights",
+    "B_tilde"
+   ]
+  },
+  {
+   "id": "B_tilde",
+   "tex": "\\tilde B^{(j)}",
+   "texForms": [
+    "\\tilde{B}^{(j)}",
+    "\\tilde{B}_t^{(j)}",
+    "\\tilde{B}_0^{(j)}"
+   ],
+   "name": "bonds bought or sold in QE",
+   "aliases": [
+    "b tilde",
+    "qe bonds",
+    "central bank bond purchases",
+    "quantitative easing"
+   ],
+   "category": "debt",
+   "meaning": "In Chapter 7’s quantitative-easing analysis, the change in the public’s holdings of maturity-$j$ bonds caused by the central bank buying or selling them, after which the bonds are left to run off.",
+   "eq": "\\tilde{B}_t^{(j)} = \\tilde{B}_0^{(j)}, \\quad j = 1, 2, 3, \\ldots",
+   "eqRef": "(7.22)",
+   "chapters": [
+    7
+   ],
+   "notes": [
+    {
+     "chapters": [
+      7
+     ],
+     "text": "The QE chart writes the purchase as a share $\\phi$ of private bonds: $-\\sum_j Q^{(j)}\\tilde B^{(j)} = \\phi\\sum_j Q^{(j)}B^{(j)} = \\Delta M$."
+    }
+   ],
+   "related": [
+    "B_maturity",
+    "Delta_M",
+    "phi"
+   ]
+  },
+  {
+   "id": "b_real",
+   "tex": "b_t",
+   "texForms": [
+    "b_{t-1}",
+    "b_0",
+    "b_{t+1}",
+    "b"
+   ],
+   "name": "real (indexed) debt; debt-to-GDP",
+   "aliases": [
+    "real debt",
+    "indexed debt",
+    "debt to gdp",
+    "debt/gdp",
+    "b",
+    "little b"
+   ],
+   "category": "debt",
+   "meaning": "Debt promised in goods rather than dollars (inflation-indexed debt). Because its real value is fixed, inflation cannot devalue it; surpluses must pay it in full. Many of the site’s charts also use $b_t$ for the debt-to-GDP ratio.",
+   "eq": "\\frac{B_{t-1}}{P_t} + b_{t-1} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+   "eqRef": "(8.3)",
+   "chapters": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    10,
+    16,
+    19,
+    22
+   ],
+   "notes": [
+    {
+     "chapters": [
+      3,
+      6
+     ],
+     "text": "The debt-dynamics charts use $b_t$ (and the slider $b_0$) for debt as a fraction of GDP, evolving as $b_{t+1} = \\tfrac{1+r}{1+g}b_t - s$."
+    },
+    {
+     "chapters": [
+      9
+     ],
+     "text": "In the Chapter 9 charts $b$ is current debt/GDP; the rule $s_t = s_0 + \\alpha(b_t - b^*)$ pulls it toward a target $b^*$."
+    },
+    {
+     "chapters": [
+      10
+     ],
+     "text": "Chapter 10 uses $\\hat b_t$ for the central bank’s holdings of real assets, with price $\\hat q_t$ and payout $\\hat s_t$ per share."
+    },
+    {
+     "chapters": [
+      22
+     ],
+     "text": "The Chapter 22 simulation regresses surpluses on lagged debt $b_{t-1}$."
+    }
+   ],
+   "related": [
+    "B",
+    "b_star",
+    "V",
+    "s"
+   ]
+  },
+  {
+   "id": "b_star",
+   "tex": "b^*",
+   "name": "debt target",
+   "aliases": [
+    "debt target",
+    "b star",
+    "b*",
+    "target debt"
+   ],
+   "category": "debt",
+   "meaning": "A target for the debt-to-GDP ratio in the site’s illustrative surplus rules: surpluses rise when debt is above $b^*$ and fall when it is below. It is a stylized chart parameter, not book notation.",
+   "eq": "s_t = s_0 + \\alpha\\,(b_t - b^*)",
+   "chapters": [
+    3,
+    9
+   ],
+   "notes": [
+    {
+     "chapters": [
+      3
+     ],
+     "text": "In Chapter 3’s phase diagram the surplus adjusts gradually: $\\dot s_t = \\theta_{sb}(b_t - b^*)$."
+    }
+   ],
+   "related": [
+    "b_real",
+    "alpha",
+    "theta_sb"
+   ]
+  },
+  {
+   "id": "V",
+   "tex": "V_t",
+   "texForms": [
+    "V_{t+1}"
+   ],
+   "name": "real value of government debt",
+   "aliases": [
+    "real value of debt",
+    "market value of debt",
+    "v_t capital",
+    "capital v",
+    "debt value"
+   ],
+   "category": "debt",
+   "meaning": "The real market value of outstanding government debt, e.g. $V_t = B_t/P_t$ with one-period debt, or debt divided by GDP when scaled. The valuation equation says $V_t$ equals the present value of future surpluses.",
+   "eq": "dV_t = -s_t dt + V_t dR_t.",
+   "eqRef": "(3.39)",
+   "chapters": [
+    2,
+    3,
+    5,
+    6,
+    9,
+    10,
+    22
+   ],
+   "notes": [
+    {
+     "chapters": [
+      6,
+      11,
+      19
+     ],
+     "text": "Without a subscript, $V$ can instead be the velocity of money, $MV = Py$; see the velocity entry."
+    }
+   ],
+   "related": [
+    "v",
+    "v_star",
+    "B",
+    "V_velocity"
+   ]
+  },
+  {
+   "id": "v",
+   "tex": "v_t",
+   "texForms": [
+    "v_{t+1}",
+    "v_{-1}",
+    "v"
+   ],
+   "name": "log real value of debt",
+   "aliases": [
+    "log debt",
+    "v",
+    "little v",
+    "debt deviation",
+    "v_t"
+   ],
+   "category": "debt",
+   "meaning": "The log of the real value of government debt, or its proportional deviation from steady state. It is the state variable of the linearized debt flow, rising with returns paid and falling with surpluses and inflation.",
+   "eq": "\\rho v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde{s}_{t+1}.",
+   "eqRef": "(5.16)",
+   "chapters": [
+    3,
+    4,
+    5,
+    7,
+    8,
+    16,
+    20,
+    22,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      8
+     ],
+     "text": "The Chapter 8 slider $v$ is the level of total debt relative to GDP, split between nominal and indexed debt."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "In the Cagan model (19.5) the $v$ in $\\alpha v$ belongs to the money-demand side (velocity), not to government debt."
+    }
+   ],
+   "related": [
+    "V",
+    "v_star",
+    "rho",
+    "s_tilde"
+   ]
+  },
+  {
+   "id": "v_star",
+   "tex": "v_t^*",
+   "texForms": [
+    "v^*_t",
+    "v_{t+1}^*",
+    "V_t^*",
+    "V^*",
+    "v^*"
+   ],
+   "name": "latent debt value (active fiscal policy)",
+   "aliases": [
+    "latent debt",
+    "v star",
+    "v*",
+    "v_t star",
+    "active fiscal state"
+   ],
+   "category": "debt",
+   "meaning": "A shadow version of the debt value that the fiscal rule responds to. Under active fiscal policy surpluses respond to $v_t^*$ rather than to actual debt, and in equilibrium $v_t^* = v_t$; the distinction is what lets fiscal policy select the equilibrium.",
+   "eq": "\\tilde{s}_{t+1} = \\alpha v_{t}^{*} + u_{s,t+1}",
+   "eqRef": "(5.22)",
+   "chapters": [
+    5,
+    9,
+    16,
+    22,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      9
+     ],
+     "text": "Chapter 9 writes it in levels, $V_t^*$, with the rule $s_t = s_{0,t} + \\alpha V_t^*$ (9.4)."
+    }
+   ],
+   "related": [
+    "v",
+    "alpha",
+    "gamma",
+    "s_0t"
+   ]
+  },
+  {
+   "id": "D_default",
+   "tex": "D_t",
+   "texForms": [
+    "D_{t+1}"
+   ],
+   "name": "partial-default repayment fraction",
+   "aliases": [
+    "default",
+    "partial default",
+    "haircut",
+    "repayment fraction",
+    "d_t"
+   ],
+   "category": "debt",
+   "meaning": "The share of the debt coming due at $t$ that the government actually repays; $D_t < 1$ is a partial default. A surprise write-down absorbs a fiscal shock with less inflation.",
+   "eq": "\\frac{B_{t-1} D_t}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}",
+   "eqRef": "(8.5)",
+   "chapters": [
+    8
+   ],
+   "related": [
+    "B",
+    "D_op"
+   ]
+  },
+  {
+   "id": "omega",
+   "tex": "\\omega",
+   "texForms": [
+    "\\omega^j",
+    "\\omega_{j,t}"
+   ],
+   "name": "maturity structure (geometric)",
+   "aliases": [
+    "omega",
+    "ω",
+    "maturity",
+    "maturity structure",
+    "geometric maturity",
+    "debt maturity",
+    "duration"
+   ],
+   "category": "debt",
+   "meaning": "Rate at which a geometric debt portfolio rolls off: debt due $j$ periods ahead is proportional to $\\omega^j$. $\\omega = 0$ is all one-period debt; $\\omega \\to 1$ approaches perpetuities. Long maturity lets a fiscal shock be absorbed by lower bond prices and spread-out future inflation. For a non-geometric structure, $\\omega_{j,t}$ is the ratio of debt due in $j$ periods to debt due next period.",
+   "eq": "r^n_{t+1} = \\omega q_{t+1} - q_t.",
+   "eqRef": "(5.21)",
+   "chapters": [
+    3,
+    4,
+    5,
+    7,
+    8,
+    23,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      3
+     ],
+     "text": "In continuous time the decay is $e^{-\\omega j}$, so the units differ from discrete time; the book sometimes writes $\\varpi$ for the continuous-time rate, with $\\omega = e^{-\\varpi}$."
+    },
+    {
+     "chapters": [
+      3,
+      4,
+      8
+     ],
+     "text": "In the sums $\\sum_j \\omega^j \\Delta E_{t+1}\\pi_{t+1+j}$ of (3.22)–(3.23) and (4.14), $\\omega$ weights future inflation: long debt is devalued by inflation over its whole life."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "The Online Appendix maturity-jump model has a slider for $\\omega$."
+    }
+   ],
+   "related": [
+    "varpi",
+    "q",
+    "Q",
+    "B_maturity",
+    "r_n"
+   ]
+  },
+  {
+   "id": "varpi",
+   "tex": "\\varpi",
+   "name": "continuous-time maturity parameter",
+   "aliases": [
+    "varpi",
+    "pomega",
+    "continuous time maturity",
+    "ϖ"
+   ],
+   "category": "debt",
+   "meaning": "The continuous-time counterpart of the maturity parameter: debt maturing $j$ years ahead is proportional to $e^{-\\varpi j}$, so $\\omega = e^{-\\varpi}$. Often just written $\\omega$ when the context is clear.",
+   "chapters": [
+    3
+   ],
+   "related": [
+    "omega"
+   ]
+  },
+  {
+   "id": "W_weights",
+   "tex": "W_t^{(j)}",
+   "texForms": [
+    "W_t^{(1)}",
+    "W_t^{(2)}",
+    "W_t^{(3)}"
+   ],
+   "name": "weights in the long-term debt formula",
+   "aliases": [
+    "w superscript j",
+    "long term debt weights",
+    "w_t^(j)",
+    "weights"
+   ],
+   "category": "debt",
+   "meaning": "Weights built from the maturity structure that appear when Chapter 7 solves the valuation equation with long-term debt; they show how debt of each maturity transmits future surpluses into today’s price level.",
+   "chapters": [
+    7
+   ],
+   "related": [
+    "B_maturity",
+    "W"
+   ]
+  },
+  {
+   "id": "B_CB",
+   "tex": "B^{CB}",
+   "texForms": [
+    "\\Delta B^{CB}"
+   ],
+   "name": "government bonds held by the central bank",
+   "aliases": [
+    "central bank bonds",
+    "b cb",
+    "bcb",
+    "central bank balance sheet"
+   ],
+   "category": "debt",
+   "meaning": "Treasury debt on the asset side of the central bank’s balance sheet. Buying it with newly created reserves (an open-market operation) swaps one government liability for another.",
+   "eq": "B^{CB} + R^* + L = M + \\text{Res} + E^{CB}",
+   "chapters": [
+    10,
+    11
+   ],
+   "related": [
+    "Res",
+    "M",
+    "E_CB",
+    "B_pub",
+    "Delta_M"
+   ]
+  },
+  {
+   "id": "B_pub",
+   "tex": "B^{\\text{pub}}",
+   "name": "bonds held by the public",
+   "aliases": [
+    "public debt",
+    "b pub",
+    "privately held debt",
+    "bonds held by the public"
+   ],
+   "category": "debt",
+   "meaning": "Government bonds in private hands. In an open-market purchase the central bank buys them with money, so $\\Delta M = -\\Delta B^{\\text{pub}}$ and total government liabilities are unchanged.",
+   "eq": "\\Delta B^{CB} = \\Delta M = -\\Delta B^{\\text{pub}}",
+   "chapters": [
+    11
+   ],
+   "related": [
+    "B_CB",
+    "Delta_M",
+    "B"
+   ]
+  },
+  {
+   "id": "Delta_B",
+   "tex": "\\Delta B",
+   "texForms": [
+    "\\Delta B_t"
+   ],
+   "name": "new bond issuance",
+   "aliases": [
+    "bond issuance",
+    "delta b",
+    "new debt",
+    "borrowing"
+   ],
+   "category": "debt",
+   "meaning": "The change in outstanding nominal debt in a period, i.e. new borrowing. In the Chapter 10 budget identity it is one of the ways (with money creation and taxes) to pay for spending and interest.",
+   "eq": "\\Delta M_t + \\Delta B_t + T_t = G_t + i_{t-1}B_{t-1}",
+   "chapters": [
+    1,
+    10,
+    11
+   ],
+   "related": [
+    "B",
+    "Delta_M",
+    "G",
+    "T"
+   ]
+  },
+  {
+   "id": "s",
+   "tex": "s_t",
+   "texForms": [
+    "s_{t+j}",
+    "s_{t+1}",
+    "s_1",
+    "s_0",
+    "s"
+   ],
+   "name": "real primary surplus",
+   "aliases": [
+    "surplus",
+    "primary surplus",
+    "s",
+    "fiscal surplus",
+    "real surplus",
+    "taxes less spending"
+   ],
+   "category": "surplus",
+   "meaning": "Tax revenue minus government spending, excluding interest payments, in units of goods (or as a share of GDP). The present value of these surpluses is what backs the real value of government debt.",
+   "eq": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}.",
+   "eqRef": "(2.7)",
+   "chapters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      0,
+      9
+     ],
+     "text": "On the Chapter 0 and 9 charts the slider $s$ is a constant surplus (or surplus commitment) per period."
+    },
+    {
+     "chapters": [
+      6
+     ],
+     "text": "In Chapter 6 the slider $s$ is the primary surplus as a share of GDP in the debt-dynamics chart."
+    }
+   ],
+   "related": [
+    "s_tilde",
+    "B",
+    "P",
+    "beta",
+    "G",
+    "tau"
+   ]
+  },
+  {
+   "id": "s_tilde",
+   "tex": "\\tilde s",
+   "texForms": [
+    "\\tilde{s}",
+    "\\tilde s_t",
+    "\\tilde{s}_{t+1}"
+   ],
+   "name": "surplus scaled by the value of debt",
+   "aliases": [
+    "s tilde",
+    "tilde s",
+    "surplus ratio",
+    "s̃",
+    "scaled surplus",
+    "s~"
+   ],
+   "category": "surplus",
+   "meaning": "The real primary surplus divided by the steady-state value of debt, $\\tilde s_t = s_t/V$, so it is measured in the same units as returns and inflation. This scaling keeps the linearized debt identities simple.",
+   "eq": "\\rho v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde{s}_{t+1}.",
+   "eqRef": "(5.16)",
+   "chapters": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    12,
+    16,
+    20,
+    22,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      20
+     ],
+     "text": "Chapter 20’s deficit chart writes the deficit as $d_t = -\\tilde s_t$."
+    }
+   ],
+   "related": [
+    "s",
+    "v",
+    "rho",
+    "eps_Sigma",
+    "eps_s"
+   ]
+  },
+  {
+   "id": "s_hat",
+   "tex": "\\hat{s}",
+   "texForms": [
+    "\\hat s"
+   ],
+   "name": "s-hat (locally defined surplus measure)",
+   "aliases": [
+    "s hat",
+    "ŝ",
+    "hat s"
+   ],
+   "category": "surplus",
+   "meaning": "A surplus-like payout defined where it is used. In Chapter 10 $\\hat s_t$ is the real payout per unit of real assets the central bank holds; Chapter 9’s (9.22) uses $\\hat s$ for the surplus in its linearized valuation equation.",
+   "chapters": [
+    9,
+    10
+   ],
+   "related": [
+    "s",
+    "b_real"
+   ]
+  },
+  {
+   "id": "s_0t",
+   "tex": "s_{0,t}",
+   "texForms": [
+    "s_0"
+   ],
+   "name": "exogenous part of the surplus",
+   "aliases": [
+    "s0",
+    "s zero",
+    "s_0",
+    "baseline surplus",
+    "surplus intercept"
+   ],
+   "category": "surplus",
+   "meaning": "The component of the surplus that does not respond to debt in a fiscal rule like $s_t = s_{0,t} + \\alpha V_t^*$; the response term is added on top.",
+   "eq": "s_t = s_{0,t} + \\alpha V_t^*.",
+   "eqRef": "(9.4)",
+   "chapters": [
+    5,
+    9
+   ],
+   "related": [
+    "s",
+    "alpha",
+    "v_star"
+   ]
+  },
+  {
+   "id": "Delta_s",
+   "tex": "\\Delta s",
+   "name": "surplus news (size of a revision)",
+   "aliases": [
+    "delta s",
+    "surplus news",
+    "surplus cut",
+    "surplus revision",
+    "δs",
+    "Δs"
+   ],
+   "category": "surplus",
+   "meaning": "A change in the expected surplus path, used by the site’s charts to show how news about future surpluses moves today’s price level.",
+   "eq": "s^{\\text{new}}_{t+j} = \\bar s + \\Delta s \\cdot \\mathbf{1}\\{ j \\ge k \\}",
+   "chapters": [
+    1,
+    2,
+    8
+   ],
+   "notes": [
+    {
+     "chapters": [
+      2
+     ],
+     "text": "Chapter 2: the surplus path is revised by $\\Delta s$ from period $k$ on."
+    },
+    {
+     "chapters": [
+      8
+     ],
+     "text": "Chapter 8: a surplus cut of $\\Delta s$ on impact that decays at rate $\\eta_s$, $\\Delta E_0 s_j = -\\Delta s\\,\\eta_s^j$."
+    }
+   ],
+   "related": [
+    "s",
+    "s_bar",
+    "k",
+    "DeltaE"
+   ]
+  },
+  {
+   "id": "s_bar",
+   "tex": "\\bar s",
+   "texForms": [
+    "\\bar s_0",
+    "\\bar s_1"
+   ],
+   "name": "s-bar (baseline level)",
+   "aliases": [
+    "s bar",
+    "baseline surplus",
+    "spread",
+    "s̄",
+    "bar s"
+   ],
+   "category": "surplus",
+   "meaning": "A constant reference level. In Chapter 2 it is the expected surplus per period before news arrives.",
+   "chapters": [
+    2,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix CES money-demand model, $\\bar s_0$ and $\\bar s_1$ are instead the interest spread $i - i^m$ before and after a change, not surpluses."
+    }
+   ],
+   "related": [
+    "s",
+    "Delta_s",
+    "i_m"
+   ]
+  },
+  {
+   "id": "G",
+   "tex": "G_t",
+   "texForms": [
+    "G"
+   ],
+   "name": "government spending",
+   "aliases": [
+    "government spending",
+    "g capital",
+    "spending",
+    "purchases"
+   ],
+   "category": "surplus",
+   "meaning": "Government purchases. The primary surplus is taxes minus spending, so higher $G$ lowers the surplus for a given tax rate.",
+   "eq": "s_t = (T_t - G_t)/P_t",
+   "chapters": [
+    6,
+    10
+   ],
+   "notes": [
+    {
+     "chapters": [
+      6
+     ],
+     "text": "Chapter 6’s Laffer chart uses $s(\\tau) = \\tau y(\\tau) - G$ with a constant $G$."
+    }
+   ],
+   "related": [
+    "s",
+    "tau",
+    "T"
+   ]
+  },
+  {
+   "id": "tau",
+   "tex": "\\tau",
+   "name": "tax rate; integration variable",
+   "aliases": [
+    "tau",
+    "τ",
+    "tax rate",
+    "tax"
+   ],
+   "category": "surplus",
+   "meaning": "A tax rate, e.g. surpluses $s_t = \\tau y_t$. In continuous-time formulas $\\tau$ is also the dummy variable of an integral, as in $\\int_0^\\infty e^{-r\\tau}s_{t+\\tau}\\,d\\tau$.",
+   "chapters": [
+    3,
+    5,
+    6,
+    7
+   ],
+   "notes": [
+    {
+     "chapters": [
+      6
+     ],
+     "text": "Chapter 6’s Laffer chart: output shrinks with the tax rate, $y(\\tau) = y_0(1-\\tau)^{\\varepsilon}$, so revenue and the present value of surpluses peak at an interior $\\tau$."
+    },
+    {
+     "chapters": [
+      3,
+      5
+     ],
+     "text": "In Chapters 3 and 5, $\\tau$ is mostly the integration variable of continuous-time present values."
+    },
+    {
+     "chapters": [
+      7
+     ],
+     "text": "Chapter 7’s yield-curve slider $\\tau$ is a decay scale in years for the curve’s shape, not a tax rate."
+    }
+   ],
+   "related": [
+    "s",
+    "G",
+    "y"
+   ]
+  },
+  {
+   "id": "S_deficit",
+   "tex": "S",
+   "name": "deficit size (Chapter 20 chart)",
+   "aliases": [
+    "deficit size",
+    "s capital",
+    "stimulus size"
+   ],
+   "category": "surplus",
+   "meaning": "The size of the temporary deficit in Chapter 20’s fiscal-stimulus chart: $d_t = -\\tilde s_t = S$ for a window of periods.",
+   "eq": "d_t = -\\tilde s_t = S \\;(5 \\le t < 15)",
+   "chapters": [
+    20
+   ],
+   "related": [
+    "s_tilde",
+    "d",
+    "f_backing"
+   ]
+  },
+  {
+   "id": "w_news",
+   "tex": "w_{\\tilde s}",
+   "texForms": [
+    "w_r",
+    "w_g"
+   ],
+   "name": "news weights (Chapter 4 decomposition)",
+   "aliases": [
+    "weights",
+    "news weights",
+    "w s tilde",
+    "w_r",
+    "w_g",
+    "surplus news weight"
+   ],
+   "category": "other",
+   "meaning": "Illustrative weights that split an episode’s unexpected inflation into surplus news ($w_{\\tilde s}$), growth news ($w_g$) and discount-rate news ($w_r$). They only set the shares in the chart; they are not estimated.",
+   "eq": "\\text{bar}_{\\tilde s} = \\frac{w_{\\tilde s}}{w_{\\tilde s} + w_g + w_r}\\, \\Pi_e",
+   "chapters": [
+    4
+   ],
+   "related": [
+    "s_tilde",
+    "g",
+    "r",
+    "DeltaE"
+   ]
+  },
+  {
+   "id": "w_covid",
+   "tex": "w_f",
+   "texForms": [
+    "w_m",
+    "w_s"
+   ],
+   "name": "fiscal / monetary / supply weights (Chapter 21)",
+   "aliases": [
+    "w f",
+    "fiscal weight",
+    "monetary weight",
+    "supply weight",
+    "w_m",
+    "w_s"
+   ],
+   "category": "other",
+   "meaning": "Illustrative weights in Chapter 21’s chart that divide the 2021–2022 inflation into fiscal ($w_f$), monetary ($w_m$) and supply ($w_s$) shares. A stylized split, not an estimate.",
+   "eq": "\\pi^{k}_t = \\frac{w_k}{w_f + w_m + w_s}\\, \\pi_t",
+   "chapters": [
+    21
+   ],
+   "related": [
+    "pi"
+   ]
+  },
+  {
+   "id": "w_maturity",
+   "tex": "w_S",
+   "texForms": [
+    "w_M"
+   ],
+   "name": "maturity weights (Chapter 7 chart)",
+   "aliases": [
+    "w s",
+    "w m",
+    "short end weight",
+    "mid weight",
+    "maturity weights"
+   ],
+   "category": "other",
+   "meaning": "Weights in Chapter 7’s maturity-structure chart: $w_S$ puts debt at 1–5 year maturities and $w_M$ at 6–15 years, the rest going long. They shape the debt profile used to price the portfolio.",
+   "eq": "w_j \\propto w_S/5,\\  j = 1,\\dots,5",
+   "chapters": [
+    7
+   ],
+   "related": [
+    "B_maturity",
+    "omega",
+    "y_yield"
+   ]
+  },
+  {
+   "id": "i",
+   "tex": "i_t",
+   "texForms": [
+    "i_{t-1}",
+    "i_{t+j}"
+   ],
+   "name": "nominal interest rate",
+   "aliases": [
+    "nominal interest rate",
+    "interest rate",
+    "i",
+    "policy rate",
+    "nominal rate",
+    "fed funds"
+   ],
+   "category": "rates-returns",
+   "meaning": "The net (or log) nominal interest rate on one-period debt from $t$ to $t+1$; it is known at $t$. In the book’s models it is the central bank’s instrument.",
+   "eq": "i_t \\approx r + E_t \\pi_{t+1}.",
+   "eqRef": "(2.16)",
+   "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    10,
+    11,
+    12,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26
+   ],
+   "related": [
+    "i_star",
+    "i_m",
+    "r",
+    "theta_ipi",
+    "phi",
+    "pi"
+   ]
+  },
+  {
+   "id": "i_m",
+   "tex": "i^m_t",
+   "texForms": [
+    "i_t^m",
+    "i^m"
+   ],
+   "name": "interest rate on money (reserves)",
+   "aliases": [
+    "interest on reserves",
+    "i m",
+    "ioer",
+    "interest on money",
+    "i^m"
+   ],
+   "category": "rates-returns",
+   "meaning": "The interest the central bank pays on money, chiefly on bank reserves. The spread $i_t - i^m_t$ is what holding money costs; when it is zero, money and bonds are perfect substitutes.",
+   "eq": "B_{t-1} + M_{t-1} = P_t s_t + \\frac{1}{1 + i_t} B_t + \\frac{1}{1 + i_t^m} M_t",
+   "eqRef": "(3.12)",
+   "chapters": [
+    3,
+    11,
+    26
+   ],
+   "related": [
+    "i",
+    "M",
+    "Res",
+    "s_bar"
+   ]
+  },
+  {
+   "id": "i_star",
+   "tex": "i^*_t",
+   "texForms": [
+    "i_t^*",
+    "i^*"
+   ],
+   "name": "interest-rate target / equilibrium rate",
+   "aliases": [
+    "i star",
+    "i*",
+    "target rate",
+    "equilibrium interest rate"
+   ],
+   "category": "rates-returns",
+   "meaning": "The interest-rate path consistent with the equilibrium the central bank wants. In rules like $i_t = i^*_t + \\phi(\\pi_t - \\pi^*_t)$ it pins down the equilibrium path; $\\phi$ describes only the off-equilibrium threat.",
+   "eq": "i_t = i_t^* + \\phi ( \\pi_t - \\pi_t^* )",
+   "eqRef": "(16.12)",
+   "chapters": [
+    1,
+    9,
+    12,
+    13,
+    16,
+    17,
+    18,
+    20,
+    22,
+    23,
+    24,
+    26
+   ],
+   "related": [
+    "i",
+    "pi_star",
+    "phi",
+    "star"
+   ]
+  },
+  {
+   "id": "i_bar",
+   "tex": "\\bar\\imath",
+   "name": "interest-rate peg",
+   "aliases": [
+    "i bar",
+    "peg",
+    "interest rate peg",
+    "fixed rate",
+    "ī"
+   ],
+   "category": "rates-returns",
+   "meaning": "A nominal interest rate held fixed. With fiscal backing a peg is stable and determinate in the fiscal theory: inflation eventually settles at $\\bar\\imath - r$.",
+   "eq": "i_t = \\bar\\imath,\\quad \\bar\\pi = \\bar\\imath - r",
+   "chapters": [
+    12,
+    18
+   ],
+   "related": [
+    "i",
+    "pi_bar"
+   ]
+  },
+  {
+   "id": "Delta_i",
+   "tex": "\\Delta i",
+   "name": "interest-rate rise",
+   "aliases": [
+    "delta i",
+    "rate rise",
+    "rate hike"
+   ],
+   "category": "rates-returns",
+   "meaning": "Size of a permanent rise in the nominal rate in the Online Appendix maturity-jump model; with long-term debt it lowers the price level on impact before inflation rises.",
+   "chapters": [
+    26
+   ],
+   "related": [
+    "i",
+    "omega"
+   ]
+  },
+  {
+   "id": "r",
+   "tex": "r_t",
+   "texForms": [
+    "r_{t+1}",
+    "r"
+   ],
+   "name": "real interest rate / real return",
+   "aliases": [
+    "real interest rate",
+    "real rate",
+    "r",
+    "real return",
+    "discount rate"
+   ],
+   "category": "rates-returns",
+   "meaning": "Without a subscript, $r$ is a constant or steady-state real interest rate. $r_t$ is the riskless real rate from $t$ to $t+1$ and $r_{t+1}$ a (possibly risky) real net return realized at $t+1$, as in the linearized debt identity.",
+   "eq": "\\rho v_{t+1} = v_t + r_{t+1} - g_{t+1} - \\tilde{s}_{t+1}",
+   "eqRef": "(3.17)",
+   "chapters": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    16,
+    19,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      3,
+      6
+     ],
+     "text": "The debt-dynamics sliders compare $r$ with the growth rate $g$: debt/GDP grows at $r - g$ less the surplus."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "In Chapter 19’s money-growth chart the nominal rate is $i = r + \\mu$."
+    }
+   ],
+   "related": [
+    "R",
+    "r_n",
+    "r_star",
+    "i",
+    "g",
+    "rho"
+   ]
+  },
+  {
+   "id": "r_star",
+   "tex": "r^*",
+   "name": "natural real rate (site charts)",
+   "aliases": [
+    "r star",
+    "r*",
+    "natural rate",
+    "neutral rate",
+    "natural real rate",
+    "r-star"
+   ],
+   "category": "rates-returns",
+   "meaning": "The real interest rate consistent with output at potential. The site’s Taylor-rule and zero-bound charts use $r^*$; the book writes such a disturbance as part of $i^*_t$ or as the shock $u_{r,t}$.",
+   "eq": "i_t = r^* + \\pi^* + \\phi_\\pi(\\pi_t - \\pi^*) + \\phi_x x_t",
+   "chapters": [
+    12,
+    16,
+    20
+   ],
+   "notes": [
+    {
+     "chapters": [
+      20
+     ],
+     "text": "In Chapter 20 the natural rate falls to $r^* < 0$ for $T$ years, $u_{r,t} = r^*$, which is what pushes the economy against the zero bound."
+    },
+    {
+     "chapters": [
+      10
+     ],
+     "text": "Not to be confused with $R^*$, foreign reserves on Chapter 10’s central-bank balance sheet."
+    }
+   ],
+   "related": [
+    "r",
+    "u_r",
+    "phi_pi",
+    "i_star"
+   ]
+  },
+  {
+   "id": "r_n",
+   "tex": "r^n_{t+1}",
+   "texForms": [
+    "r_{t+1}^n",
+    "r^n"
+   ],
+   "name": "nominal return on government debt",
+   "aliases": [
+    "nominal return",
+    "r n",
+    "bond return",
+    "return on debt",
+    "r^n"
+   ],
+   "category": "rates-returns",
+   "meaning": "The net (or log) nominal return on the government debt portfolio from $t$ to $t+1$. With one-period debt it is just $i_t$; with long-term debt it moves with bond prices, and surprises in it are how long debt absorbs fiscal news.",
+   "eq": "\\rho v_{t+1} = v_t + r^n_{t+1} - \\pi_{t+1} - \\tilde{s}_{t+1}",
+   "eqRef": "(5.19)",
+   "chapters": [
+    3,
+    5,
+    7,
+    26
+   ],
+   "related": [
+    "R_n",
+    "q",
+    "omega",
+    "i"
+   ]
+  },
+  {
+   "id": "R",
+   "tex": "R_{t+1}",
+   "texForms": [
+    "R_t",
+    "dR_t",
+    "R_{t+k}"
+   ],
+   "name": "real gross return",
+   "aliases": [
+    "gross return",
+    "r capital",
+    "real gross rate",
+    "big r"
+   ],
+   "category": "rates-returns",
+   "meaning": "A real gross rate of return: ten percent is $R = 1.10$. In the simple chapters with a constant real rate, $R = 1/\\beta$.",
+   "eq": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\left( \\prod_{k=1}^{j} \\frac{1}{R_{t+k}} \\right) s_{t+j}",
+   "eqRef": "(3.6)",
+   "chapters": [
+    1,
+    2,
+    3,
+    6
+   ],
+   "notes": [
+    {
+     "chapters": [
+      3
+     ],
+     "text": "In continuous time $dR_t$ is the instantaneous return, e.g. $dV_t = -s_t\\,dt + V_t\\,dR_t$ (3.39)."
+    },
+    {
+     "chapters": [
+      8,
+      10
+     ],
+     "text": "The Chapter 8 peg chart uses $R$ for foreign-exchange reserves (slider $R_0$), and Chapter 10’s balance sheet has foreign reserves $R^*$; see the reserves entry."
+    }
+   ],
+   "related": [
+    "r",
+    "R_n",
+    "W",
+    "reserves"
+   ]
+  },
+  {
+   "id": "R_n",
+   "tex": "R^n_{t+1}",
+   "texForms": [
+    "dR_t^n",
+    "R^n"
+   ],
+   "name": "nominal gross return",
+   "aliases": [
+    "nominal gross return",
+    "r n capital"
+   ],
+   "category": "rates-returns",
+   "meaning": "The nominal gross rate of return on government debt; $r^n$ is its net or log version. In continuous time $dR^n_t$ is the instantaneous nominal return.",
+   "chapters": [
+    3,
+    5
+   ],
+   "related": [
+    "r_n",
+    "R"
+   ]
+  },
+  {
+   "id": "Q",
+   "tex": "Q_t",
+   "texForms": [
+    "Q_t^{(t+j)}",
+    "Q^{(j)}",
+    "Q_0^{(j)}"
+   ],
+   "name": "nominal bond price",
+   "aliases": [
+    "bond price",
+    "q capital",
+    "q",
+    "price of debt",
+    "zero coupon price",
+    "q_t^(t+j)"
+   ],
+   "category": "rates-returns",
+   "meaning": "The dollar price of government bonds. $Q_t^{(t+j)}$ is the price at $t$ of a zero-coupon bond paying one dollar at $t+j$; with one-period debt $Q_t = 1/(1+i_t)$. Without a superscript it can also be the price of a geometric-coupon bond.",
+   "eq": "Q_t^{(t+j)} = E_t \\left( \\beta^j \\frac{P_t}{P_{t+j}} \\right)",
+   "eqRef": "(3.1)",
+   "chapters": [
+    2,
+    3,
+    5,
+    7,
+    8,
+    9,
+    19,
+    26
+   ],
+   "related": [
+    "q",
+    "B_maturity",
+    "y_yield",
+    "i"
+   ]
+  },
+  {
+   "id": "q",
+   "tex": "q_t",
+   "texForms": [
+    "q_{t+1}"
+   ],
+   "name": "log bond price",
+   "aliases": [
+    "log bond price",
+    "q",
+    "little q"
+   ],
+   "category": "rates-returns",
+   "meaning": "The log price of the government bond portfolio, or its proportional deviation from steady state. With geometric maturity the nominal return is $r^n_{t+1} = \\omega q_{t+1} - q_t$, so news of higher future rates lowers $q_t$ today.",
+   "eq": "r^n_{t+1} = \\omega q_{t+1} - q_t.",
+   "eqRef": "(5.21)",
+   "chapters": [
+    3,
+    5,
+    7,
+    9,
+    10,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      9
+     ],
+     "text": "In (9.28), $q_t$ is the price of real (indexed) debt."
+    },
+    {
+     "chapters": [
+      10
+     ],
+     "text": "Chapter 10’s $\\hat q_t$ is the price of the real assets held by the central bank."
+    }
+   ],
+   "related": [
+    "Q",
+    "omega",
+    "r_n"
+   ]
+  },
+  {
+   "id": "y_yield",
+   "tex": "y^{(j)}",
+   "texForms": [
+    "y(j)"
+   ],
+   "name": "yield (by maturity)",
+   "aliases": [
+    "yield",
+    "yield curve",
+    "bond yield",
+    "y(j)",
+    "long term yield"
+   ],
+   "category": "rates-returns",
+   "meaning": "The yield on a bond of maturity $j$, i.e. the constant rate that discounts its payment back to its price. The book also uses $y_t$ for the yield on a geometric-coupon bond, $Q_t = 1/(y_t + \\omega)$.",
+   "eq": "Q^{(j)} = \\big(1 + y^{(j)}\\big)^{-j}",
+   "chapters": [
+    3,
+    7
+   ],
+   "notes": [
+    {
+     "chapters": [
+      3
+     ],
+     "text": "Chapter 3’s chart draws a stylized straight-line curve $y^{(j)} = \\bar y + \\xi j$."
+    },
+    {
+     "chapters": [
+      7
+     ],
+     "text": "Chapter 7’s chart uses a Nelson–Siegel-type curve $y(j)$ set by $y_0$, $y_\\infty$, $\\tau$ and $h$."
+    }
+   ],
+   "related": [
+    "Q",
+    "y_bar",
+    "xi",
+    "y_inf",
+    "y_0",
+    "h"
+   ]
+  },
+  {
+   "id": "y_bar",
+   "tex": "\\bar y",
+   "name": "yield-curve level (Chapter 3 chart)",
+   "aliases": [
+    "y bar",
+    "yield level",
+    "ȳ"
+   ],
+   "category": "model-parameter",
+   "meaning": "The level of the stylized yield curve in Chapter 3’s chart, $y^{(j)} = \\bar y + \\xi j$. This is the site’s own illustrative parameter, not book notation.",
+   "eq": "y^{(j)} = \\bar y + \\xi\\, j",
+   "chapters": [
+    3
+   ],
+   "related": [
+    "y_yield",
+    "xi"
+   ]
+  },
+  {
+   "id": "xi",
+   "tex": "\\xi",
+   "name": "yield-curve slope (Ch. 3) / money-demand elasticity (appendix)",
+   "aliases": [
+    "xi",
+    "ξ",
+    "yield slope",
+    "slope",
+    "interest elasticity"
+   ],
+   "category": "model-parameter",
+   "meaning": "In Chapter 3’s chart, $\\xi$ is the extra yield per year of maturity in the stylized yield curve. It is the site’s own illustrative parameter.",
+   "eq": "y^{(j)} = \\bar y + \\xi\\, j",
+   "chapters": [
+    3,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix CES money model, $\\xi = 1/\\theta$ is the interest elasticity of money demand: $m_t/c_t = \\alpha^{\\xi}(i_t - i^m_t)^{-\\xi}$."
+    }
+   ],
+   "related": [
+    "y_bar",
+    "y_yield",
+    "theta"
+   ]
+  },
+  {
+   "id": "y_inf",
+   "tex": "y_\\infty",
+   "name": "long-run yield (Chapter 7 chart)",
+   "aliases": [
+    "y infinity",
+    "long run yield",
+    "long end",
+    "y_inf"
+   ],
+   "category": "model-parameter",
+   "meaning": "The yield the curve approaches at very long maturities in Chapter 7’s yield-curve chart. A display parameter that shapes the curve used to price debt.",
+   "eq": "y(j) = y_\\infty + (y_0 - y_\\infty)\\,\\tfrac{1-e^{-j/\\tau}}{j/\\tau} + \\dots",
+   "chapters": [
+    7
+   ],
+   "related": [
+    "y_0",
+    "y_yield",
+    "h",
+    "tau"
+   ]
+  },
+  {
+   "id": "y_0",
+   "tex": "y_0",
+   "name": "short-end yield (Ch. 7) / untaxed output (Ch. 6)",
+   "aliases": [
+    "y0",
+    "y zero",
+    "short rate",
+    "untaxed output"
+   ],
+   "category": "model-parameter",
+   "meaning": "A chart parameter whose meaning depends on the chapter (see notes).",
+   "chapters": [
+    6,
+    7
+   ],
+   "notes": [
+    {
+     "chapters": [
+      7
+     ],
+     "text": "Chapter 7: the yield at the very short end of the curve, $y(j) \\to y_0$ as $j \\to 0$."
+    },
+    {
+     "chapters": [
+      6
+     ],
+     "text": "Chapter 6: output with no taxes in the Laffer chart, $y(\\tau) = y_0(1-\\tau)^{\\varepsilon}$."
+    }
+   ],
+   "related": [
+    "y_inf",
+    "y_yield",
+    "y",
+    "tau"
+   ]
+  },
+  {
+   "id": "h",
+   "tex": "h",
+   "name": "yield-curve hump (Chapter 7 chart)",
+   "aliases": [
+    "h",
+    "hump",
+    "curvature"
+   ],
+   "category": "model-parameter",
+   "meaning": "Adds a hump in the middle of the stylized yield curve in Chapter 7’s chart. A display parameter, not book notation.",
+   "eq": "y(j) = \\dots + h\\left(\\tfrac{1-e^{-j/\\tau}}{j/\\tau} - e^{-j/\\tau}\\right)",
+   "chapters": [
+    7
+   ],
+   "related": [
+    "y_inf",
+    "y_0",
+    "y_yield"
+   ]
+  },
+  {
+   "id": "Lambda",
+   "tex": "\\Lambda_t",
+   "texForms": [
+    "\\Lambda_{t+j}",
+    "\\Lambda_{t+1}"
+   ],
+   "name": "stochastic discount factor",
+   "aliases": [
+    "stochastic discount factor",
+    "sdf",
+    "lambda capital",
+    "Λ",
+    "pricing kernel"
+   ],
+   "category": "rates-returns",
+   "meaning": "The stochastic discount factor: $\\Lambda_{t+j}/\\Lambda_t$ converts goods at $t+j$ into value at $t$, allowing for risk and varying real rates. With power utility $\\Lambda_t = \\beta^t u^\\prime(c_t)$. In solution methods, $\\Lambda$ can also denote the diagonal matrix of eigenvalues.",
+   "eq": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\frac{\\Lambda_{t+j}}{\\Lambda_t} s_{t+j}",
+   "eqRef": "(3.5)",
+   "chapters": [
+    3,
+    6,
+    19,
+    22,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      3
+     ],
+     "text": "The Chapter 3 appendix note also uses $\\phi_t = \\Lambda_t/P_t$ for the nominal discount factor."
+    }
+   ],
+   "related": [
+    "beta",
+    "u_c",
+    "R",
+    "lambda"
+   ]
+  },
+  {
+   "id": "W",
+   "tex": "W_t",
+   "texForms": [
+    "W_\\tau",
+    "dW_t"
+   ],
+   "name": "value of a reinvested portfolio",
+   "aliases": [
+    "w",
+    "wealth",
+    "portfolio value",
+    "reinvested portfolio",
+    "cumulative return"
+   ],
+   "category": "rates-returns",
+   "meaning": "The value of a portfolio of government debt whose payouts are all reinvested, so $W_{t+1} = R_{t+1}W_t$. Ratios $W_t/W_\\tau$ discount future surpluses at the realized return on debt.",
+   "eq": "\\frac{B_t}{P_t} = \\int_{\\tau=t}^{\\infty} \\frac{W_t}{W_\\tau} s_\\tau \\, d\\tau,",
+   "eqRef": "(3.32)",
+   "chapters": [
+    3
+   ],
+   "notes": [
+    {
+     "chapters": [
+      13
+     ],
+     "text": "Chapter 13’s $W(i) = \\tfrac12\\eta i^2$ is a different object: the welfare (shoe-leather) loss of a nominal rate $i$."
+    }
+   ],
+   "related": [
+    "R",
+    "W_weights"
+   ]
+  },
+  {
+   "id": "beta",
+   "tex": "\\beta",
+   "name": "subjective discount factor",
+   "aliases": [
+    "beta",
+    "β",
+    "discount factor",
+    "time preference",
+    "patience"
+   ],
+   "category": "model-parameter",
+   "meaning": "How much people value goods one period ahead relative to today; with a constant real rate $\\beta = 1/(1+r)$. It discounts future surpluses in the valuation equation and expected inflation in the Phillips curve.",
+   "eq": "\\frac{B_{t-1}}{P_t} = E_t \\sum_{j=0}^{\\infty} \\beta^j s_{t+j}.",
+   "eqRef": "(2.7)",
+   "chapters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    16,
+    17,
+    18,
+    19,
+    20,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      5
+     ],
+     "text": "Chapter 5’s chart sets the linearization constant $\\rho$ equal to $\\beta$, so one slider moves both."
+    }
+   ],
+   "related": [
+    "rho",
+    "delta",
+    "Lambda",
+    "beta_s",
+    "R"
+   ]
+  },
+  {
+   "id": "delta",
+   "tex": "\\delta",
+   "name": "subjective discount rate",
+   "aliases": [
+    "delta",
+    "δ",
+    "discount rate",
+    "rate of time preference"
+   ],
+   "category": "model-parameter",
+   "meaning": "The rate at which people discount the future, so that $\\beta = e^{-\\delta}$ (or $1/(1+\\delta)$). With growth, the real rate is $r = \\delta + \\gamma g$.",
+   "eq": "r = \\delta + \\gamma g",
+   "eqRef": "(6.1)",
+   "chapters": [
+    6,
+    19,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      5,
+      16,
+      17
+     ],
+     "text": "With a time subscript, $\\delta_{t+1}$ is an expectational error, not a discount rate; see that entry."
+    },
+    {
+     "chapters": [
+      8
+     ],
+     "text": "In Chapter 8’s currency-peg chart, $\\delta$ is a toy coefficient for how fast reserves drain, $\\dot R = s - \\delta e$."
+    }
+   ],
+   "related": [
+    "beta",
+    "gamma",
+    "delta_err"
+   ]
+  },
+  {
+   "id": "n",
+   "tex": "n",
+   "name": "population growth rate",
+   "aliases": [
+    "population growth",
+    "n"
+   ],
+   "category": "model-parameter",
+   "meaning": "Growth rate of population. It enters the link between growth and interest rates, e.g. a real rate of the form $\\delta + \\gamma(g - n)$ when $g$ is aggregate growth.",
+   "chapters": [],
+   "notes": [
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix VAR note, $n_t$ is a different, locally defined variable that collects the terms of the linearized debt identity."
+    }
+   ],
+   "related": [
+    "g",
+    "delta",
+    "gamma"
+   ]
+  },
+  {
+   "id": "rho",
+   "tex": "\\rho",
+   "name": "linearization constant (discount)",
+   "aliases": [
+    "rho",
+    "ρ",
+    "linearization constant",
+    "discount",
+    "campbell shiller"
+   ],
+   "category": "model-parameter",
+   "meaning": "The constant from linearizing the government debt identity. It works like a discount factor (roughly $\\rho = e^{-r}$, slightly below one) and discounts future surpluses and returns in the linearized present-value formulas.",
+   "eq": "\\rho v_{t+1} = v_t + i_t - \\pi_{t+1} - \\tilde{s}_{t+1}.",
+   "eqRef": "(5.16)",
+   "chapters": [
+    3,
+    4,
+    5,
+    7,
+    9,
+    16,
+    17,
+    20,
+    22,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      20
+     ],
+     "text": "In Chapter 20’s continuous-time model, $\\rho$ is the discount rate in the Phillips curve, $d\\pi_t/dt = \\rho\\pi_t - \\kappa(x_t + g_t)$ (20.6), not a linearization constant."
+    },
+    {
+     "chapters": [
+      5
+     ],
+     "text": "In Chapter 5’s continuous-time sections (5.86), (5.92), $\\rho$ is likewise the Phillips-curve discount rate; the discrete-time chart sets $\\rho = \\beta$."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "The Online Appendix surplus-identification model labels its $\\rho$ slider \"discount factor\": it plays the same discounting role in $a(\\rho)$."
+    }
+   ],
+   "related": [
+    "beta",
+    "v",
+    "s_tilde",
+    "a_rho",
+    "eps_Sigma"
+   ]
+  },
+  {
+   "id": "g",
+   "tex": "g_t",
+   "texForms": [
+    "g_{t+1}",
+    "g"
+   ],
+   "name": "growth rate of GDP",
+   "aliases": [
+    "growth",
+    "gdp growth",
+    "g",
+    "growth rate",
+    "learning gain"
+   ],
+   "category": "model-parameter",
+   "meaning": "The real growth rate of GDP. Faster growth erodes the debt-to-GDP ratio, so growth news acts like surplus news in the linearized valuation equation.",
+   "eq": "\\rho v_{t+1} = v_t + r_{t+1} - g_{t+1} - \\tilde{s}_{t+1}",
+   "eqRef": "(3.17)",
+   "chapters": [
+    3,
+    4,
+    6,
+    16,
+    18,
+    20,
+    24
+   ],
+   "notes": [
+    {
+     "chapters": [
+      20
+     ],
+     "text": "In Chapter 20’s Phillips curve (20.6), $g_t$ is a Phillips-curve disturbance; the chart sets $g_t = 0$."
+    },
+    {
+     "chapters": [
+      18
+     ],
+     "text": "Chapter 18’s slider $g$ is a learning gain: how fast expected inflation catches up with actual inflation."
+    },
+    {
+     "chapters": [
+      16
+     ],
+     "text": "In Chapter 16’s stylized zero-bound chart, $g$ is a scale factor for the drawn recession."
+    }
+   ],
+   "related": [
+    "r",
+    "n",
+    "pi_e"
+   ]
+  },
+  {
+   "id": "rr",
+   "tex": "\\text{rr}",
+   "name": "reserve ratio",
+   "aliases": [
+    "reserve ratio",
+    "rr",
+    "reserve requirement",
+    "money multiplier"
+   ],
+   "category": "money",
+   "meaning": "The share of deposits banks keep as reserves in Chapter 13’s money-multiplier chart. Each round of lending re-deposits $1-\\text{rr}$ of the money, so total deposits approach $\\Delta H/\\text{rr}$.",
+   "chapters": [
+    13
+   ],
+   "related": [
+    "Res",
+    "M"
+   ]
+  },
+  {
+   "id": "Res",
+   "tex": "\\text{Res}",
+   "name": "bank reserves (central-bank liability)",
+   "aliases": [
+    "reserves",
+    "bank reserves",
+    "res",
+    "reserve deposits"
+   ],
+   "category": "money",
+   "meaning": "Deposits that banks hold at the central bank, a liability of the central bank alongside currency. Paying interest $i^m$ on them makes reserves close substitutes for short-term Treasury debt.",
+   "eq": "B^{CB} + R^* + L = M + \\text{Res} + E^{CB}",
+   "chapters": [
+    10
+   ],
+   "related": [
+    "M",
+    "B_CB",
+    "i_m",
+    "E_CB",
+    "rr"
+   ]
+  },
+  {
+   "id": "E_CB",
+   "tex": "E^{CB}",
+   "name": "central-bank equity",
+   "aliases": [
+    "central bank equity",
+    "e cb",
+    "capital",
+    "net worth"
+   ],
+   "category": "money",
+   "meaning": "The central bank’s net worth: assets minus currency and reserves on its balance sheet.",
+   "eq": "B^{CB} + R^* + L = M + \\text{Res} + E^{CB}",
+   "chapters": [
+    10
+   ],
+   "related": [
+    "B_CB",
+    "Res",
+    "M"
+   ]
+  },
+  {
+   "id": "reserves",
+   "tex": "R_0",
+   "texForms": [
+    "R^*"
+   ],
+   "name": "foreign-exchange reserves (Ch. 8, Ch. 10)",
+   "aliases": [
+    "foreign reserves",
+    "r0",
+    "r star capital",
+    "fx reserves",
+    "reserves"
+   ],
+   "category": "money",
+   "meaning": "Foreign-currency assets a government or central bank holds. In Chapter 8’s peg chart $R$ is the reserve stock (starting at $R_0$) that is drained when it backs the peg; in Chapter 10 $R^*$ is foreign reserves on the central-bank balance sheet.",
+   "chapters": [
+    8,
+    10
+   ],
+   "notes": [
+    {
+     "chapters": [
+      8
+     ],
+     "text": "In Chapter 8, $R^* = 0.10$ is a threshold: a speculative attack starts when reserves fall below it."
+    }
+   ],
+   "related": [
+    "R",
+    "B_CB"
+   ]
+  },
+  {
+   "id": "theta_ipi",
+   "tex": "\\theta_{i\\pi}",
+   "name": "interest-rate-rule response to inflation",
+   "aliases": [
+    "theta i pi",
+    "theta_ipi",
+    "θiπ",
+    "θ_iπ",
+    "taylor coefficient",
+    "inflation response",
+    "interest rate rule",
+    "taylor rule"
+   ],
+   "category": "policy",
+   "meaning": "How much the central bank moves the nominal rate when inflation rises, in a rule $i_t = \\theta_{i\\pi}\\pi_t + \\theta_{ix}x_t + u_{i,t}$. The book uses $\\theta$ for such observable policy responses; in the fiscal theory any value, above or below one, is consistent with a unique equilibrium.",
+   "eq": "i_t = \\theta_{i\\pi}\\, \\pi_t + \\theta_{ix}\\, x_t + u_{it}",
+   "eqRef": "(5.53)",
+   "chapters": [
+    5,
+    9,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      5
+     ],
+     "text": "Chapter 5’s chart keeps $\\theta_{i\\pi} < 1$ (with $\\theta_{ix} = 0$); larger values make the disinflation deeper and more persistent."
+    },
+    {
+     "chapters": [
+      9
+     ],
+     "text": "Chapter 9 writes a rule in terms of expected inflation, $E_t\\pi_{t+1} = \\theta_{i\\pi}\\pi_t + u_t$ (9.15)."
+    },
+    {
+     "chapters": [
+      12,
+      17,
+      18
+     ],
+     "text": "Chapters 12, 17 and 18 write Taylor-rule coefficients as $\\phi_\\pi$, $\\phi_x$; see those entries."
+    }
+   ],
+   "related": [
+    "theta_ix",
+    "phi_pi",
+    "phi",
+    "theta",
+    "u_i",
+    "zeta_i"
+   ]
+  },
+  {
+   "id": "theta_ix",
+   "tex": "\\theta_{ix}",
+   "name": "interest-rate-rule response to the output gap",
+   "aliases": [
+    "theta i x",
+    "theta_ix",
+    "θix",
+    "output gap response",
+    "taylor output coefficient"
+   ],
+   "category": "policy",
+   "meaning": "How much the nominal rate responds to the output gap $x_t$ in the interest-rate rule.",
+   "eq": "i_t = \\theta_{i\\pi}\\, \\pi_t + \\theta_{ix}\\, x_t + u_{it}",
+   "eqRef": "(5.53)",
+   "chapters": [
+    5,
+    26
+   ],
+   "related": [
+    "theta_ipi",
+    "phi_x",
+    "x"
+   ]
+  },
+  {
+   "id": "theta",
+   "tex": "\\theta",
+   "name": "policy-rule parameter (generic θ)",
+   "aliases": [
+    "theta",
+    "θ",
+    "policy parameter",
+    "ma coefficient"
+   ],
+   "category": "policy",
+   "meaning": "The book’s general letter for parameters of policy rules that relate observable variables, with subscripts when needed (e.g. $\\theta_{i\\pi}$). Without subscripts it is defined locally, so check the chapter note.",
+   "eq": "i_t = \\theta \\pi_t + u_t",
+   "eqRef": "(2.22)",
+   "chapters": [
+    2,
+    4,
+    9,
+    19,
+    22,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      4
+     ],
+     "text": "In Chapter 4’s s-shaped surplus example $\\theta$ is a moving-average coefficient: $\\tilde s_{t+1} = \\varepsilon_{t+1} - \\theta\\varepsilon_t$."
+    },
+    {
+     "chapters": [
+      9
+     ],
+     "text": "Chapter 9 uses $i_t = \\theta r_t + \\pi^*$ (9.20): $\\theta$ is the response to the real rate."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "Chapter 19 reuses $\\theta$ twice: the explosive root $\\theta = (1+\\alpha v)/(\\alpha v)$ of the Cagan model (19.7), and the weight on money in the money-in-utility model (19.21)–(19.23)."
+    },
+    {
+     "chapters": [
+      22,
+      24
+     ],
+     "text": "In (24.1), $i_t = \\theta\\pi_t^* + \\phi(\\pi_t - \\pi_t^*) + u_{i,t}$: $\\theta$ is the observable response to the target, $\\phi$ the equilibrium-selection response."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix CES money model, $\\theta$ is the curvature of the consumption–money aggregate, with $\\xi = 1/\\theta$."
+    }
+   ],
+   "related": [
+    "theta_ipi",
+    "phi",
+    "eta",
+    "xi"
+   ]
+  },
+  {
+   "id": "theta_spi",
+   "tex": "\\theta_{s\\pi}",
+   "name": "surplus response to inflation",
+   "aliases": [
+    "theta s pi",
+    "θsπ",
+    "surplus inflation response",
+    "automatic stabilizers"
+   ],
+   "category": "policy",
+   "meaning": "How much the primary surplus rises with inflation in the fiscal rule, capturing automatic stabilizers and inflation-sensitive tax receipts.",
+   "eq": "\\tilde{s}_{t+1} = \\theta_{s\\pi}\\, \\pi_{t+1} + \\theta_{sx}\\, x_{t+1} + \\alpha v_{t}^{*} + u_{s,t+1}",
+   "eqRef": "(5.54)",
+   "chapters": [
+    5,
+    9,
+    26
+   ],
+   "related": [
+    "theta_sx",
+    "alpha",
+    "s_tilde"
+   ]
+  },
+  {
+   "id": "theta_sx",
+   "tex": "\\theta_{sx}",
+   "name": "surplus response to the output gap",
+   "aliases": [
+    "theta s x",
+    "θsx",
+    "surplus output response"
+   ],
+   "category": "policy",
+   "meaning": "How much the primary surplus rises when output is above potential in the fiscal rule.",
+   "eq": "\\tilde{s}_{t+1} = \\theta_{s\\pi}\\, \\pi_{t+1} + \\theta_{sx}\\, x_{t+1} + \\alpha v_{t}^{*} + u_{s,t+1}",
+   "eqRef": "(5.54)",
+   "chapters": [
+    5,
+    26
+   ],
+   "related": [
+    "theta_spi",
+    "alpha",
+    "x"
+   ]
+  },
+  {
+   "id": "theta_P",
+   "tex": "\\theta_P",
+   "name": "surplus response to the price-level gap",
+   "aliases": [
+    "theta p",
+    "price level rule",
+    "θp"
+   ],
+   "category": "policy",
+   "meaning": "In Chapter 9’s price-level-targeting rule, how much surpluses respond when the price level is away from its target $P_t^*$.",
+   "eq": "s_{p,t} = \\theta_P (P_t - P_t^*),",
+   "eqRef": "(9.13)",
+   "chapters": [
+    9
+   ],
+   "related": [
+    "P_star",
+    "s"
+   ]
+  },
+  {
+   "id": "theta_sb",
+   "tex": "\\theta_{sb}",
+   "name": "surplus response to debt (Chapter 3 chart)",
+   "aliases": [
+    "theta sb",
+    "θsb",
+    "surplus response"
+   ],
+   "category": "policy",
+   "meaning": "The speed at which the surplus adjusts to the gap between debt and its target in Chapter 3’s phase diagram. The site’s own stylized parameter, not book notation.",
+   "eq": "\\dot s_t = \\theta_{sb}\\,(b_t - b^*)",
+   "chapters": [
+    3
+   ],
+   "related": [
+    "b_star",
+    "b_real",
+    "alpha"
+   ]
+  },
+  {
+   "id": "phi",
+   "tex": "\\phi",
+   "name": "equilibrium-selection policy response",
+   "aliases": [
+    "phi",
+    "φ",
+    "ϕ",
+    "taylor principle",
+    "inflation response",
+    "active monetary policy",
+    "phi pi"
+   ],
+   "category": "policy",
+   "meaning": "The response of the interest rate to inflation in rules that choose among equilibria, $i_t = i^*_t + \\phi(\\pi_t - \\pi^*_t)$. The book keeps $\\phi$ for these equilibrium-selecting responses and $\\theta$ for responses of observed variables; $\\phi > 1$ is the new-Keynesian \"active\" case.",
+   "eq": "i_t = i_t^* + \\phi ( \\pi_t - \\pi_t^* )",
+   "eqRef": "(16.12)",
+   "chapters": [
+    1,
+    7,
+    16,
+    17,
+    20,
+    22,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      1
+     ],
+     "text": "Chapter 1’s slider is a stylized \"monetary activeness\" index: above 0.5 corresponds to $\\phi > 1$."
+    },
+    {
+     "chapters": [
+      7
+     ],
+     "text": "In Chapter 7’s QE chart, $\\phi$ is the share of privately held bonds the central bank buys, unrelated to interest-rate rules."
+    },
+    {
+     "chapters": [
+      16
+     ],
+     "text": "Chapter 16 also writes the rule as $i_t = \\phi\\pi_t + u_t$ (16.2); its second chart’s $\\phi$ is a stylized switch."
+    },
+    {
+     "chapters": [
+      3
+     ],
+     "text": "In the Chapter 3 appendix note, $\\phi_t = \\Lambda_t/P_t$ is the nominal discount factor."
+    }
+   ],
+   "related": [
+    "phi_pi",
+    "phi_x",
+    "Phi",
+    "theta_ipi",
+    "i_star",
+    "pi_star"
+   ]
+  },
+  {
+   "id": "phi_pi",
+   "tex": "\\phi_\\pi",
+   "name": "Taylor-rule coefficient on inflation",
+   "aliases": [
+    "phi pi",
+    "φπ",
+    "phi_pi",
+    "taylor coefficient",
+    "inflation coefficient",
+    "taylor rule"
+   ],
+   "category": "policy",
+   "meaning": "The inflation coefficient in a Taylor rule, $i_t = \\phi_\\pi\\pi_t + \\phi_x x_t + \\dots$. The Taylor principle asks $\\phi_\\pi > 1$; with fiscal backing the equilibrium is determinate either way.",
+   "eq": "i_t = \\phi_\\pi \\pi_t + \\phi_x x_t + u_{z,t}",
+   "eqRef": "(18.1)",
+   "chapters": [
+    12,
+    17,
+    18
+   ],
+   "notes": [
+    {
+     "chapters": [
+      17
+     ],
+     "text": "Chapter 17 states the determinacy condition $\\kappa(\\phi_\\pi - 1) + (1-\\beta)\\phi_x > 0$."
+    }
+   ],
+   "related": [
+    "phi_x",
+    "phi",
+    "theta_ipi",
+    "r_star"
+   ]
+  },
+  {
+   "id": "phi_x",
+   "tex": "\\phi_x",
+   "name": "Taylor-rule coefficient on the output gap",
+   "aliases": [
+    "phi x",
+    "φx",
+    "phi_x",
+    "output gap coefficient"
+   ],
+   "category": "policy",
+   "meaning": "The output-gap coefficient in a Taylor rule.",
+   "eq": "i_t = \\phi_\\pi \\pi_t + \\phi_x x_t + u_{z,t}",
+   "eqRef": "(18.1)",
+   "chapters": [
+    12,
+    17,
+    18
+   ],
+   "related": [
+    "phi_pi",
+    "theta_ix",
+    "x"
+   ]
+  },
+  {
+   "id": "Phi",
+   "tex": "\\Phi",
+   "name": "nonlinear interest-rate rule",
+   "aliases": [
+    "capital phi",
+    "Φ",
+    "nonlinear rule"
+   ],
+   "category": "policy",
+   "meaning": "A nonlinear version of an interest-rate rule, $1 + i_t = (1+r)\\Phi(\\Pi_t)$, used in Chapter 16 to study multiple steady states (e.g. the zero bound).",
+   "eq": "1 + i_t = (1+r) \\Phi(\\Pi_t)",
+   "chapters": [
+    16
+   ],
+   "related": [
+    "phi",
+    "Pi_gross"
+   ]
+  },
+  {
+   "id": "alpha",
+   "tex": "\\alpha",
+   "name": "surplus response to (latent) debt",
+   "aliases": [
+    "alpha",
+    "α",
+    "fiscal response",
+    "surplus response to debt",
+    "debt repayment"
+   ],
+   "category": "policy",
+   "meaning": "How strongly surpluses repay debt, $\\tilde s_{t+1} = \\alpha v^*_t + u_{s,t+1}$. In active-fiscal models the response is to latent debt $v^*$, so a positive $\\alpha$ produces the s-shaped surplus pattern while fiscal policy still determines the price level.",
+   "eq": "\\tilde{s}_{t+1} = \\alpha v_{t}^{*} + u_{s,t+1}",
+   "eqRef": "(5.22)",
+   "chapters": [
+    1,
+    5,
+    8,
+    9,
+    16,
+    19,
+    22,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      9
+     ],
+     "text": "Chapter 9’s chart uses $\\alpha$ as the response to debt/GDP in $s_t = s_0 + \\alpha(b_t - b^*)$."
+    },
+    {
+     "chapters": [
+      8
+     ],
+     "text": "In Chapter 8’s chart, $\\alpha$ is the share of debt that is indexed (real), not a policy response."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "In Chapter 19, $\\alpha$ is the interest (semi-)elasticity of money demand, e.g. in the Cagan model (19.5) and the seigniorage chart $e^{-\\alpha(\\mu+r)}$."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix CES money model, $\\alpha$ is the weight on money in utility."
+    }
+   ],
+   "related": [
+    "gamma",
+    "v_star",
+    "s_tilde",
+    "beta_s"
+   ]
+  },
+  {
+   "id": "gamma",
+   "tex": "\\gamma",
+   "name": "surplus response to debt (passive fiscal)",
+   "aliases": [
+    "gamma",
+    "γ",
+    "passive fiscal",
+    "risk aversion",
+    "fiscal response"
+   ],
+   "category": "policy",
+   "meaning": "The response of surpluses to actual debt under passive fiscal policy, $s_{t+1} = \\gamma v_t + \\dots$: the government raises surpluses to pay off whatever debt the price level produces, leaving the price level to monetary policy. It is also the risk-aversion (utility-curvature) coefficient.",
+   "eq": "\\tilde{s}_{t+1} = \\alpha v_{t}^{*} + \\gamma\\left(v_{t} - v_{t}^{*}\\right) + u_{s,t+1}.",
+   "eqRef": "(5.38)",
+   "chapters": [
+    1,
+    5,
+    6,
+    16,
+    19,
+    22,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      1
+     ],
+     "text": "Chapter 1’s slider is a stylized \"fiscal activeness\" index: above 0.5 corresponds to $\\gamma = 0$."
+    },
+    {
+     "chapters": [
+      6
+     ],
+     "text": "As risk aversion (utility curvature): marginal utility $c_t^{-\\gamma}$, so the real rate rises with growth, $r = \\delta + \\gamma g$ (6.1). Chapter 5’s consumer Euler equation uses $\\gamma$ the same way."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "In Chapter 19’s money-in-utility model, $\\gamma$ is the curvature of utility over consumption and money."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix CES money model, $\\gamma$ is the curvature over the consumption–money aggregate, with $\\sigma = 1/\\gamma$."
+    },
+    {
+     "chapters": [
+      4,
+      23
+     ],
+     "text": "In the identification notes, $\\gamma_0$, $\\gamma_1$ denote autocovariances of surpluses."
+    }
+   ],
+   "related": [
+    "alpha",
+    "v",
+    "delta"
+   ]
+  },
+  {
+   "id": "zeta_i",
+   "tex": "\\zeta_i",
+   "name": "partial-adjustment speed of the interest rate",
+   "aliases": [
+    "zeta",
+    "ζ",
+    "interest rate smoothing",
+    "partial adjustment"
+   ],
+   "category": "policy",
+   "meaning": "How fast the policy rate moves toward the level its rule prescribes; small $\\zeta_i$ means heavy interest-rate smoothing.",
+   "eq": "di_t = -\\zeta_i \\left[i_t - (\\theta_{i\\pi}\\,\\pi_t + \\theta_{ix}\\,x_t + u_{i,t})\\right]dt + \\dots",
+   "eqRef": "(5.107)",
+   "chapters": [
+    5
+   ],
+   "related": [
+    "theta_ipi",
+    "theta_ix",
+    "i"
+   ]
+  },
+  {
+   "id": "beta_s",
+   "tex": "\\beta_s",
+   "texForms": [
+    "\\tilde\\beta_s"
+   ],
+   "name": "share of a surplus shock inflated away",
+   "aliases": [
+    "beta s",
+    "βs",
+    "beta_s",
+    "inflated away",
+    "fiscal inflation share"
+   ],
+   "category": "policy",
+   "meaning": "The coefficient of unexpected inflation on the surplus shock, $\\Delta E_{t+1}\\pi_{t+1} = -\\beta_s\\varepsilon_{s,t+1}$: how much of an unexpected deficit is met by devaluing debt rather than by later surpluses. Under active fiscal policy it is a policy choice.",
+   "eq": "\\Delta E_{t+1} \\pi_{t+1} = -\\beta_{s} \\varepsilon_{s,t+1}.",
+   "eqRef": "(5.40)",
+   "chapters": [
+    5,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      5,
+      26
+     ],
+     "text": "$\\tilde\\beta_s$ (5.74) is the variant defined relative to the actual surplus surprise rather than the disturbance shock."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "The Online Appendix surplus-identification model has a $\\beta_s$ slider, the true share inflated away."
+    }
+   ],
+   "related": [
+    "beta_i",
+    "eps_s",
+    "alpha",
+    "a_rho"
+   ]
+  },
+  {
+   "id": "beta_i",
+   "tex": "\\beta_i",
+   "name": "inflation response to a monetary shock",
+   "aliases": [
+    "beta i",
+    "βi",
+    "beta_i"
+   ],
+   "category": "policy",
+   "meaning": "The coefficient of unexpected inflation on the monetary-policy shock $\\varepsilon_{i,t+1}$, chosen along with $\\beta_s$ to pin down the inflation surprise.",
+   "eq": "\\Delta E_{t+1} \\pi_{t+1} = -\\beta_{s} \\varepsilon_{s,t+1} - \\beta_{i} \\varepsilon_{i,t+1}",
+   "eqRef": "(5.68)",
+   "chapters": [
+    26
+   ],
+   "related": [
+    "beta_s",
+    "eps_i"
+   ]
+  },
+  {
+   "id": "mu",
+   "tex": "\\mu",
+   "texForms": [
+    "\\mu_t"
+   ],
+   "name": "money growth rate; drift",
+   "aliases": [
+    "mu",
+    "μ",
+    "money growth",
+    "drift"
+   ],
+   "category": "money",
+   "meaning": "The growth rate of the money stock, $M_{t+1}/M_t = 1 + \\mu$. In diffusion notation $\\mu_t$ is instead the drift, $dx_t = \\mu_t dt + \\sigma_t dz_t$.",
+   "eq": "\\frac{M_{t+1}}{M_t} = 1 + \\mu = \\frac{P_{t+1}}{P_t}.",
+   "eqRef": "(19.19)",
+   "chapters": [
+    19,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      19
+     ],
+     "text": "Chapter 19’s chart: money growth $\\mu$ sets inflation and seigniorage, with $i = r + \\mu$."
+    },
+    {
+     "chapters": [
+      5,
+      26
+     ],
+     "text": "In the solution-method notes, $\\mu$ also names eigenvalues, e.g. $\\mu = 1/\\lambda$."
+    }
+   ],
+   "related": [
+    "M",
+    "T_seig",
+    "dz"
+   ]
+  },
+  {
+   "id": "T_ZLB",
+   "tex": "T_{ZLB}",
+   "name": "length of the zero-bound spell",
+   "aliases": [
+    "t zlb",
+    "zero bound duration",
+    "zlb length"
+   ],
+   "category": "policy",
+   "meaning": "How many periods the interest rate is stuck at zero in Chapter 16’s stylized zero-bound chart.",
+   "eq": "x_t = -d\\,\\tfrac{T_{ZLB}-t}{T_{ZLB}}\\,g",
+   "chapters": [
+    16
+   ],
+   "related": [
+    "T",
+    "r_star"
+   ]
+  },
+  {
+   "id": "f_backing",
+   "tex": "f",
+   "texForms": [
+    "\\pi_0^{NK}"
+   ],
+   "name": "fiscal backing (Chapter 20 chart)",
+   "aliases": [
+    "f",
+    "fiscal backing",
+    "backing share"
+   ],
+   "category": "policy",
+   "meaning": "In Chapter 20’s zero-bound chart, the fraction of the new-Keynesian deflation offset by fiscal backing: $\\pi_0 = (1-f)\\pi_0^{NK}$. A site parameter for comparing equilibria.",
+   "eq": "\\pi_0 = (1-f)\\,\\pi_0^{NK}",
+   "chapters": [
+    20
+   ],
+   "related": [
+    "S_deficit",
+    "lambda_fs"
+   ]
+  },
+  {
+   "id": "kappa",
+   "tex": "\\kappa",
+   "name": "Phillips-curve slope (price stickiness)",
+   "aliases": [
+    "kappa",
+    "κ",
+    "phillips slope",
+    "phillips curve slope",
+    "price stickiness"
+   ],
+   "category": "model-parameter",
+   "meaning": "How strongly inflation responds to the output gap in the new-Keynesian Phillips curve. Larger $\\kappa$ means more flexible prices; as $\\kappa \\to \\infty$ the model approaches flexible prices.",
+   "eq": "\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t",
+   "eqRef": "(5.2)",
+   "chapters": [
+    5,
+    9,
+    12,
+    16,
+    17,
+    18,
+    20,
+    26
+   ],
+   "related": [
+    "sigma",
+    "beta",
+    "x",
+    "pi",
+    "lambda"
+   ]
+  },
+  {
+   "id": "sigma",
+   "tex": "\\sigma",
+   "name": "intertemporal substitution elasticity",
+   "aliases": [
+    "sigma",
+    "σ",
+    "is elasticity",
+    "intertemporal substitution",
+    "eis",
+    "standard deviation",
+    "volatility"
+   ],
+   "category": "model-parameter",
+   "meaning": "How much demand (the output gap) responds to the real interest rate in the IS curve. In diffusion and statistics notation, $\\sigma$ is also a standard deviation.",
+   "eq": "x_t = E_t x_{t+1} - \\sigma (i_t - E_t \\pi_{t+1})",
+   "eqRef": "(5.1)",
+   "chapters": [
+    3,
+    4,
+    5,
+    6,
+    9,
+    12,
+    17,
+    18,
+    20,
+    22,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      22
+     ],
+     "text": "Chapter 22’s slider $\\sigma$ scales the noise in simulated surpluses, $s_t = -0.005 + 0.03 b_{t-1} + \\sigma e_t$."
+    },
+    {
+     "chapters": [
+      3,
+      6
+     ],
+     "text": "In continuous-time and growth formulas $\\sigma$ is a volatility, e.g. $dx_t = \\mu_t dt + \\sigma_t dz_t$."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix CES money model, $\\sigma = 1/\\gamma$."
+    }
+   ],
+   "related": [
+    "kappa",
+    "x",
+    "i",
+    "r"
+   ]
+  },
+  {
+   "id": "eta",
+   "tex": "\\eta",
+   "name": "persistence of an AR(1) process",
+   "aliases": [
+    "eta",
+    "η",
+    "persistence",
+    "serial correlation",
+    "ar(1)",
+    "autocorrelation"
+   ],
+   "category": "model-parameter",
+   "meaning": "The serial-correlation parameter of a disturbance, $u_{t+1} = \\eta u_t + \\varepsilon_{t+1}$; higher $\\eta$ means a shock lasts longer. In continuous time $du_t = -\\eta u_t dt + \\dots$, so the units differ.",
+   "eq": "u_t = \\eta u_{t-1} + \\varepsilon_{i,t}.",
+   "eqRef": "(2.23)",
+   "chapters": [
+    2,
+    4,
+    5,
+    9,
+    16,
+    17,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      13
+     ],
+     "text": "Chapter 13’s slider $\\eta$ is a money-demand interest elasticity in the welfare loss $W(i) = \\tfrac12\\eta i^2$, not a persistence."
+    }
+   ],
+   "related": [
+    "eta_s",
+    "eta_i",
+    "eta_TP",
+    "u",
+    "L"
+   ]
+  },
+  {
+   "id": "eta_s",
+   "tex": "\\eta_s",
+   "name": "persistence of the surplus disturbance",
+   "aliases": [
+    "eta s",
+    "ηs",
+    "eta_s",
+    "surplus persistence",
+    "deficit persistence"
+   ],
+   "category": "model-parameter",
+   "meaning": "Persistence of the fiscal disturbance $u_{s,t}$: how long a surplus (or deficit) shock lasts. The more persistent it is, the larger its present value and the inflation it triggers.",
+   "eq": "u_{s,t+1} = \\eta_{s} u_{s,t} + \\varepsilon_{s,t+1}",
+   "eqRef": "(5.70)",
+   "chapters": [
+    5,
+    8,
+    12,
+    16,
+    26
+   ],
+   "related": [
+    "eta",
+    "u_s",
+    "eps_s",
+    "eta_i"
+   ]
+  },
+  {
+   "id": "eta_i",
+   "tex": "\\eta_i",
+   "name": "persistence of the monetary disturbance",
+   "aliases": [
+    "eta i",
+    "ηi",
+    "eta_i",
+    "monetary shock persistence"
+   ],
+   "category": "model-parameter",
+   "meaning": "Persistence of the interest-rate-rule disturbance $u_{i,t}$.",
+   "eq": "u_{i,t+1} = \\eta_{i} u_{i,t} + \\varepsilon_{i,t+1}",
+   "eqRef": "(5.67)",
+   "chapters": [
+    5,
+    26
+   ],
+   "related": [
+    "eta",
+    "u_i",
+    "eps_i",
+    "eta_s"
+   ]
+  },
+  {
+   "id": "eta_TP",
+   "tex": "\\eta_T",
+   "texForms": [
+    "\\eta_P"
+   ],
+   "name": "persistence of transitory / persistent surplus components",
+   "aliases": [
+    "eta t",
+    "eta p",
+    "ηt",
+    "ηp",
+    "transitory persistence",
+    "persistent component"
+   ],
+   "category": "model-parameter",
+   "meaning": "In the surplus-identification model of Chapter 5 and the Online Appendix, the surplus is a sum of a transitory part with persistence $\\eta_T$ and a persistent part with persistence $\\eta_P$; their mix decides how much of a deficit is later repaid.",
+   "chapters": [
+    5,
+    26
+   ],
+   "related": [
+    "eta",
+    "a_rho",
+    "beta_s"
+   ]
+  },
+  {
+   "id": "k",
+   "tex": "k",
+   "name": "k (chapter-specific index or variable)",
+   "aliases": [
+    "k",
+    "first revised period",
+    "revision start"
+   ],
+   "category": "other",
+   "meaning": "A letter defined locally. In Chapter 2’s chart, $k$ is the first future period whose surplus is revised; in products like $\\prod_{k=1}^{j}$ it is an index.",
+   "eq": "s^{\\text{new}}_{t+j} = \\bar s + \\Delta s \\cdot \\mathbf{1}\\{ j \\ge k \\}",
+   "chapters": [
+    2,
+    18,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix CES money model, $k_t = \\tfrac{m_t}{c_t}(i_t - i^m_t)$ is the cost of money holdings relative to consumption."
+    },
+    {
+     "chapters": [
+      18
+     ],
+     "text": "In Chapter 18’s permanent-income example, $k_t$ is a wealth or asset term in $c_t \\approx k_t + \\dots$."
+    }
+   ],
+   "related": [
+    "Delta_s",
+    "f_prime"
+   ]
+  },
+  {
+   "id": "f_prime",
+   "tex": "f'(k)",
+   "name": "marginal product of capital",
+   "aliases": [
+    "marginal product of capital",
+    "f prime",
+    "mpk"
+   ],
+   "category": "other",
+   "meaning": "The extra output from one more unit of capital; in growth models it equals the real interest rate.",
+   "chapters": [],
+   "related": [
+    "r",
+    "k"
+   ]
+  },
+  {
+   "id": "epsilon",
+   "tex": "\\varepsilon_{t+1}",
+   "texForms": [
+    "\\varepsilon_t",
+    "\\varepsilon"
+   ],
+   "name": "shock (unexpected innovation)",
+   "aliases": [
+    "epsilon",
+    "ε",
+    "shock",
+    "innovation",
+    "varepsilon"
+   ],
+   "category": "shock",
+   "meaning": "An exogenous, unpredictable shock. A first subscript names the variable it hits, e.g. $\\varepsilon_{i,t+1}$, $\\varepsilon_{s,t+1}$. The book keeps $\\varepsilon$ for shocks taken as given and $\\delta$ for expectational errors the model solves for.",
+   "eq": "\\tilde{s}_t = \\sum_{j=0}^{\\infty} a_j \\varepsilon_{t-j} = a(L) \\varepsilon_t.",
+   "eqRef": "(4.1)",
+   "chapters": [
+    2,
+    4,
+    5,
+    16,
+    17,
+    22,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      6
+     ],
+     "text": "Chapter 6’s slider $\\varepsilon$ is the elasticity of output to the tax rate, $y(\\tau) = y_0(1-\\tau)^{\\varepsilon}$, not a shock."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "Chapter 19’s slider $\\varepsilon$ is the elasticity of money demand, $m(i) = i^{-\\varepsilon}$ or $e^{-\\varepsilon i}$."
+    }
+   ],
+   "related": [
+    "eps_s",
+    "eps_i",
+    "eps_Sigma",
+    "delta_err",
+    "u"
+   ]
+  },
+  {
+   "id": "eps_s",
+   "tex": "\\varepsilon_{s,t}",
+   "texForms": [
+    "\\varepsilon_{s,t+1}",
+    "\\varepsilon_s"
+   ],
+   "name": "fiscal (surplus) shock",
+   "aliases": [
+    "epsilon s",
+    "εs",
+    "surplus shock",
+    "fiscal shock",
+    "deficit shock"
+   ],
+   "category": "shock",
+   "meaning": "The innovation to the fiscal disturbance $u_{s,t}$: unexpected news about surpluses not explained by the fiscal rule.",
+   "eq": "u_{s,t+1} = \\eta_{s} u_{s,t} + \\varepsilon_{s,t+1}",
+   "eqRef": "(5.70)",
+   "chapters": [
+    2,
+    5,
+    9,
+    16,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      16
+     ],
+     "text": "Chapter 16’s slider $\\varepsilon_s$ is the size of the deficit shock."
+    }
+   ],
+   "related": [
+    "u_s",
+    "eta_s",
+    "beta_s",
+    "eps_Sigma"
+   ]
+  },
+  {
+   "id": "eps_i",
+   "tex": "\\varepsilon_{i,t}",
+   "texForms": [
+    "\\varepsilon_{i,t+1}"
+   ],
+   "name": "monetary-policy shock",
+   "aliases": [
+    "epsilon i",
+    "εi",
+    "monetary shock",
+    "interest rate shock"
+   ],
+   "category": "shock",
+   "meaning": "The innovation to the monetary-policy disturbance $u_{i,t}$ in the interest-rate rule.",
+   "eq": "u_{i,t+1} = \\eta_{i} u_{i,t} + \\varepsilon_{i,t+1}",
+   "eqRef": "(5.67)",
+   "chapters": [
+    2,
+    5,
+    16,
+    17
+   ],
+   "related": [
+    "u_i",
+    "eta_i",
+    "beta_i"
+   ]
+  },
+  {
+   "id": "eps_Sigma",
+   "tex": "\\varepsilon_\\Sigma",
+   "texForms": [
+    "\\varepsilon_{\\Sigma,t+1}",
+    "\\varepsilon_{\\Sigma s,t+1}"
+   ],
+   "name": "shock to the present value of surpluses",
+   "aliases": [
+    "epsilon sigma",
+    "εσ",
+    "εΣ",
+    "present value shock",
+    "surplus present value shock",
+    "pv shock"
+   ],
+   "category": "shock",
+   "meaning": "News about the discounted sum of all current and future scaled surpluses. With one-period debt and flexible prices, unexpected inflation equals minus this shock.",
+   "eq": "\\varepsilon_{\\Sigma,t+1} \\equiv \\Delta E_{t+1} \\sum_{j=0}^{\\infty} \\rho^j \\tilde{s}_{t+1+j},",
+   "eqRef": "(5.12)",
+   "chapters": [
+    2,
+    5,
+    12,
+    16
+   ],
+   "notes": [
+    {
+     "chapters": [
+      2
+     ],
+     "text": "Chapter 2 writes it $\\varepsilon_{\\Sigma s,t+1}$ and discounts with $\\beta$ rather than $\\rho$ (2.17)."
+    },
+    {
+     "chapters": [
+      5
+     ],
+     "text": "Chapter 5’s chart sets $\\rho = \\beta$ and an AR(1) surplus, so $\\varepsilon_\\Sigma = 1/(1-\\beta\\eta_s)$ per unit shock."
+    }
+   ],
+   "related": [
+    "s_tilde",
+    "DeltaE",
+    "rho",
+    "eps_s",
+    "Sigma"
+   ]
+  },
+  {
+   "id": "u",
+   "tex": "u_t",
+   "texForms": [
+    "u_{t+1}"
+   ],
+   "name": "serially correlated disturbance",
+   "aliases": [
+    "u",
+    "disturbance",
+    "policy disturbance",
+    "error term",
+    "u_t"
+   ],
+   "category": "shock",
+   "meaning": "A persistent disturbance, typically AR(1), $u_{t+1} = \\eta u_t + \\varepsilon_{t+1}$. Extra subscripts say which equation it enters ($u_{i,t}$, $u_{s,t}$). Also a generic regression error.",
+   "eq": "u_t = \\eta u_{t-1} + \\varepsilon_{i,t}.",
+   "eqRef": "(2.23)",
+   "chapters": [
+    2,
+    9,
+    16,
+    17,
+    19,
+    24
+   ],
+   "notes": [
+    {
+     "chapters": [
+      2,
+      9,
+      16,
+      19
+     ],
+     "text": "Not to be confused with $u(c)$, utility."
+    }
+   ],
+   "related": [
+    "eta",
+    "u_i",
+    "u_s",
+    "epsilon",
+    "u_util"
+   ]
+  },
+  {
+   "id": "u_i",
+   "tex": "u_{i,t}",
+   "texForms": [
+    "u_{it}",
+    "u_{i,t+1}"
+   ],
+   "name": "monetary-policy disturbance",
+   "aliases": [
+    "u i",
+    "monetary disturbance",
+    "interest rate disturbance",
+    "u_it"
+   ],
+   "category": "shock",
+   "meaning": "The part of the interest-rate rule not explained by inflation and output, following an AR(1) with persistence $\\eta_i$.",
+   "eq": "u_{i,t+1} = \\eta_{i} u_{i,t} + \\varepsilon_{i,t+1}",
+   "eqRef": "(5.67)",
+   "chapters": [
+    5,
+    16,
+    17,
+    22,
+    23,
+    24,
+    26
+   ],
+   "related": [
+    "eps_i",
+    "eta_i",
+    "theta_ipi",
+    "u"
+   ]
+  },
+  {
+   "id": "u_s",
+   "tex": "u_{s,t}",
+   "texForms": [
+    "u_{s,t+1}"
+   ],
+   "name": "fiscal disturbance",
+   "aliases": [
+    "u s",
+    "fiscal disturbance",
+    "surplus disturbance"
+   ],
+   "category": "shock",
+   "meaning": "The part of the surplus not explained by the fiscal rule’s responses to debt, inflation and output; AR(1) with persistence $\\eta_s$.",
+   "eq": "u_{s,t+1} = \\eta_{s} u_{s,t} + \\varepsilon_{s,t+1}",
+   "eqRef": "(5.70)",
+   "chapters": [
+    5,
+    16,
+    22,
+    23,
+    24,
+    26
+   ],
+   "related": [
+    "eps_s",
+    "eta_s",
+    "alpha",
+    "u"
+   ]
+  },
+  {
+   "id": "u_r",
+   "tex": "u_{r,t}",
+   "name": "natural-rate (real-rate) disturbance",
+   "aliases": [
+    "u r",
+    "natural rate shock",
+    "real rate shock"
+   ],
+   "category": "shock",
+   "meaning": "A disturbance to the real rate in Chapter 20’s IS curve; a negative value is a fall in the natural rate that can push the economy to the zero bound.",
+   "eq": "\\frac{dx_t}{dt} = \\sigma(i_t - \\pi_t - u_{r,t})",
+   "eqRef": "(20.5)",
+   "chapters": [
+    20
+   ],
+   "related": [
+    "r_star",
+    "sigma"
+   ]
+  },
+  {
+   "id": "u_x_pi",
+   "tex": "u_{x,t}",
+   "texForms": [
+    "u_{\\pi,t}"
+   ],
+   "name": "IS and Phillips-curve disturbances",
+   "aliases": [
+    "u x",
+    "u pi",
+    "demand shock",
+    "cost push",
+    "markup shock",
+    "u_{pi,t}"
+   ],
+   "category": "shock",
+   "meaning": "$u_{x,t}$ shifts the IS curve (a demand disturbance) and $u_{\\pi,t}$ shifts the Phillips curve (a cost-push disturbance).",
+   "eq": "\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t + u_{\\pi,t}.",
+   "eqRef": "(9.25)",
+   "chapters": [
+    9,
+    17
+   ],
+   "related": [
+    "u",
+    "x",
+    "kappa"
+   ]
+  },
+  {
+   "id": "delta_err",
+   "tex": "\\delta_{t+1}",
+   "texForms": [
+    "\\delta_{\\pi,t}",
+    "\\delta_{x,t}",
+    "\\delta_{q,t}",
+    "\\delta_{v,t}",
+    "\\delta_{\\pi,t+1}"
+   ],
+   "name": "expectational error",
+   "aliases": [
+    "expectational error",
+    "forecast error",
+    "delta t+1",
+    "sunspot",
+    "δ_{t+1}"
+   ],
+   "category": "shock",
+   "meaning": "The gap between a realized variable and its earlier expectation, e.g. $\\pi_{t+1} = E_t\\pi_{t+1} + \\delta_{\\pi,t+1}$. Unlike a shock $\\varepsilon$, it is determined inside the model; choosing it is what equilibrium selection is about.",
+   "eq": "\\pi_{t+1} = i_t + \\delta_{t+1},",
+   "eqRef": "(5.9)",
+   "chapters": [
+    5,
+    16,
+    17,
+    19,
+    26
+   ],
+   "related": [
+    "epsilon",
+    "DeltaE",
+    "E_t"
+   ]
+  },
+  {
+   "id": "dz",
+   "tex": "dz_t",
+   "name": "Brownian increment (diffusion shock)",
+   "aliases": [
+    "dz",
+    "brownian motion",
+    "diffusion",
+    "wiener"
+   ],
+   "category": "shock",
+   "meaning": "The unpredictable increment of a continuous-time process, $dx_t = \\mu_t dt + \\sigma_t dz_t$, with $E_t dz_t = 0$.",
+   "chapters": [
+    3
+   ],
+   "related": [
+    "mu",
+    "sigma",
+    "d",
+    "z"
+   ]
+  },
+  {
+   "id": "lambda",
+   "tex": "\\lambda",
+   "texForms": [
+    "\\lambda_1",
+    "\\lambda_2",
+    "\\lambda_{1,2}"
+   ],
+   "name": "eigenvalue / root of the model",
+   "aliases": [
+    "lambda",
+    "λ",
+    "eigenvalue",
+    "root",
+    "stable root",
+    "decay rate"
+   ],
+   "category": "solution",
+   "meaning": "Roots (eigenvalues) of the model’s dynamics. In the discrete-time new-Keynesian model $\\lambda_1$, $\\lambda_2$ solve a quadratic in $\\sigma\\kappa$ and $\\beta$; the site’s charts report the stable root $\\lambda$ at which inflation decays, $\\pi_t = \\pi_0\\lambda^t$.",
+   "eq": "\\lambda_{1,2} = \\frac{(1 + \\beta + \\sigma \\kappa) \\pm \\sqrt{(1 + \\beta + \\sigma \\kappa)^2 - 4\\beta}}{2}",
+   "eqRef": "(5.6)",
+   "chapters": [
+    3,
+    5,
+    8,
+    12,
+    17,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      5
+     ],
+     "text": "In Chapter 5's charts $\\lambda$ is the stable root of the sticky-price model. Separately, the book's Sims model (5.123) uses $\\lambda_t$ for the log stochastic discount factor."
+    },
+    {
+     "chapters": [
+      17
+     ],
+     "text": "In the optimal-policy objective $\\min \\lambda\\,\\mathrm{var}(x^*_t) + (1-\\lambda)\\,\\mathrm{var}(\\pi^*_t)$, $\\lambda$ is a weight."
+    },
+    {
+     "chapters": [
+      8
+     ],
+     "text": "In Chapter 8’s peg chart, $\\lambda = 1.5$ is the speed of the speculative attack."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix money note, $\\lambda_t$ is the costate (shadow value of wealth) in a Hamiltonian."
+    }
+   ],
+   "related": [
+    "lambda_fs",
+    "Lambda",
+    "kappa",
+    "sigma",
+    "beta"
+   ]
+  },
+  {
+   "id": "lambda_fs",
+   "tex": "\\lambda^f",
+   "texForms": [
+    "\\lambda^s"
+   ],
+   "name": "forward and stable roots (Chapter 20)",
+   "aliases": [
+    "lambda f",
+    "lambda s",
+    "λf",
+    "λs",
+    "explosive root",
+    "stable root"
+   ],
+   "category": "solution",
+   "meaning": "The two roots of Chapter 20’s continuous-time model: $\\lambda^f$ governs the explosive (forward) component and $-\\lambda^s$ the stable one. They set how inflation and output evolve during and after a zero-bound episode.",
+   "eq": "\\lambda^f, \\lambda^s = \\tfrac12\\left(\\sqrt{\\rho^2 + 4\\sigma\\kappa} \\pm \\rho\\right)",
+   "chapters": [
+    20
+   ],
+   "related": [
+    "lambda",
+    "rho",
+    "sigma",
+    "kappa"
+   ]
+  },
+  {
+   "id": "a_L",
+   "tex": "a(L)",
+   "texForms": [
+    "a_j"
+   ],
+   "name": "lag polynomial (moving-average form)",
+   "aliases": [
+    "a of l",
+    "lag polynomial",
+    "moving average",
+    "ma representation",
+    "a_j",
+    "impulse response"
+   ],
+   "category": "solution",
+   "meaning": "A polynomial in the lag operator giving a variable’s moving-average representation, e.g. $\\tilde s_t = a(L)\\varepsilon_t = \\sum_j a_j\\varepsilon_{t-j}$; the coefficients $a_j$ are the impulse response.",
+   "eq": "\\tilde{s}_t = \\sum_{j=0}^{\\infty} a_j \\varepsilon_{t-j} = a(L) \\varepsilon_t.",
+   "eqRef": "(4.1)",
+   "chapters": [
+    4,
+    5,
+    23,
+    24,
+    26
+   ],
+   "related": [
+    "L",
+    "a_rho",
+    "epsilon"
+   ]
+  },
+  {
+   "id": "a_rho",
+   "tex": "a(\\rho)",
+   "texForms": [
+    "a^*(\\rho)"
+   ],
+   "name": "discounted sum of surplus responses",
+   "aliases": [
+    "a(ρ)",
+    "present value of surplus response",
+    "repayment",
+    "a(rho)",
+    "a of ρ"
+   ],
+   "category": "solution",
+   "meaning": "The lag polynomial evaluated at $\\rho$: the present value of the surplus response to a shock. Unexpected inflation is $-a(\\rho)$ times the surplus surprise, so $a(\\rho) = 0$ means a deficit is fully repaid by later surpluses and causes no inflation.",
+   "eq": "\\Delta E_{t+1} \\pi_{t+1} = -a(\\rho) \\Delta E_{t+1} \\tilde{s}_{t+1}",
+   "chapters": [
+    4,
+    5,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      23,
+      26
+     ],
+     "text": "$a^*(\\rho)$ is the value implied by a surplus-only model, which can differ from the true $a(\\rho)$ when debt carries information."
+    }
+   ],
+   "related": [
+    "a_L",
+    "rho",
+    "beta_s",
+    "s_tilde"
+   ]
+  },
+  {
+   "id": "a_x",
+   "tex": "a_x",
+   "name": "selector vector",
+   "aliases": [
+    "a x",
+    "selector",
+    "selection vector"
+   ],
+   "category": "solution",
+   "meaning": "A vector that picks one variable out of the state vector, $x_t = a_x^\\prime z_t$.",
+   "chapters": [
+    5,
+    26
+   ],
+   "related": [
+    "z",
+    "A"
+   ]
+  },
+  {
+   "id": "A",
+   "tex": "A",
+   "texForms": [
+    "Az_t"
+   ],
+   "name": "transition matrix (with B, C)",
+   "aliases": [
+    "a matrix",
+    "transition matrix",
+    "state space",
+    "b matrix",
+    "c matrix"
+   ],
+   "category": "solution",
+   "meaning": "In the state-space form $z_{t+1} = Az_t + B\\varepsilon_{t+1} + C\\delta_{t+1}$, $A$ moves the state forward, $B$ loads the shocks and $C$ the expectational errors. Its eigenvalues decide which solutions explode.",
+   "eq": "x_{t+1} = A x_t + \\varepsilon_{t+1}",
+   "eqRef": "(4.17)",
+   "chapters": [
+    4,
+    17,
+    26
+   ],
+   "related": [
+    "z",
+    "lambda",
+    "a_x",
+    "I_identity"
+   ]
+  },
+  {
+   "id": "C0",
+   "tex": "C_0",
+   "name": "constant of integration",
+   "aliases": [
+    "c0",
+    "c zero",
+    "constant"
+   ],
+   "category": "solution",
+   "meaning": "An arbitrary constant in the solution of a differential equation; equilibrium conditions or initial values pin it down.",
+   "chapters": [
+    5
+   ],
+   "related": [
+    "D_op"
+   ]
+  },
+  {
+   "id": "Sigma",
+   "tex": "\\sum",
+   "name": "sum; present value",
+   "aliases": [
+    "sum",
+    "sigma capital",
+    "Σ",
+    "summation",
+    "present value"
+   ],
+   "category": "operator",
+   "meaning": "Summation, usually over future dates: $\\sum_{j=0}^\\infty \\beta^j s_{t+j}$ is the present value of surpluses. As a subscript, $\\Sigma$ marks present-value quantities, as in $\\varepsilon_\\Sigma$.",
+   "chapters": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    16,
+    17,
+    19,
+    23,
+    26
+   ],
+   "related": [
+    "eps_Sigma",
+    "j",
+    "beta"
+   ]
+  },
+  {
+   "id": "E_t",
+   "tex": "E_t",
+   "texForms": [
+    "E_{t+1}",
+    "E_0"
+   ],
+   "name": "conditional expectation",
+   "aliases": [
+    "expectation",
+    "e t",
+    "expected value",
+    "conditional expectation",
+    "e_t"
+   ],
+   "category": "operator",
+   "meaning": "The expectation given information available at date $t$, e.g. $E_t\\pi_{t+1}$ is expected next-period inflation.",
+   "eq": "\\pi_t = \\beta E_t \\pi_{t+1} + \\kappa x_t",
+   "eqRef": "(5.2)",
+   "chapters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    26
+   ],
+   "related": [
+    "DeltaE",
+    "I_t",
+    "pi_e"
+   ]
+  },
+  {
+   "id": "DeltaE",
+   "tex": "\\Delta E_{t+1}",
+   "texForms": [
+    "\\Delta E_t",
+    "\\Delta E_0"
+   ],
+   "name": "innovation (change in expectations)",
+   "aliases": [
+    "delta e",
+    "innovation",
+    "news",
+    "surprise",
+    "unexpected",
+    "revision of expectations"
+   ],
+   "category": "operator",
+   "meaning": "The revision of expectations when date-$(t+1)$ news arrives: $\\Delta E_{t+1}x = E_{t+1}x - E_t x$. Applied to inflation it gives unexpected inflation; applied to sums of surpluses, fiscal news.",
+   "eq": "\\Delta E_{t+1} \\pi_{t+1} = -\\sum_{j=0}^{\\infty} \\rho^j \\Delta E_{t+1} \\tilde{s}_{t+1+j}.",
+   "eqRef": "(3.27)",
+   "chapters": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    12,
+    16,
+    17,
+    19,
+    21,
+    22,
+    23,
+    24,
+    26
+   ],
+   "related": [
+    "E_t",
+    "Delta",
+    "eps_Sigma",
+    "Delta_t"
+   ]
+  },
+  {
+   "id": "Delta",
+   "tex": "\\Delta",
+   "name": "difference operator",
+   "aliases": [
+    "delta capital",
+    "Δ",
+    "difference",
+    "change",
+    "first difference"
+   ],
+   "category": "operator",
+   "meaning": "A change: $\\Delta x_t = x_t - x_{t-1}$, or a small change in a variable. In front of an expectation it is the innovation $\\Delta E_{t+1}$.",
+   "chapters": [
+    1,
+    2,
+    3,
+    7,
+    8,
+    10,
+    11,
+    26
+   ],
+   "related": [
+    "DeltaE",
+    "Delta_t",
+    "Delta_s",
+    "Delta_M",
+    "Delta_B"
+   ]
+  },
+  {
+   "id": "Delta_t",
+   "tex": "\\Delta_t",
+   "name": "continuous-time innovation operator",
+   "aliases": [
+    "delta t",
+    "continuous time innovation"
+   ],
+   "category": "operator",
+   "meaning": "The continuous-time counterpart of $\\Delta E_{t+1}$: it keeps only the unexpected part of a change, so if $dx_t = \\mu dt + \\sigma dz_t$ then $\\Delta_t(dx_t) = \\sigma dz_t$.",
+   "chapters": [
+    3,
+    5
+   ],
+   "related": [
+    "DeltaE",
+    "dz"
+   ]
+  },
+  {
+   "id": "L",
+   "tex": "L",
+   "name": "lag operator",
+   "aliases": [
+    "lag operator",
+    "l",
+    "lag",
+    "money demand function"
+   ],
+   "category": "operator",
+   "meaning": "Shifts a series back one period, $Lx_t = x_{t-1}$, so a polynomial like $1/(1-\\eta L)$ represents an AR(1).",
+   "eq": "\\tilde{s}_{t+1} = \\eta \\tilde{s}_t + \\varepsilon_{t+1}; \\quad a(L) = \\frac{1}{1 - \\eta L}",
+   "eqRef": "(4.3)",
+   "chapters": [
+    4,
+    5,
+    16,
+    19,
+    23,
+    24,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      16,
+      19
+     ],
+     "text": "$L(y, i)$ is also used as a money-demand function, $M/P = L(y, i)$."
+    },
+    {
+     "chapters": [
+      10
+     ],
+     "text": "On Chapter 10’s central-bank balance sheet, $L$ is loans to banks, an asset."
+    }
+   ],
+   "related": [
+    "a_L",
+    "calL",
+    "eta"
+   ]
+  },
+  {
+   "id": "calL",
+   "tex": "\\mathcal{L}",
+   "name": "continuous-time lag operator",
+   "aliases": [
+    "script l",
+    "calligraphic l",
+    "continuous lag operator"
+   ],
+   "category": "operator",
+   "meaning": "The continuous-time analogue of a lag polynomial, written as a function of the differential operator $D$; e.g. $s_t = \\frac{1}{\\eta + D}D\\varepsilon_t$ for an AR(1)-type process.",
+   "chapters": [
+    5
+   ],
+   "related": [
+    "L",
+    "D_op"
+   ]
+  },
+  {
+   "id": "D_op",
+   "tex": "D",
+   "name": "differential operator",
+   "aliases": [
+    "d capital",
+    "differential operator",
+    "d/dt"
+   ],
+   "category": "operator",
+   "meaning": "Time derivative, $D = d/dt$, used to write continuous-time processes compactly, e.g. $u_t = \\frac{1}{\\eta + D}D\\varepsilon_{s,t}$.",
+   "eq": "u_t = \\frac{1}{\\eta + D} D\\varepsilon_{s,t}",
+   "eqRef": "(5.103)",
+   "chapters": [
+    5
+   ],
+   "related": [
+    "d",
+    "calL",
+    "D_default"
+   ]
+  },
+  {
+   "id": "d",
+   "tex": "d",
+   "texForms": [
+    "dt"
+   ],
+   "name": "differential; deficit; dividend",
+   "aliases": [
+    "d",
+    "differential",
+    "deficit",
+    "dividend",
+    "dx"
+   ],
+   "category": "operator",
+   "meaning": "In continuous time, $d$ marks a small change over $dt$, as in $dx_t$. Some chapters use $d$ for other things; see the notes.",
+   "eq": "dx_t = \\sigma\\,(i_t - \\pi_t)\\,dt + d\\delta_{x,t}",
+   "eqRef": "(5.85)",
+   "chapters": [
+    3,
+    5,
+    6,
+    16,
+    19,
+    20
+   ],
+   "notes": [
+    {
+     "chapters": [
+      6
+     ],
+     "text": "In Chapter 6’s asset-pricing comparison, $d_t$ is a dividend."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "Chapter 19’s slider $d$ is the primary deficit, $b_t = (1+r)b_{t-1} + d - T^{\\text{seig}}_t$."
+    },
+    {
+     "chapters": [
+      20
+     ],
+     "text": "Chapter 20 writes the deficit as $d_t = -\\tilde s_t$."
+    },
+    {
+     "chapters": [
+      16
+     ],
+     "text": "In Chapter 16’s stylized zero-bound chart, $d$ is the depth of the drawn recession."
+    }
+   ],
+   "related": [
+    "D_op",
+    "dz",
+    "s_tilde"
+   ]
+  },
+  {
+   "id": "I_t",
+   "tex": "I_t",
+   "name": "investor information set",
+   "aliases": [
+    "information set",
+    "i t capital",
+    "investor information"
+   ],
+   "category": "operator",
+   "meaning": "What investors (or an econometrician) know at $t$. Expectations conditioned on $I_t$, which may be less than full information $\\Omega_t$, matter for what tests can identify.",
+   "chapters": [
+    4
+   ],
+   "notes": [
+    {
+     "chapters": [
+      20
+     ],
+     "text": "In the Chapter 20 appendix note, $I_t$ is a forward integral in the solution, unrelated to information."
+    }
+   ],
+   "related": [
+    "Omega",
+    "E_t"
+   ]
+  },
+  {
+   "id": "Omega",
+   "tex": "\\Omega_t",
+   "name": "full information set",
+   "aliases": [
+    "omega capital",
+    "Ω",
+    "full information"
+   ],
+   "category": "operator",
+   "meaning": "Everything economic agents know at $t$, typically more than the investor or econometrician set $I_t$.",
+   "chapters": [
+    4
+   ],
+   "related": [
+    "I_t",
+    "E_t"
+   ]
+  },
+  {
+   "id": "I_identity",
+   "tex": "I",
+   "name": "identity matrix",
+   "aliases": [
+    "identity matrix",
+    "i capital"
+   ],
+   "category": "operator",
+   "meaning": "The matrix with ones on the diagonal and zeros elsewhere.",
+   "chapters": [],
+   "related": [
+    "A"
+   ]
+  },
+  {
+   "id": "j",
+   "tex": "j",
+   "name": "summation index (horizon)",
+   "aliases": [
+    "j",
+    "index",
+    "horizon",
+    "periods ahead"
+   ],
+   "category": "other",
+   "meaning": "An index for sums over future dates, e.g. $\\sum_{j=0}^\\infty \\beta^j s_{t+j}$; with bonds it is also the maturity.",
+   "chapters": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    17,
+    19,
+    26
+   ],
+   "related": [
+    "Sigma",
+    "T"
+   ]
+  },
+  {
+   "id": "T",
+   "tex": "T",
+   "name": "time horizon (upper limit)",
+   "aliases": [
+    "t",
+    "horizon",
+    "time limit",
+    "upper limit",
+    "transversality"
+   ],
+   "category": "other",
+   "meaning": "An upper time limit for sums, integrals and transversality conditions; letting $T \\to \\infty$ yields the present-value formulas.",
+   "eq": "\\lim_{T \\to \\infty} E_t \\left( \\beta^T \\frac{B_{T-1}}{P_T} \\right) = 0.",
+   "eqRef": "(2.6)",
+   "chapters": [
+    0,
+    2,
+    10,
+    20,
+    22,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      0,
+      2
+     ],
+     "text": "The Chapter 0 and 2 slider $T$ only sets how many periods of the sum are shown (display control)."
+    },
+    {
+     "chapters": [
+      10
+     ],
+     "text": "On Chapter 10’s budget chart, $T_t$ is tax revenue: $s_t = (T_t - G_t)/P_t$."
+    },
+    {
+     "chapters": [
+      20
+     ],
+     "text": "Chapter 20: $T$ is the number of years at the zero bound."
+    },
+    {
+     "chapters": [
+      22
+     ],
+     "text": "Chapter 22: $T$ is the simulated sample length."
+    },
+    {
+     "chapters": [
+      26
+     ],
+     "text": "Online Appendix maturity-jump model: $T$ is how far ahead the rate rise is announced."
+    }
+   ],
+   "related": [
+    "j",
+    "T_ZLB",
+    "G"
+   ]
+  },
+  {
+   "id": "b_yx",
+   "tex": "b_{y,x}",
+   "name": "regression coefficient",
+   "aliases": [
+    "regression coefficient",
+    "b y x",
+    "slope coefficient",
+    "ols"
+   ],
+   "category": "other",
+   "meaning": "The coefficient from regressing $y$ on $x$, as in $y_t = a + b_{y,x}x_t + u_t$.",
+   "chapters": [],
+   "notes": [
+    {
+     "chapters": [
+      22
+     ],
+     "text": "Chapter 22’s chart reports the estimated slope as $\\hat\\alpha$ from regressing surpluses on lagged debt."
+    }
+   ],
+   "related": [
+    "u"
+   ]
+  },
+  {
+   "id": "sequence",
+   "tex": "\\{s_t\\}",
+   "name": "sequence",
+   "aliases": [
+    "sequence",
+    "braces",
+    "path",
+    "curly braces"
+   ],
+   "category": "other",
+   "meaning": "Braces denote a whole sequence over time, e.g. $\\{s_t\\} = s_0, s_1, s_2, \\dots$",
+   "chapters": [
+    19
+   ],
+   "related": [
+    "s"
+   ]
+  },
+  {
+   "id": "cdot",
+   "tex": "f(\\cdot)",
+   "texForms": [
+    "\\cdot)"
+   ],
+   "name": "unstated arguments",
+   "aliases": [
+    "dot",
+    "cdot",
+    "other variables",
+    "placeholder"
+   ],
+   "category": "other",
+   "meaning": "A centered dot stands for arguments that are not written out, e.g. $V(i, \\cdot)$ is velocity as a function of the interest rate and other variables.",
+   "chapters": [
+    11,
+    26
+   ],
+   "related": [
+    "V_velocity"
+   ]
+  },
+  {
+   "id": "star",
+   "tex": "{}^*",
+   "name": "star: target or equilibrium value",
+   "aliases": [
+    "star",
+    "asterisk",
+    "target",
+    "equilibrium value"
+   ],
+   "category": "other",
+   "meaning": "A superscript star marks a target or equilibrium value, as in $i^*_t$, $\\pi^*_t$, $P^*_t$, or the latent debt $v^*_t$.",
+   "chapters": [
+    1,
+    5,
+    8,
+    9,
+    12,
+    16,
+    17,
+    20,
+    22,
+    23,
+    24
+   ],
+   "related": [
+    "i_star",
+    "pi_star",
+    "P_star",
+    "v_star",
+    "r_star"
+   ]
+  },
+  {
+   "id": "M",
+   "tex": "M_t",
+   "texForms": [
+    "M_{t-1}",
+    "M_t^d",
+    "M"
+   ],
+   "name": "money (cash and reserves)",
+   "aliases": [
+    "money",
+    "m capital",
+    "money supply",
+    "monetary base",
+    "currency",
+    "cash"
+   ],
+   "category": "money",
+   "meaning": "Government-issued money, i.e. currency and bank reserves, held from $t$ to $t+1$. When it pays less interest than bonds, the interest saved is a source of fiscal revenue (seigniorage).",
+   "eq": "M_{t-1} + B_{t-1} = P_t s_t + M_t + Q_t B_t",
+   "eqRef": "(2.1)",
+   "chapters": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      10
+     ],
+     "text": "Chapter 10’s slider $M$ is currency in circulation, a central-bank liability alongside reserves $\\text{Res}$."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "$M^d$ and $M^s$ denote money demand and supply; the book also distinguishes the monetary base from inside (bank-created) money."
+    }
+   ],
+   "related": [
+    "m_log",
+    "V_velocity",
+    "i_m",
+    "Delta_M",
+    "Res",
+    "mu"
+   ]
+  },
+  {
+   "id": "m_log",
+   "tex": "m_t",
+   "name": "log money",
+   "aliases": [
+    "log money",
+    "m",
+    "little m",
+    "real balances"
+   ],
+   "category": "money",
+   "meaning": "The log of the money stock, $m_t = \\log M_t$, used in log-linear monetarist models.",
+   "eq": "p = m - y + \\alpha v r,",
+   "eqRef": "(19.6)",
+   "chapters": [
+    2,
+    3,
+    11,
+    19,
+    20,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      26
+     ],
+     "text": "In the Online Appendix money notes, $m_t$ is real money balances $M_t/P_t$, not a log."
+    },
+    {
+     "chapters": [
+      19
+     ],
+     "text": "Chapter 19’s chart also writes money demand as a function $m(i)$."
+    }
+   ],
+   "related": [
+    "M",
+    "p_log"
+   ]
+  },
+  {
+   "id": "V_velocity",
+   "tex": "V",
+   "texForms": [
+    "MV(i)"
+   ],
+   "name": "velocity of money",
+   "aliases": [
+    "velocity",
+    "v",
+    "quantity theory",
+    "mv=py"
+   ],
+   "category": "money",
+   "meaning": "How many times money turns over per period: $MV = Py$. It can depend on the interest rate, $V(i, \\cdot)$; its log is $v$.",
+   "eq": "MV(i) = Py.",
+   "eqRef": "(19.41)",
+   "chapters": [
+    6,
+    10,
+    11,
+    13,
+    19
+   ],
+   "notes": [
+    {
+     "chapters": [
+      3,
+      5,
+      9
+     ],
+     "text": "Elsewhere $V$ and $v$ often mean the real value of government debt; see that entry."
+    }
+   ],
+   "related": [
+    "M",
+    "V",
+    "cdot"
+   ]
+  },
+  {
+   "id": "Delta_M",
+   "tex": "\\Delta M",
+   "texForms": [
+    "\\Delta M_t"
+   ],
+   "name": "money creation",
+   "aliases": [
+    "delta m",
+    "money creation",
+    "printing money",
+    "open market operation"
+   ],
+   "category": "money",
+   "meaning": "New money issued in a period. In Chapter 10’s identity it is one way to pay for spending; in Chapter 11 an open-market purchase swaps $\\Delta M$ of money for bonds, leaving total liabilities unchanged.",
+   "eq": "\\Delta M_t + \\Delta B_t + T_t = G_t + i_{t-1}B_{t-1}",
+   "chapters": [
+    3,
+    7,
+    10,
+    11
+   ],
+   "related": [
+    "M",
+    "Delta_B",
+    "B_pub",
+    "B_CB"
+   ]
+  },
+  {
+   "id": "T_seig",
+   "tex": "T^{\\text{seig}}",
+   "name": "seigniorage revenue",
+   "aliases": [
+    "seigniorage",
+    "inflation tax",
+    "t seig"
+   ],
+   "category": "money",
+   "meaning": "Real revenue the government gets from issuing money, in Chapter 19’s chart $T^{\\text{seig}}_t = \\frac{\\mu_t}{1+\\mu_t}e^{-\\alpha(\\mu_t + r)}$; it rises with money growth at first, then falls as money demand shrinks.",
+   "eq": "T^{\\text{seig}}_t = \\frac{\\mu_t}{1+\\mu_t}\\, e^{-\\alpha(\\mu_t + r)}",
+   "chapters": [
+    19
+   ],
+   "related": [
+    "mu",
+    "M",
+    "alpha",
+    "d"
+   ]
+  },
+  {
+   "id": "u_c",
+   "tex": "u_c",
+   "texForms": [
+    "u_m"
+   ],
+   "name": "marginal utility of consumption (and of money)",
+   "aliases": [
+    "marginal utility",
+    "u c",
+    "u m",
+    "u_m"
+   ],
+   "category": "money",
+   "meaning": "Partial derivatives of utility: $u_c$ with respect to consumption, $u_m$ with respect to money. Their ratio $u_m/u_c$ equals the interest cost of holding money, which gives money demand.",
+   "eq": "\\frac{u_m(y_t, M_t/P_t)}{u_c(y_t, M_t/P_t)} = \\frac{i_t}{1 + i_t}",
+   "eqRef": "(19.16)",
+   "chapters": [
+    16,
+    19,
+    26
+   ],
+   "related": [
+    "u_util",
+    "Lambda",
+    "M",
+    "i_m"
+   ]
+  },
+  {
+   "id": "u_util",
+   "tex": "u(c_t)",
+   "texForms": [
+    "u'(c_t)",
+    "u'(c_{t+j})"
+   ],
+   "name": "utility function",
+   "aliases": [
+    "utility",
+    "u of c",
+    "period utility"
+   ],
+   "category": "other",
+   "meaning": "Utility from consumption in a period; lifetime utility is $\\sum_t \\beta^t u(c_t)$, and marginal utility $u^\\prime(c_t)$ builds the discount factor.",
+   "chapters": [
+    2,
+    6,
+    9,
+    19,
+    26
+   ],
+   "related": [
+    "u_c",
+    "Lambda",
+    "beta",
+    "c"
+   ]
+  },
+  {
+   "id": "x",
+   "tex": "x_t",
+   "texForms": [
+    "x_{t+1}"
+   ],
+   "name": "output gap",
+   "aliases": [
+    "output gap",
+    "x",
+    "gdp gap",
+    "x_t"
+   ],
+   "category": "other",
+   "meaning": "Real output relative to its trend or flexible-price level, the activity variable of the sticky-price models.",
+   "eq": "x_t = E_t x_{t+1} - \\sigma (i_t - E_t \\pi_{t+1})",
+   "eqRef": "(5.1)",
+   "chapters": [
+    5,
+    9,
+    12,
+    16,
+    17,
+    20,
+    26
+   ],
+   "notes": [
+    {
+     "chapters": [
+      4
+     ],
+     "text": "In (4.17), $x_t$ is a generic state vector, $x_{t+1} = Ax_t + \\varepsilon_{t+1}$."
+    }
+   ],
+   "related": [
+    "kappa",
+    "sigma",
+    "pi",
+    "y"
+   ]
+  },
+  {
+   "id": "y",
+   "tex": "y_t",
+   "texForms": [
+    "y_{t+j}"
+   ],
+   "name": "real GDP (income)",
+   "aliases": [
+    "gdp",
+    "output",
+    "income",
+    "y",
+    "real gdp"
+   ],
+   "category": "other",
+   "meaning": "Real output or income. Debt and surpluses are often scaled by it (debt-to-GDP). The same letter is also used for bond yields; see the yield entry.",
+   "eq": "M_t V_t = P_t y_t,",
+   "eqRef": "(19.1)",
+   "chapters": [
+    3,
+    6,
+    11,
+    18,
+    19,
+    26
+   ],
+   "related": [
+    "x",
+    "g",
+    "y_yield",
+    "V_velocity"
+   ]
+  },
+  {
+   "id": "c",
+   "tex": "c_t",
+   "texForms": [
+    "C_t"
+   ],
+   "name": "consumption",
+   "aliases": [
+    "consumption",
+    "c",
+    "c_t"
+   ],
+   "category": "other",
+   "meaning": "Real consumption. Where both appear, capitals are levels and lowercase letters logs, $c_t = \\log C_t$.",
+   "chapters": [
+    2,
+    5,
+    6,
+    19,
+    26
+   ],
+   "related": [
+    "u_util",
+    "y"
+   ]
+  },
+  {
+   "id": "z",
+   "tex": "z_t",
+   "name": "state vector; generic diffusion",
+   "aliases": [
+    "z",
+    "state vector",
+    "z_t"
+   ],
+   "category": "other",
+   "meaning": "A vector of state variables, e.g. $z_t = [x_t\\ \\pi_t\\ i_t]^\\prime$, in state-space form; in continuous-time notation, a generic diffusion as in $dz_t$.",
+   "chapters": [
+    3,
+    17,
+    20,
+    26
+   ],
+   "related": [
+    "A",
+    "a_x",
+    "dz"
+   ]
+  }
+ ]
+}

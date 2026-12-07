@@ -196,7 +196,7 @@ watch(() => route.fullPath, () => {
 .nh-sub { display: block; font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
 .nh-x { position: absolute; right: 10px; top: 10px; background: none; border: none; color: var(--text-secondary); font-size: 20px; cursor: pointer; }
 .nh-list { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-.nh-msg { max-width: 92%; font-size: 13px; line-height: 1.55; padding: 8px 11px; border-radius: 10px; overflow-x: auto; }
+.nh-msg { flex-shrink: 0; max-width: 92%; font-size: 13px; line-height: 1.55; padding: 8px 11px; border-radius: 10px; overflow-x: auto; }
 .nh-msg.user { align-self: flex-end; background: #3b1c20; color: #f6d6d1; border-bottom-right-radius: 3px; }
 .nh-msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 3px; }
 .nh-msg.entry { max-width: 100%; width: 100%; }

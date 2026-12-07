@@ -100,6 +100,14 @@ and fail the GitHub Pages deploy), then builds. Pushing to `main` deploys to Git
   Interactive models are `src/appendix/*.vue`, registered by part in `src/appendix/index.ts`; practice questions are
   `src/data/practice/26.json`. Same rule: our own derivations and models, never Cochrane's text.
 
+## Notation helper
+
+- `components/NotationHelper.vue` (mounted once in `App.vue`): chat-style panel, bottom-right, answering
+  "what is θ_iπ?" from `src/data/notation.json` and listing glossary symbols found in the page's KaTeX.
+  Matching lives in `utils/notation.ts` (Unicode / LaTeX / plain words; capital Greek and letter case matter).
+  Browser-only — no AI service. Add a symbol by adding an entry (`tex` = the exact LaTeX used on the site,
+  `texForms` for other spellings, chapter-specific meanings in `notes`); `check_study.mjs` validates it.
+
 ## Textbook Structure
 
 | Part | Chapters | Theme |
