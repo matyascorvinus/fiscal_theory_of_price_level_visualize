@@ -26,9 +26,33 @@ const PAGE_SIZE = 30
 async function loadEquations() {
   if (loaded.value) return
   const data = await import('../data/equations.json')
-  const chEqs = (data as any).chapters[String(props.chapter)] || []
-  equations.value = chEqs
+  const chEqs: Equation[] = (data as any).chapters[String(props.chapter)] || []
+  equations.value = inSectionOrder(chEqs)
   loaded.value = true
+}
+
+// Section number "5.2.1: Long-Term Debt" → [5, 2, 1]. Catalog corrections moved some rows to their
+// correct section, so a section can appear in several separate runs; sort rows by section number
+// (stable, so rows keep their book order within a section) so each section is shown once, together.
+function sectionKey(section: string): number[] | null {
+  const m = section.match(/^\s*(\d+(?:\.\d+)*)/)
+  return m ? m[1].split('.').map(Number) : null
+}
+function inSectionOrder(rows: Equation[]): Equation[] {
+  let last: number[] = [-1]
+  const keyed = rows.map((eq, i) => {
+    const k = sectionKey(eq.section) ?? last   // unnumbered rows stay with the section before them
+    last = k
+    return { eq, k, i }
+  })
+  keyed.sort((a, b) => {
+    for (let j = 0; j < Math.max(a.k.length, b.k.length); j++) {
+      const d = (a.k[j] ?? -1) - (b.k[j] ?? -1)
+      if (d) return d
+    }
+    return a.i - b.i
+  })
+  return keyed.map(x => x.eq)
 }
 
 function toggle() {
@@ -46,15 +70,16 @@ const displayed = computed(() =>
 )
 
 const grouped = computed(() => {
-  const groups: { section: string; equations: Equation[] }[] = []
+  const groups: { key: string; section: string; equations: { eq: Equation; key: number }[] }[] = []
+  const start = page.value * PAGE_SIZE
   let currentSection = ''
-  for (const eq of displayed.value) {
-    if (eq.section !== currentSection) {
+  displayed.value.forEach((eq, j) => {
+    if (eq.section !== currentSection || !groups.length) {
       currentSection = eq.section
-      groups.push({ section: currentSection, equations: [] })
+      groups.push({ key: `${start + j}`, section: currentSection, equations: [] })
     }
-    groups[groups.length - 1].equations.push(eq)
-  }
+    groups[groups.length - 1].equations.push({ eq, key: start + j })   // unique per row, so cards re-render
+  })
   return groups
 })
 </script>
@@ -78,12 +103,12 @@ const grouped = computed(() => {
           <button :disabled="page >= pageCount - 1" @click="page++">→</button>
         </div>
       </div>
-      <div v-for="group in grouped" :key="group.section" class="eq-group">
+      <div v-for="group in grouped" :key="group.key" class="eq-group">
         <h4 class="eq-section-title">§ {{ group.section }}</h4>
         <div class="eq-grid">
           <EquationCard
-            v-for="(eq, i) in group.equations"
-            :key="i"
+            v-for="{ eq, key } in group.equations"
+            :key="key"
             :latex="eq.latex"
             :tag="eq.tag || undefined"
             :description="eq.explanation || ''"
